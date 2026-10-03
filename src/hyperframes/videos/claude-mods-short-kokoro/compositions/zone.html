@@ -1,0 +1,358 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #z-root { position: absolute; inset: 0; pointer-events: none; }
+        .z-card {
+          position: absolute; left: 30px; width: 1020px; overflow: hidden; border-radius: 26px; background: #faf9f5;
+          box-shadow: 0 16px 0 rgba(0, 0, 0, 0.4), 0 44px 90px rgba(0, 0, 0, 0.45); opacity: 0;
+        }
+        .z-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+        .z-cam img { display: block; width: 1020px; }
+        .z-hl { position: absolute; background: rgba(255, 196, 61, 0.78); mix-blend-mode: multiply; border-radius: 6px; transform-origin: 0 50%; }
+        .z-hl.red { background: rgba(255, 84, 104, 0.62); }
+        .z-hl.code { mix-blend-mode: normal; background: rgba(255, 196, 61, 0.26); border: 2px solid rgba(255, 196, 61, 0.7); }
+        .z-hl.code.red { background: rgba(255, 84, 104, 0.34); border-color: rgba(255, 84, 104, 0.9); }
+        .z-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+        .z-ring { fill: none; stroke: #d97757; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+        .z-ring.red { stroke: #ff5468; }
+        .z-ring.dark { stroke: #ffd33d; }
+        .z-src {
+          position: absolute; left: 30px; width: 1020px; text-align: center; opacity: 0;
+          font-family: "JetBrains Mono", monospace; font-size: 25px; color: #8b93a1; white-space: nowrap;
+        }
+        .z-src b { color: #d97757; font-weight: 700; }
+
+        /* The demo mod: a plain editor card showing the real file, not a mock of Claude Code's UI. */
+        #z-code { background: #14171c; border: 3px solid #2f3541; }
+        #z-code-head {
+          position: absolute; left: 0; top: 0; width: 100%; height: 64px; background: #1b1f27; border-bottom: 3px solid #2f3541;
+          display: flex; align-items: center; gap: 12px; padding: 0 24px;
+          font-family: "JetBrains Mono", monospace; font-size: 25px; color: #a4acba; white-space: nowrap;
+        }
+        .z-dot { width: 16px; height: 16px; border-radius: 50%; }
+        #z-code-file { margin-left: 14px; color: #f4f1ec; font-weight: 700; }
+        #z-code-tag {
+          margin-left: auto; padding: 2px 14px; border-radius: 10px; background: #2a2f3a; color: #7ee787; font-weight: 800; font-size: 22px;
+        }
+        #z-code-body { position: absolute; left: 0; top: 64px; width: 100%; height: 596px; }
+        .z-ln {
+          position: absolute; left: 0; width: 100%; height: 52px; padding-left: 36px; line-height: 52px;
+          font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px; color: #c9d1d9; white-space: pre;
+        }
+        .z-k { color: #ff9b85; } .z-s { color: #a5d6ff; } .z-t { color: #7ee787; } .z-f { color: #d2a8ff; }
+        .z-n { color: #79c0ff; } .z-p { color: #c9d1d9; }
+
+        #z-res {
+          position: absolute; left: 30px; top: 1364px; width: 1020px; height: 76px; border-radius: 18px; opacity: 0;
+          background: #2b1519; border: 3px solid #ff5468; display: flex; align-items: center; gap: 18px; padding: 0 26px;
+          font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 29px; color: #ffd7dc; white-space: nowrap;
+          box-shadow: 0 10px 0 rgba(0, 0, 0, 0.4);
+        }
+        #z-res b { color: #ff5468; }
+        #z-stamp {
+          position: absolute; left: 570px; top: 1190px; width: 430px; height: 150px; border: 12px solid #ff5468; border-radius: 22px;
+          color: #ff5468; font-family: "Archivo Black", sans-serif; font-size: 96px; line-height: 126px; text-align: center;
+          letter-spacing: -0.02em; opacity: 0; background: rgba(20, 23, 28, 0.82);
+        }
+        .z-chip {
+          position: absolute; padding: 6px 22px; border-radius: 14px; font-family: "JetBrains Mono", monospace; font-weight: 800;
+          font-size: 31px; line-height: 50px; white-space: nowrap; opacity: 0; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+        }
+      </style>
+      <div id="z-root" data-composition-id="zone" data-width="1080" data-height="1920" data-duration="34.9">
+        <div id="z-cards"></div>
+      </div>
+      <script>
+        (function () {
+          const PAGES = {"hero":{"clip":{"x":15,"y":185.796875,"width":490,"height":403.671875},"boxes":{"a few lines of TypeScript":[{"x":84.796875,"y":548.265625,"w":233.78125,"h":25}]}},"bullets":{"clip":{"x":15,"y":2055.015625,"width":490,"height":463.109375},"boxes":{"With one function":[{"x":358.703125,"y":2254.203125,"w":81.609375,"h":24},{"x":37.71875,"y":2284.875,"w":76.625,"h":24}],"Rewrite a prompt before it reaches the model":[{"x":60.71875,"y":2328.734375,"w":407.40625,"h":24}],"Block, rewrite, or retry a tool call":[{"x":60.71875,"y":2365.75,"w":288.421875,"h":24}],"Approve or deny a permission request":[{"x":60.71875,"y":2402.765625,"w":342.015625,"h":24}],"Redact secrets from tool output":[{"x":60.71875,"y":2439.78125,"w":288.84375,"h":24}]}},"looks":{"clip":{"x":15,"y":2504.265625,"width":490,"height":208.140625},"boxes":{"change what you see":[{"x":176.609375,"y":2519.421875,"w":187.578125,"h":24}],"edit or replace part of the interface":[{"x":426.46875,"y":2519.421875,"w":35.875,"h":24},{"x":37.71875,"y":2550.09375,"w":275.875,"h":24}],"a tool result":[{"x":135.4375,"y":2580.765625,"w":106.421875,"h":24}],"a question from Claude":[{"x":268.796875,"y":2580.765625,"w":208.671875,"h":24}]}},"swap":{"clip":{"x":15,"y":2997.546875,"width":490,"height":286.484375},"boxes":{"Swap built-in features for your own":[{"x":37.71875,"y":3011.625,"w":399.5625,"h":30}],"the built-in":[{"x":237.4375,"y":3091.046875,"w":98.5625,"h":24}],"/diff":[{"x":352.0625,"y":3093.046875,"w":51.78125,"h":21}],"feature is now a mod":[{"x":37.71875,"y":3121.71875,"w":185.546875,"h":24}],"turn it off":[{"x":330.265625,"y":3121.71875,"w":86.03125,"h":24}]}},"ideas":{"clip":{"x":38,"y":3898.234375,"width":467,"height":298.0625},"boxes":{"CI/CD status":[{"x":60.71875,"y":3921.234375,"w":118.5,"h":24}],"Production safeguards":[{"x":60.71875,"y":4019.59375,"w":209.75,"h":24}],"Audit logging":[{"x":60.71875,"y":4117.953125,"w":121.984375,"h":24}]}},"sandbox":{"clip":{"x":15,"y":1336.125,"width":490,"height":177.46875},"boxes":{"same access":[{"x":205.828125,"y":1351.28125,"w":114.328125,"h":24}],"They aren’t sandboxed":[{"x":235.984375,"y":1381.953125,"w":204.265625,"h":24}],"only install mods":[{"x":176.984375,"y":1412.625,"w":149.640625,"h":24}],"from sources you trust":[{"x":330.625,"y":1412.625,"w":118.90625,"h":24},{"x":37.71875,"y":1443.296875,"w":81.453125,"h":24}]}}};
+          const WARP = [[0.0, 0.0], [0.1, 0.1], [0.506, 0.16], [0.797, 0.6], [0.982, 1.16], [1.215, 1.58], [2.24, 2.24], [2.391, 2.28], [2.646, 2.454], [2.774, 2.684], [2.855, 2.824], [3.203, 3.199], [3.679, 4.024], [3.981, 4.574], [4.144, 4.664], [4.399, 4.864], [4.562, 5.024], [4.864, 5.944], [6.38, 6.38], [6.519, 6.42], [6.705, 6.46], [6.856, 6.5], [6.937, 6.54], [7.378, 7.968], [8.82, 8.82], [8.994, 8.93], [9.214, 9.076], [9.632, 9.596], [9.807, 9.916], [10.48, 10.48], [10.851, 10.52], [10.956, 10.609], [11.432, 11.239], [12.53, 12.53], [12.866, 12.668], [13.25, 12.708], [13.412, 13.108], [13.528, 13.418], [14.52, 14.52], [14.764, 14.659], [15.031, 14.89], [15.391, 15.28], [15.554, 15.49], [15.867, 15.85], [16.134, 16.77], [17.24, 17.24], [17.472, 17.28], [18.31, 18.31], [18.531, 18.35], [18.809, 18.39], [19.157, 18.742], [19.506, 19.472], [19.703, 19.992], [19.935, 20.132], [20.33, 20.597], [20.481, 20.887], [20.806, 21.352], [22.06, 22.06], [22.374, 22.1], [22.838, 22.394], [23.256, 22.774], [23.407, 22.994], [23.604, 23.324], [23.86, 23.884], [23.999, 24.104], [24.08, 24.214], [24.92, 24.92], [25.21, 25.168], [26.07, 26.07], [26.464, 26.11], [26.662, 26.623], [26.847, 26.863], [27.126, 27.063], [27.521, 27.593], [27.637, 27.983], [27.799, 28.123], [28.75, 28.75], [29.005, 28.79], [29.307, 28.899], [29.725, 29.519], [29.911, 30.089], [30.05, 30.129], [31.37, 31.37], [31.66, 31.499], [31.88, 31.999], [32.043, 32.059], [32.171, 32.219], [33.18, 33.18], [34.2, 34.2], [34.9, 34.9]];
+          // Scenes were timed to the ElevenLabs take; this maps every cue time to the matching Kokoro word time.
+          const warp = (t) => {
+            if (t <= 0) return t;
+            for (let i = 1; i < WARP.length; i++) {
+              if (t <= WARP[i][0]) {
+                const a = WARP[i - 1], b = WARP[i];
+                return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+              }
+            }
+            return t;
+          };
+          const tlReal = gsap.timeline({ paused: true });
+          const tl = new Proxy(tlReal, {
+            get(target, prop) {
+              const v = target[prop];
+              if (typeof v !== "function") return v;
+              if (prop === "to" || prop === "fromTo" || prop === "set") {
+                return (...args) => {
+                  const last = args[args.length - 1];
+                  if (typeof last === "number") args[args.length - 1] = warp(last);
+                  target[prop](...args);
+                  return tl;
+                };
+              }
+              return v.bind(target);
+            },
+          });
+          const root = document.getElementById("z-cards");
+          const W = 1020;
+          const SRC = 'claude.com/blog/claude-code-mods · <b>Anthropic</b> · Oct 1 2026';
+          const rootEl = document.getElementById("z-root");
+
+          // ---------- helpers ----------
+          const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+          const centre = 1020;
+          const cards = {};
+
+          // Real blog crops: one card each. Hd = window height, z0/fx/fy = starting camera.
+          const BLOG = [
+            { id: "hero", Hd: 840, tag: true },
+            { id: "bullets", Hd: 600, tag: true, y0: 1e9 },
+            { id: "looks", Hd: 433, tag: true },
+            { id: "swap", Hd: 596, tag: true },
+            { id: "sandbox", Hd: 369, tag: true },
+            { id: "ideas", Hd: 651, tag: true },
+          ];
+          BLOG.forEach(function (b) {
+            const pg = PAGES[b.id];
+            const k = W / pg.clip.width;
+            b.k = k;
+            b.IH = pg.clip.height * k;
+            if (b.id === "bullets") { const r0 = pg.boxes["With one function"][1]; b.Hd = Math.round(b.IH - ((r0.y - pg.clip.y) * k - 12)); }
+            b.top = Math.round(centre - b.Hd / 2);
+            const el = document.createElement("div");
+            el.className = "z-card";
+            el.id = "z-" + b.id;
+            el.style.cssText = "top:" + b.top + "px;height:" + b.Hd + "px";
+            el.innerHTML = '<div class="z-cam" data-layout-allow-overflow id="z-' + b.id + '-cam"><img src="assets/pages/' + b.id + '.png" alt="" /></div>';
+            root.appendChild(el);
+            b.el = el;
+            b.cam = el.firstChild;
+            b.cam.style.width = W + "px";
+            b.cam.style.height = b.IH + "px";
+            b.svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            b.svg.setAttribute("class", "z-svg");
+            b.svg.setAttribute("width", W);
+            b.svg.setAttribute("height", b.IH);
+            b.cam.appendChild(b.svg);
+            const src = document.createElement("div");
+            src.className = "z-src";
+            src.id = "z-" + b.id + "-src";
+            src.style.top = b.top + b.Hd + 32 + "px";
+            src.innerHTML = SRC;
+            root.appendChild(src);
+            b.src = src;
+            cards[b.id] = b;
+          });
+
+          // ---------- code card (the real mod file) ----------
+          const CODE = [
+            [["k", "import type"], ["p", " { "], ["t", "Register"], ["p", " } "], ["k", "from"], ["p", " "], ["s", "'claude-code'"]],
+            [],
+            [["k", "const"], ["p", " PROTECTED = "], ["s", "/(^|\\/)\\.env(\\.|$)/"]],
+            [],
+            [["k", "export const"], ["p", " register: "], ["t", "Register"], ["p", " = on => {"]],
+            [["p", "  "], ["f", "on"], ["p", "("], ["s", "'tool.call'"], ["p", ", { tool: "], ["s", "'Edit'"], ["p", " }, ($, e, next) =>"]],
+            [["p", "    PROTECTED."], ["f", "test"], ["p", "(e.file_path)"]],
+            [["p", "      ? { deny: "], ["s", "`${e.file_path} is protected`"], ["p", " }"]],
+            [["p", "      : "], ["f", "next"], ["p", "(e),"]],
+            [["p", "  )"]],
+            [["p", "}"]],
+          ];
+          const code = { id: "code", Hd: 660, top: 690, IH: 660 };
+          const cel = document.createElement("div");
+          cel.className = "z-card";
+          cel.id = "z-code";
+          cel.style.cssText = "top:690px;height:660px";
+          let h = '<div id="z-code-head"><span class="z-dot" style="background:#ff5f56"></span><span class="z-dot" style="background:#ffbd2e"></span><span class="z-dot" style="background:#27c93f"></span><span id="z-code-file">env-guard / hooks / register.tsx</span><span id="z-code-tag">my demo mod</span></div>';
+          h += '<div id="z-code-body" data-layout-allow-overflow><div class="z-cam" data-layout-allow-overflow id="z-code-cam" style="width:1020px;height:596px">';
+          h += '<div id="z-code-marks"></div>';
+          CODE.forEach(function (ln, i) {
+            h += '<div class="z-ln" id="z-ln' + i + '" style="top:' + (8 + i * 52) + 'px">' + ln.map(function (t) { return '<span class="z-' + t[0] + '">' + t[1].replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>"; }).join("") + "</div>";
+          });
+          h += '<svg class="z-svg" id="z-code-svg" width="1020" height="596"></svg></div></div>';
+          cel.innerHTML = h;
+          root.appendChild(cel);
+          code.el = cel;
+          code.svg = document.getElementById("z-code-svg");
+          code.cam = document.getElementById("z-code-cam");
+          cards.code = code;
+          const CH = 18; // px per mono char at 30px
+          const rowTop = function (i) { return 8 + i * 52; };
+
+          // result strip + stamp
+          const res = document.createElement("div");
+          res.id = "z-res";
+          res.innerHTML = '<b>✕ EDIT DENIED</b><span>/work/app/.env is protected</span>';
+          root.appendChild(res);
+          const stamp = document.createElement("div");
+          stamp.id = "z-stamp";
+          stamp.textContent = "DENIED";
+          stamp.setAttribute("data-layout-allow-overlap", "");
+          stamp.setAttribute("data-layout-allow-occlusion", "");
+          root.appendChild(stamp);
+
+          // ---------- drawing helpers ----------
+          // Deterministic hand-drawn loop around a box (no random: sin-based wobble).
+          function ringPath(x, y, w, hh, seed) {
+            const cx = x + w / 2, cy = y + hh / 2, rx = w / 2 + 16, ry = hh / 2 + 12, N = 40, pts = [];
+            for (let i = 0; i <= N + 4; i++) {
+              const a = -Math.PI / 2 + (i / N) * Math.PI * 2 * 1.0;
+              const wob = 1 + 0.045 * Math.sin(a * 3 + seed) + 0.03 * Math.sin(a * 5 + seed * 2) + (i > N ? 0.05 * (i - N) : 0);
+              pts.push((cx + Math.cos(a) * rx * wob).toFixed(1) + " " + (cy + Math.sin(a) * ry * wob).toFixed(1));
+            }
+            return "M" + pts.join(" L");
+          }
+          function ring(card, x, y, w, hh, cls, t, seed, dur) {
+            const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            p.setAttribute("d", ringPath(x, y, w, hh, seed || 1));
+            p.setAttribute("class", "z-ring " + (cls || ""));
+            p.setAttribute("pathLength", "1");
+            p.style.strokeDasharray = "1";
+            p.style.strokeDashoffset = "1";
+            card.svg.appendChild(p);
+            tl.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur || 0.5, ease: "power2.out" }, t);
+          }
+          function hlRect(card, x, y, w, hh, cls, t, dur) {
+            const d = document.createElement("div");
+            d.className = "z-hl " + (cls || "");
+            d.style.cssText = "left:" + (x - 6) + "px;top:" + (y + hh * 0.06) + "px;width:" + (w + 12) + "px;height:" + hh * 0.9 + "px";
+            card.cam.insertBefore(d, card.cam.firstChild.nextSibling || null);
+            tl.fromTo(d, { scaleX: 0 }, { scaleX: 1, duration: dur || 0.45, ease: "power2.out" }, t);
+          }
+          // Page boxes (CSS px in the page) -> card pixels.
+          function boxes(cardId, phrase) {
+            const pg = PAGES[cardId], b = cards[cardId], list = pg.boxes[phrase];
+            if (!list) throw new Error("no box " + cardId + " / " + phrase);
+            return list.map(function (r) { return { x: (r.x - pg.clip.x) * b.k, y: (r.y - pg.clip.y) * b.k, w: r.w * b.k, h: r.h * b.k }; });
+          }
+          function hl(cardId, phrase, t, cls, dur) {
+            const rs = boxes(cardId, phrase), total = rs.reduce(function (s, r) { return s + r.w; }, 0);
+            let at = t;
+            rs.forEach(function (r) {
+              const d = (dur || 0.5) * (r.w / total);
+              hlRect(cards[cardId], r.x, r.y, r.w, r.h, cls, at, Math.max(0.12, d));
+              at += d;
+            });
+          }
+          function ringAround(cardId, phrase, t, cls, seed, dur) {
+            const rs = boxes(cardId, phrase);
+            const x0 = Math.min.apply(null, rs.map(function (r) { return r.x; })), y0 = Math.min.apply(null, rs.map(function (r) { return r.y; }));
+            const x1 = Math.max.apply(null, rs.map(function (r) { return r.x + r.w; })), y1 = Math.max.apply(null, rs.map(function (r) { return r.y + r.h; }));
+            ring(cards[cardId], x0, y0, x1 - x0, y1 - y0, cls, t, seed, dur);
+          }
+          function cam(card, z, fx, fy, t, d) {
+            const IH = card.IH;
+            const x = clamp(W / 2 - fx * z, W - W * z, 0), y = clamp(card.Hd / 2 - fy * z, card.Hd - IH * z, 0);
+            tl.to(card.cam, { x: x, y: y, scale: z, duration: d, ease: "power2.inOut" }, t);
+          }
+          function enter(card, t, withSrc) {
+            tl.fromTo(card.el, { opacity: 0, y: 70, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, t);
+            if (withSrc && card.src) tl.fromTo(card.src, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, t + 0.25);
+          }
+          function exit(card, t) {
+            tl.to(card.el, { opacity: 0, y: -60, scale: 0.96, duration: 0.22, ease: "power2.in" }, t);
+            if (card.src) tl.to(card.src, { opacity: 0, duration: 0.15 }, t);
+          }
+          function chip(id, text, left, top, rot, bg, fg, t, tOut) {
+            const c = document.createElement("div");
+            c.className = "z-chip";
+            c.id = "z-chip-" + id;
+            c.textContent = text;
+            c.style.cssText = "left:" + left + "px;top:" + top + "px;background:" + bg + ";color:" + fg;
+            root.appendChild(c);
+            tl.fromTo(c, { opacity: 0, scale: 0.6, rotation: rot - 10 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.22, ease: "back.out(2.4)", immediateRender: false }, t);
+            tl.to(c, { opacity: 0, y: -20, duration: 0.18, ease: "power2.in" }, tOut);
+          }
+
+          // ---------- frame-0 state: the real blog header is the payoff ----------
+          gsap.set(cards.hero.el, { opacity: 1, y: 0, scale: 1 });
+          gsap.set(cards.hero.src, { opacity: 1 });
+          cards.bullets.cam.style.transform = "";
+          // Start cams
+          const bl = cards.bullets;
+          gsap.set(bl.cam, { x: 0, y: bl.Hd - bl.IH, scale: 1 });
+          gsap.set(cards.hero.cam, { x: 0, y: 0, scale: 1 });
+
+          // ---------- SCENE 1: hook (0 - 2.2) ----------
+          tl.set(cards.hero.el, { opacity: 1 }, 0);
+          exit(cards.hero, 2.1);
+
+          // ---------- SCENE 2: "a tiny TypeScript file that hooks into Claude Code, like a browser extension" ----------
+          enter(code, 2.18, false);
+          for (let i = 0; i < CODE.length; i++) {
+            tl.fromTo("#z-ln" + i, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, 2.4 + i * 0.1);
+          }
+          tl.fromTo("#z-code-tag", { scale: 0.7 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 3.11);
+          chip("ts", "a tiny .tsx file", 600, 640, 4, "#d97757", "#1f2229", 3.2, 4.6);
+          // "hooks" 4.72: ring the on('tool.call') row
+          ring(code, 36 + 2 * CH - 8, rowTop(5) + 4, 49 * CH, 44, "", 4.14, 2, 0.55);
+          chip("hook", "hooks into Claude Code", 40, 1372, -3, "#7ee787", "#10261a", 4.42, 6.0);
+          chip("ext", "like a browser extension", 548, 1372, 3, "#d97757", "#1f2229", 6.96, 8.6);
+          exit(code, 8.62);
+
+          // ---------- SCENE 3: what a mod can do (bullets), then "change how Claude Code looks" ----------
+          enter(bl, 8.72, true);
+          chip("can", "a mod can…", 60, bl.top - 78, -4, "#7ee787", "#10261a", 8.85, 14.3);
+          hl("bullets", "Rewrite a prompt before it reaches the model", 9.21, "", 0.6);
+          hl("bullets", "Block, rewrite, or retry a tool call", 10.45, "", 0.7);
+          hl("bullets", "Redact secrets from tool output", 12.53, "", 0.6);
+          exit(bl, 14.4);
+
+          const lk = cards.looks;
+          enter(lk, 14.46, true);
+          gsap.set(lk.cam, { x: 0, y: 0, scale: 1 });
+          hl("looks", "change what you see", 15.05, "", 0.5);
+          hl("looks", "edit or replace part of the interface", 15.75, "", 0.9);
+          exit(lk, 17.0);
+
+          // ---------- SCENE 4: the real example, env-guard stops an .env edit ----------
+          tl.set(code.el, { y: 70, scale: 0.95, opacity: 0 }, 17.1);
+          tl.to(code.el, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power3.out" }, 17.15);
+          hlRect(code, 36 + 6 * CH - 6, rowTop(7) + 2, 41 * CH + 12, 48, "code red", 18.81, 0.5);
+          hlRect(code, 36 + 18 * CH - 6, rowTop(2) + 2, 20 * CH + 12, 48, "code", 20.48, 0.5);
+          // "editing your .env file": blocked
+          tl.fromTo("#z-res", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", immediateRender: false }, 19.93);
+          tl.fromTo("#z-stamp", { opacity: 0, scale: 1.7, rotation: 10 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.2, ease: "power4.out", immediateRender: false }, 19.93);
+          tl.to(["#z-res", "#z-stamp"], { opacity: 0, y: 20, duration: 0.18, ease: "power2.in" }, 21.8);
+          exit(code, 21.82);
+
+          // ---------- SCENE 5: even /diff is a mod ----------
+          const sw = cards.swap;
+          enter(sw, 21.98, true);
+          ringAround("swap", "/diff", 22.4, "", 3, 0.5);
+          hl("swap", "feature is now a mod", 23.26, "", 0.8);
+          chip("diff", "built in = a mod", 560, 664, 3, "#7ee787", "#10261a", 23.54, 24.7);
+          exit(sw, 24.74);
+
+          // ---------- SCENE 6: warning ----------
+          const sb = cards.sandbox;
+          enter(sb, 24.88, true);
+          chip("warn", "⚠ WARNING", 60, 760, -4, "#ff5468", "#ffffff", 24.9, 31.0);
+          hl("sandbox", "same access", 26.85, "red", 0.6);
+          hl("sandbox", "They aren’t sandboxed", 27.45, "red", 0.8);
+          hl("sandbox", "only install mods", 29.31, "", 0.6);
+          hl("sandbox", "from sources you trust", 29.85, "", 0.7);
+          chip("trust", "only trusted mods", 560, 1296, 3, "#7ee787", "#10261a", 30.1, 31.0);
+          exit(sb, 31.1);
+
+          // ---------- SCENE 7: ideas from the post, then loop back to frame 0 ----------
+          const id = cards.ideas;
+          enter(id, 31.3, true);
+          chip("ideas", "ideas from the post", 60, 640, -3, "#d97757", "#1f2229", 31.4, 34.3);
+          hl("ideas", "CI/CD status", 31.8, "", 0.45);
+          hl("ideas", "Production safeguards", 32.35, "", 0.55);
+          hl("ideas", "Audit logging", 33.0, "", 0.5);
+          exit(id, 34.28);
+          // Back to frame 0.
+          tl.fromTo(cards.hero.el, { opacity: 0, y: 70, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 34.52);
+          tl.fromTo(cards.hero.src, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 34.65);
+
+          window.__timelines["zone"] = tlReal;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

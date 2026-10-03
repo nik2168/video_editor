@@ -1,0 +1,5 @@
+{
+  "source": "ElevenLabs premade voice Brian (claude-mods-short take, input/claude-mods-short/audio-brian.mp3 14.96-29.41 s)",
+  "chatterbox": { "temperature": 0.8 },
+  "qwen": { "temperature": 0.9 }
+}

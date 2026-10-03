@@ -1,0 +1,1 @@
+Today we are building a small typescript tool that blocks dangerous commands before it runs. The idea is simple, write less code, test the edge case and ship it. Would you actually use this?

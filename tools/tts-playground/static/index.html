@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>TTS Playground</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ededee'/><path d='M8 16h1M12 11v10M16 7v18M20 11v10M24 15v2' stroke='%230b0b0d' stroke-width='2.6' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h1M8 8v8M12 4v16M16 8v8M20 11v2"/></svg>
+      </span>
+      <span class="name">TTS Playground</span>
+      <span class="conn" id="conn" title="Live connection to the server"></span>
+    </div>
+    <span class="sp"></span>
+    <div id="sysmon"></div>
+  </header>
+
+  <div class="app">
+    <main class="editor" id="editor"></main>
+    <aside class="sidebar">
+      <nav class="stabs" id="stabs" role="tablist">
+        <button type="button" role="tab" data-tab="settings">Settings</button>
+        <button type="button" role="tab" data-tab="history">History <span class="count num" id="hist-count"></span><i class="newdot" id="hist-dot" hidden></i></button>
+      </nav>
+      <div class="spanel" id="panel-settings" role="tabpanel"></div>
+      <div class="spanel" id="panel-history" role="tabpanel" hidden></div>
+    </aside>
+  </div>
+
+  <section class="details" id="details" hidden aria-label="Generation details"></section>
+  <footer class="playerbar" id="playerbar"></footer>
+
+  <div id="modal-root"></div>
+  <div class="toasts" id="toasts"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

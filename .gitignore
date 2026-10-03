@@ -1,0 +1,62 @@
+node_modules/
+.DS_Store
+# regenerable renders / previews
+renders/
+snapshots/
+shots/
+tools/.venv-enhance/
+
+# python (uv)
+.venv/
+__pycache__/
+
+# raw drops, finished renders, and old kits
+input/
+output/
+backup/
+
+# playground generations
+tools/tts-playground/out/
+
+# generated clone sample; the three library wavs stay tracked
+voices/samples/
+
+# loose captures dropped at the repo root
+/*.mp3
+/*.wav
+/*.mp4
+/*.m4a
+/*.aiff
+/*.mov
+
+# local secrets
+.env
+
+# model weights and the denoise binary (make models re-downloads Kokoro)
+tools/kokoro/*.onnx
+tools/kokoro/*.bin
+tools/deep-filter
+
+# screen captures kept locally for renders
+**/screen-recording.mp4
+**/footage/
+
+# shared local media (music, sfx, footage). Shorts link here; the files stay on this machine.
+src/hyperframes/kit/
+
+# 3D models
+*.vrm
+*.glb
+*.gltf
+
+# short audio and video stay on this machine (links into src/hyperframes/kit).
+# The saved voice clips in voices/ are the exception.
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.webp
+!voices/*.wav
