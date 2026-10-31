@@ -1,0 +1,9 @@
+[
+ {"id": "s1-cold-open", "pre": 0.3, "tail": 0.6},
+ {"id": "s2-the-hn-dig", "pre": 0.5, "tail": 0.5},
+ {"id": "s3-where-it-moved", "pre": 0.5, "tail": 0.5},
+ {"id": "s4-junior-redefined", "pre": 0.5, "tail": 0.5},
+ {"id": "s5-the-new-screen", "pre": 0.5, "tail": 0.5},
+ {"id": "s6-your-2027-plan", "pre": 0.6, "tail": 0.5},
+ {"id": "s7-close", "pre": 0.6, "tail": 5.6}
+]

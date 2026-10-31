@@ -1,0 +1,857 @@
+[
+{
+"text": "On",
+"start": 0.08,
+"end": 0.15
+},
+{
+"text": "October",
+"start": 0.15,
+"end": 0.67
+},
+{
+"text": "26th,",
+"start": 0.67,
+"end": 1.37
+},
+{
+"text": "Microsoft",
+"start": 1.37,
+"end": 1.78
+},
+{
+"text": "sent",
+"start": 1.87,
+"end": 2.0
+},
+{
+"text": "a",
+"start": 2.0,
+"end": 2.08
+},
+{
+"text": "lot",
+"start": 2.08,
+"end": 2.31
+},
+{
+"text": "of",
+"start": 2.31,
+"end": 2.43
+},
+{
+"text": "its",
+"start": 2.52,
+"end": 2.59
+},
+{
+"text": "own",
+"start": 2.68,
+"end": 2.84
+},
+{
+"text": "employees",
+"start": 2.84,
+"end": 3.3
+},
+{
+"text": "an",
+"start": 3.44,
+"end": 3.58
+},
+{
+"text": "email.",
+"start": 3.58,
+"end": 4.18
+},
+{
+"text": "It",
+"start": 4.26,
+"end": 4.31
+},
+{
+"text": "was",
+"start": 4.31,
+"end": 4.5
+},
+{
+"text": "an",
+"start": 4.5,
+"end": 4.63
+},
+{
+"text": "offer",
+"start": 4.63,
+"end": 4.95
+},
+{
+"text": "to",
+"start": 4.95,
+"end": 5.09
+},
+{
+"text": "leave.",
+"start": 5.09,
+"end": 5.44
+},
+{
+"text": "Microsoft",
+"start": 5.52,
+"end": 5.85
+},
+{
+"text": "confirmed",
+"start": 5.85,
+"end": 6.24
+},
+{
+"text": "to",
+"start": 6.24,
+"end": 6.35
+},
+{
+"text": "TechCrunch",
+"start": 6.35,
+"end": 6.84
+},
+{
+"text": "that",
+"start": 6.84,
+"end": 6.96
+},
+{
+"text": "around",
+"start": 6.96,
+"end": 7.34
+},
+{
+"text": "60,000",
+"start": 7.34,
+"end": 8.02
+},
+{
+"text": "people",
+"start": 8.12,
+"end": 8.3
+},
+{
+"text": "can",
+"start": 8.3,
+"end": 8.42
+},
+{
+"text": "take",
+"start": 8.42,
+"end": 8.59
+},
+{
+"text": "it.",
+"start": 8.59,
+"end": 8.75
+},
+{
+"text": "That's",
+"start": 8.84,
+"end": 9.06
+},
+{
+"text": "roughly",
+"start": 9.06,
+"end": 9.41
+},
+{
+"text": "one",
+"start": 9.41,
+"end": 9.54
+},
+{
+"text": "in",
+"start": 9.55,
+"end": 9.66
+},
+{
+"text": "four",
+"start": 9.66,
+"end": 9.76
+},
+{
+"text": "people",
+"start": 9.89,
+"end": 10.16
+},
+{
+"text": "at",
+"start": 10.16,
+"end": 10.25
+},
+{
+"text": "the",
+"start": 10.26,
+"end": 10.41
+},
+{
+"text": "whole",
+"start": 10.41,
+"end": 10.66
+},
+{
+"text": "company.",
+"start": 10.66,
+"end": 11.06
+},
+{
+"text": "It's",
+"start": 11.14,
+"end": 11.34
+},
+{
+"text": "a",
+"start": 11.34,
+"end": 11.4
+},
+{
+"text": "buyout,",
+"start": 11.41,
+"end": 11.97
+},
+{
+"text": "not",
+"start": 11.98,
+"end": 12.21
+},
+{
+"text": "a",
+"start": 12.21,
+"end": 12.23
+},
+{
+"text": "layoff.",
+"start": 12.38,
+"end": 12.76
+},
+{
+"text": "And",
+"start": 12.86,
+"end": 12.92
+},
+{
+"text": "nobody",
+"start": 12.92,
+"end": 13.21
+},
+{
+"text": "knows",
+"start": 13.21,
+"end": 13.45
+},
+{
+"text": "yet",
+"start": 13.45,
+"end": 13.58
+},
+{
+"text": "how",
+"start": 13.58,
+"end": 13.72
+},
+{
+"text": "many",
+"start": 13.72,
+"end": 13.92
+},
+{
+"text": "people",
+"start": 14.1,
+"end": 14.21
+},
+{
+"text": "will",
+"start": 14.21,
+"end": 14.4
+},
+{
+"text": "say",
+"start": 14.4,
+"end": 14.48
+},
+{
+"text": "yes.",
+"start": 14.54,
+"end": 14.9
+},
+{
+"text": "But",
+"start": 14.98,
+"end": 15.09
+},
+{
+"text": "if",
+"start": 15.09,
+"end": 15.22
+},
+{
+"text": "you're",
+"start": 15.22,
+"end": 15.6
+},
+{
+"text": "a",
+"start": 15.6,
+"end": 15.66
+},
+{
+"text": "student",
+"start": 15.66,
+"end": 16.03
+},
+{
+"text": "hunting",
+"start": 16.22,
+"end": 16.56
+},
+{
+"text": "for",
+"start": 16.56,
+"end": 16.68
+},
+{
+"text": "your",
+"start": 16.77,
+"end": 17.0
+},
+{
+"text": "first",
+"start": 17.0,
+"end": 17.32
+},
+{
+"text": "tech",
+"start": 17.32,
+"end": 17.49
+},
+{
+"text": "job,",
+"start": 17.58,
+"end": 17.82
+},
+{
+"text": "a",
+"start": 17.82,
+"end": 17.9
+},
+{
+"text": "headline",
+"start": 17.9,
+"end": 18.3
+},
+{
+"text": "like",
+"start": 18.3,
+"end": 18.51
+},
+{
+"text": "that",
+"start": 18.51,
+"end": 18.72
+},
+{
+"text": "sounds",
+"start": 18.72,
+"end": 18.97
+},
+{
+"text": "like",
+"start": 19.14,
+"end": 19.25
+},
+{
+"text": "a",
+"start": 19.25,
+"end": 19.29
+},
+{
+"text": "door",
+"start": 19.3,
+"end": 19.51
+},
+{
+"text": "closing.",
+"start": 19.51,
+"end": 20.12
+},
+{
+"text": "Back",
+"start": 20.2,
+"end": 20.33
+},
+{
+"text": "in",
+"start": 20.33,
+"end": 20.43
+},
+{
+"text": "February",
+"start": 20.43,
+"end": 20.85
+},
+{
+"text": "though,",
+"start": 20.85,
+"end": 21.29
+},
+{
+"text": "IBM's",
+"start": 21.38,
+"end": 21.68
+},
+{
+"text": "head",
+"start": 21.68,
+"end": 21.98
+},
+{
+"text": "of",
+"start": 21.98,
+"end": 22.1
+},
+{
+"text": "HR",
+"start": 22.1,
+"end": 22.27
+},
+{
+"text": "said",
+"start": 22.27,
+"end": 22.43
+},
+{
+"text": "on",
+"start": 22.62,
+"end": 22.73
+},
+{
+"text": "stage",
+"start": 22.73,
+"end": 22.99
+},
+{
+"text": "that",
+"start": 23.17,
+"end": 23.42
+},
+{
+"text": "IBM",
+"start": 23.5,
+"end": 23.6
+},
+{
+"text": "is",
+"start": 23.6,
+"end": 23.72
+},
+{
+"text": "tripling",
+"start": 23.72,
+"end": 24.19
+},
+{
+"text": "its",
+"start": 24.19,
+"end": 24.37
+},
+{
+"text": "anti-level",
+"start": 24.37,
+"end": 24.98
+},
+{
+"text": "hiring",
+"start": 24.98,
+"end": 25.35
+},
+{
+"text": "this",
+"start": 25.35,
+"end": 25.59
+},
+{
+"text": "year.",
+"start": 25.59,
+"end": 25.92
+},
+{
+"text": "Then",
+"start": 26.0,
+"end": 26.15
+},
+{
+"text": "she",
+"start": 26.15,
+"end": 26.32
+},
+{
+"text": "added",
+"start": 26.32,
+"end": 26.61
+},
+{
+"text": "this,",
+"start": 26.61,
+"end": 26.91
+},
+{
+"text": "So",
+"start": 34.272,
+"end": 34.282
+},
+{
+"text": "is",
+"start": 34.402,
+"end": 34.492
+},
+{
+"text": "the",
+"start": 34.492,
+"end": 34.732
+},
+{
+"text": "door",
+"start": 34.732,
+"end": 35.012
+},
+{
+"text": "closing",
+"start": 35.062,
+"end": 35.592
+},
+{
+"text": "or",
+"start": 35.592,
+"end": 35.752
+},
+{
+"text": "not?",
+"start": 35.752,
+"end": 36.172
+},
+{
+"text": "Getting",
+"start": 36.212,
+"end": 36.592
+},
+{
+"text": "a",
+"start": 36.592,
+"end": 36.612
+},
+{
+"text": "tech",
+"start": 36.682,
+"end": 36.872
+},
+{
+"text": "job",
+"start": 36.892,
+"end": 37.072
+},
+{
+"text": "in",
+"start": 37.072,
+"end": 37.192
+},
+{
+"text": "2027",
+"start": 37.192,
+"end": 37.932
+},
+{
+"text": "isn't",
+"start": 37.932,
+"end": 38.252
+},
+{
+"text": "impossible.",
+"start": 38.252,
+"end": 39.132
+},
+{
+"text": "The",
+"start": 39.232,
+"end": 39.242
+},
+{
+"text": "door",
+"start": 39.362,
+"end": 39.512
+},
+{
+"text": "just",
+"start": 39.512,
+"end": 39.732
+},
+{
+"text": "moved",
+"start": 39.732,
+"end": 39.972
+},
+{
+"text": "and",
+"start": 40.022,
+"end": 40.162
+},
+{
+"text": "most",
+"start": 40.162,
+"end": 40.382
+},
+{
+"text": "of",
+"start": 40.382,
+"end": 40.482
+},
+{
+"text": "the",
+"start": 40.482,
+"end": 40.652
+},
+{
+"text": "advice",
+"start": 40.652,
+"end": 40.812
+},
+{
+"text": "out",
+"start": 40.812,
+"end": 41.172
+},
+{
+"text": "there",
+"start": 41.172,
+"end": 41.412
+},
+{
+"text": "still",
+"start": 41.412,
+"end": 41.682
+},
+{
+"text": "points",
+"start": 41.682,
+"end": 41.982
+},
+{
+"text": "at",
+"start": 42.022,
+"end": 42.122
+},
+{
+"text": "the",
+"start": 42.122,
+"end": 42.332
+},
+{
+"text": "old",
+"start": 42.332,
+"end": 42.652
+},
+{
+"text": "one.",
+"start": 42.652,
+"end": 42.972
+},
+{
+"text": "So",
+"start": 43.062,
+"end": 43.072
+},
+{
+"text": "let's",
+"start": 43.182,
+"end": 43.332
+},
+{
+"text": "figure",
+"start": 43.332,
+"end": 43.642
+},
+{
+"text": "out",
+"start": 43.642,
+"end": 43.792
+},
+{
+"text": "where",
+"start": 43.802,
+"end": 44.062
+},
+{
+"text": "the",
+"start": 44.062,
+"end": 44.222
+},
+{
+"text": "jobs",
+"start": 44.222,
+"end": 44.432
+},
+{
+"text": "actually",
+"start": 44.432,
+"end": 44.652
+},
+{
+"text": "went,",
+"start": 45.012,
+"end": 45.192
+},
+{
+"text": "what",
+"start": 45.222,
+"end": 45.412
+},
+{
+"text": "the",
+"start": 45.482,
+"end": 45.592
+},
+{
+"text": "junior",
+"start": 45.592,
+"end": 45.912
+},
+{
+"text": "job",
+"start": 45.912,
+"end": 46.092
+},
+{
+"text": "even",
+"start": 46.092,
+"end": 46.512
+},
+{
+"text": "means",
+"start": 46.512,
+"end": 47.042
+},
+{
+"text": "now,",
+"start": 47.042,
+"end": 47.372
+},
+{
+"text": "and",
+"start": 47.552,
+"end": 47.562
+},
+{
+"text": "what",
+"start": 47.662,
+"end": 47.812
+},
+{
+"text": "you",
+"start": 47.812,
+"end": 48.002
+},
+{
+"text": "can",
+"start": 48.002,
+"end": 48.192
+},
+{
+"text": "do",
+"start": 48.192,
+"end": 48.312
+},
+{
+"text": "about",
+"start": 48.312,
+"end": 48.622
+},
+{
+"text": "it",
+"start": 48.622,
+"end": 48.742
+},
+{
+"text": "this",
+"start": 48.742,
+"end": 48.952
+},
+{
+"text": "month.",
+"start": 48.992,
+"end": 49.532
+},
+{
+"text": "Welcome",
+"start": 49.762,
+"end": 49.842
+},
+{
+"text": "to",
+"start": 49.842,
+"end": 49.922
+},
+{
+"text": "the",
+"start": 49.922,
+"end": 50.052
+},
+{
+"text": "tech",
+"start": 50.052,
+"end": 50.222
+},
+{
+"text": "report.",
+"start": 50.222,
+"end": 50.652
+},
+{
+"text": "Let's",
+"start": 50.652,
+"end": 50.882
+},
+{
+"text": "slow",
+"start": 50.882,
+"end": 51.072
+},
+{
+"text": "down",
+"start": 51.072,
+"end": 51.212
+},
+{
+"text": "and",
+"start": 51.252,
+"end": 51.272
+},
+{
+"text": "look",
+"start": 51.572,
+"end": 51.592
+},
+{
+"text": "at",
+"start": 51.592,
+"end": 51.682
+},
+{
+"text": "what",
+"start": 51.682,
+"end": 51.872
+},
+{
+"text": "actually",
+"start": 51.872,
+"end": 52.212
+},
+{
+"text": "happened.",
+"start": 52.252,
+"end": 52.652
+}
+]

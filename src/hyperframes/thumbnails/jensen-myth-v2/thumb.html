@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07090a; font-family: "Montserrat", sans-serif; }
+  /* Nvidia-green glow behind the head, fading to black */
+  .glow { position: absolute; inset: 0; background:
+    radial-gradient(60% 38% at 50% 52%, rgba(118,185,0,.75), rgba(118,185,0,.22) 50%, transparent 75%),
+    radial-gradient(90% 50% at 50% 10%, rgba(255,196,0,.10), transparent 70%); }
+  .face { position: absolute; left: 50%; bottom: -60px; width: 1120px; transform: translateX(-50%);
+    filter: contrast(1.08) saturate(1.05) drop-shadow(0 0 40px rgba(0,0,0,.6)); }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(transparent, #07090a); }
+  .top { position: absolute; top: 150px; left: 0; right: 0; text-align: center; }
+  .logo { height: 54px; opacity: .95; }
+  .label { margin-top: 26px; font-weight: 800; font-size: 50px; letter-spacing: .14em; color: #e9ecef; }
+  .money { margin-top: 6px; font-weight: 900; font-size: 210px; line-height: 1; letter-spacing: -.03em;
+    background: linear-gradient(#fff3b0, #ffc400 55%, #e08a00); -webkit-background-clip: text; color: transparent;
+    filter: drop-shadow(0 8px 0 #4a2a00) drop-shadow(0 14px 30px rgba(0,0,0,.7)); }
+  .unit { font-weight: 900; font-size: 92px; color: #fff; letter-spacing: .02em; margin-top: -4px;
+    text-shadow: 0 6px 0 #000, 0 10px 30px rgba(0,0,0,.8); }
+  .hook { position: absolute; left: 50%; bottom: 210px; transform: translateX(-50%) rotate(-3deg);
+    background: #e8182f; color: #fff; font-weight: 900; font-size: 78px; line-height: 1; padding: 20px 34px 24px;
+    border-radius: 14px; white-space: nowrap; box-shadow: 0 12px 0 #7a0714, 0 24px 50px rgba(0,0,0,.6); }
+</style></head><body>
+  <div class="glow"></div>
+  <img class="face" src="jensen-2.png" alt="">
+  <div class="fade"></div>
+  <div class="top">
+    <img class="logo" src="nvidia-logo-white.svg" alt="">
+    <div class="label">JENSEN HUANG'S NET WORTH</div>
+    <div class="money">$190</div>
+    <div class="unit">BILLION</div>
+  </div>
+  <div class="hook">NOT FROM GAMING?!</div>
+</body></html>

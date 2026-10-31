@@ -1,0 +1,62 @@
+# Awesome — The AI skeptics are changing sides... (8:26, 276,532 views, 20261009)
+# https://youtu.be/DC1_MLzTpuY  ·  source: YouTube manual captions, [mm:ss] = line start
+
+[00:00.0] Here’s the thing. I’ve wanted to make this  video for a while, but I kept putting it off because I expected a lot of pushback. So, before jumping into it, please let me get
+[00:08.8] a few things out of the way. I’m an LLM skeptic  first and foremost because I hate Sam and Dario’s deceiving marketing strategies and the blatant  lies they use to push their products. I mean,
+[00:19.2] LLMs are already good enough, so we  don’t have to pretend they are some sort of god like super intelligence. I also hate where the industry seems to be heading with people checking with Claude  or ChatGPT before making any basic decision
+[00:31.0] or taking any insignificant action. Call me crazy, but I’m one of those old school guys who think that you should  be able to write a two-paragraph email without asking Claude to finish every sentence. But, more importantly, when it comes to code,
+[00:43.5] I believe ownership still matters. In other  words, regardless of the method you are using to write code you’re responsible for  what you ship, you should understand
+[00:51.5] it and you should have full control over  what you put in front of paying customers.
+[00:55.8] So it really drives me crazy when I hear people  say they don’t even bother reading the code anymore, or that they put their trust in some sort  of elaborate loop which acts both as a software
+[01:04.7] developer and an “expert” software reviewer. But regardless of my feelings or personal opinions about AI, the reality is that a lot of big names  in the industry who were kind of cautious when it
+[01:15.0] came to AI generated code are jumping sheep these  days, and I think we should really talk about it.
+[01:20.2] If you are following me for a while, you  probably know that I don’t pretend to know where the industry is going, and I’m trying  to avoid any of the extremes. So I’m not sure
+[01:28.3] that any of these guys are actually right or  not, but they have a successful track record, so we should at least hear them out. The first on our list is Markus Persson,
+[01:36.6] better known as Notch, the creator of Minecraft. At the beginning of the year, Notch was about as far from an AI coding believer as you could  get. He argued that programming is about logic,
+[01:46.2] not typing, and said that anyone pushing AI  generated code was either incompetent or evil.
+[01:51.2] A few months later, in July, he posted a very  simple message: “Reject AI”. But then, one week later, he decided to give vibe coding a shot. Apparently, finding good programmers for his
+[02:02.2] game was proving difficult, and, as he put it,  he’d feel less bad about firing a chatbot. Then, just a few weeks after that, he was  sharing experiments with Claude and
+[02:11.2] admitting he might have been wrong. Then, after a few more experiments he concluded that he was enjoying vibe coding  and that programming was “a little bit solved.”
+[02:25.3] If we are being honest, that’s a pretty  spectacular change of mind for one summer.
+[02:29.8] However, note that he still believes that  foundations matter, and that developers should still learn to code, and that he is worried about  becoming middle management instead of a developer.
+[02:39.0] This is a valid worry, and most of us fear  that this is the outcome of adding LLMs to our workflows. Writing code is the fun  part. Reading piles of garbage code is not.
+[02:48.1] In a recent interview, Martin  Odersky, the creator of Scala, argued that asking engineers to review mountains  of AI-generated code is an impossible task.
+[02:57.2] Having to read and own piles of generated code is  probably the biggest shift in our job these days, and it truly is a soul sucking endeavour.  That’s why people come up with these
+[03:06.4] crazy code review loops or they simply  give up reading the code completely.
+[03:10.0] Odersky’s answer is to put more attention  on the interfaces and types and give the AI a contract that a human can understand and  review, then make the language enforce it.
+[03:18.9] But he also said today’s type systems leave too  many escape hatches because a cast or unsafe memory access can undermine the guarantee,  so stronger types alone won’t solve this.
+[03:28.2] Odersky wants programmers to define  the requirements more precisely and use capabilities to limit what generated code  can access, including files and secrets. And
+[03:36.6] he was clear that we’re not quite there yet. So, for some of the learning voices in the industry, the software engineering job is  becoming this middle management soulless job
+[03:44.9] where you spend your days writing documentation  and reading overly complicated code. Fun times.
+[03:50.1] But some people take a much more  extreme stance on LLM coding.
+[03:53.7] Last year, DHH wrote that he loved writing Ruby  and would rather retire than permanently hand the keyboard to an AI. At that time he was already  using LLMs to look things up and discuss ideas,
+[04:04.1] but actually writing the code was the  part of the job he wanted to keep.
+[04:07.8] Then, a few days ago, he walked onto  the stage at Rails World and announced that 37signals had gone “pencils down.” He now says that writing code by hand is an exceptional state at the company and if an  agent can’t produce what they need, the goal is
+[04:20.9] to fix the process so that the agent can do it  next time. In other words, if the agent fails, it is definitely a human skill issue. He also described a plan to rebuild HEY
+[04:30.5] with native applications and, of course, a  Rust backend. Please, for the love of god, can somebody explain to me why any  LLM driven rewrite ends up in Rust?
+[04:39.3] What’s concerning and funny at this point  is that DHH said he hates looking at Rust, doesn’t know the language, and he  considers this an actual advantage.
+[04:47.3] So, in the future, the smart choice is to build  products with a tech stack that you don’t actually know, and preferably hate. This is considered  rational, sensible advice in 2026 by the way.
+[04:57.9] David says that since you are not familiar  with the tech stack you can tell agents what you want and judge the result from the  outside. So building software in 2026 relies
+[05:07.0] on a “looks good to me” on the outside,  and on a “trust me bro” on the inside.
+[05:10.6] But besides all the LLM noise, there  is one small detail in his keynote which deserves more attention. DHH said that earlier this year, designers at 37signals used AI to build  features for Basecamp 5. The individual
+[05:24.0] pull requests looked reasonable but when they  put all the code together, they ended up with an architecture so bad that the team was forced  to go back and review the entire work manually.
+[05:33.3] Generating code that looks good at first but ends  up being a pain in the ass is a pretty common experience for most of us, and I think that any  reasonable person would probably avoid taking an
+[05:43.1] extreme “coding is solved” stance in this context. DHH however thinks that this is good enough to bet the future of his companies on LLMs. Linus Torvalds is another famous example here,
+[05:53.6] even though his stance is a lot more nuanced. He started experimenting with LLM code generation back in January, and his  initial tests were pretty successful.
+[06:02.2] He also mentioned that he was “fairly positive”  about vibe coding as a way for people to learn and make things they otherwise couldn’t. But he  also called it a “horrible idea from a maintenance
+[06:12.2] standpoint” if you’re building a real product. Then, in July, the argument reached the Linux kernel mailing list where some people  wanted the project to reject AI tools.
+[06:21.4] And Linus was having none of it. He  said Linux is not an anti-AI project, and if someone had a problem with  that, they could fork it or walk away.
+[06:29.5] To be clear, that does not mean Linus  is letting agents vibe code the kernel.
+[06:33.6] The discussion was partly about AI tools  that review code and report bugs, and he said their use should be judged on technical merit.  After all, there’s a difference between using
+[06:42.2] AI for a Python script you barely care about and  defending its place in the development of Linux.
+[06:47.6] But some people would go much further than Linus. For instance, Salvatore Sanfilippo, the creator of Redis, has been writing about coding with  LLMs since 2024, and he is a true believer.
+[06:58.6] So, as expected, he is arguing that developers  can waste a lot of time reading generated code line by line. In his opinion, what developers  need to control is the design. In other words,
+[07:08.5] we should focus on what the software does,  how it works, and whether it’s correct.
+[07:12.6] Now, if you are using Redis in production,  you probably hope that he actually still reads the code before releasing a new  version. After all, it’s kind of crazy
+[07:20.9] to know that your weekend can be ruined by a  production incident caused by some LLM agent breaking a 3rd party tool you are relying on. And this is the funny part. When push came
+[07:30.3] to shove and they needed to build a new  Array type for Redis earlier this year, Sanfilippo spent about four months on it. He wrote a detailed specification, worked through the design with LLMs, then  read the generated code line by line. He
+[07:43.5] found inefficiencies and design choices he didn’t  like, changed them, and stress tested the result.
+[07:48.3] His conclusion at the time was that  for high quality systems programming, you still have to be fully involved. So I’m getting to the same old conclusion I keep mentioning for a few months now.  If you don’t care about the end result,
+[07:59.8] you can simply vibe code it because the  chances are nobody will use it anyway. If your livelihood depends on it however, you need to  be involved and own the result. At least for now.
+[08:09.3] However, I am ready to go full AI believer  and publicly state that coding is solved, computer use is solved or even life itself  is solved as soon as any big AI company is
+[08:18.2] throwing some money in my direction. Until then please don’t forget to like and subscribe because it helps a lot.  Until next time, thank you for watching!

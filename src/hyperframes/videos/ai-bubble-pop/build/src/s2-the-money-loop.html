@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [
+0,
+"word",
+{
+"b": "FIRST, THE MONEY…",
+"glitch": true
+}
+],
+ [
+"how one",
+"blank",
+{
+"bv": "gpu-fan",
+"push": [
+1.0,
+1.15
+],
+"tags": [
+{
+"text": "WHO PAYS FOR THIS?",
+"cls": "lab",
+"x": 150,
+"y": 820,
+"rot": -2,
+"at": "paid for"
+}
+],
+"co": [
+{
+"img": "assets/img/people/jensen-3.png",
+"x": 1300,
+"y": 320,
+"w": 640,
+"at": "paid for",
+"from": "r"
+}
+]
+}
+],
+ [
+"Say you run",
+"dia",
+{
+"nodes": [
+{
+"id": "you",
+"label": "YOUR CLOUD CO.",
+"x": 1460,
+"y": 300,
+"w": 420,
+"c": "pur",
+"at": 0.05
+},
+{
+"id": "gpu",
+"label": "GPUs",
+"sub": "10,000 chips",
+"x": 960,
+"y": 690,
+"w": 300,
+"c": "gry",
+"at": "10,000"
+},
+{
+"id": "nv",
+"label": "NVIDIA",
+"x": 440,
+"y": 300,
+"w": 340,
+"c": "grn",
+"at": "So Nvidia invests"
+},
+{
+"id": "len",
+"label": "LENDERS",
+"x": 1460,
+"y": 900,
+"w": 340,
+"c": "cyn",
+"at": "borrow the rest"
+}
+],
+"edges": [
+{
+"a": "nv",
+"b": "you",
+"label": "INVESTMENT",
+"c": "grn",
+"off": 36,
+"at": "invests in"
+},
+{
+"a": "you",
+"b": "nv",
+"label": "EQUITY",
+"c": "pur",
+"off": 36,
+"side": 1,
+"at": "piece of your"
+},
+{
+"a": "you",
+"b": "gpu",
+"label": "BUYS",
+"c": "pur",
+"at": "buy Nvidia chips"
+},
+{
+"a": "len",
+"b": "you",
+"label": "LOAN",
+"c": "cyn",
+"at": "borrow the rest"
+},
+{
+"a": "gpu",
+"b": "len",
+"label": "COLLATERAL",
+"c": "cyn",
+"dash": true,
+"at": "guarantee"
+},
+{
+"a": "nv",
+"b": "gpu",
+"label": "RENTS IF UNUSED",
+"c": "grn",
+"dash": true,
+"at": "rent them itself"
+}
+],
+"coins": [
+{
+"edge": "nv>you",
+"at": "gives you money",
+"n": 3
+},
+{
+"edge": "len>you",
+"at": "borrow the rest",
+"n": 2
+}
+],
+"co": [
+{
+"img": "assets/img/memes/co-third-world-skeptical-kid.png",
+"x": 1680,
+"y": 520,
+"w": 240,
+"from": "r",
+"at": "usually love",
+"out": "But Nvidia promises"
+},
+{
+"img": "assets/img/people/jensen-4.png",
+"x": -80,
+"y": 520,
+"w": 420,
+"at": "So Nvidia invests",
+"from": "l",
+"out": "usually love"
+}
+],
+"push": [
+1.0,
+1.04
+],
+"stk": [
+{
+"e": "🥲",
+"x": 860,
+"y": 120,
+"rot": -6,
+"at": "can't afford"
+}
+]
+}
+],
+ [
+"that promise is",
+"ev",
+{
+"img": "ev-backstop",
+"w": 1500,
+"rot": -1.5,
+"hl": [
+{
+"p": "$6.3 Billion Backstop Deal With Nvidia",
+"at": "6.3"
+}
+],
+"src": "The Motley Fool · <b>5 Oct 2025</b>",
+"tags": [
+{
+"text": "UNTIL 2032",
+"cls": "stamp",
+"x": 1300,
+"y": 760,
+"rot": -8,
+"at": "2032"
+}
+],
+"lg": [
+{
+"img": "assets/logos/coreweave.svg",
+"x": 160,
+"y": 120,
+"w": 520,
+"at": 0.05
+}
+],
+"co": [
+{
+"img": "assets/img/people/jensen-2.png",
+"x": 1400,
+"y": 380,
+"w": 560,
+"at": "promise",
+"from": "r"
+}
+]
+}
+],
+ [
+"So Nvidia's money",
+"dia",
+{
+"nodes": [
+{
+"id": "you",
+"label": "YOUR CLOUD CO.",
+"x": 1460,
+"y": 300,
+"w": 420,
+"c": "pur",
+"at": 0
+},
+{
+"id": "gpu",
+"label": "GPUs",
+"sub": "10,000 chips",
+"x": 960,
+"y": 690,
+"w": 300,
+"c": "gry",
+"at": 0
+},
+{
+"id": "nv",
+"label": "NVIDIA",
+"x": 440,
+"y": 300,
+"w": 340,
+"c": "grn",
+"at": 0
+},
+{
+"id": "len",
+"label": "LENDERS",
+"x": 1460,
+"y": 900,
+"w": 340,
+"c": "cyn",
+"at": 0
+}
+],
+"edges": [
+{
+"a": "nv",
+"b": "you",
+"label": "INVESTMENT",
+"c": "grn",
+"off": 36,
+"at": 0
+},
+{
+"a": "you",
+"b": "nv",
+"label": "EQUITY",
+"c": "pur",
+"off": 36,
+"side": 1,
+"at": 0
+},
+{
+"a": "you",
+"b": "gpu",
+"label": "BUYS",
+"c": "pur",
+"at": 0
+},
+{
+"a": "len",
+"b": "you",
+"label": "LOAN",
+"c": "cyn",
+"at": 0
+},
+{
+"a": "gpu",
+"b": "len",
+"label": "COLLATERAL",
+"c": "cyn",
+"dash": true,
+"at": 0
+},
+{
+"a": "nv",
+"b": "gpu",
+"label": "RENTS IF UNUSED",
+"c": "grn",
+"dash": true,
+"at": 0
+}
+],
+"coins": [
+{
+"edge": "nv>you",
+"at": "money buys",
+"n": 3
+},
+{
+"edge": "you>gpu",
+"at": "chips which",
+"n": 3
+},
+{
+"edge": "nv>gpu",
+"at": "rent back",
+"n": 2
+}
+],
+"loop": {
+"at": "all of it",
+"x": 960,
+"y": 590,
+"r": 520
+},
+"tags": [
+{
+"text": "NVIDIA SALES ↑",
+"cls": "lab g",
+"x": 640,
+"y": 110,
+"rot": -3,
+"at": "amazing"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/gigachad.png",
+"x": 40,
+"y": 600,
+"w": 520,
+"at": "amazing",
+"from": "b"
+}
+]
+}
+],
+ [
+"On Wall Street",
+"blank",
+{
+"gv": {
+"src": "pointing-spiderman",
+"w": 980,
+"y": 300,
+"rot": -2,
+"dur": 3.4,
+"cap": "NVIDIA'S MONEY, MEET NVIDIA'S CHIPS:"
+},
+"tags": [
+{
+"text": "CIRCULAR FINANCING",
+"cls": "lab",
+"x": 470,
+"y": 880,
+"rot": -2,
+"at": "circular"
+}
+]
+}
+],
+ [
+"It's a bit like",
+"blank",
+{
+"stk": [
+{
+"e": "💸",
+"x": 260,
+"y": 330,
+"rot": -8,
+"at": "lending"
+},
+{
+"e": "🚗",
+"x": 860,
+"y": 330,
+"rot": 0,
+"at": "a car"
+},
+{
+"e": "🔁",
+"x": 1460,
+"y": 330,
+"rot": 6,
+"at": "renting"
+}
+],
+"tags": [
+{
+"text": "LEND A FRIEND CASH",
+"cls": "box",
+"x": 120,
+"y": 640,
+"rot": -2,
+"at": "lending"
+},
+{
+"text": "HE BUYS YOUR CAR",
+"cls": "box",
+"x": 700,
+"y": 640,
+"rot": 1,
+"at": "a car"
+},
+{
+"text": "YOU RENT IT BACK",
+"cls": "box",
+"x": 1290,
+"y": 640,
+"rot": -1,
+"at": "renting"
+},
+{
+"text": "BUSINESS IS BOOMING",
+"cls": "stamp",
+"x": 640,
+"y": 860,
+"rot": -6,
+"at": "looks busy"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/co-laughing-leo.png",
+"x": 1480,
+"y": 560,
+"w": 420,
+"at": "looks busy",
+"from": "r"
+}
+]
+}
+],
+ [
+"And it isn't just",
+"lgs",
+{
+"items": [
+{
+"img": "assets/logos/lambda-dark.svg",
+"lab": "RENTS GPUS BACK",
+"at": "Lambda"
+},
+{
+"img": "assets/logos/nebius-dark.svg",
+"lab": "$2B STAKE",
+"at": "Nebius"
+},
+{
+"img": "assets/logos/iren.png",
+"lab": "UP TO $2.1B",
+"at": "Iron"
+},
+{
+"img": "assets/logos/openai-dark.svg",
+"lab": "$30B",
+"at": "OpenAI"
+}
+],
+"src": "Bloomberg, The Information, TNW · 2025–2026",
+"tags": [
+{
+"text": "NVIDIA'S CUSTOMERS = NVIDIA'S INVESTMENTS",
+"cls": "lab s",
+"x": 300,
+"y": 120,
+"at": "versions"
+}
+],
+"co": [
+{
+"img": "assets/img/people/jensen-1.png",
+"x": 1460,
+"y": 560,
+"w": 440,
+"at": "versions",
+"from": "b"
+}
+]
+}
+],
+ [
+"also loses value",
+"blank",
+{
+"bv": "pc-blue",
+"push": [
+1.0,
+1.12
+],
+"tags": [
+{
+"text": "LOSES VALUE EVERY YEAR",
+"cls": "lab",
+"x": 160,
+"y": 160,
+"rot": -2,
+"at": "loses value"
+},
+{
+"text": "(a faster chip always ships)",
+"cls": "px",
+"x": 900,
+"y": 880,
+"at": "faster one"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/harold.png",
+"x": 1340,
+"y": 560,
+"w": 560,
+"at": "faster one",
+"from": "r"
+}
+]
+}
+],
+ [
+"So this loop",
+"blank",
+{
+"tags": [
+{
+"text": "THE LOOP NEEDS:",
+"cls": "lab",
+"x": 160,
+"y": 120,
+"at": 0.05
+},
+{
+"text": "1 · RENT > VALUE LOST",
+"cls": "box",
+"x": 220,
+"y": 340,
+"rot": -1.5,
+"at": "earn more"
+},
+{
+"text": "2 · LABS KEEP RENTING",
+"cls": "box",
+"x": 420,
+"y": 540,
+"rot": 1,
+"at": "keep renting"
+},
+{
+"text": "3 · LENDERS KEEP LENDING",
+"cls": "box",
+"x": 620,
+"y": 740,
+"rot": -1,
+"at": "keep lending"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/rollsafe.png",
+"x": 1440,
+"y": 520,
+"w": 460,
+"at": "three things",
+"from": "r"
+}
+]
+}
+],
+ [
+"Take away",
+"blank",
+{
+"bv": "jenga-fire",
+"push": [
+1.0,
+1.1
+],
+"tags": [
+{
+"text": "THE LOOP",
+"cls": "lab xl",
+"x": 160,
+"y": 140,
+"rot": -3,
+"at": "wobble"
+}
+]
+}
+],
+ [
+"And three weeks",
+"dia",
+{
+"glitch": true,
+"nodes": [
+{
+"id": "you",
+"label": "YOUR CLOUD CO.",
+"x": 1460,
+"y": 300,
+"w": 420,
+"c": "pur",
+"at": 0
+},
+{
+"id": "gpu",
+"label": "GPUs",
+"sub": "10,000 chips",
+"x": 960,
+"y": 690,
+"w": 300,
+"c": "gry",
+"at": 0
+},
+{
+"id": "nv",
+"label": "NVIDIA",
+"x": 440,
+"y": 300,
+"w": 340,
+"c": "grn",
+"at": 0
+},
+{
+"id": "len",
+"label": "LENDERS",
+"x": 1460,
+"y": 900,
+"w": 340,
+"c": "cyn",
+"at": 0
+}
+],
+"edges": [
+{
+"a": "nv",
+"b": "you",
+"label": "INVESTMENT",
+"c": "grn",
+"off": 36,
+"at": 0
+},
+{
+"a": "you",
+"b": "nv",
+"label": "EQUITY",
+"c": "pur",
+"off": 36,
+"side": 1,
+"at": 0
+},
+{
+"a": "you",
+"b": "gpu",
+"label": "BUYS",
+"c": "pur",
+"at": 0
+},
+{
+"a": "len",
+"b": "you",
+"label": "LOAN",
+"c": "cyn",
+"at": 0
+},
+{
+"a": "gpu",
+"b": "len",
+"label": "COLLATERAL",
+"c": "cyn",
+"dash": true,
+"at": 0
+},
+{
+"a": "nv",
+"b": "gpu",
+"label": "RENTS IF UNUSED",
+"c": "grn",
+"dash": true,
+"at": 0
+}
+],
+"dim": [
+{
+"ids": [
+"nv",
+"nv>you",
+"you>nv",
+"you>gpu",
+"nv>gpu"
+],
+"at": "third one"
+}
+],
+"snap": [
+{
+"edge": "len>you",
+"at": "crack"
+}
+],
+"tags": [
+{
+"text": "3 · LENDERS?",
+"cls": "lab r",
+"x": 560,
+"y": 100,
+"rot": -3,
+"at": "third one"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/fry.png",
+"x": -40,
+"y": 380,
+"w": 380,
+"at": "third one",
+"from": "l"
+}
+]
+}
+]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+      </style>
+
+      <div id="s2-the-money-loop-root" data-composition-id="s2-the-money-loop" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s2-the-money-loop-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s2-the-money-loop"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

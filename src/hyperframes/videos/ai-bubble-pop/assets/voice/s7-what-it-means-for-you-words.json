@@ -1,0 +1,672 @@
+[
+{
+"text": "And",
+"start": 0.1,
+"end": 0.14
+},
+{
+"text": "if",
+"start": 0.14,
+"end": 0.23
+},
+{
+"text": "you're",
+"start": 0.23,
+"end": 0.51
+},
+{
+"text": "a",
+"start": 0.51,
+"end": 0.55
+},
+{
+"text": "developer,",
+"start": 0.55,
+"end": 1.04
+},
+{
+"text": "there's",
+"start": 1.17,
+"end": 1.52
+},
+{
+"text": "good",
+"start": 1.52,
+"end": 1.71
+},
+{
+"text": "news",
+"start": 1.77,
+"end": 1.93
+},
+{
+"text": "here.",
+"start": 1.93,
+"end": 2.4
+},
+{
+"text": "Every",
+"start": 2.5,
+"end": 2.64
+},
+{
+"text": "one",
+"start": 2.64,
+"end": 2.7
+},
+{
+"text": "of",
+"start": 2.79,
+"end": 2.89
+},
+{
+"text": "these",
+"start": 2.89,
+"end": 3.12
+},
+{
+"text": "companies",
+"start": 3.13,
+"end": 3.6
+},
+{
+"text": "is",
+"start": 3.6,
+"end": 3.71
+},
+{
+"text": "fighting",
+"start": 3.71,
+"end": 4.1
+},
+{
+"text": "for",
+"start": 4.17,
+"end": 4.3
+},
+{
+"text": "your",
+"start": 4.3,
+"end": 4.36
+},
+{
+"text": "business",
+"start": 4.36,
+"end": 4.95
+},
+{
+"text": "and",
+"start": 4.95,
+"end": 5.04
+},
+{
+"text": "they're",
+"start": 5.04,
+"end": 5.31
+},
+{
+"text": "paying",
+"start": 5.31,
+"end": 5.53
+},
+{
+"text": "for",
+"start": 5.53,
+"end": 5.68
+},
+{
+"text": "it.",
+"start": 5.68,
+"end": 6.0
+},
+{
+"text": "Last",
+"start": 6.1,
+"end": 6.31
+},
+{
+"text": "week,",
+"start": 6.39,
+"end": 6.96
+},
+{
+"text": "Kimi",
+"start": 6.96,
+"end": 7.21
+},
+{
+"text": "K3.1",
+"start": 7.21,
+"end": 7.84
+},
+{
+"text": "Pro",
+"start": 7.84,
+"end": 7.96
+},
+{
+"text": "came",
+"start": 7.96,
+"end": 8.28
+},
+{
+"text": "within",
+"start": 8.55,
+"end": 8.68
+},
+{
+"text": "one",
+"start": 8.68,
+"end": 8.87
+},
+{
+"text": "point",
+"start": 8.87,
+"end": 9.28
+},
+{
+"text": "of",
+"start": 9.28,
+"end": 9.49
+},
+{
+"text": "Opus",
+"start": 9.49,
+"end": 9.8
+},
+{
+"text": "on",
+"start": 9.92,
+"end": 10.07
+},
+{
+"text": "its",
+"start": 10.07,
+"end": 10.29
+},
+{
+"text": "own",
+"start": 10.29,
+"end": 10.5
+},
+{
+"text": "benchmark",
+"start": 10.51,
+"end": 11.2
+},
+{
+"text": "at",
+"start": 11.2,
+"end": 11.44
+},
+{
+"text": "half",
+"start": 11.44,
+"end": 11.68
+},
+{
+"text": "the",
+"start": 11.68,
+"end": 11.83
+},
+{
+"text": "price.",
+"start": 12.1,
+"end": 12.4
+},
+{
+"text": "And",
+"start": 12.5,
+"end": 12.6
+},
+{
+"text": "if",
+"start": 12.6,
+"end": 12.71
+},
+{
+"text": "a",
+"start": 12.71,
+"end": 12.79
+},
+{
+"text": "few",
+"start": 12.79,
+"end": 12.99
+},
+{
+"text": "new",
+"start": 12.99,
+"end": 13.19
+},
+{
+"text": "clouds",
+"start": 13.19,
+"end": 13.6
+},
+{
+"text": "do",
+"start": 13.6,
+"end": 13.72
+},
+{
+"text": "go",
+"start": 13.82,
+"end": 13.86
+},
+{
+"text": "under,",
+"start": 13.86,
+"end": 14.35
+},
+{
+"text": "their",
+"start": 14.35,
+"end": 14.78
+},
+{
+"text": "GPUs",
+"start": 14.95,
+"end": 15.16
+},
+{
+"text": "end",
+"start": 15.16,
+"end": 15.4
+},
+{
+"text": "up",
+"start": 15.4,
+"end": 15.54
+},
+{
+"text": "on",
+"start": 15.64,
+"end": 15.75
+},
+{
+"text": "the",
+"start": 15.75,
+"end": 16.0
+},
+{
+"text": "used",
+"start": 16.0,
+"end": 16.34
+},
+{
+"text": "market.",
+"start": 16.34,
+"end": 16.88
+},
+{
+"text": "Your",
+"start": 16.98,
+"end": 17.14
+},
+{
+"text": "next",
+"start": 17.14,
+"end": 17.4
+},
+{
+"text": "home",
+"start": 17.4,
+"end": 17.66
+},
+{
+"text": "lab",
+"start": 17.66,
+"end": 17.86
+},
+{
+"text": "might",
+"start": 17.86,
+"end": 18.19
+},
+{
+"text": "be",
+"start": 18.19,
+"end": 18.32
+},
+{
+"text": "someone's",
+"start": 18.32,
+"end": 18.84
+},
+{
+"text": "old",
+"start": 18.84,
+"end": 19.12
+},
+{
+"text": "data",
+"start": 19.12,
+"end": 19.43
+},
+{
+"text": "center.",
+"start": 19.43,
+"end": 19.84
+},
+{
+"text": "So",
+"start": 19.84,
+"end": 19.94
+},
+{
+"text": "here's",
+"start": 19.94,
+"end": 20.14
+},
+{
+"text": "what",
+"start": 20.23,
+"end": 20.38
+},
+{
+"text": "I",
+"start": 20.38,
+"end": 20.42
+},
+{
+"text": "do",
+"start": 20.42,
+"end": 20.51
+},
+{
+"text": "right",
+"start": 20.51,
+"end": 20.69
+},
+{
+"text": "now.",
+"start": 20.75,
+"end": 21.04
+},
+{
+"text": "First,",
+"start": 21.14,
+"end": 21.34
+},
+{
+"text": "don't",
+"start": 21.43,
+"end": 21.6
+},
+{
+"text": "build",
+"start": 21.6,
+"end": 21.84
+},
+{
+"text": "your",
+"start": 21.84,
+"end": 22.03
+},
+{
+"text": "product",
+"start": 22.03,
+"end": 22.35
+},
+{
+"text": "around",
+"start": 22.46,
+"end": 22.65
+},
+{
+"text": "one",
+"start": 22.65,
+"end": 22.75
+},
+{
+"text": "provider.",
+"start": 22.8,
+"end": 23.36
+},
+{
+"text": "Keep",
+"start": 23.46,
+"end": 23.63
+},
+{
+"text": "it",
+"start": 23.63,
+"end": 23.76
+},
+{
+"text": "easy",
+"start": 23.76,
+"end": 24.03
+},
+{
+"text": "to",
+"start": 24.03,
+"end": 24.16
+},
+{
+"text": "switch",
+"start": 24.16,
+"end": 24.56
+},
+{
+"text": "models.",
+"start": 24.56,
+"end": 25.2
+},
+{
+"text": "Second,",
+"start": 25.3,
+"end": 25.92
+},
+{
+"text": "enjoy",
+"start": 25.92,
+"end": 26.19
+},
+{
+"text": "the",
+"start": 26.19,
+"end": 26.24
+},
+{
+"text": "cheap",
+"start": 26.37,
+"end": 26.54
+},
+{
+"text": "tokens",
+"start": 26.62,
+"end": 26.91
+},
+{
+"text": "but",
+"start": 26.97,
+"end": 27.13
+},
+{
+"text": "don't",
+"start": 27.18,
+"end": 27.43
+},
+{
+"text": "plan",
+"start": 27.43,
+"end": 27.62
+},
+{
+"text": "your",
+"start": 27.75,
+"end": 27.81
+},
+{
+"text": "business",
+"start": 27.81,
+"end": 28.19
+},
+{
+"text": "around",
+"start": 28.19,
+"end": 28.48
+},
+{
+"text": "today's",
+"start": 28.48,
+"end": 28.81
+},
+{
+"text": "prices.",
+"start": 28.81,
+"end": 29.27
+},
+{
+"text": "Somebody",
+"start": 29.38,
+"end": 29.73
+},
+{
+"text": "else",
+"start": 29.73,
+"end": 29.95
+},
+{
+"text": "is",
+"start": 29.95,
+"end": 30.06
+},
+{
+"text": "paying",
+"start": 30.06,
+"end": 30.32
+},
+{
+"text": "for",
+"start": 30.44,
+"end": 30.57
+},
+{
+"text": "that",
+"start": 30.57,
+"end": 30.78
+},
+{
+"text": "discount.",
+"start": 30.78,
+"end": 31.32
+},
+{
+"text": "For",
+"start": 31.54,
+"end": 31.68
+},
+{
+"text": "now.",
+"start": 31.68,
+"end": 32.16
+},
+{
+"text": "Third,",
+"start": 32.26,
+"end": 32.46
+},
+{
+"text": "if",
+"start": 32.55,
+"end": 32.58
+},
+{
+"text": "you",
+"start": 32.58,
+"end": 32.72
+},
+{
+"text": "rent",
+"start": 32.72,
+"end": 32.9
+},
+{
+"text": "GPUs,",
+"start": 32.9,
+"end": 33.19
+},
+{
+"text": "check",
+"start": 33.19,
+"end": 33.43
+},
+{
+"text": "who",
+"start": 33.43,
+"end": 33.47
+},
+{
+"text": "you're",
+"start": 33.58,
+"end": 33.85
+},
+{
+"text": "renting",
+"start": 33.85,
+"end": 34.09
+},
+{
+"text": "from.",
+"start": 34.09,
+"end": 34.48
+},
+{
+"text": "A",
+"start": 34.48,
+"end": 34.58
+},
+{
+"text": "cheap",
+"start": 34.58,
+"end": 34.8
+},
+{
+"text": "new",
+"start": 34.87,
+"end": 35.02
+},
+{
+"text": "cloud",
+"start": 35.02,
+"end": 35.31
+},
+{
+"text": "is",
+"start": 35.32,
+"end": 35.44
+},
+{
+"text": "only",
+"start": 35.44,
+"end": 35.68
+},
+{
+"text": "cheap",
+"start": 35.68,
+"end": 35.98
+},
+{
+"text": "until",
+"start": 35.98,
+"end": 36.27
+},
+{
+"text": "it",
+"start": 36.27,
+"end": 36.4
+},
+{
+"text": "shuts",
+"start": 36.4,
+"end": 36.51
+},
+{
+"text": "down.",
+"start": 36.51,
+"end": 36.81
+}
+]

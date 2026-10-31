@@ -1,0 +1,71 @@
+# Awesome — Software interviews are getting insane... (9:03, 251,791 views, 20260309)
+# https://youtu.be/yeuJ4hSmT3s  ·  source: YouTube manual captions, [mm:ss] = line start
+
+[00:00.3] Anthropic, the company that just  declared that coding is solved, is actually still hiring software engineers,  and their interview process is quite brutal.
+[00:08.1] For a long while FAANG companies  were famous for their rigorous interviews and hiring pipelines. If you  wanted to work at any of the giants you had to survive algorithmic whiteboard  sessions, system design interrogations,
+[00:20.0] and behavioral rounds engineered to test both  competence and composure under pressure. It was so famously difficult that services were  created just to guide you through that process.
+[00:29.6] And, based on the recent experience  someone shared on Reddit, it looks like Anthropic decided to  import the entire FAANG playbook and then add a few extra levels of  difficulty just for the fun of it.
+[00:39.9] So in this Monday Morning Review, we’ll stop  discussing the future of AI in software, and we’ll review the technical expectations  of the hottest company in the tech industry.
+[00:48.4] The interview process, while fascinating,  has a high degree of complexity because Anthropic has the luxury of targeting the  top fraction of the talent pool. And while
+[00:57.3] there is almost no chance for you or  I to actually end up working there, the technical aspects are still useful for  anyone involved in software development.
+[01:04.9] The interview was for an infrastructure  software engineering role, and it had five rounds over the course of three weeks.
+[01:10.7] The first round was a classic Online  Assessment with two problems in ninety minutes. The aim with this initial assessment  is to eliminate everyone who can talk about
+[01:18.7] software topics on their YouTube channel,  but can’t implement a hash map without googling a bunch of details first. So this  is where I’m usually failing my interviews.
+[01:27.0] The first task was to implement  a Least Recently Used cache, which is a pretty standard cache eviction policy.
+[01:32.6] A cache has limited capacity, so when it  becomes full and a new item must be added, one existing item must be removed. LRU removes the item that has not been accessed for the  longest time. So the core idea is simple.
+[01:44.7] Every time an item is accessed,  it becomes “most recently used”, and the item that goes the longest  without being accessed is evicted first.
+[01:52.0] A naive implementation would store the elements  in a regular map and, on every access, iterate through the entries to figure out which one was  touched least recently. This works functionally,
+[02:01.7] but it destroys the whole point of a cache  because the time complexity becomes linear, and your “optimization” becomes the bottleneck.
+[02:08.4] The expected solution is the canonical  one using a hash map combined with a doubly linked list. The hash map gives  you O(1) access to elements by key, and the doubly linked list  maintains the usage order.
+[02:19.8] If you are not familiar with them, doubly  linked lists are linear data structures where each node contains three fields: the  stored value, a reference to the next node,
+[02:28.5] and a reference to the previous node.  Because every node knows both its neighbors, you can remove a node from  the middle in constant time.
+[02:35.1] So when a key is accessed, you move its  corresponding node to the head of the list.
+[02:39.4] When inserting and the cache is full, you remove  the tail node, and delete its entry from the map.
+[02:44.2] The second problem of the online assessment  was a task management system with priorities, worker assignment, dependencies between  tasks, and cascading cancellation.
+[02:53.0] A key detail here is that each task could  depend on other tasks. That immediately implies a directed relationship. If task B depends  on task A, then A must complete before B can run.
+[03:03.5] The correct abstraction here  is a Directed Acyclic Graph, where Nodes represent tasks and  edges represent dependencies.
+[03:10.1] Once modeled as a DAG, the execution order  becomes a classic topological sort problem.
+[03:14.9] You compute an ordering of tasks such  that every task appears after all of its dependencies and with a depth-first search  approach you can get it solved in linear time.
+[03:23.6] Priorities complicate things,  because among the tasks that are currently eligible to run you  need to pick the highest-priority one. That effectively means combining  topological sorting with a priority queue.
+[03:34.2] For cancellations, if task A  is canceled, then every task that depends on A directly or indirectly  must also be canceled. In graph terms, that means traversing all reachable nodes  downstream from A and marking them as invalid.
+[03:46.8] This concludes the first of the five  interview rounds. If you are already feeling lost, don’t worry,  this is completely natural.
+[03:53.0] People spend years deliberately  training for this style of interview.
+[03:56.5] The second round is where things get a bit  more interesting, because now you have to prove that you can build something that  behaves like real software in the wild.
+[04:03.7] The task was to create a crawler, probably to  steal training data for the next Claude version.
+[04:08.5] You had to start from a given URL,  perform a breadth-first search, crawl up to a certain depth, extract the links,  deduplicate the URLs, and build up a site map,
+[04:17.4] all while rate limiting yourself to  avoid accidentally DDoS someone’s blog.
+[04:21.1] When implementing the solution, you’ll need  a queue initialized with the start URL. Then, for each URL you remove from  the queue, you fetch the page, extract all outgoing links, normalize them,  and enqueue the ones you haven’t seen yet.
+[04:33.7] Of course, you need a visited set, because without it you loop forever. The  web is a graph with cycles everywhere, and even small sites contain self-references,  circular category links, or pagination loops.
+[04:44.9] Rate limiting forces you to think about  throughput control, because you can’t just fire off unlimited requests. So you can  use a semaphore to control current fetches.
+[04:53.1] A semaphore is a simple way to limit  how many things can run at the same time. Think of it as a counter.  You start it with a number like 5 which means only 5 operations  are allowed to run concurrently.
+[05:03.0] When a task wants to do something controlled, it first tries to acquire the  semaphore. If the counter is above zero, it decreases the counter and continues. If  the counter is already zero, it has to wait.
+[05:14.2] We are getting now into the concurrency  territory, which is a beast of its own, and was one of the main focuses  in the interview process. However, things are already difficult enough, so we’ll  just pretend concurrency is a solved problem!
+[05:26.2] The next part of the interview is the most  important one, but before discussing the system design topics, please let me tell you  a few words about today’s sponsor, Jetbrains.
+[05:35.5] I’ve been a long time user of their products,  and today I want to talk to you about Junie.
+[05:39.8] Junie is a coding agent designed to help  developers automate parts of their workflow.
+[05:44.2] You can delegate tasks to it, ranging from small  things like generating tests or boilerplate, to larger tasks like refactoring parts of a  codebase or scaffolding a backend service.
+[05:53.8] And now JetBrains has released Junie CLI, which  brings that same agent directly into the command line. So instead of being locked into a specific  interface, you can run Junie directly from your
+[06:03.4] terminal, integrate it with your existing tooling,  or connect it to your development workflow.
+[06:08.1] Junie CLI uses the same “brains” that power IntelliJ IDEA so it inherits the  same understanding of codebases, project structures, and development workflows  that JetBrains has been refining for years.
+[06:19.0] It also supports multiple large language models,  and you can either choose the model yourself or let Junie automatically pick the most appropriate  one for the task you’re trying to complete.
+[06:28.6] Please check out the link in the  description to find out more about Junie.
+[06:32.2] The next round was system design, and this  is where things got really interesting.
+[06:36.4] The task was to design an inference API for  serving large language models which is literally the kind of infrastructure Anthropic builds every  day, so the discussion went deep very quickly.
+[06:45.8] The first challenge is that requests are not  uniform. One user might generate ten tokens, another might generate ten thousand. That  means requests have completely different
+[06:54.1] runtimes and resource requirements, so  the system needs a request queue that can handle variable-length workloads  and also supports priorities.
+[07:02.1] But the real constraint is the GPU. Running  one request at a time would waste most of the GPU’s capacity, so inference servers  rely heavily on batching. In other words,
+[07:11.2] multiple requests are grouped together  so the GPU processes them in parallel.
+[07:15.2] The tricky part is how you form those  batches because if you mix very short and very long requests, the shorter ones  get stuck waiting for the longest request to finish. So a good batching strategy groups  requests with similar expected lengths. That
+[07:28.0] usually means estimating the workload based  on prompt size and maximum token generation.
+[07:32.7] KV cache management also came up.  During generation, language models store intermediate attention states in  a key-value cache so they don’t have to recompute previous tokens. This speeds things  up dramatically, but the cache consumes GPU
+[07:46.0] memory. With many concurrent requests,  managing that memory becomes critical.
+[07:50.3] And, of course, streaming responses add another  complication. Instead of returning a result at the end, the system streams tokens back  to the client as they are generated.
+[07:59.4] That means each request becomes a long-lived  connection that continuously produces output.
+[08:03.9] The second coding round was again focused  on systems territory. The task was to take the output of a stack sampling profiler and  convert it into a trace format that could
+[08:12.6] be visualized as a timeline of function  executions. To understand the problem, we need to briefly talk about how  sampling profilers actually work.
+[08:20.0] Unlike instrumentation profilers, which modify the program to record every function entry  and exit, sampling profilers work by periodically interrupting the program  and capturing the current call stack.
+[08:30.7] Each of these samples tells you what the  stack looked like at that exact moment, but it does not explicitly tell you  when functions started or finished.
+[08:38.1] The challenge is to reconstruct those events.
+[08:40.5] The typical solution is to diff consecutive  stack samples. You compare the two stacks from the root until they diverge. Everything  deeper than the divergence point in the
+[08:48.9] previous stack must have exited. Everything  deeper in the new stack must have started.
+[08:53.8] The final round is not that interesting  from a technical standpoint, so here we are. Let me know your thoughts about  these problems in the comments, and, until next time, thank you for watching!

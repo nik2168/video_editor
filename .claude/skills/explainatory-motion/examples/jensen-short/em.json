@@ -1,0 +1,8 @@
+{
+  "title": "Jensen Huang: gaming myth",
+  "aspect": "v",
+  "voice": "assets/voice/vo-pro.wav",
+  "lead": 0.07,
+  "tail": 0.7,
+  "subjects": {"jensen": {"rig": "assets/img/rigs/jensen", "portrait": "assets/img/j2024.png"}}
+}

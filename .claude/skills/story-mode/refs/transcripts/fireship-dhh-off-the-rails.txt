@@ -1,0 +1,87 @@
+# Fireship — DHH has gone completely off the rails... (6:43, 2,345,951 views, 20260928)
+# https://youtu.be/OuNKBjuV7A4  ·  source: YouTube auto captions, [mm:ss] = line start
+
+[00:00.0] Last week, the legendary developer and creator of Ruby on Rails, David Heinemeier Hansson, DHH, walked into the Rails World Conference in Austin, Texas and made a
+[00:09.4] room of over 1,000 Rails developers break down into tears after telling them that writing Rails or any source code by hand is over.
+[00:16.9] It's no longer economically viable and it's time for you to stop being a loser.
+[00:21.0] >> The black pill is for losers.
+[00:23.9] Don't be a loser.
+[00:32.8] >> DHH has gone completely off the rails and used his keynote to promote AI-generated Rust, which is like the Pope showing up on Easter to talk about the benefits
+[00:41.1] of atheism.
+[00:41.8] And this one's personal for me because Rails was my first framework and launched my career in software development, which ultimately led to me creating this Fireship
+[00:49.2] channel.
+[00:49.6] Watching this keynote was like watching my childhood home get demolished to build a data center.
+[00:53.8] But is DHH right or is he just another hype man with AI psychosis?
+[00:57.6] Well, in today's video, we'll find out by looking at a variety of different skills programmers need to have and determine if those skills are still relevant for software
+[01:05.1] developers in the future.
+[01:06.3] It is September 28th, [music] 2026 and you're watching the Code Report.
+[01:10.0] Let's start with the most vulnerable skill, the keyboard martial arts.
+[01:13.2] It just a couple years ago, it was very in vogue to get good at tools like Neovim.
+[01:17.3] And back in the good [clears throat] old days, memorizing hundreds of keyboard shortcuts and spending hours on a great configuration, it could actually make you write
+[01:24.2] code faster.
+[01:25.0] However, if an agent is making most of your code edits now, being able to delete the contents of parentheses in three keystrokes without touching your mouse is becoming
+[01:32.8] a very niche party trick.
+[01:34.2] That being said, DHH himself is a Neovim user and is still a big proponent of command line interfaces, as long as it's not a human using them.
+[01:41.8] In the keynote, he says every app developer should provide a CLI for developers.
+[01:45.9] The only caveat is that command line interfaces are no longer for humans.
+[01:49.5] >> It is your obligation to deliver those CLIs by next Friday so I can use your application without actually ever having to touch it.
+[02:01.1] >> The bottom line is that code editors and CLI tools will still have a place, but investing a ton of time mastering them is not going to make you a more productive
+[02:08.4] developer.
+[02:09.1] But what about programming frameworks like Ruby on Rails, React JS, Svelte, Angular, Tailwind CSS, and the list goes on.
+[02:16.8] All these frameworks have massive cult-like fan bases.
+[02:19.5] Well, at least they used to anyway.
+[02:21.3] Ruby on Rails explicitly put programmer happiness at the center of its philosophy, and I can vividly remember back in 2008 Rails new felt like using a magic wand,
+[02:31.0] which would generate a full MVC CRUD app in a matter of seconds.
+[02:34.2] But the harsh reality is that developer happiness is dead, and any framework or programming language built around this idea is not going to end well.
+[02:41.5] Like my Horse Tender startup is entirely framework-free.
+[02:44.3] It's built with vanilla JavaScript and Rust on the back end.
+[02:47.2] Frameworks used to provide developer happiness, but now they just get in the way, and in many cases hurt performance.
+[02:52.6] And I'm not the only one.
+[02:53.7] DHH used to be a certified Rust hater.
+[02:56.1] >> THIS IS AN AWFUL, AWFUL, AWFUL PROGRAMMING LANGUAGE when you subject humans to write it.
+[03:03.4] Absolutely inhumane.
+[03:05.6] >> But in the keynote, he shockingly announced that they're rewriting the Hey email app not with human-powered Ruby on Rails, but with pure AI-generated Rust.
+[03:14.3] >> Rust is amazing if you never, ever, ever have to look at it yourself.
+[03:22.8] >> With that Rust rewrite, he was able to cut CPU and memory usage by 95% on the server.
+[03:28.0] And that's a hugely important point because the frameworks that will actually survive in the future are the ones that require the fewest amount of tokens and thus
+[03:34.9] save developers money, or the ones that achieve the highest level of performance.
+[03:38.5] Unfortunately, developer happiness is almost a non-factor now.
+[03:42.0] Over the next decade or so, maybe sooner, I think we'll see all frameworks, languages, and runtimes converge down to a single point, like one universal language that
+[03:50.2] can build any type of software you can imagine.
+[03:52.3] A language optimized for tokens that no human needs to understand.
+[03:55.5] And that brings us to the big one, coding or actually writing source code that runs software.
+[04:00.1] DHH claims he went from writing about 30,000 lines of Ruby per year it to now writing about 150,000 lines of code per month using agents.
+[04:08.6] But he's just one random crazy rich dude, so we also asked the audience of 1200 developers how many of them spend a material amount of time each week writing code.
+[04:16.8] Show of hands.
+[04:18.7] Holy that's about five.
+[04:21.2] And if we're to trust that trust me bro poll, that means less than 1% of humans are still writing code by hand.
+[04:27.0] The end of coding is not near, it's already here.
+[04:29.6] I refuse to believe that though, so let me know if you're still writing code by leaving a comment on this video.
+[04:34.2] But something doesn't add up here because if coding really is dead, why haven't there been mass layoffs and why are Silicon Valley companies still hiring developers
+[04:41.6] with six-figure pay packages?
+[04:43.2] Well, the good news in all of this is that writing code or any skill closely tied to mechanical execution was never that valuable to begin with.
+[04:50.4] What's always been far more important is the ability to define a problem, then design a system that can solve that problem securely and efficiently.
+[04:57.2] And AI agents just make that process way faster.
+[04:59.8] And so when DHH told us all to stop being losers, he wasn't calling us losers because we write code by hand.
+[05:05.9] He wasn't calling us losers because we still love Ruby on Rails.
+[05:09.1] He wasn't calling us losers because our Horse Tinder app is failing.
+[05:12.4] He was calling us losers because of our pessimism.
+[05:15.0] Like dude, you have an army of coding robots at your disposal and you're black pilling.
+[05:18.7] There's never been a better time to be an idiot with an idea.
+[05:21.1] Like after Horse Tinder failed to raise a series A, I was able to quickly pivot the idea to Donker, which is like Grinder for gay donkeys.
+[05:28.0] And now it's already expecting its first funding round led by Sam Altman, Peter Thiel, and Tim Cook.
+[05:32.9] But I think Charlie Chaplin says it better than DHH, you'll never find a rainbow if you're looking down.
+[05:38.1] >> YOU THE PEOPLE HAVE THE POWER TO MAKE THIS LIFE FREE AND BEAUTIFUL.
+[05:41.6] >> THE black pill is for losers.
+[05:44.6] Don't be a loser.
+[05:45.6] >> But one thing I'm definitely not black pilled about is Code Rabbit, the sponsor of today's video.
+[05:50.4] AI coding agents have made it so that writing code is basically free now, but the problem is everything after that.
+[05:56.2] The teams now have 200 open pull requests, and GitHub only lets you sort them chronologically.
+[06:01.2] The Code Rabbit triage fixes this by giving you a next best action view for all of your team's PRs across every repo.
+[06:08.0] It ranks each one based on factors like security risk, review effort, and which PRs are blocking other PRs.
+[06:14.4] Then it uses that context to tell you which one to review next, how deep you want to go, and who else on your team should see it.
+[06:20.6] It'll even flag all the PRs that are safe to close, and you can fix failing builds to resolve merge conflicts right from the queue without opening a new tab.
+[06:28.3] The Code Rabbit is the number one most installed AI app on GitHub, and teams using it are merging PRs four times faster on average.
+[06:35.4] Try it out for free today at the link below.
+[06:37.6] This has been The Code Report.
+[06:38.8] Thanks for watching, and I will see you in the next one.

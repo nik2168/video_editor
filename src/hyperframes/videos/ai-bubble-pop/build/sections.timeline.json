@@ -1,0 +1,58 @@
+[
+ {
+  "id": "s1-cold-open",
+  "start": 0.0,
+  "duration": 56.5,
+  "voice": 55.589,
+  "built": true
+ },
+ {
+  "id": "s2-the-money-loop",
+  "start": 56.5,
+  "duration": 68.667,
+  "voice": 67.657,
+  "built": true
+ },
+ {
+  "id": "s3-the-crack",
+  "start": 125.167,
+  "duration": 52.267,
+  "voice": 51.262,
+  "built": true
+ },
+ {
+  "id": "s4-the-filing",
+  "start": 177.434,
+  "duration": 40.233,
+  "voice": 39.328,
+  "built": true
+ },
+ {
+  "id": "s5-the-risk-factors",
+  "start": 217.667,
+  "duration": 57.433,
+  "voice": 56.538,
+  "built": true
+ },
+ {
+  "id": "s6-is-it-popping",
+  "start": 275.1,
+  "duration": 25.233,
+  "voice": 24.237,
+  "built": true
+ },
+ {
+  "id": "s7-what-it-means-for-you",
+  "start": 300.333,
+  "duration": 38.167,
+  "voice": 37.18,
+  "built": true
+ },
+ {
+  "id": "s8-close",
+  "start": 338.5,
+  "duration": 23.9,
+  "voice": 17.686,
+  "built": true
+ }
+]

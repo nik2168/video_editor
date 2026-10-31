@@ -1,0 +1,141 @@
+# Code Bear — OpenCode Got Hacked BADLY ( Explained! ) (9:32, 187,548 views, 20261018)
+# https://youtu.be/oHVrI4Sfri8  ·  source: YouTube auto captions, [mm:ss] = line start
+
+[00:01.0] At 2 in the morning, Eastern time, on October 17th, someone started using Colin Parsons OpenAI key.
+[00:07.9] It wasn't Colin.
+[00:09.0] By the morning, $281 had gone through it.
+[00:12.7] His Anthropic key had taken another 168.
+[00:15.9] Both keys had one thing in common.
+[00:18.0] He only ever used them in one place, a coding tool called OpenCode.
+[00:22.7] So, he posted the obvious question and tagged the team.
+[00:25.8] Have you guys been hacked?
+[00:27.3] Less than an hour later, another developer replied under his post.
+[00:31.1] Same thing, $1,700.
+[00:33.7] They had been hacked.
+[00:35.1] And the strangest part came later that day, when OpenCode explained what kind of attack it was.
+[00:40.2] They called it a large-scale distillation attack.
+[00:43.6] Today, I want to walk through what actually happened, hour by hour.
+[00:47.5] Why anyone would steal API keys in the first place, who ends up paying, and what you should check tonight if you've ever pasted a key into an app.
+[00:57.2] First, the tool.
+[00:58.5] OpenCode is an open-source AI coding agent.
+[01:01.6] It runs in your terminal, a lot like Claude Code, and you can plug in models from different providers.
+[01:06.6] It's very popular right now.
+[01:08.2] Their post about free deep seek access, 2 days before all this, pulled more than 3 and 1/2 million views.
+[01:14.6] There are two parts to it.
+[01:15.9] There's OpenCode itself, the app on your machine, and there's the OpenCode console, a web dashboard where you can sign in, manage a workspace, and save keys from
+[01:24.8] other providers like OpenAI, Anthropic, and Google.
+[01:28.0] That's called bring your own key.
+[01:30.1] You hand over your key once, and the platform uses it for you.
+[01:33.5] The break-in hit the console.
+[01:35.4] Dax Rod, one of the founders, was very clear about this.
+[01:38.7] Keys you use in the local app never reach their servers.
+[01:41.9] Only keys saved in the web console may have been exposed.
+[01:45.2] And it wasn't even the current console.
+[01:47.2] The email OpenCode sent to users says they found unauthorized access to a legacy system they were in the process of decommissioning.
+[01:54.2] An old system, already on its way out, still holding live keys.
+[01:59.9] Here's how the day went.
+[02:01.1] All times are UTC.
+[02:02.8] The follow-up email says the earliest possible exposure was half past midnight on October 17th.
+[02:08.4] About 5 and 1/2 hours later, the keys started burning.
+[02:11.8] Colin says the usage started at 2:00 in the morning Eastern, which is 6:00 in the morning UTC.
+[02:16.9] Some providers noticed before anyone else did.
+[02:19.6] One user, Chris Synko, said his OpenAI, Anthropic, and Google spend alerts all went off before he went to bed.
+[02:26.2] Of the three, only Google suspended his project.
+[02:29.6] Another user said OpenAI warned him 9 hours before OpenCode did.
+[02:34.4] At 1:36 in the afternoon, Colin posts his question.
+[02:37.9] At 2:30, the $1,700 reply.
+[02:41.0] At 2:35, Chris posts a public warning.
+[02:44.0] Revoke your keys.
+[02:45.3] A legacy system was hacked overnight.
+[02:47.7] At 3:30, Matt Johansen, who covers security, posts, "Confirmed.
+[02:52.2] OpenCode hacked.
+[02:53.4] Keys stolen." with a screenshot of the breach email.
+[02:56.4] That post gets close to 700,000 views.
+[02:59.9] At 5:56 in the evening, OpenCode makes it official.
+[03:03.3] They had a security breach last night related to a large-scale distillation attack, and it hit 1.4% of console users.
+[03:10.9] 12 minutes later, they posted again with one extra line.
+[03:14.1] "If you did not get an email, you were not impacted.
+[03:17.0] Only users who had linked external providers were hit." That version passed 1.7 million views.
+[03:23.4] About half an hour after that, Dax posts that his personal accounts are being attacked now, too.
+[03:28.4] "A whole new world with AI-powered hacking," he wrote.
+[03:31.5] In another reply, he said he had to cancel date night.
+[03:34.6] At 9:00 in the evening, Lydia Hallie from Anthropic says they've been working with OpenCode and have revoked the Claude keys they believe were affected.
+[03:42.2] And just after midnight, Dax says refunds are already underway.
+[03:47.8] So, why would anyone want your API key?
+[03:50.5] Part of it is plain theft.
+[03:51.9] [music] A working key is free compute on someone else's card.
+[03:55.4] But, Open Code used a specific word, distillation.
+[03:58.8] So, let's look at what that means.
+[04:00.6] Distillation is when you train a smaller model on the answers of a bigger one.
+[04:04.7] You send the big model a huge pile of prompts, save every answer, and use those answers as training data.
+[04:10.7] The small model learns to copy the big model's behavior for much less money.
+[04:15.0] The big labs banned this in their terms.
+[04:17.2] Anthropic has fought this in public all year.
+[04:19.8] In February, they named three Chinese labs, Deep Seek, Moonshot, and MiniMax, and said those labs ran more than 16 million conversations with Claude through about
+[04:29.3] 24,000 fake accounts.
+[04:31.4] When one account got banned, a new one took its place.
+[04:34.4] In September, the US government's NSA, CISA, and FBI put out a joint advisory saying Chinese firms had pulled billions of tokens out of American AI models.
+[04:44.2] Then, on October 12th, 5 days before this breach, Anthropic published a post on how they fight back now.
+[04:50.6] Before the new safeguards, distillers were pulling out about 8,800 times more reasoning than on the quietest day.
+[04:57.5] After, about 135 times.
+[05:00.5] Anthropic says that's roughly 90 to 99% less data for the people trying to copy Claude.
+[05:06.5] One of the new rules only covers API accounts created from August 31st on.
+[05:11.4] So, the front door got a lot harder.
+[05:14.0] Anthropic's September threat report describes where that pressure goes.
+[05:17.8] It says stolen API keys have become the only goal for some criminal groups, and that reseller networks rotate in fresh stolen keys until they run dry.
+[05:26.8] A key from a real developer with an older account and a real card behind it doesn't look like a fake account.
+[05:32.7] Testing [music] Catalog made the same point after the breach.
+[05:35.5] Tokens from the big labs are now worth more because they got harder to get.
+[05:39.8] There's one small clue about who was using the keys.
+[05:43.0] Max Weinbach, whose OpenAI and Anthropic balances got drained, posted a single request from his OpenAI logs.
+[05:50.0] The prompt, in Chinese, says, "Please reply okay." The model replied, "Okay." He wrote, "If you want to point a finger at who, I leave you with this.
+[05:59.9] That's a hint, not proof.
+[06:01.8] And not everyone buys the distillation label." AI researcher Nathan Lambert said, "Something is very odd if stealing API keys gets filed under the same word." He
+[06:11.7] asked OpenCode to say whether these tokens were really used to train other models.
+[06:16.0] >> [music] >> So far, they haven't.
+[06:17.6] The incident is still ongoing, and they say they can't share more details yet.
+[06:23.0] Now, who pays?
+[06:24.7] The amounts people posted are all over the place.
+[06:27.5] $150 gone within minutes.
+[06:30.2] 700 on OpenAI before one user pulled the plug.
+[06:33.6] 1,700 for Preston Zeller on a key he had forgotten about.
+[06:37.6] One developer posted that the hack ran up a $3,000 bill and asked how he was supposed to explain that to his wife.
+[06:44.2] Another said nearly $5,000 in credits were wiped out.
+[06:48.0] Preston's post has the line that stings the most.
+[06:50.8] He thought his hard spending limit was on.
+[06:53.3] It wasn't.
+[06:54.3] And these were real balances.
+[06:56.2] Max's OpenAI dashboard showed 35 million tokens and almost 9,000 requests and a balance below zero.
+[07:04.0] Google suspended several people's cloud projects after the spike, so some users got locked out on top of losing money.
+[07:10.6] OpenCode's follow-up email said they were talking with OpenAI, Anthropic, and Google about whether the fraudulent charges can be reimbursed.
+[07:18.2] Dax went further.
+[07:19.4] He replied to people one by one, gave out his email, and said, "We will get you refunded." A few hours later, he said refunds were underway and everyone had been
+[07:28.4] contacted.
+[07:29.3] >> [music] >> Not everyone felt good about how that looked.
+[07:32.0] One reply asked if everyone else who got drained has to go viral first to get a refund.
+[07:37.1] Dax answered that they had already emailed everyone, and he just wanted to make sure nobody missed it.
+[07:42.3] The top reply under the official post with over a thousand likes asked who even has the heart to hack open code when they're giving everything away for free.
+[07:52.1] So, what should you do right now?
+[07:54.2] If you ever saved a key in the open code console, check your email.
+[07:57.5] [music] Open code says if you didn't get the breach email, you weren't affected.
+[08:01.7] If you did, the email says to revoke and replace those keys in each provider's dashboard, update anything that used them, and look through your recent usage for anything
+[08:10.6] you don't recognize.
+[08:11.8] Anthropic has already revoked the Claude keys it thinks were hit, but Lydia's advice is to make a new one anyway if you saved a key there.
+[08:19.0] For everyone else, three habits keep coming up in the victims' own posts.
+[08:23.2] First, give every app its own key.
+[08:25.8] So, a leak in one place shows up in one place, and you can kill it without breaking everything else.
+[08:30.8] Colin spotted the problem fast because his open code keys were the only ones hit.
+[08:35.3] Second, open your provider's billing page and make sure your spending limit is actually on, not just set once and forgotten.
+[08:42.3] Third, turn on usage alerts.
+[08:44.4] Chris knew something was wrong before he went to sleep because his alerts fired.
+[08:48.4] And delete keys you no longer use.
+[08:50.9] Preston's seventeen hundred dollars came from a key he had forgotten.
+[08:54.4] Open code's leak came from a system they were already shutting down.
+[08:57.9] Both were things nobody was watching anymore.
+[09:01.4] Dax called it a whole new world with AI-powered hacking.
+[09:04.9] One developer replied that targeted attacks are getting as cheap as spam.
+[09:09.0] The attackers didn't need to break into OpenAI or Anthropic.
+[09:12.2] They found a pile of keys sitting in an old system and used them.
+[09:15.8] Open code says the incident is still ongoing, and they haven't published the full details yet.
+[09:20.5] Until they do, open your provider dashboard tonight.
+[09:23.5] Look at what your keys did last night, and switch on the limit.

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 900; src: url("assets/fonts/inter-latin-900-normal.woff2") format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("assets/fonts/jbmono-500.woff2") format("woff2"); }
+      :root {
+        --dark: #1f1f1f;
+        --yellow: #f7d842;
+        --white: #ffffff;
+        --term: #1c1c1f;
+        --green: #7ee787;
+        --font-display: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--dark); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); color: var(--white); }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .abs { position: absolute; }
+
+      /* hook + outro cards */
+      .card { background: var(--dark); }
+      .hook-top { left: 0; right: 0; top: 250px; text-align: center; font-weight: 900; font-size: 84px; letter-spacing: 3px; color: var(--yellow); }
+      .hook-big { left: 0; right: 0; top: 330px; text-align: center; font-weight: 900; font-size: 250px; letter-spacing: -6px; line-height: 1.05; }
+      .hook-bot { left: 0; right: 0; top: 1430px; text-align: center; font-weight: 900; font-size: 104px; line-height: 1.08; letter-spacing: -1px; }
+      .ico { width: 360px; height: 360px; border-radius: 80px; object-fit: cover; filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.55)); }
+      .cmd-scene .ico { filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45)); }
+
+      /* command scenes */
+      .bgfill { inset: 0; }
+      .vig { inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.35) 100%); }
+      .win { left: 70px; top: 200px; width: 940px; height: 800px; border-radius: 30px; background: var(--term); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5); overflow: hidden; }
+      .bar { height: 70px; background: #2b2b30; display: flex; align-items: center; padding-left: 28px; gap: 14px; }
+      .dot { width: 22px; height: 22px; border-radius: 50%; }
+      .bar-title { margin-left: 18px; font-family: var(--font-mono); font-size: 28px; color: #9a9aa2; }
+      .body { padding: 30px 36px; font-family: var(--font-mono); font-size: 42px; line-height: 1.45; color: #d8d8de; white-space: pre-wrap; }
+      .ln { display: block; opacity: 0; }
+      .ln.show { opacity: 1; }
+      .pr { color: var(--green); }
+      .ch { opacity: 0; }
+      .dim { color: #8d8d96; }
+      .sm { font-size: 29px; }
+      .hl { background-image: linear-gradient(var(--yellow), var(--yellow)); background-repeat: no-repeat; background-size: 0% 100%; color: #d8d8de; font-weight: 500; padding: 0 4px; border-radius: 6px; }
+      .label { left: 0; right: 0; top: 1040px; text-align: center; font-weight: 900; font-size: 112px; letter-spacing: -2px; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.4); }
+      .sub { left: 0; right: 0; top: 1175px; text-align: center; font-weight: 800; font-size: 50px; color: rgba(255, 255, 255, 0.85); text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); }
+      .main-ico { left: 360px; top: 1290px; }
+      .chip { left: 0; right: 0; top: 1640px; display: flex; justify-content: center; }
+      .chip-in { display: flex; align-items: center; gap: 22px; background: rgba(0, 0, 0, 0.45); border-radius: 60px; padding: 14px 40px 14px 18px; font-weight: 800; font-size: 44px; }
+      .chip-in img { width: 96px; height: 96px; border-radius: 22px; }
+      .chip-in b { color: var(--yellow); font-weight: 900; letter-spacing: 2px; font-size: 34px; }
+      .wave { left: 70px; top: 780px; width: 940px; height: 180px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+      .wave i { display: block; width: 18px; height: 120px; border-radius: 9px; background: var(--yellow); }
+      .out-big { left: 0; right: 0; top: 440px; text-align: center; font-weight: 900; font-size: 190px; line-height: 1; letter-spacing: -4px; }
+      .out-mid { left: 0; right: 0; top: 150px; text-align: center; font-weight: 900; font-size: 84px; color: var(--yellow); letter-spacing: 3px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.3" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/audio/vo.wav" data-start="0" data-duration="42.7" data-track-index="0" data-volume="1"></audio>
+
+      <!-- sound design: swish on each scene, pops on icons, tick on highlights; no music -->
+      <audio id="s-sw0" src="assets/audio/swish-soft.wav" data-start="0" data-duration="1" data-track-index="1" data-volume="0.35"></audio>
+      <audio id="s-sw1" src="assets/audio/swish-soft.wav" data-start="5.75" data-duration="1" data-track-index="1" data-volume="0.35"></audio>
+      <audio id="s-sw2" src="assets/audio/swish-soft.wav" data-start="12.45" data-duration="1" data-track-index="1" data-volume="0.35"></audio>
+      <audio id="s-sw3" src="assets/audio/swish-soft.wav" data-start="19.35" data-duration="1" data-track-index="1" data-volume="0.35"></audio>
+      <audio id="s-sw4" src="assets/audio/swish-soft.wav" data-start="25.45" data-duration="1" data-track-index="1" data-volume="0.35"></audio>
+      <audio id="s-sw5" src="assets/audio/swish-soft.wav" data-start="32.35" data-duration="1" data-track-index="1" data-volume="0.35"></audio>
+      <audio id="s-sw6" src="assets/audio/swish-soft.wav" data-start="39.25" data-duration="1" data-track-index="1" data-volume="0.35"></audio>
+      <audio id="s-pop0" src="assets/audio/pop.mp3" data-start="0.35" data-duration="1" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="s-pop1" src="assets/audio/pop.mp3" data-start="0.6" data-duration="1" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="s-pop2" src="assets/audio/pop.mp3" data-start="0.85" data-duration="1" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="s-pop3" src="assets/audio/pop.mp3" data-start="1.1" data-duration="1" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="s-pop4" src="assets/audio/pop.mp3" data-start="1.35" data-duration="1" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="s-tk1" src="assets/audio/tick-up.wav" data-start="10.7" data-duration="1" data-track-index="3" data-volume="0.45"></audio>
+      <audio id="s-tk2" src="assets/audio/tick-up.wav" data-start="16.9" data-duration="1" data-track-index="3" data-volume="0.45"></audio>
+      <audio id="s-tk3" src="assets/audio/tick-up.wav" data-start="24.4" data-duration="1" data-track-index="3" data-volume="0.45"></audio>
+      <audio id="s-tk4" src="assets/audio/tick-up.wav" data-start="31.3" data-duration="1" data-track-index="3" data-volume="0.45"></audio>
+      <audio id="s-tk5" src="assets/audio/tick-up.wav" data-start="35.6" data-duration="1" data-track-index="3" data-volume="0.45"></audio>
+      <audio id="s-sp" src="assets/audio/sparkle.mp3" data-start="40.0" data-duration="1.5" data-track-index="3" data-volume="0.35"></audio>
+
+      <!-- HOOK 0 - 5.4 -->
+      <div id="hook" class="scene card clip" data-start="0" data-duration="5.8" data-track-index="4">
+        <div class="abs hook-top" id="hk-top">ARE YOU PAYING FOR</div>
+        <div class="abs hook-big" id="hk-big">THESE?</div>
+        <img class="abs ico hk-ico" id="hk1" src="assets/icons/speedtest.png" alt="" style="left: 90px; top: 700px" />
+        <img class="abs ico hk-ico" id="hk2" src="assets/icons/amphetamine.png" alt="" style="left: 610px; top: 670px" />
+        <img class="abs ico hk-ico" id="hk3" src="assets/icons/maccy.png" alt="" style="left: 360px; top: 880px" />
+        <img class="abs ico hk-ico" id="hk4" src="assets/icons/imageoptim.png" alt="" style="left: 660px; top: 1010px" />
+        <img class="abs ico hk-ico" id="hk5" src="assets/icons/paste.jpg" alt="" style="left: 60px; top: 1060px" />
+        <div class="abs hook-bot" id="hk-bot">5 APPS YOUR MAC<br />ALREADY HAS</div>
+      </div>
+
+      <div id="s1" class="scene cmd-scene clip" data-start="5.8" data-duration="6.7" data-track-index="4"></div>
+      <div id="s2" class="scene cmd-scene clip" data-start="12.5" data-duration="6.9" data-track-index="4"></div>
+      <div id="s3" class="scene cmd-scene clip" data-start="19.4" data-duration="6.1" data-track-index="4"></div>
+      <div id="s4" class="scene cmd-scene clip" data-start="25.5" data-duration="6.9" data-track-index="4"></div>
+      <div id="s5" class="scene cmd-scene clip" data-start="32.4" data-duration="6.9" data-track-index="4"></div>
+
+      <!-- OUTRO 42.1 - 46.9 -->
+      <div id="outro" class="scene card clip" data-start="39.3" data-duration="5" data-track-index="4">
+        <div class="abs out-mid" id="ot-top">ALL 5 ARE</div>
+        <div class="abs out-big" id="ot-big">ALREADY<br />INSTALLED</div>
+        <img class="abs ico" id="ot-ico" src="assets/icons/terminal.png" alt="" style="left: 360px; top: 960px" />
+        <div class="abs hook-bot" id="ot-bot" style="top: 1380px">FOLLOW FOR<br /><span style="color: var(--yellow)">5 MORE</span></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s, r = document) => r.querySelector(s);
+
+      // ---------- hook ----------
+      // payoff on screen at frame 0 (thumbnail); icons just float
+      ["hk1", "hk2", "hk3", "hk4", "hk5"].forEach((id, i) => {
+        const rot = [-10, 8, -4, 12, -8][i];
+        tl.set("#" + id, { rotation: rot }, 0);
+        tl.to("#" + id, { y: i % 2 ? 18 : -18, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      });
+      tl.fromTo("#hk-big", { scale: 1.12, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-bot", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0);
+      tl.to("#hook", { opacity: 0, duration: 0.2 }, 5.6);
+
+      // ---------- command scenes ----------
+      // each line: {t: reveal time, html, cmd?: true}
+      const SCENES = [
+        { id: "s1", t0: 5.8, bg: ["#3f78e0", "#5a5d80"], title: "Terminal — networkQuality", label: "networkQuality", sub: "built-in speed test",
+          icon: ["assets/icons/speedtest.png", "Speedtest"],
+          lines: [
+            { t: 6.3, cmd: "networkQuality" },
+            { t: 7.5, html: '<span class="dim">==== SUMMARY ====</span>' },
+            { t: 8.2, html: "Uplink capacity: 17.481 Mbps" },
+            { t: 8.8, html: "Downlink capacity: 13.499 Mbps" },
+            { t: 9.6, html: 'Uplink Responsiveness: Low<br>(<span class="hl" id="hl1">4.595 seconds</span> | 13 RPM)' },
+          ], hl: ["#hl1", 10.7] },
+        { id: "s2", t0: 12.5, bg: ["#e5873a", "#4a3a3a"], title: "Terminal — caffeinate", label: "caffeinate", sub: "keeps your Mac awake",
+          icon: ["assets/icons/amphetamine.png", "Amphetamine"],
+          lines: [
+            { t: 13.1, cmd: "caffeinate -d" },
+            { t: 14.4, cmd: "pmset -g assertions | grep caffeinate" },
+            { t: 16.2, html: 'pid 2493(caffeinate): 00:00:01 <span class="hl" id="hl2">PreventUserIdleDisplaySleep</span> named: "caffeinate command-line tool"' },
+          ], hl: ["#hl2", 16.9] },
+        { id: "s3", t0: 19.4, bg: ["#8a5cf0", "#3d3558"], title: "Terminal — say", label: "say", sub: "your Mac talks out loud",
+          icon: null,
+          lines: [
+            { t: 19.9, cmd: 'say "Hello from my Mac"' },
+            { t: 23.2, cmd: "say -v '?' | head -3" },
+            { t: 24.1, html: "<span class=\"sm\">Albert   en_US    # Hello! My name is Albert.<br>Alice    it_IT    # Ciao! Mi chiamo Alice.<br>Soumya   kn_IN    # Hello! My name is Soumya.</span>" },
+          ], wave: [20.9, 23.0], chipText: ["SINCE", "1984", 24.4] },
+        { id: "s4", t0: 25.5, bg: ["#27a98b", "#2f4649"], title: "Terminal — sips", label: "sips", sub: "resize any image in one line",
+          icon: ["assets/icons/imageoptim.png", "Image optimizer apps"],
+          lines: [
+            { t: 26.4, cmd: "sips -g pixelWidth photo.jpg" },
+            { t: 27.7, html: 'photo.jpg<br>  pixelWidth: <span class="hl" id="hl4a">6000</span>' },
+            { t: 28.4, cmd: "sips -Z 1080 photo.jpg" },
+            { t: 29.5, html: "photo.jpg" },
+            { t: 29.7, cmd: "sips -g pixelWidth photo.jpg" },
+            { t: 31.0, html: 'photo.jpg<br>  pixelWidth: <span class="hl" id="hl4">1080</span>' },
+          ], hl: ["#hl4", 31.3] },
+        { id: "s5", t0: 32.4, bg: ["#d9468a", "#3a3558"], title: "Terminal — pbcopy", label: "pbcopy", sub: "short for pasteboard copy",
+          icon: ["assets/icons/maccy.png", "Clipboard managers"],
+          lines: [
+            { t: 33.0, cmd: "date | pbcopy" },
+            { t: 34.3, cmd: "pbpaste" },
+            { t: 35.2, html: '<span class="hl" id="hl5">Mon Oct 26 14:47:12 IST 2026</span>' },
+          ], hl: ["#hl5", 35.6] },
+      ];
+
+      SCENES.forEach((S) => {
+        const el = document.getElementById(S.id);
+        el.innerHTML =
+          '<div class="abs bgfill" style="background:linear-gradient(180deg,' + S.bg[0] + ',' + S.bg[1] + ')"></div>' +
+          '<div class="abs vig"></div>' +
+          '<div class="abs win" id="' + S.id + '-win"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="bar-title">' + S.title + '</span></div><div class="body" id="' + S.id + '-body"></div></div>' +
+          (S.wave ? '<div class="abs wave" id="' + S.id + '-wave">' + Array.from({ length: 21 }, () => "<i></i>").join("") + "</div>" : "") +
+          '<div class="abs label" id="' + S.id + '-label">' + S.label + "</div>" +
+          '<div class="abs sub" id="' + S.id + '-sub">' + S.sub + "</div>" +
+          '<img class="abs ico main-ico" id="' + S.id + '-ico" src="assets/icons/terminal.png" alt="" />' +
+          (S.icon || S.chipText
+            ? '<div class="abs chip"><div class="chip-in" id="' + S.id + '-chip">' +
+              (S.icon ? '<img src="' + S.icon[0] + '" alt=""><span><b>REPLACES</b><br>' + S.icon[1] + "</span>" : "<b>" + S.chipText[0] + "</b><span>" + S.chipText[1] + "</span>") +
+              "</div></div>"
+            : "");
+
+        const body = $("#" + S.id + "-body");
+        const lines = S.lines.map((L) => {
+          const d = document.createElement("span");
+          d.className = "ln";
+          if (L.cmd) {
+            d.innerHTML = '<span class="pr">$ </span>' + [...L.cmd].map((c) => '<span class="ch">' + c.replace("&", "&amp;").replace("<", "&lt;") + "</span>").join("");
+          } else d.innerHTML = L.html;
+          body.appendChild(d);
+          return d;
+        });
+
+        // scene entrance
+        tl.fromTo("#" + S.id + "-win", { y: 140, opacity: 0, scale: 0.94, transformOrigin: "50% 50%" }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, S.t0 + 0.05);
+        tl.fromTo("#" + S.id + "-label", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, S.t0 + 0.25);
+        tl.fromTo("#" + S.id + "-sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, S.t0 + 0.45);
+        tl.fromTo("#" + S.id + "-ico", { scale: 0, rotation: -18, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.55, ease: "back.out(2)" }, S.t0 + 0.4);
+        if (S.icon) tl.fromTo("#" + S.id + "-chip", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, S.t0 + 1.0);
+        if (S.chipText) tl.fromTo("#" + S.id + "-chip", { scale: 0.5, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, S.chipText[2]);
+
+        // lines: type commands char by char, reveal output at once
+        S.lines.forEach((L, i) => {
+          const d = lines[i];
+          tl.set(d, { opacity: 1 }, L.t);
+          if (L.cmd) tl.to(d.querySelectorAll(".ch"), { opacity: 1, duration: 0.01, stagger: 0.04 }, L.t);
+          else tl.fromTo(d, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, L.t);
+        });
+
+        if (S.hl) { tl.to(S.hl[0], { backgroundSize: "100% 100%", duration: 0.45, ease: "power2.out" }, S.hl[1]); tl.fromTo(S.hl[0], { color: "#d8d8de" }, { color: "#14141a", duration: 0.2 }, S.hl[1] + 0.1); }
+        if (S.id === "s4") { tl.to("#hl4a", { backgroundSize: "100% 100%", duration: 0.4, ease: "power2.out" }, 27.9); tl.fromTo("#hl4a", { color: "#d8d8de" }, { color: "#14141a", duration: 0.2 }, 28.0); }
+
+        if (S.wave) {
+          const bars = el.querySelectorAll("#" + S.id + "-wave i");
+          tl.set(bars, { opacity: 0 }, 0);
+          tl.set(bars, { opacity: 1 }, S.wave[0]);
+          bars.forEach((b, k) => {
+            const h = 0.25 + 0.75 * Math.abs(Math.sin(k * 1.7));
+            tl.fromTo(b, { scaleY: 0.12, transformOrigin: "50% 50%" }, { scaleY: h, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 9 }, S.wave[0] + (k % 5) * 0.03);
+          });
+          tl.to(bars, { opacity: 0, duration: 0.2 }, S.wave[1]);
+        }
+        tl.to("#" + S.id, { opacity: 0, duration: 0.2 }, S.t0 + (+el.dataset.duration) - 0.2);
+      });
+
+      // ---------- outro ----------
+      tl.fromTo("#ot-top", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 39.4);
+      tl.fromTo("#ot-big", { scale: 0.7, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 39.5);
+      tl.fromTo("#ot-ico", { scale: 0, rotation: -20, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.55, ease: "back.out(2)" }, 39.9);
+      tl.fromTo("#ot-bot", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 40.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

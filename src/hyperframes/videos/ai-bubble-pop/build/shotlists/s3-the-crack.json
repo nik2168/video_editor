@@ -1,0 +1,406 @@
+[
+ [
+0,
+"blank",
+{
+"bv": "server-aisle",
+"push": [
+1.0,
+1.12
+],
+"lg": [
+{
+"img": "assets/logos/coreweave.svg",
+"x": 260,
+"y": 430,
+"w": 1400,
+"at": 0.05
+}
+],
+"tags": [
+{
+"text": "BIGGEST IN THE LOOP",
+"cls": "lab",
+"x": 520,
+"y": 700,
+"rot": -2,
+"at": "biggest company"
+}
+]
+}
+],
+ [
+"It started out",
+"blank",
+{
+"bv": "mining",
+"push": [
+1.0,
+1.1
+],
+"lg": [
+{
+"img": "assets/logos/ethereum.svg",
+"x": 1420,
+"y": 160,
+"w": 260,
+"rot": 8,
+"at": "Ethereum"
+}
+],
+"tags": [
+{
+"text": "2017: CRYPTO MINER",
+"cls": "lab",
+"x": 130,
+"y": 140,
+"rot": -2,
+"at": "2017"
+}
+]
+}
+],
+ [
+"So it has already",
+"blank",
+{
+"gv": {
+"src": "here-we-go-again",
+"w": 1000,
+"y": 250,
+"rot": -2,
+"dur": 2.0,
+"cap": "COREWEAVE, BUBBLE NUMBER TWO:"
+}
+}
+],
+ [
+"To buy all",
+"stat",
+{
+"v": "≈ $50B",
+"cls": "r",
+"y": 200,
+"lab": "DEBT + LEASES",
+"labAt": "debt and leases",
+"src": "CoreWeave 10-Q · 30 Jun 2026 ($35.1B debt + $16.3B leases)",
+"co": [
+{
+"img": "assets/img/memes/harold.png",
+"x": 1340,
+"y": 560,
+"w": 560,
+"at": "debt",
+"from": "r"
+}
+]
+}
+],
+ [
+"Then in",
+"ev",
+{
+"img": "ev-yield15",
+"w": 1600,
+"rot": -1.5,
+"glitch": true,
+"hl": [
+{
+"p": "Bond Yield Touches 15%",
+"at": "15%"
+}
+],
+"src": "24/7 Wall St · <b>14 Oct 2026</b>",
+"tags": [
+{
+"text": "15%+ A YEAR",
+"cls": "stamp",
+"x": 640,
+"y": 820,
+"rot": -8,
+"at": "a year"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/monkey.png",
+"x": 1500,
+"y": 560,
+"w": 400,
+"at": "15%",
+"from": "r"
+}
+]
+}
+],
+ [
+"Lenders only ask",
+"blank",
+{
+"bv": "panic-man",
+"push": [
+1.0,
+1.1
+],
+"tags": [
+{
+"text": "LENDERS:",
+"cls": "lab",
+"x": 130,
+"y": 120,
+"rot": -2,
+"at": "Lenders"
+},
+{
+"text": "WILL WE GET PAID BACK?",
+"cls": "lab r",
+"x": 300,
+"y": 840,
+"rot": 2,
+"at": "paid back"
+}
+]
+}
+],
+ [
+"when a chart",
+"ev",
+{
+"img": "ev-yield15",
+"w": 1600,
+"rot": 1,
+"hl": [
+{
+"p": "Yikes",
+"at": "yikes"
+}
+],
+"src": "24/7 Wall St · <b>14 Oct 2026</b>",
+"lg": [],
+"gv": {
+"src": "sweating-peele",
+"w": 560,
+"x": 100,
+"y": 560,
+"rot": 3,
+"at": "dropped hard",
+"dur": 2.4,
+"cap": "CRWV HOLDERS:"
+},
+"co": [
+{
+"img": "assets/img/people/elon-1.png",
+"x": 1280,
+"y": 260,
+"w": 700,
+"at": "Elon",
+"from": "r"
+}
+]
+}
+],
+ [
+"Then on Sunday",
+"word",
+{
+"b": "SUNDAY, OCT 25…"
+}
+],
+ [
+"he said lenders",
+"ev",
+{
+"img": "ev-elontnw",
+"w": 1600,
+"rot": -1,
+"hl": [
+{
+"p": "debt markets have almost entirely shut off",
+"at": "shut the door"
+}
+],
+"src": "Elon Musk on X, quoted by The Next Web · <b>25 Oct 2026</b>",
+"lg": [],
+"co": [
+{
+"img": "assets/img/people/elon-2.png",
+"x": 1320,
+"y": 330,
+"w": 640,
+"at": "lenders",
+"from": "r"
+}
+]
+}
+],
+ [
+"And he said",
+"ev",
+{
+"img": "ev-elontnw",
+"w": 1600,
+"rot": 1,
+"hl": [
+{
+"p": "guppy-level death",
+"at": "guppy-level"
+}
+],
+"src": "Elon Musk on X, quoted by The Next Web · <b>25 Oct 2026</b>",
+"co": [
+{
+"img": "assets/img/people/elon-3.png",
+"x": -60,
+"y": 400,
+"w": 560,
+"at": "200",
+"from": "l"
+}
+]
+}
+],
+ [
+"^death|+0.05",
+"blank",
+{
+"gv": {
+"src": "fire-burning",
+"full": true,
+"dur": 1.6,
+"cap": "200+ NEOCLOUDS:"
+}
+}
+],
+ [
+"If you are wondering",
+"lgs",
+{
+"items": [
+{
+"img": "assets/logos/coreweave-dark.svg",
+"at": 0.1
+},
+{
+"img": "assets/logos/nebius-dark.svg",
+"at": 0.25
+},
+{
+"img": "assets/logos/lambda-dark.svg",
+"at": 0.4
+},
+{
+"img": "assets/logos/nscale.png",
+"at": 0.55
+}
+],
+"tags": [
+{
+"text": "NEOCLOUD = GPUs FOR RENT",
+"cls": "lab",
+"x": 420,
+"y": 110,
+"rot": -1,
+"at": "rents out"
+},
+{
+"text": "(and nothing else)",
+"cls": "px",
+"x": 760,
+"y": 850,
+"at": "nothing else"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/fry.png",
+"x": 1520,
+"y": 600,
+"w": 360,
+"at": 0.05,
+"from": "r"
+}
+]
+}
+],
+ [
+"And in that same",
+"blank",
+{
+"bv": "rocket",
+"push": [
+1.0,
+1.1
+],
+"lg": [
+{
+"img": "assets/logos/spacex.svg",
+"x": 140,
+"y": 110,
+"w": 520,
+"at": "SpaceX"
+}
+],
+"tags": [
+{
+"text": "ROCKETS + INTERNET",
+"cls": "lab g",
+"x": 110,
+"y": 830,
+"rot": -2,
+"at": "rockets"
+}
+],
+"co": [
+{
+"img": "assets/img/people/elon-1.png",
+"x": 640,
+"y": 420,
+"w": 620,
+"at": "SpaceX",
+"from": "b"
+},
+{
+"img": "assets/img/memes/monkey.png",
+"x": 1400,
+"y": 560,
+"w": 480,
+"at": "backup plan",
+"from": "r"
+}
+]
+}
+],
+ [
+"most startups",
+"blank",
+{
+"tags": [
+{
+"text": "STARTUPS:",
+"cls": "lab",
+"x": 560,
+"y": 300,
+"at": 0.05
+},
+{
+"text": "0 ROCKETS",
+"cls": "lab xl r",
+"x": 560,
+"y": 450,
+"rot": -3,
+"at": "rockets"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/rollsafe.png",
+"x": 1300,
+"y": 420,
+"w": 560,
+"at": 0.1,
+"from": "r"
+}
+]
+}
+]
+]

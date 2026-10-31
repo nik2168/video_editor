@@ -4,7 +4,7 @@ node_modules/
 renders/
 snapshots/
 shots/
-tools/.venv-enhance/
+src/tools/.venv-enhance/
 
 # python (uv)
 .venv/
@@ -16,10 +16,10 @@ output/
 backup/
 
 # playground generations
-tools/tts-playground/out/
+src/tools/tts-playground/out/
 
 # generated clone sample; the three library wavs stay tracked
-voices/samples/
+src/assets/voices/samples/
 
 # loose captures dropped at the repo root
 /*.mp3
@@ -32,25 +32,24 @@ voices/samples/
 # local secrets
 .env
 
-# model weights and the denoise binary (make models re-downloads Kokoro)
-tools/kokoro/*.onnx
-tools/kokoro/*.bin
-tools/deep-filter
+# the denoise binary
+src/tools/deep-filter
 
 # screen captures kept locally for renders
 **/screen-recording.mp4
 **/footage/
 
 # shared local media (music, sfx, footage). Shorts link here; the files stay on this machine.
-src/hyperframes/kit/
+src/assets/*
+!src/assets/voices/
 
 # 3D models
 *.vrm
 *.glb
 *.gltf
 
-# short audio and video stay on this machine (links into src/hyperframes/kit).
-# The saved voice clips in voices/ are the exception.
+# short audio and video stay on this machine (links into src/assets).
+# The saved voice clips in src/assets/voices/ are the exception.
 *.wav
 *.mp3
 *.mp4
@@ -59,4 +58,18 @@ src/hyperframes/kit/
 *.jpg
 *.jpeg
 *.webp
-!voices/*.wav
+!src/assets/voices/*.wav
+
+reference_folder/
+.progress/
+
+# Ming-3.0-tts trial (repo clone + venv)
+src/tools/ming-tts/
+
+# generated / local state
+**/build/pages/
+**/.hyperframes/
+*.log
+ref_video/
+# stray scaffold test
+src/src/

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat;background:#111}
+.scene{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:50% 45%}
+.abs{position:absolute}
+
+/* chunky 3D caps like the ref */
+.line{position:absolute;left:60px;right:60px;text-align:center;line-height:1.02}
+.t{display:inline-block;font-weight:900;text-transform:uppercase;letter-spacing:-2px;color:#eef0f5;opacity:0;
+ text-shadow:0 1px 0 #cfd2dc,0 2px 0 #bfc3ce,0 3px 0 #aeb2bf,0 4px 0 #9ea2b1,0 5px 0 #8d91a2,0 6px 0 #7c8093,
+  0 10px 8px rgba(0,0,0,.4),0 18px 28px rgba(0,0,0,.35)}
+.t.gold{color:#f6c945;text-shadow:0 1px 0 #e4b232,0 2px 0 #d29f27,0 3px 0 #c08d1e,0 4px 0 #ad7b16,0 5px 0 #9a690f,0 6px 0 #875809,
+  0 10px 8px rgba(0,0,0,.4),0 18px 28px rgba(0,0,0,.35)}
+.t.green{color:#9be22d;text-shadow:0 1px 0 #86c722,0 2px 0 #75b11a,0 3px 0 #659b13,0 4px 0 #56850d,0 5px 0 #477008,
+  0 10px 8px rgba(0,0,0,.4),0 18px 28px rgba(0,0,0,.35)}
+.t.red{color:#e5252c;text-shadow:0 1px 0 #c51c22,0 2px 0 #a8151a,0 3px 0 #8c0f13,0 4px 0 #700a0d,0 8px 8px rgba(0,0,0,.45)}
+
+/* s1 stage */
+#s1 .cam{background:linear-gradient(#5574e6 0%,#3d5bd6 55%,#2a43b8 74%,#1f33a0 74.2%,#1a2b8a 100%)}
+#cone{left:0;top:0;width:1080px;height:1450px;clip-path:polygon(470px 150px,610px 150px,980px 1450px,100px 1450px);
+ background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.05) 85%)}
+#pool{left:150px;top:1360px;width:780px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent)}
+#lamp{left:430px;top:40px;width:220px;height:120px}
+#jcut{left:120px;top:440px;width:840px}
+#shadow1{left:250px;top:1500px;width:580px;height:80px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,20,.55),transparent)}
+
+/* s2 gold frame on a maroon wall */
+.wall{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 45%,#8a1a2a 0%,#5e0f1b 55%,#3a0710 100%)}
+.wall::after{content:"";position:absolute;inset:0;opacity:.18;
+ background:repeating-linear-gradient(45deg,rgba(0,0,0,.5) 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,rgba(255,255,255,.18) 0 1px,transparent 1px 9px)}
+.ring{position:absolute;width:0;height:0}
+.bill{position:absolute;opacity:0;transform:rotate(var(--r));box-shadow:0 8px 18px rgba(0,0,0,.45);border-radius:3px}
+#frame{left:250px;top:600px;width:580px;height:740px;padding:34px;border-radius:6px;
+ background:linear-gradient(135deg,#f7dc7a,#b8862a 30%,#f3d36b 52%,#9c6c18 75%,#e9c55a);
+ box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 6px rgba(90,55,5,.55)}
+#frame .in{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,#4a423b,#191512);
+ box-shadow:inset 0 0 0 4px rgba(70,40,0,.6),inset 0 0 40px rgba(0,0,0,.8)}
+#frame img{position:absolute;left:-40px;bottom:0;width:600px}
+#ribbon{left:150px;top:1120px;width:780px;height:130px;transform:rotate(-3deg);
+ background:linear-gradient(#c4202b,#8d0f18);box-shadow:0 14px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;
+ font-weight:900;font-size:96px;color:#fff;letter-spacing:2px;text-shadow:0 4px 0 #5a070c}
+#ribbon i{font-style:normal;opacity:0}
+#signwrap{left:110px;top:0;width:860px;height:1300px;transform-origin:50% 0}
+.rope{position:absolute;top:0;width:10px;height:880px;background:repeating-linear-gradient(170deg,#c9a46a 0 8px,#8b6a38 8px 14px)}
+#sign{position:absolute;left:0;top:860px;width:860px;height:330px;border-radius:18px;
+ background:repeating-linear-gradient(0deg,#6b3f1d 0 6px,#7d4a23 6px 18px,#5e3517 18px 22px),linear-gradient(#8a5428,#5a3216);
+ background-blend-mode:multiply;box-shadow:0 26px 50px rgba(0,0,0,.6),inset 0 0 0 8px #3f220c,inset 0 0 40px rgba(0,0,0,.5);
+ display:flex;flex-direction:column;align-items:center;justify-content:center}
+#sign .t{font-size:74px}
+#sign .wrong{font-size:150px;line-height:.95}
+
+/* s3 bars over a data center */
+#s3 .cam{background:#0b0f0b url(assets/img/dc-bg.jpg) center/cover}
+#s3 .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.2) 40%,rgba(0,0,0,.7))}
+.bar{position:absolute;bottom:360px;width:300px;transform-origin:50% 100%;border-radius:10px 10px 0 0;box-shadow:0 0 40px rgba(0,0,0,.5)}
+#bar1{left:150px;height:92px;background:linear-gradient(#a3a7b4,#6c7080)}
+#bar2{left:630px;height:1080px;background:linear-gradient(#a6ef3a,#5f9a0c);box-shadow:0 0 60px rgba(140,230,40,.45)}
+.lab{position:absolute;top:1580px;width:400px;text-align:center;font-weight:800;font-size:44px;color:#fff;opacity:0;text-shadow:0 4px 10px rgba(0,0,0,.6)}
+.val{position:absolute;width:400px;text-align:center;font-size:96px;opacity:0}
+#gpu{left:90px;top:1210px;width:420px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.6))}
+#x12{left:40px;top:640px;width:520px;text-align:center;transform:rotate(-8deg);opacity:0}
+#x12 .t{opacity:1}
+
+/* s4 bill split */
+#s4 .cam{background:radial-gradient(70% 50% at 50% 45%,#1d3a12,#0c160a 70%,#050805)}
+#bill{left:60px;top:840px;width:960px;height:404px;border-radius:8px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+#bill img{width:100%;height:100%;display:block}
+#wipe{position:absolute;left:0;top:0;width:92%;height:100%;background:rgba(118,185,0,.82);mix-blend-mode:multiply;transform-origin:0 50%}
+#wipelab{position:absolute;left:0;top:0;width:92%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ color:#fff;font-weight:900;font-size:64px;text-shadow:0 4px 14px rgba(0,0,0,.7);opacity:0}
+#wipelab small{font-size:40px;font-weight:800}
+#rest{left:780px;top:1270px;width:260px;text-align:right;color:#cfd3c9;font-weight:700;font-size:34px;opacity:0}
+
+/* s5 phone */
+#phone{left:200px;top:560px;width:680px;height:1400px;border-radius:84px;background:#0c0c0e;padding:22px;
+ box-shadow:0 0 0 4px #3a3a40,0 40px 80px rgba(0,0,0,.7)}
+#scr{position:relative;width:100%;height:100%;border-radius:64px;background:#151517;color:#f2f2f4;overflow:hidden;padding:30px 40px;font-family:Inter}
+#scr .sb{display:flex;justify-content:space-between;font-weight:700;font-size:28px;padding:0 20px}
+#scr .isl{position:absolute;left:50%;top:22px;width:190px;height:52px;margin-left:-95px;border-radius:30px;background:#000}
+#scr h3{margin-top:70px;font-size:40px;font-weight:700}
+.acct{margin-top:30px;border-radius:30px;background:#232326;padding:30px 34px}
+.acct .k{font-size:28px;color:#a8a8b0}
+.acct .bal{font-size:54px;font-weight:900;margin:14px 0 4px;letter-spacing:-1px;white-space:nowrap}
+.rowx{display:flex;justify-content:space-between;font-size:30px;color:#c9c9cf;padding:26px 6px;border-bottom:1px solid #2c2c30}
+#cta{left:150px;top:1600px;width:780px;padding:30px 0;border-radius:70px;background:#fff;color:#111;text-align:center;
+ font-weight:900;font-size:54px;box-shadow:0 20px 50px rgba(0,0,0,.6);opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.32" data-width="1080" data-height="1920">
+
+<audio id="vo" src="assets/voice/vo-pro.wav" data-start="0" data-track-index="0" data-volume="1"></audio>
+<audio id="fx" src="assets/sfx.wav" data-start="0" data-duration="29.32" data-track-index="1" data-volume="0.55"></audio>
+
+<!-- s1: myth on a spotlit stage -->
+<div id="s1" class="scene clip" data-start="0" data-duration="1.37" data-track-index="2" data-layout-allow-overflow>
+ <div class="cam">
+  <div id="cone" class="abs"></div><div id="pool" class="abs"></div>
+  <svg id="lamp" class="abs" viewBox="0 0 220 120"><line x1="110" y1="-40" x2="110" y2="40" stroke="#111" stroke-width="5"/><path d="M60 110 L90 40 L130 40 L160 110 Z" fill="#1b1b22"/><ellipse cx="110" cy="110" rx="50" ry="8" fill="#fff6d0"/></svg>
+  <div id="shadow1" class="abs"></div>
+  <img id="jcut" class="abs" src="assets/img/j008.png" alt="">
+  <div class="line" style="top:210px;font-size:88px"><span class="w t " data-t="0.08">EVERYONE</span> <span class="w t " data-t="0.47">THINKS</span></div>
+  <div class="line" style="top:335px;font-size:128px"><span class="w t " data-t="0.84">JENSEN</span> <span class="w t " data-t="1.17">HUANG</span></div>
+ </div>
+</div>
+
+<!-- s2: gold frame, money ring, wood sign -->
+<div id="s2" class="scene clip" data-start="1.37" data-duration="4.8" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+ <div class="cam">
+  <div class="wall"></div>
+  <div id="ring2" class="ring" style="left:540px;top:960px"><img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:320px;top:-63px;--r:90deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:292px;top:156px;--r:110deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:210px;top:348px;--r:130deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:85px;top:491px;--r:150deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-68px;top:567px;--r:170deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-232px;top:567px;--r:190deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-385px;top:491px;--r:210deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-510px;top:348px;--r:230deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-592px;top:156px;--r:250deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-620px;top:-63px;--r:270deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-592px;top:-282px;--r:290deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-510px;top:-474px;--r:310deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-385px;top:-617px;--r:330deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-232px;top:-693px;--r:350deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-68px;top:-693px;--r:370deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:85px;top:-617px;--r:390deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:210px;top:-474px;--r:410deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:292px;top:-282px;--r:430deg"></div>
+  <div id="frame" class="abs"><div class="in"><img src="assets/img/j2024.png" alt=""></div></div>
+  <div id="ribbon" class="abs"><i data-t="2.08">G</i><i data-t="2.15">E</i><i data-t="2.22">F</i><i data-t="2.29">O</i><i data-t="2.36">R</i><i data-t="2.43">C</i><i data-t="2.5">E</i></div>
+  <div class="line" style="top:250px;font-size:120px"><span class="w t " data-t="1.47">GOT</span> <span class="w t " data-t="1.65">RICH</span></div>
+  <div class="line" style="top:390px;font-size:96px"><span class="w t gold" data-t="2.8">GRAPHICS CARDS</span></div>
+  <div class="line" style="top:1420px;font-size:120px"><span class="w t " data-t="3.19">TO</span> <span class="w t gold" data-t="3.38">GAMERS</span></div>
+  <div id="signwrap" class="abs">
+   <div class="rope" style="left:120px"></div><div class="rope" style="right:120px"></div>
+   <div id="sign"><div class="t" style="opacity:1">THAT'S ACTUALLY</div><div class="t red wrong" id="wrong">WRONG</div></div>
+  </div>
+ </div>
+</div>
+
+<!-- s3: gaming vs data center -->
+<div id="s3" class="scene clip" data-start="6.17" data-duration="9.99" data-track-index="2" data-layout-allow-overlap>
+ <div class="cam">
+  <div class="shade"></div>
+  <div id="hA" class="line" style="top:190px;font-size:120px"><span class="w t " data-t="6.22">LAST</span> <span class="w t " data-t="6.34">YEAR</span></div>
+  <div id="hB" class="line" style="top:190px;font-size:120px"><span class="w t " data-t="9.59">SAME</span> <span class="w t " data-t="10.21">YEAR</span></div>
+  <img id="gpu" class="abs" src="assets/img/gpu.png" alt="">
+  <div id="bar1" class="bar"></div><div id="bar2" class="bar"></div>
+  <div id="v1" class="val t" style="left:100px;top:1360px">$<b id="n1">0</b>B</div>
+  <div id="v2" class="val t green" style="left:580px;top:340px">$<b id="n2">0</b>B</div>
+  <div id="l1" class="lab" style="left:100px">GAMING</div>
+  <div id="l2" class="lab" style="left:580px">A.I. DATA CENTERS</div>
+  <div id="x12" class="abs"><div class="t gold" style="font-size:250px">12×</div><div class="t" style="font-size:96px">MORE</div></div>
+ </div>
+</div>
+
+<!-- s4: 92 cents of every dollar -->
+<div id="s4" class="scene clip" data-start="16.16" data-duration="4.15" data-track-index="2" data-layout-allow-overlap>
+ <div class="cam">
+  <div class="line" style="top:230px;font-size:110px"><span class="w t gold big" data-t="16.8">92¢</span> <span class="w t " data-t="17.5">OF</span> <span class="w t " data-t="17.62">EVERY</span> <span class="w t " data-t="17.94">$1</span></div>
+  <div id="bill" class="abs"><img src="assets/img/bill.jpg" alt=""><div id="wipe"></div>
+   <div id="wipelab">DATA CENTERS<small>92%</small></div></div>
+  <div id="rest" class="abs">everything else 8%</div>
+  <div class="line" style="top:1420px;font-size:110px"><span class="w t " data-t="19.01">COMES</span> <span class="w t " data-t="19.35">FROM</span> <span class="w t green" data-t="19.58">DATA</span> <span class="w t green" data-t="19.78">CENTERS</span></div>
+ </div>
+</div>
+
+<!-- s5: the real number -->
+<div id="s5" class="scene clip" data-start="20.31" data-duration="9.01" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+ <div class="cam">
+  <div class="wall"></div>
+  <div id="ring5" class="ring" style="left:540px;top:1080px"><img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:370px;top:-63px;--r:90deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:345px;top:172px;--r:108deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:271px;top:384px;--r:126deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:156px;top:552px;--r:144deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:11px;top:660px;--r:162deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-150px;top:697px;--r:180deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-311px;top:660px;--r:198deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-456px;top:552px;--r:216deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-571px;top:384px;--r:234deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-645px;top:172px;--r:252deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-670px;top:-63px;--r:270deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-645px;top:-298px;--r:288deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-571px;top:-510px;--r:306deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-456px;top:-678px;--r:324deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-311px;top:-786px;--r:342deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:-150px;top:-823px;--r:360deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:11px;top:-786px;--r:378deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:156px;top:-678px;--r:396deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:271px;top:-510px;--r:414deg">
+<img class="bill" src="assets/img/bill.jpg" alt="" style="width:300px;left:345px;top:-298px;--r:432deg"></div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:620px;background:linear-gradient(rgba(30,4,10,.85),rgba(30,4,10,.6) 70%,transparent)"></div>
+  <div id="hW" class="abs" style="left:0;top:0;width:1080px;height:560px">
+   <div class="line" style="top:200px;font-size:100px"><span class="w t " data-t="22.14">WORTH</span> <span class="w t " data-t="22.51">NEARLY</span></div>
+   <div class="line" style="top:320px;font-size:128px"><span class="w t gold" data-t="22.95">$200</span> <span class="w t gold" data-t="23.62">BILLION</span></div>
+  </div>
+  <div class="line" style="top:200px;font-size:104px"><span class="w t " data-t="25.51">STILL</span> <span class="w t " data-t="25.83">A</span> <span class="w t gold" data-t="25.9">GAMING</span> <span class="w t " data-t="26.34">COMPANY?</span></div>
+  <div id="phone" class="abs"><div id="scr"><div class="isl"></div>
+   <div class="sb"><span>3:43</span><span>●●● 5G</span></div>
+   <h3>Good afternoon, Jensen</h3>
+   <div class="acct"><div class="k">Net worth · •••• 4829</div><div class="bal">$<span id="bal">0</span></div><div class="k">Forbes estimate, Oct 2026</div></div>
+   <div class="rowx" style="margin-top:30px"><span>Nvidia shares</span><span>≈ 850M</span></div>
+   <div class="rowx"><span>Salary</span><span>tiny</span></div>
+   <div class="rowx"><span>Gaming cards</span><span>not the reason</span></div>
+  </div></div>
+  <div id="cta" class="abs">TELL ME IN THE COMMENTS ↓</div>
+ </div>
+</div>
+
+</div>
+<script>
+const T = {"c2": 1.37, "c3": 6.17, "c4": 16.16, "c5": 20.31, "end": 29.32, "gpu": 2.24, "ringIn": 3.19, "sign": 4.24, "wrong": 5.32, "bar1": 6.34, "n1": 7.06, "bar2": 10.52, "n2": 10.98, "x12": 14.88, "wipe": 16.8, "dc": 19.58, "phone": 20.41, "count": 21.19, "countEnd": 24.65, "q": 24.79, "cta": 27.2};
+const tl = gsap.timeline({ paused: true });
+const q = (s) => Array.from(document.querySelectorAll(s));
+
+// every word pops on its spoken word, every typed char appears on its tick
+q(".w").forEach((el) => tl.fromTo(el, { opacity: 0, scale: 1.9, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "back.out(2.4)" }, +el.dataset.t));
+q("#ribbon i").forEach((el) => tl.set(el, { opacity: 1 }, +el.dataset.t));
+
+// slow push-in per scene
+[["#s1", 0, T.c2], ["#s2", T.c2, T.c3], ["#s3", T.c3, T.c4], ["#s4", T.c4, T.c5], ["#s5", T.c5, T.end]].forEach(([s, a, b]) =>
+  tl.fromTo(s + " .cam", { scale: 1 }, { scale: 1.06, duration: b - a, ease: "none" }, a));
+
+// s1: blur-in, lamp flicker, subject settles
+tl.fromTo("#s1 .cam", { filter: "blur(28px)" }, { filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 0);
+tl.fromTo("#cone", { opacity: 0.3 }, { opacity: 1, duration: 0.08, repeat: 3, yoyo: true }, 0.05);
+tl.fromTo("#jcut", { y: 60, scale: 0.94 }, { y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.05);
+
+// s2: frame drops in, money ring bursts out, sign swings down
+tl.fromTo("#frame", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, T.c2);
+tl.fromTo("#ribbon", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power3.out" }, T.gpu - 0.25);
+q("#ring2 .bill").forEach((el, k) =>
+  tl.fromTo(el, { opacity: 0, scale: 0.2, x: -el.offsetLeft * 0.8, y: -el.offsetTop * 0.8 },
+    { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.4, ease: "power3.out" }, T.ringIn + k * 0.035));
+tl.fromTo("#ring2", { rotation: -6 }, { rotation: 6, duration: T.c3 - T.ringIn, ease: "none" }, T.ringIn);
+tl.fromTo("#signwrap", { y: -1400 }, { y: 0, duration: 0.4, ease: "power3.in" }, T.sign - 0.1);
+tl.to("#signwrap", { keyframes: [{ rotation: 7, duration: 0.18 }, { rotation: -4.5, duration: 0.28 }, { rotation: 2.5, duration: 0.3 }, { rotation: -1, duration: 0.3 }, { rotation: 0, duration: 0.3 }], ease: "sine.inOut" }, T.sign + 0.3);
+tl.fromTo("#wrong", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, T.wrong - 0.12);
+tl.to("#s2 .cam", { x: 14, duration: 0.04, repeat: 5, yoyo: true }, T.wrong + 0.08);
+
+// s3: bars race
+tl.to("#hA", { opacity: 0, y: -40, duration: 0.2 }, T.bar2 - 1.2);
+tl.fromTo("#gpu", { y: 300, opacity: 0, rotation: -12 }, { y: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, T.bar1);
+tl.fromTo("#bar1", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, T.bar1 + 0.1);
+tl.to(["#v1", "#l1"], { opacity: 1, duration: 0.2 }, T.n1 - 0.1);
+const c1 = { v: 0 }; tl.to(c1, { v: 16, duration: 0.6, ease: "power2.out", onUpdate: () => (document.getElementById("n1").textContent = Math.round(c1.v)) }, T.n1);
+tl.fromTo("#bar2", { scaleY: 0 }, { scaleY: 1, duration: 1.6, ease: "power2.inOut" }, T.bar2);
+tl.to(["#v2", "#l2"], { opacity: 1, duration: 0.2 }, T.n2 - 0.1);
+const c2 = { v: 0 }; tl.to(c2, { v: 194, duration: 1.1, ease: "power2.out", onUpdate: () => (document.getElementById("n2").textContent = Math.round(c2.v)) }, T.n2);
+tl.fromTo("#x12", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.in" }, T.x12 - 0.1);
+tl.to("#s3 .cam", { y: 12, duration: 0.04, repeat: 5, yoyo: true }, T.x12 + 0.12);
+
+// s4: green wipe across the bill
+tl.fromTo("#bill", { y: 200, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: -2, duration: 0.45, ease: "back.out(1.4)" }, T.c4 + 0.05);
+tl.fromTo("#wipe", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, T.wipe);
+tl.to("#wipelab", { opacity: 1, duration: 0.25 }, T.wipe + 0.5);
+tl.to("#rest", { opacity: 1, duration: 0.25 }, T.wipe + 0.8);
+
+// s5: phone rises, balance counts, question, CTA
+q("#ring5 .bill").forEach((el, k) =>
+  tl.fromTo(el, { opacity: 0, scale: 0.2, x: -el.offsetLeft * 0.8, y: -el.offsetTop * 0.8 },
+    { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.4, ease: "power3.out" }, T.c5 + k * 0.03));
+tl.fromTo("#ring5", { rotation: -4 }, { rotation: 4, duration: T.end - T.c5, ease: "none" }, T.c5);
+tl.fromTo("#phone", { y: 1200 }, { y: 0, duration: 0.6, ease: "power3.out" }, T.phone);
+const c3 = { v: 0 };
+tl.to(c3, { v: 190e9, duration: T.countEnd - T.count, ease: "power2.in",
+  onUpdate: () => (document.getElementById("bal").textContent = Math.round(c3.v / 1e6).toLocaleString("en-US") + (c3.v ? ",000,000" : "")) }, T.count);
+tl.fromTo("#bal", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, transformOrigin: "0 50%" }, T.countEnd);
+tl.to("#hW", { opacity: 0, y: -60, duration: 0.2 }, T.q - 0.15);
+tl.fromTo("#cta", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, T.cta);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

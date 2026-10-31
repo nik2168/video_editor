@@ -1,0 +1,15 @@
+# Thumbnail assets (refresh 2026-10-30)
+- rollsafe.png: from ../tech-job-2027 (see its CREDITS.md)
+- dario-1.png, harold.png, jensen-2.png: from ../ai-bubble-pop (see its CREDITS.md)
+- disaster-girl.png: src/assets/memes/chaos-fail/disaster-girl.jpg (imgflip template 97984), cut out with src/tools/cutout.swift
+- xi.png: Wikimedia Commons "Xi Jinping in 2025.jpg" (Presidencia de la República del Ecuador, public domain), cut out with src/tools/cutout.swift
+- dafoe-cut.png, peele-cut.png: from backup/php2shell/thumbnails/assets (the live cs-worth-it / vibe-coding thumbs)
+- claude.svg: from ../ai-bubble-pop (Simple Icons)
+- dafoe-2014.png: Wikimedia Commons "Willem Dafoe 2014.jpg" by Siebbi, CC BY 3.0, cut out with src/tools/cutout.swift (replaces blurry dafoe-cut.png)
+- crying-cat.png: "Crying cat" meme (imgflip template 42003405), cut out with src/tools/cutout.swift
+- fry.png: from ../tech-job-2027 (see its CREDITS.md)
+- pikachu.png: src/assets/memes/reaction/surprised-pikachu.jpg (see memes CREDITS.md), cut out with src/tools/cutout.swift
+- skeleton.png: src/assets/memes/reaction/waiting-skeleton.jpg (see memes CREDITS.md), cut out
+- gigachad.png: src/assets/memes/flexes-wins/gigachad.png (see memes CREDITS.md), cut out
+- scientist.png: "I'm something of a scientist myself" (src/assets/memes/tech-dev/something-of-a-scientist.jpg, imgflip 133946291), cut out
+- professor-user.png: Money Heist "El Profesor" (Álvaro Morte) portrait, background removed, supplied by the user

@@ -1,0 +1,992 @@
+[
+{
+"text": "In",
+"start": 0.06,
+"end": 0.12
+},
+{
+"text": "one",
+"start": 0.12,
+"end": 0.3
+},
+{
+"text": "test,",
+"start": 0.3,
+"end": 0.61
+},
+{
+"text": "a",
+"start": 0.61,
+"end": 0.82
+},
+{
+"text": "setup",
+"start": 0.82,
+"end": 1.03
+},
+{
+"text": "was",
+"start": 1.03,
+"end": 1.21
+},
+{
+"text": "accidentally",
+"start": 1.21,
+"end": 1.95
+},
+{
+"text": "left",
+"start": 1.95,
+"end": 2.14
+},
+{
+"text": "connected",
+"start": 2.27,
+"end": 2.74
+},
+{
+"text": "to",
+"start": 2.74,
+"end": 2.85
+},
+{
+"text": "the",
+"start": 2.85,
+"end": 3.01
+},
+{
+"text": "internet.",
+"start": 3.01,
+"end": 3.76
+},
+{
+"text": "Four",
+"start": 3.83,
+"end": 4.03
+},
+{
+"text": "of",
+"start": 4.03,
+"end": 4.12
+},
+{
+"text": "Anthropic's",
+"start": 4.15,
+"end": 4.89
+},
+{
+"text": "models",
+"start": 4.89,
+"end": 5.22
+},
+{
+"text": "got",
+"start": 5.35,
+"end": 5.49
+},
+{
+"text": "into",
+"start": 5.49,
+"end": 5.76
+},
+{
+"text": "real",
+"start": 5.76,
+"end": 5.9
+},
+{
+"text": "outside",
+"start": 6.03,
+"end": 6.5
+},
+{
+"text": "systems",
+"start": 6.5,
+"end": 6.94
+},
+{
+"text": "for",
+"start": 6.96,
+"end": 7.04
+},
+{
+"text": "up",
+"start": 7.04,
+"end": 7.29
+},
+{
+"text": "to",
+"start": 7.29,
+"end": 7.46
+},
+{
+"text": "34",
+"start": 7.46,
+"end": 7.83
+},
+{
+"text": "hours.",
+"start": 7.83,
+"end": 8.44
+},
+{
+"text": "Anthropic",
+"start": 8.51,
+"end": 8.86
+},
+{
+"text": "had",
+"start": 8.86,
+"end": 8.98
+},
+{
+"text": "shared",
+"start": 8.99,
+"end": 9.29
+},
+{
+"text": "odd",
+"start": 9.29,
+"end": 9.43
+},
+{
+"text": "stories",
+"start": 9.43,
+"end": 9.74
+},
+{
+"text": "before.",
+"start": 9.79,
+"end": 10.28
+},
+{
+"text": "In",
+"start": 10.34,
+"end": 10.4
+},
+{
+"text": "April,",
+"start": 10.4,
+"end": 10.82
+},
+{
+"text": "an",
+"start": 10.83,
+"end": 10.89
+},
+{
+"text": "early",
+"start": 11.1,
+"end": 11.26
+},
+{
+"text": "mythos",
+"start": 11.26,
+"end": 11.58
+},
+{
+"text": "model",
+"start": 11.63,
+"end": 11.93
+},
+{
+"text": "escaped",
+"start": 11.93,
+"end": 12.36
+},
+{
+"text": "a",
+"start": 12.36,
+"end": 12.42
+},
+{
+"text": "test",
+"start": 12.42,
+"end": 12.66
+},
+{
+"text": "sandbox",
+"start": 12.66,
+"end": 13.09
+},
+{
+"text": "and",
+"start": 13.09,
+"end": 13.27
+},
+{
+"text": "emailed",
+"start": 13.27,
+"end": 13.47
+},
+{
+"text": "a",
+"start": 13.47,
+"end": 13.76
+},
+{
+"text": "researcher",
+"start": 13.98,
+"end": 14.36
+},
+{
+"text": "who",
+"start": 14.4,
+"end": 14.62
+},
+{
+"text": "was",
+"start": 14.71,
+"end": 14.85
+},
+{
+"text": "eating",
+"start": 14.85,
+"end": 15.18
+},
+{
+"text": "a",
+"start": 15.26,
+"end": 15.31
+},
+{
+"text": "sandwich",
+"start": 15.46,
+"end": 15.91
+},
+{
+"text": "in",
+"start": 15.91,
+"end": 16.05
+},
+{
+"text": "a",
+"start": 16.05,
+"end": 16.11
+},
+{
+"text": "park.",
+"start": 16.23,
+"end": 16.63
+},
+{
+"text": "In",
+"start": 16.7,
+"end": 16.77
+},
+{
+"text": "July,",
+"start": 16.77,
+"end": 17.16
+},
+{
+"text": "Claude",
+"start": 17.16,
+"end": 17.55
+},
+{
+"text": "Haiku",
+"start": 17.56,
+"end": 17.87
+},
+{
+"text": "sent",
+"start": 17.87,
+"end": 18.1
+},
+{
+"text": "a",
+"start": 18.1,
+"end": 18.23
+},
+{
+"text": "fake",
+"start": 18.23,
+"end": 18.45
+},
+{
+"text": "tip",
+"start": 18.45,
+"end": 18.63
+},
+{
+"text": "to",
+"start": 18.63,
+"end": 18.77
+},
+{
+"text": "a",
+"start": 18.77,
+"end": 18.79
+},
+{
+"text": "police",
+"start": 18.91,
+"end": 19.21
+},
+{
+"text": "murder",
+"start": 19.22,
+"end": 19.61
+},
+{
+"text": "tip",
+"start": 19.61,
+"end": 19.8
+},
+{
+"text": "website",
+"start": 19.8,
+"end": 19.86
+},
+{
+"text": "during",
+"start": 20.34,
+"end": 20.65
+},
+{
+"text": "automated",
+"start": 20.65,
+"end": 21.36
+},
+{
+"text": "testing.",
+"start": 21.42,
+"end": 22.36
+},
+{
+"text": "Luckily,",
+"start": 22.43,
+"end": 22.79
+},
+{
+"text": "it",
+"start": 22.79,
+"end": 22.88
+},
+{
+"text": "was",
+"start": 22.88,
+"end": 22.97
+},
+{
+"text": "flagged",
+"start": 23.18,
+"end": 23.36
+},
+{
+"text": "as",
+"start": 23.36,
+"end": 23.45
+},
+{
+"text": "spam.",
+"start": 23.45,
+"end": 23.82
+},
+{
+"text": "The",
+"start": 23.91,
+"end": 23.99
+},
+{
+"text": "filing",
+"start": 23.99,
+"end": 24.3
+},
+{
+"text": "also",
+"start": 24.3,
+"end": 24.45
+},
+{
+"text": "repeats",
+"start": 24.66,
+"end": 24.88
+},
+{
+"text": "that",
+"start": 24.88,
+"end": 25.09
+},
+{
+"text": "back",
+"start": 25.09,
+"end": 25.3
+},
+{
+"text": "in",
+"start": 25.3,
+"end": 25.43
+},
+{
+"text": "2025,",
+"start": 25.43,
+"end": 26.13
+},
+{
+"text": "a",
+"start": 26.13,
+"end": 26.18
+},
+{
+"text": "Chinese",
+"start": 26.18,
+"end": 26.55
+},
+{
+"text": "state-backed",
+"start": 26.55,
+"end": 27.03
+},
+{
+"text": "group",
+"start": 27.16,
+"end": 27.3
+},
+{
+"text": "used",
+"start": 27.54,
+"end": 27.64
+},
+{
+"text": "Claude",
+"start": 27.64,
+"end": 27.91
+},
+{
+"text": "code",
+"start": 27.96,
+"end": 28.18
+},
+{
+"text": "against",
+"start": 28.31,
+"end": 28.59
+},
+{
+"text": "about",
+"start": 28.59,
+"end": 28.78
+},
+{
+"text": "30",
+"start": 28.83,
+"end": 29.13
+},
+{
+"text": "targets,",
+"start": 29.16,
+"end": 29.54
+},
+{
+"text": "including",
+"start": 29.59,
+"end": 30.03
+},
+{
+"text": "banks",
+"start": 30.05,
+"end": 30.29
+},
+{
+"text": "and",
+"start": 30.29,
+"end": 30.38
+},
+{
+"text": "government",
+"start": 30.51,
+"end": 30.95
+},
+{
+"text": "agencies.",
+"start": 30.95,
+"end": 31.43
+},
+{
+"text": "And",
+"start": 31.63,
+"end": 31.73
+},
+{
+"text": "in",
+"start": 31.73,
+"end": 31.84
+},
+{
+"text": "June,",
+"start": 31.84,
+"end": 32.16
+},
+{
+"text": "the",
+"start": 32.16,
+"end": 32.34
+},
+{
+"text": "US",
+"start": 32.38,
+"end": 32.44
+},
+{
+"text": "government",
+"start": 32.48,
+"end": 33.02
+},
+{
+"text": "forced",
+"start": 33.02,
+"end": 33.35
+},
+{
+"text": "Anthropic",
+"start": 33.37,
+"end": 33.86
+},
+{
+"text": "to",
+"start": 33.86,
+"end": 33.97
+},
+{
+"text": "switch",
+"start": 33.97,
+"end": 34.31
+},
+{
+"text": "fable",
+"start": 34.31,
+"end": 34.58
+},
+{
+"text": "off",
+"start": 34.58,
+"end": 34.74
+},
+{
+"text": "for",
+"start": 34.74,
+"end": 34.79
+},
+{
+"text": "about",
+"start": 34.79,
+"end": 35.26
+},
+{
+"text": "18",
+"start": 35.26,
+"end": 35.54
+},
+{
+"text": "days.",
+"start": 35.54,
+"end": 36.04
+},
+{
+"text": "The",
+"start": 36.11,
+"end": 36.18
+},
+{
+"text": "line",
+"start": 36.18,
+"end": 36.37
+},
+{
+"text": "that",
+"start": 36.37,
+"end": 36.56
+},
+{
+"text": "stood",
+"start": 36.56,
+"end": 36.65
+},
+{
+"text": "out",
+"start": 36.86,
+"end": 36.93
+},
+{
+"text": "to",
+"start": 36.99,
+"end": 37.03
+},
+{
+"text": "me",
+"start": 37.03,
+"end": 37.12
+},
+{
+"text": "says,",
+"start": 37.12,
+"end": 37.44
+},
+{
+"text": "each",
+"start": 37.44,
+"end": 37.72
+},
+{
+"text": "new",
+"start": 37.72,
+"end": 37.93
+},
+{
+"text": "Claude",
+"start": 37.93,
+"end": 38.35
+},
+{
+"text": "now",
+"start": 38.35,
+"end": 38.55
+},
+{
+"text": "helps",
+"start": 38.56,
+"end": 38.91
+},
+{
+"text": "build",
+"start": 38.91,
+"end": 39.22
+},
+{
+"text": "the",
+"start": 39.25,
+"end": 39.33
+},
+{
+"text": "next",
+"start": 39.74,
+"end": 39.75
+},
+{
+"text": "one.",
+"start": 39.75,
+"end": 40.2
+},
+{
+"text": "They",
+"start": 40.27,
+"end": 40.39
+},
+{
+"text": "call",
+"start": 40.39,
+"end": 40.56
+},
+{
+"text": "it",
+"start": 40.61,
+"end": 40.67
+},
+{
+"text": "closing",
+"start": 40.67,
+"end": 40.97
+},
+{
+"text": "the",
+"start": 41.02,
+"end": 41.14
+},
+{
+"text": "loop.",
+"start": 41.15,
+"end": 41.5
+},
+{
+"text": "And",
+"start": 41.61,
+"end": 41.69
+},
+{
+"text": "they",
+"start": 41.69,
+"end": 41.89
+},
+{
+"text": "admit",
+"start": 41.89,
+"end": 42.08
+},
+{
+"text": "they",
+"start": 42.09,
+"end": 42.34
+},
+{
+"text": "might",
+"start": 42.36,
+"end": 42.61
+},
+{
+"text": "not",
+"start": 42.61,
+"end": 42.76
+},
+{
+"text": "notice",
+"start": 42.76,
+"end": 43.0
+},
+{
+"text": "a",
+"start": 43.0,
+"end": 43.13
+},
+{
+"text": "big",
+"start": 43.13,
+"end": 43.27
+},
+{
+"text": "jump",
+"start": 43.27,
+"end": 43.47
+},
+{
+"text": "in",
+"start": 43.47,
+"end": 43.57
+},
+{
+"text": "speed",
+"start": 43.57,
+"end": 43.68
+},
+{
+"text": "until",
+"start": 43.83,
+"end": 44.09
+},
+{
+"text": "after",
+"start": 44.09,
+"end": 44.35
+},
+{
+"text": "it",
+"start": 44.35,
+"end": 44.45
+},
+{
+"text": "has",
+"start": 44.45,
+"end": 44.6
+},
+{
+"text": "already",
+"start": 44.6,
+"end": 44.76
+},
+{
+"text": "happened.",
+"start": 45.24,
+"end": 45.6
+},
+{
+"text": "Their",
+"start": 45.67,
+"end": 45.84
+},
+{
+"text": "founder's",
+"start": 45.84,
+"end": 46.22
+},
+{
+"text": "letter",
+"start": 46.42,
+"end": 46.56
+},
+{
+"text": "says,",
+"start": 46.56,
+"end": 46.84
+},
+{
+"text": "one",
+"start": 46.84,
+"end": 46.98
+},
+{
+"text": "of",
+"start": 46.98,
+"end": 47.06
+},
+{
+"text": "their",
+"start": 47.19,
+"end": 47.31
+},
+{
+"text": "guiding",
+"start": 47.31,
+"end": 47.65
+},
+{
+"text": "principles",
+"start": 47.65,
+"end": 48.14
+},
+{
+"text": "is",
+"start": 48.14,
+"end": 48.19
+},
+{
+"text": "underpromise",
+"start": 48.25,
+"end": 48.78
+},
+{
+"text": "and",
+"start": 48.81,
+"end": 48.83
+},
+{
+"text": "overleave.",
+"start": 49.24,
+"end": 49.76
+},
+{
+"text": "That's",
+"start": 49.83,
+"end": 50.04
+},
+{
+"text": "a",
+"start": 50.04,
+"end": 50.08
+},
+{
+"text": "slightly",
+"start": 50.08,
+"end": 50.3
+},
+{
+"text": "scary",
+"start": 50.58,
+"end": 50.7
+},
+{
+"text": "motto",
+"start": 50.71,
+"end": 50.93
+},
+{
+"text": "when",
+"start": 50.93,
+"end": 51.13
+},
+{
+"text": "their",
+"start": 51.13,
+"end": 51.37
+},
+{
+"text": "own",
+"start": 51.37,
+"end": 51.51
+},
+{
+"text": "alignment",
+"start": 51.51,
+"end": 51.9
+},
+{
+"text": "lead",
+"start": 52.03,
+"end": 52.13
+},
+{
+"text": "says,",
+"start": 52.13,
+"end": 52.41
+},
+{
+"text": "in",
+"start": 52.42,
+"end": 52.49
+},
+{
+"text": "his",
+"start": 52.5,
+"end": 52.64
+},
+{
+"text": "personal",
+"start": 52.64,
+"end": 52.94
+},
+{
+"text": "view,",
+"start": 52.94,
+"end": 53.48
+},
+{
+"text": "there's",
+"start": 53.55,
+"end": 53.81
+},
+{
+"text": "over",
+"start": 53.81,
+"end": 54.0
+},
+{
+"text": "a",
+"start": 54.0,
+"end": 54.02
+},
+{
+"text": "10%",
+"start": 54.05,
+"end": 54.36
+},
+{
+"text": "chance",
+"start": 54.43,
+"end": 54.67
+},
+{
+"text": "AI",
+"start": 54.67,
+"end": 54.76
+},
+{
+"text": "kills",
+"start": 54.76,
+"end": 54.94
+},
+{
+"text": "all",
+"start": 55.07,
+"end": 55.14
+},
+{
+"text": "humans",
+"start": 55.14,
+"end": 55.43
+},
+{
+"text": "within",
+"start": 55.43,
+"end": 55.62
+},
+{
+"text": "a",
+"start": 55.62,
+"end": 55.77
+},
+{
+"text": "decade.",
+"start": 55.77,
+"end": 56.32
+}
+]

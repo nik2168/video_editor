@@ -1,1 +1,0 @@
-Let's build something absolutely insane in the next 100 seconds. We're going to create a full stack app with next.js, but plot twist, we're doing it without any JavaScript.

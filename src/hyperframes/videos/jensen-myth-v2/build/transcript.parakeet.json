@@ -1,0 +1,464 @@
+[
+  {
+    "id": "w0",
+    "text": "Everyone",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "thinks",
+    "start": 0.32,
+    "end": 0.56
+  },
+  {
+    "id": "w2",
+    "text": "Jensen",
+    "start": 0.56,
+    "end": 1.04
+  },
+  {
+    "id": "w3",
+    "text": "Huang",
+    "start": 1.12,
+    "end": 1.52
+  },
+  {
+    "id": "w4",
+    "text": "got",
+    "start": 1.52,
+    "end": 1.68
+  },
+  {
+    "id": "w5",
+    "text": "rich",
+    "start": 1.68,
+    "end": 2
+  },
+  {
+    "id": "w6",
+    "text": "selling",
+    "start": 2.16,
+    "end": 2.4
+  },
+  {
+    "id": "w7",
+    "text": "graphics",
+    "start": 2.4,
+    "end": 2.88
+  },
+  {
+    "id": "w8",
+    "text": "cards",
+    "start": 2.88,
+    "end": 3.2
+  },
+  {
+    "id": "w9",
+    "text": "to",
+    "start": 3.2,
+    "end": 3.36
+  },
+  {
+    "id": "w10",
+    "text": "gamers.",
+    "start": 3.36,
+    "end": 4.16
+  },
+  {
+    "id": "w11",
+    "text": "That's",
+    "start": 4.16,
+    "end": 4.56
+  },
+  {
+    "id": "w12",
+    "text": "actually",
+    "start": 4.56,
+    "end": 4.96
+  },
+  {
+    "id": "w13",
+    "text": "wrong.",
+    "start": 4.96,
+    "end": 5.68
+  },
+  {
+    "id": "w14",
+    "text": "Last",
+    "start": 5.68,
+    "end": 6.08
+  },
+  {
+    "id": "w15",
+    "text": "year,",
+    "start": 6.08,
+    "end": 6.56
+  },
+  {
+    "id": "w16",
+    "text": "NVIDIA",
+    "start": 6.56,
+    "end": 7.2
+  },
+  {
+    "id": "w17",
+    "text": "sold",
+    "start": 7.36,
+    "end": 7.6
+  },
+  {
+    "id": "w18",
+    "text": "$16",
+    "start": 7.6,
+    "end": 8
+  },
+  {
+    "id": "w19",
+    "text": "billion",
+    "start": 8,
+    "end": 8.32
+  },
+  {
+    "id": "w20",
+    "text": "of",
+    "start": 8.56,
+    "end": 8.72
+  },
+  {
+    "id": "w21",
+    "text": "gaming",
+    "start": 8.72,
+    "end": 9.12
+  },
+  {
+    "id": "w22",
+    "text": "chips.",
+    "start": 9.12,
+    "end": 9.6
+  },
+  {
+    "id": "w23",
+    "text": "In",
+    "start": 9.6,
+    "end": 9.76
+  },
+  {
+    "id": "w24",
+    "text": "the",
+    "start": 9.76,
+    "end": 9.84
+  },
+  {
+    "id": "w25",
+    "text": "same",
+    "start": 9.84,
+    "end": 10.08
+  },
+  {
+    "id": "w26",
+    "text": "year,",
+    "start": 10.08,
+    "end": 10.4
+  },
+  {
+    "id": "w27",
+    "text": "it",
+    "start": 10.4,
+    "end": 10.56
+  },
+  {
+    "id": "w28",
+    "text": "sold",
+    "start": 10.56,
+    "end": 10.96
+  },
+  {
+    "id": "w29",
+    "text": "$194",
+    "start": 10.96,
+    "end": 11.92
+  },
+  {
+    "id": "w30",
+    "text": "billion",
+    "start": 11.92,
+    "end": 12.32
+  },
+  {
+    "id": "w31",
+    "text": "of",
+    "start": 12.72,
+    "end": 12.96
+  },
+  {
+    "id": "w32",
+    "text": "AI",
+    "start": 12.96,
+    "end": 13.44
+  },
+  {
+    "id": "w33",
+    "text": "data",
+    "start": 13.44,
+    "end": 13.68
+  },
+  {
+    "id": "w34",
+    "text": "center",
+    "start": 13.68,
+    "end": 14.08
+  },
+  {
+    "id": "w35",
+    "text": "chips.",
+    "start": 14.08,
+    "end": 14.64
+  },
+  {
+    "id": "w36",
+    "text": "That's",
+    "start": 14.64,
+    "end": 14.96
+  },
+  {
+    "id": "w37",
+    "text": "12",
+    "start": 14.96,
+    "end": 15.36
+  },
+  {
+    "id": "w38",
+    "text": "times",
+    "start": 15.36,
+    "end": 15.68
+  },
+  {
+    "id": "w39",
+    "text": "more.",
+    "start": 15.68,
+    "end": 16.08
+  },
+  {
+    "id": "w40",
+    "text": "Today",
+    "start": 16.08,
+    "end": 16.48
+  },
+  {
+    "id": "w41",
+    "text": "about",
+    "start": 16.56,
+    "end": 16.8
+  },
+  {
+    "id": "w42",
+    "text": "92",
+    "start": 16.8,
+    "end": 17.28
+  },
+  {
+    "id": "w43",
+    "text": "cents",
+    "start": 17.28,
+    "end": 17.52
+  },
+  {
+    "id": "w44",
+    "text": "of",
+    "start": 17.52,
+    "end": 17.68
+  },
+  {
+    "id": "w45",
+    "text": "every",
+    "start": 17.68,
+    "end": 17.84
+  },
+  {
+    "id": "w46",
+    "text": "dollar",
+    "start": 17.84,
+    "end": 18
+  },
+  {
+    "id": "w47",
+    "text": "NVIDIA",
+    "start": 18.16,
+    "end": 18.64
+  },
+  {
+    "id": "w48",
+    "text": "makes",
+    "start": 18.8,
+    "end": 19.12
+  },
+  {
+    "id": "w49",
+    "text": "comes",
+    "start": 19.12,
+    "end": 19.36
+  },
+  {
+    "id": "w50",
+    "text": "from",
+    "start": 19.36,
+    "end": 19.52
+  },
+  {
+    "id": "w51",
+    "text": "data",
+    "start": 19.52,
+    "end": 19.84
+  },
+  {
+    "id": "w52",
+    "text": "centers.",
+    "start": 19.84,
+    "end": 20.4
+  },
+  {
+    "id": "w53",
+    "text": "And",
+    "start": 20.4,
+    "end": 20.56
+  },
+  {
+    "id": "w54",
+    "text": "that's",
+    "start": 20.56,
+    "end": 20.8
+  },
+  {
+    "id": "w55",
+    "text": "how",
+    "start": 20.8,
+    "end": 21.04
+  },
+  {
+    "id": "w56",
+    "text": "one",
+    "start": 21.04,
+    "end": 21.2
+  },
+  {
+    "id": "w57",
+    "text": "man",
+    "start": 21.36,
+    "end": 21.68
+  },
+  {
+    "id": "w58",
+    "text": "ended",
+    "start": 21.68,
+    "end": 21.92
+  },
+  {
+    "id": "w59",
+    "text": "up",
+    "start": 21.92,
+    "end": 22.16
+  },
+  {
+    "id": "w60",
+    "text": "worth",
+    "start": 22.16,
+    "end": 22.48
+  },
+  {
+    "id": "w61",
+    "text": "nearly",
+    "start": 22.48,
+    "end": 22.88
+  },
+  {
+    "id": "w62",
+    "text": "200",
+    "start": 22.88,
+    "end": 23.36
+  },
+  {
+    "id": "w63",
+    "text": "billion",
+    "start": 23.36,
+    "end": 23.84
+  },
+  {
+    "id": "w64",
+    "text": "dollars.",
+    "start": 23.84,
+    "end": 24.64
+  },
+  {
+    "id": "w65",
+    "text": "So",
+    "start": 24.64,
+    "end": 24.8
+  },
+  {
+    "id": "w66",
+    "text": "is",
+    "start": 24.88,
+    "end": 25.12
+  },
+  {
+    "id": "w67",
+    "text": "NVIDIA",
+    "start": 25.12,
+    "end": 25.76
+  },
+  {
+    "id": "w68",
+    "text": "still",
+    "start": 25.92,
+    "end": 26.16
+  },
+  {
+    "id": "w69",
+    "text": "a",
+    "start": 26.16,
+    "end": 26.32
+  },
+  {
+    "id": "w70",
+    "text": "gaming",
+    "start": 26.32,
+    "end": 26.72
+  },
+  {
+    "id": "w71",
+    "text": "company?",
+    "start": 26.72,
+    "end": 27.36
+  },
+  {
+    "id": "w72",
+    "text": "Tell",
+    "start": 27.36,
+    "end": 27.68
+  },
+  {
+    "id": "w73",
+    "text": "me",
+    "start": 27.68,
+    "end": 27.84
+  },
+  {
+    "id": "w74",
+    "text": "in",
+    "start": 27.84,
+    "end": 28
+  },
+  {
+    "id": "w75",
+    "text": "the",
+    "start": 28,
+    "end": 28.08
+  },
+  {
+    "id": "w76",
+    "text": "comments.",
+    "start": 28.08,
+    "end": 28.4
+  }
+]

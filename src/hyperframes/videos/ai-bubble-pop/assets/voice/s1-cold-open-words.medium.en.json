@@ -1,0 +1,822 @@
+[
+{
+"text": "Three",
+"start": 0.14,
+"end": 0.26
+},
+{
+"text": "weeks",
+"start": 0.26,
+"end": 0.52
+},
+{
+"text": "ago,",
+"start": 0.52,
+"end": 0.79
+},
+{
+"text": "the",
+"start": 0.82,
+"end": 0.97
+},
+{
+"text": "AI",
+"start": 0.98,
+"end": 1.1
+},
+{
+"text": "party",
+"start": 1.1,
+"end": 1.41
+},
+{
+"text": "was",
+"start": 1.41,
+"end": 1.59
+},
+{
+"text": "in",
+"start": 1.59,
+"end": 1.71
+},
+{
+"text": "full",
+"start": 1.71,
+"end": 1.95
+},
+{
+"text": "swing.",
+"start": 1.95,
+"end": 2.3
+},
+{
+"text": "SpaceX",
+"start": 2.78,
+"end": 3.14
+},
+{
+"text": "jumped",
+"start": 3.14,
+"end": 3.64
+},
+{
+"text": "almost",
+"start": 3.64,
+"end": 4.14
+},
+{
+"text": "8%",
+"start": 4.14,
+"end": 4.4
+},
+{
+"text": "in",
+"start": 4.48,
+"end": 4.61
+},
+{
+"text": "a",
+"start": 4.65,
+"end": 4.66
+},
+{
+"text": "single",
+"start": 4.72,
+"end": 4.92
+},
+{
+"text": "day.",
+"start": 5.4,
+"end": 5.76
+},
+{
+"text": "Companies",
+"start": 5.9,
+"end": 6.25
+},
+{
+"text": "were",
+"start": 6.25,
+"end": 6.47
+},
+{
+"text": "buying",
+"start": 6.47,
+"end": 6.8
+},
+{
+"text": "up",
+"start": 6.8,
+"end": 6.91
+},
+{
+"text": "farmland",
+"start": 6.91,
+"end": 7.36
+},
+{
+"text": "to",
+"start": 7.36,
+"end": 7.45
+},
+{
+"text": "build",
+"start": 7.45,
+"end": 7.68
+},
+{
+"text": "data",
+"start": 7.68,
+"end": 7.94
+},
+{
+"text": "centers",
+"start": 7.94,
+"end": 8.04
+},
+{
+"text": "the",
+"start": 8.52,
+"end": 8.53
+},
+{
+"text": "size",
+"start": 8.56,
+"end": 8.75
+},
+{
+"text": "of",
+"start": 8.75,
+"end": 8.85
+},
+{
+"text": "small",
+"start": 8.85,
+"end": 9.12
+},
+{
+"text": "towns.",
+"start": 9.12,
+"end": 9.68
+},
+{
+"text": "Then,",
+"start": 9.82,
+"end": 10.02
+},
+{
+"text": "in",
+"start": 10.02,
+"end": 10.06
+},
+{
+"text": "about",
+"start": 10.16,
+"end": 10.42
+},
+{
+"text": "three",
+"start": 10.42,
+"end": 10.71
+},
+{
+"text": "weeks,",
+"start": 10.71,
+"end": 11.11
+},
+{
+"text": "the",
+"start": 11.11,
+"end": 11.28
+},
+{
+"text": "mood",
+"start": 11.28,
+"end": 11.43
+},
+{
+"text": "flipped.",
+"start": 11.52,
+"end": 12.0
+},
+{
+"text": "Meta",
+"start": 12.14,
+"end": 12.3
+},
+{
+"text": "created",
+"start": 12.3,
+"end": 12.82
+},
+{
+"text": "a",
+"start": 12.83,
+"end": 12.9
+},
+{
+"text": "new",
+"start": 12.9,
+"end": 13.13
+},
+{
+"text": "kind",
+"start": 13.13,
+"end": 13.43
+},
+{
+"text": "of",
+"start": 13.43,
+"end": 13.58
+},
+{
+"text": "stock",
+"start": 13.58,
+"end": 13.97
+},
+{
+"text": "that",
+"start": 13.98,
+"end": 14.24
+},
+{
+"text": "comes",
+"start": 14.24,
+"end": 14.28
+},
+{
+"text": "with",
+"start": 14.76,
+"end": 14.77
+},
+{
+"text": "no",
+"start": 14.8,
+"end": 14.89
+},
+{
+"text": "voting",
+"start": 14.98,
+"end": 15.24
+},
+{
+"text": "rights.",
+"start": 15.26,
+"end": 15.84
+},
+{
+"text": "Microsoft",
+"start": 15.98,
+"end": 16.26
+},
+{
+"text": "offered",
+"start": 16.32,
+"end": 16.69
+},
+{
+"text": "about",
+"start": 16.69,
+"end": 16.95
+},
+{
+"text": "60,000",
+"start": 16.95,
+"end": 17.81
+},
+{
+"text": "of",
+"start": 17.85,
+"end": 17.95
+},
+{
+"text": "its",
+"start": 17.95,
+"end": 18.11
+},
+{
+"text": "people",
+"start": 18.11,
+"end": 18.12
+},
+{
+"text": "money",
+"start": 18.6,
+"end": 18.69
+},
+{
+"text": "to",
+"start": 18.69,
+"end": 18.73
+},
+{
+"text": "leave.",
+"start": 18.82,
+"end": 19.28
+},
+{
+"text": "Elon",
+"start": 19.42,
+"end": 19.52
+},
+{
+"text": "Musk",
+"start": 19.52,
+"end": 19.66
+},
+{
+"text": "said",
+"start": 19.76,
+"end": 20.0
+},
+{
+"text": "more",
+"start": 20.0,
+"end": 20.24
+},
+{
+"text": "than",
+"start": 20.24,
+"end": 20.48
+},
+{
+"text": "200",
+"start": 20.48,
+"end": 21.02
+},
+{
+"text": "AI",
+"start": 21.02,
+"end": 21.14
+},
+{
+"text": "cloud",
+"start": 21.14,
+"end": 21.44
+},
+{
+"text": "companies",
+"start": 21.44,
+"end": 21.56
+},
+{
+"text": "are",
+"start": 22.04,
+"end": 22.16
+},
+{
+"text": "about",
+"start": 22.16,
+"end": 22.46
+},
+{
+"text": "to",
+"start": 22.47,
+"end": 22.56
+},
+{
+"text": "die.",
+"start": 22.59,
+"end": 22.96
+},
+{
+"text": "CoreWeave,",
+"start": 23.52,
+"end": 23.69
+},
+{
+"text": "the",
+"start": 23.69,
+"end": 23.89
+},
+{
+"text": "poster",
+"start": 23.89,
+"end": 24.3
+},
+{
+"text": "child",
+"start": 24.3,
+"end": 24.64
+},
+{
+"text": "of",
+"start": 24.64,
+"end": 24.72
+},
+{
+"text": "that",
+"start": 24.79,
+"end": 25.04
+},
+{
+"text": "group,",
+"start": 25.04,
+"end": 25.57
+},
+{
+"text": "lost",
+"start": 25.6,
+"end": 25.79
+},
+{
+"text": "about",
+"start": 25.79,
+"end": 26.04
+},
+{
+"text": "a",
+"start": 26.04,
+"end": 26.29
+},
+{
+"text": "third",
+"start": 26.29,
+"end": 26.56
+},
+{
+"text": "of",
+"start": 26.56,
+"end": 26.68
+},
+{
+"text": "its",
+"start": 26.71,
+"end": 26.88
+},
+{
+"text": "value",
+"start": 26.88,
+"end": 27.2
+},
+{
+"text": "this",
+"start": 27.2,
+"end": 27.46
+},
+{
+"text": "month.",
+"start": 27.46,
+"end": 27.84
+},
+{
+"text": "And",
+"start": 27.98,
+"end": 28.0
+},
+{
+"text": "last",
+"start": 28.0,
+"end": 28.21
+},
+{
+"text": "week,",
+"start": 28.21,
+"end": 28.52
+},
+{
+"text": "the",
+"start": 28.52,
+"end": 28.68
+},
+{
+"text": "boss",
+"start": 28.68,
+"end": 28.89
+},
+{
+"text": "of",
+"start": 28.89,
+"end": 28.99
+},
+{
+"text": "Nvidia",
+"start": 28.99,
+"end": 29.3
+},
+{
+"text": "said",
+"start": 29.3,
+"end": 29.51
+},
+{
+"text": "this.",
+"start": 29.51,
+"end": 29.89
+},
+{
+"text": "And",
+"start": 37.839,
+"end": 37.929
+},
+{
+"text": "on",
+"start": 37.929,
+"end": 38.059
+},
+{
+"text": "Monday",
+"start": 38.059,
+"end": 38.469
+},
+{
+"text": "Anthropic",
+"start": 38.469,
+"end": 39.039
+},
+{
+"text": "filed",
+"start": 39.149,
+"end": 39.389
+},
+{
+"text": "to",
+"start": 39.439,
+"end": 39.549
+},
+{
+"text": "go",
+"start": 39.549,
+"end": 39.639
+},
+{
+"text": "public",
+"start": 39.699,
+"end": 40.059
+},
+{
+"text": "and",
+"start": 40.309,
+"end": 40.339
+},
+{
+"text": "so",
+"start": 40.539,
+"end": 40.729
+},
+{
+"text": "it",
+"start": 40.729,
+"end": 40.949
+},
+{
+"text": "lost",
+"start": 40.969,
+"end": 41.339
+},
+{
+"text": "over",
+"start": 41.449,
+"end": 41.629
+},
+{
+"text": "80",
+"start": 41.629,
+"end": 41.889
+},
+{
+"text": "billion",
+"start": 41.889,
+"end": 42.129
+},
+{
+"text": "dollars",
+"start": 42.129,
+"end": 42.419
+},
+{
+"text": "in",
+"start": 42.469,
+"end": 42.609
+},
+{
+"text": "six",
+"start": 42.609,
+"end": 42.879
+},
+{
+"text": "months.",
+"start": 42.879,
+"end": 43.569
+},
+{
+"text": "So",
+"start": 43.679,
+"end": 43.719
+},
+{
+"text": "is",
+"start": 43.719,
+"end": 43.869
+},
+{
+"text": "the",
+"start": 43.869,
+"end": 44.089
+},
+{
+"text": "AI",
+"start": 44.089,
+"end": 44.239
+},
+{
+"text": "bubble",
+"start": 44.239,
+"end": 44.679
+},
+{
+"text": "finally",
+"start": 44.679,
+"end": 45.199
+},
+{
+"text": "popping?",
+"start": 45.199,
+"end": 45.899
+},
+{
+"text": "Let's",
+"start": 46.079,
+"end": 46.199
+},
+{
+"text": "figure",
+"start": 46.199,
+"end": 46.489
+},
+{
+"text": "out",
+"start": 46.489,
+"end": 46.629
+},
+{
+"text": "how",
+"start": 46.629,
+"end": 46.769
+},
+{
+"text": "this",
+"start": 46.769,
+"end": 46.929
+},
+{
+"text": "money",
+"start": 46.969,
+"end": 47.199
+},
+{
+"text": "machine",
+"start": 47.199,
+"end": 47.569
+},
+{
+"text": "actually",
+"start": 47.569,
+"end": 47.809
+},
+{
+"text": "works,",
+"start": 47.809,
+"end": 48.129
+},
+{
+"text": "where",
+"start": 48.239,
+"end": 48.409
+},
+{
+"text": "it's",
+"start": 48.409,
+"end": 48.629
+},
+{
+"text": "cracking",
+"start": 48.629,
+"end": 49.069
+},
+{
+"text": "and",
+"start": 49.069,
+"end": 49.229
+},
+{
+"text": "what",
+"start": 49.229,
+"end": 49.439
+},
+{
+"text": "it",
+"start": 49.549,
+"end": 49.559
+},
+{
+"text": "means",
+"start": 49.559,
+"end": 49.789
+},
+{
+"text": "for",
+"start": 49.839,
+"end": 49.999
+},
+{
+"text": "you",
+"start": 49.999,
+"end": 50.209
+},
+{
+"text": "if",
+"start": 50.209,
+"end": 50.349
+},
+{
+"text": "you",
+"start": 50.349,
+"end": 50.459
+},
+{
+"text": "build",
+"start": 50.709,
+"end": 50.739
+},
+{
+"text": "with",
+"start": 50.939,
+"end": 51.169
+},
+{
+"text": "AI.",
+"start": 51.169,
+"end": 51.329
+},
+{
+"text": "Welcome",
+"start": 51.329,
+"end": 51.744
+},
+{
+"text": "to",
+"start": 51.744,
+"end": 52.159
+},
+{
+"text": "the",
+"start": 52.159,
+"end": 52.309
+},
+{
+"text": "tech",
+"start": 52.309,
+"end": 52.639
+},
+{
+"text": "report.",
+"start": 52.639,
+"end": 53.359
+},
+{
+"text": "Let's",
+"start": 53.519,
+"end": 53.639
+},
+{
+"text": "slow",
+"start": 53.639,
+"end": 53.829
+},
+{
+"text": "down",
+"start": 53.829,
+"end": 54.019
+},
+{
+"text": "and",
+"start": 54.019,
+"end": 54.159
+},
+{
+"text": "look",
+"start": 54.159,
+"end": 54.349
+},
+{
+"text": "at",
+"start": 54.349,
+"end": 54.439
+},
+{
+"text": "what",
+"start": 54.439,
+"end": 54.629
+},
+{
+"text": "actually",
+"start": 54.629,
+"end": 55.009
+},
+{
+"text": "happened.",
+"start": 55.009,
+"end": 55.409
+}
+]

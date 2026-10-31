@@ -1,0 +1,487 @@
+[
+{
+"text": "So,",
+"start": 0.12,
+"end": 0.24
+},
+{
+"text": "is",
+"start": 0.24,
+"end": 0.35
+},
+{
+"text": "the",
+"start": 0.36,
+"end": 0.54
+},
+{
+"text": "bubble",
+"start": 0.54,
+"end": 0.91
+},
+{
+"text": "popping?",
+"start": 0.91,
+"end": 1.56
+},
+{
+"text": "It",
+"start": 1.56,
+"end": 1.64
+},
+{
+"text": "depends",
+"start": 1.64,
+"end": 1.89
+},
+{
+"text": "on",
+"start": 1.92,
+"end": 2.0
+},
+{
+"text": "where",
+"start": 2.0,
+"end": 2.19
+},
+{
+"text": "you",
+"start": 2.2,
+"end": 2.32
+},
+{
+"text": "are",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "standing.",
+"start": 2.49,
+"end": 2.88
+},
+{
+"text": "If",
+"start": 2.88,
+"end": 2.9
+},
+{
+"text": "your",
+"start": 2.98,
+"end": 3.04
+},
+{
+"text": "whole",
+"start": 3.04,
+"end": 3.28
+},
+{
+"text": "business",
+"start": 3.28,
+"end": 3.6
+},
+{
+"text": "is",
+"start": 3.6,
+"end": 3.66
+},
+{
+"text": "borrowing",
+"start": 3.86,
+"end": 4.13
+},
+{
+"text": "money",
+"start": 4.13,
+"end": 4.38
+},
+{
+"text": "to",
+"start": 4.38,
+"end": 4.48
+},
+{
+"text": "buy",
+"start": 4.48,
+"end": 4.63
+},
+{
+"text": "chips",
+"start": 4.63,
+"end": 4.88
+},
+{
+"text": "from",
+"start": 4.88,
+"end": 5.06
+},
+{
+"text": "the",
+"start": 5.16,
+"end": 5.23
+},
+{
+"text": "company",
+"start": 5.23,
+"end": 5.57
+},
+{
+"text": "that",
+"start": 5.6,
+"end": 5.78
+},
+{
+"text": "lent",
+"start": 5.78,
+"end": 5.98
+},
+{
+"text": "you",
+"start": 5.98,
+"end": 6.08
+},
+{
+"text": "the",
+"start": 6.17,
+"end": 6.28
+},
+{
+"text": "money,",
+"start": 6.28,
+"end": 6.58
+},
+{
+"text": "things",
+"start": 6.66,
+"end": 6.95
+},
+{
+"text": "look",
+"start": 6.95,
+"end": 7.16
+},
+{
+"text": "rough",
+"start": 7.16,
+"end": 7.44
+},
+{
+"text": "right",
+"start": 7.44,
+"end": 7.68
+},
+{
+"text": "now.",
+"start": 7.68,
+"end": 7.84
+},
+{
+"text": "But",
+"start": 7.84,
+"end": 8.02
+},
+{
+"text": "on",
+"start": 8.02,
+"end": 8.14
+},
+{
+"text": "the",
+"start": 8.14,
+"end": 8.32
+},
+{
+"text": "same",
+"start": 8.32,
+"end": 8.55
+},
+{
+"text": "Monday,",
+"start": 8.56,
+"end": 9.02
+},
+{
+"text": "Anthropic",
+"start": 9.02,
+"end": 9.53
+},
+{
+"text": "filed",
+"start": 9.58,
+"end": 9.83
+},
+{
+"text": "OpenAI",
+"start": 9.83,
+"end": 10.18
+},
+{
+"text": "said",
+"start": 10.18,
+"end": 10.48
+},
+{
+"text": "one",
+"start": 10.48,
+"end": 10.62
+},
+{
+"text": "of",
+"start": 10.65,
+"end": 10.74
+},
+{
+"text": "its",
+"start": 10.82,
+"end": 10.96
+},
+{
+"text": "models",
+"start": 10.96,
+"end": 11.36
+},
+{
+"text": "broke",
+"start": 11.36,
+"end": 11.6
+},
+{
+"text": "a",
+"start": 11.6,
+"end": 11.67
+},
+{
+"text": "math",
+"start": 11.68,
+"end": 11.92
+},
+{
+"text": "assumption",
+"start": 11.92,
+"end": 12.32
+},
+{
+"text": "that",
+"start": 12.5,
+"end": 12.56
+},
+{
+"text": "has",
+"start": 12.56,
+"end": 12.74
+},
+{
+"text": "stood",
+"start": 12.74,
+"end": 13.03
+},
+{
+"text": "for",
+"start": 13.04,
+"end": 13.14
+},
+{
+"text": "27",
+"start": 13.22,
+"end": 13.58
+},
+{
+"text": "years.",
+"start": 13.58,
+"end": 14.01
+},
+{
+"text": "Experts",
+"start": 14.06,
+"end": 14.48
+},
+{
+"text": "haven't",
+"start": 14.48,
+"end": 14.9
+},
+{
+"text": "confirmed",
+"start": 14.9,
+"end": 15.45
+},
+{
+"text": "it",
+"start": 15.45,
+"end": 15.57
+},
+{
+"text": "yet.",
+"start": 15.57,
+"end": 15.95
+},
+{
+"text": "About",
+"start": 16.01,
+"end": 16.33
+},
+{
+"text": "six",
+"start": 16.33,
+"end": 16.53
+},
+{
+"text": "hours",
+"start": 16.53,
+"end": 16.86
+},
+{
+"text": "later,",
+"start": 16.86,
+"end": 17.2
+},
+{
+"text": "Anthropic",
+"start": 17.38,
+"end": 17.74
+},
+{
+"text": "said",
+"start": 17.74,
+"end": 17.98
+},
+{
+"text": "its",
+"start": 17.98,
+"end": 18.16
+},
+{
+"text": "model",
+"start": 18.16,
+"end": 18.46
+},
+{
+"text": "did",
+"start": 18.46,
+"end": 18.58
+},
+{
+"text": "it",
+"start": 18.68,
+"end": 18.76
+},
+{
+"text": "too.",
+"start": 18.76,
+"end": 19.09
+},
+{
+"text": "Even",
+"start": 19.12,
+"end": 19.36
+},
+{
+"text": "math",
+"start": 19.36,
+"end": 19.59
+},
+{
+"text": "proofs",
+"start": 19.59,
+"end": 19.96
+},
+{
+"text": "come",
+"start": 19.96,
+"end": 20.2
+},
+{
+"text": "in",
+"start": 20.2,
+"end": 20.32
+},
+{
+"text": "pairs",
+"start": 20.32,
+"end": 20.62
+},
+{
+"text": "now.",
+"start": 20.62,
+"end": 21.03
+},
+{
+"text": "So,",
+"start": 21.04,
+"end": 21.28
+},
+{
+"text": "the",
+"start": 21.28,
+"end": 21.36
+},
+{
+"text": "money",
+"start": 21.36,
+"end": 21.59
+},
+{
+"text": "looks",
+"start": 21.66,
+"end": 21.84
+},
+{
+"text": "shaky.",
+"start": 22.02,
+"end": 22.19
+},
+{
+"text": "While",
+"start": 22.19,
+"end": 22.4
+},
+{
+"text": "the",
+"start": 22.41,
+"end": 22.54
+},
+{
+"text": "technology",
+"start": 22.54,
+"end": 22.98
+},
+{
+"text": "keeps",
+"start": 22.98,
+"end": 23.2
+},
+{
+"text": "speeding",
+"start": 23.2,
+"end": 23.54
+},
+{
+"text": "up,",
+"start": 23.58,
+"end": 23.69
+},
+{
+"text": "the",
+"start": 23.76,
+"end": 23.9
+},
+{
+"text": "technology",
+"start": 23.9,
+"end": 23.93
+},
+{
+"text": "keeps",
+"start": 23.93,
+"end": 23.94
+},
+{
+"text": "speeding",
+"start": 23.94,
+"end": 23.96
+},
+{
+"text": "up.",
+"start": 23.96,
+"end": 24.0
+}
+]

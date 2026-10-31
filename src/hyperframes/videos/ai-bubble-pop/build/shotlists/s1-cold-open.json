@@ -1,0 +1,550 @@
+[
+ [
+0,
+"blank",
+{
+"bv": "party",
+"push": [
+1.0,
+1.12
+],
+"tags": [
+{
+"text": "THREE WEEKS AGO…",
+"cls": "lab xl",
+"x": 170,
+"y": 420,
+"rot": -2,
+"at": 0
+}
+]
+}
+],
+ [
+"SpaceX jumped",
+"blank",
+{
+"bv": "rocket",
+"glitch": true,
+"push": [
+1.0,
+1.12
+],
+"lg": [
+{
+"img": "assets/logos/spacex.svg",
+"x": 140,
+"y": 110,
+"w": 520,
+"rot": -3,
+"at": 0.05
+}
+],
+"tags": [
+{
+"text": "+7.6% IN ONE DAY",
+"cls": "lab g",
+"x": 160,
+"y": 820,
+"rot": -2,
+"at": "8%"
+}
+],
+"src": "SPCX close, 5 Oct 2026 · CNBC",
+"co": [
+{
+"img": "assets/img/people/elon-2.png",
+"x": 1240,
+"y": 250,
+"w": 720,
+"at": "SpaceX",
+"from": "r"
+}
+]
+}
+],
+ [
+"Companies were",
+"ev",
+{
+"img": "ev-bell",
+"w": 1500,
+"rot": 1.5,
+"hl": [
+{
+"p": "895 Acres of Farmland",
+"at": "farmland"
+}
+],
+"src": "iPhone in Canada · <b>8 Oct 2026</b>"
+}
+],
+ [
+"data centers the size",
+"blank",
+{
+"bv": "farmland",
+"push": [
+1.0,
+1.1
+],
+"lg": [
+{
+"img": "assets/logos/microsoft.svg",
+"x": 300,
+"y": 300,
+"w": 170,
+"rot": -8,
+"at": "data centers"
+},
+{
+"img": "assets/logos/google.svg",
+"x": 820,
+"y": 200,
+"w": 170,
+"rot": 5,
+"at": "size"
+},
+{
+"img": "assets/logos/amazon.svg",
+"x": 1350,
+"y": 330,
+"w": 200,
+"rot": -4,
+"at": "small"
+},
+{
+"img": "assets/logos/meta.svg",
+"x": 1100,
+"y": 640,
+"w": 200,
+"rot": 7,
+"at": "towns"
+}
+],
+"tags": [
+{
+"text": "FUTURE DATA CENTER",
+"cls": "lab",
+"x": 120,
+"y": 880,
+"rot": -2,
+"at": "size"
+}
+]
+}
+],
+ [
+"Then in about",
+"word",
+{
+"b": "THEN…",
+"glitch": true
+}
+],
+ [
+"the mood flipped",
+"blank",
+{
+"gv": {
+"src": "this-is-fine",
+"full": true,
+"dur": 2.6,
+"cap": "AI INVESTORS, THIS MONTH:"
+}
+}
+],
+ [
+"Meta created",
+"ev",
+{
+"img": "ev-meta8k",
+"w": 1500,
+"rot": -1,
+"hl": [
+{
+"p": "non-voting Class C common stock",
+"at": "kind of stock"
+}
+],
+"src": "Meta 8-K · SEC · <b>21 Oct 2026</b>",
+"lg": [
+{
+"img": "assets/logos/meta.svg",
+"x": 120,
+"y": 90,
+"w": 220,
+"rot": -6,
+"at": "Meta"
+}
+],
+"tags": [
+{
+"text": "NO VOTE",
+"cls": "stamp",
+"x": 1380,
+"y": 760,
+"rot": -10,
+"at": "no voting"
+}
+],
+"push": [
+1.0,
+1.08
+],
+"co": [
+{
+"img": "assets/img/people/zuck-1.png",
+"x": 1300,
+"y": 330,
+"w": 640,
+"at": "Meta",
+"from": "r"
+}
+]
+}
+],
+ [
+"Microsoft offered",
+"ev",
+{
+"img": "ev-msblog",
+"w": 1560,
+"rot": 1.5,
+"hl": [
+{
+"p": "Introducing a Voluntary Exit Offer",
+"at": "offered"
+}
+],
+"src": "Official Microsoft Blog · <b>26 Oct 2026</b>",
+"tags": [
+{
+"text": "~60,000 PEOPLE",
+"cls": "lab",
+"x": 220,
+"y": 800,
+"rot": -2,
+"at": "of its people"
+},
+{
+"text": "≈ 1 IN 4",
+"small": "(60K ÷ 223K, my maths)",
+"cls": "lab r",
+"x": 760,
+"y": 840,
+"rot": 3,
+"at": "money to leave"
+}
+],
+"co": [
+{
+"img": "assets/img/people/satya-1.png",
+"x": 1380,
+"y": 380,
+"w": 560,
+"at": "Microsoft",
+"from": "r"
+}
+]
+}
+],
+ [
+"Elon Musk said",
+"ev",
+{
+"img": "ev-elontnw",
+"w": 1560,
+"rot": -1.5,
+"hl": [
+{
+"p": "guppy-level death",
+"at": "200"
+}
+],
+"src": "The Next Web · <b>26 Oct 2026</b>",
+"lg": [],
+"co": [
+{
+"img": "assets/img/people/elon-3.png",
+"x": 1300,
+"y": 290,
+"w": 680,
+"at": "Elon",
+"from": "r"
+}
+]
+}
+],
+ [
+"about to die",
+"blank",
+{
+"gv": {
+"src": "coffin-dance",
+"full": true,
+"dur": 2.4,
+"cap": "200+ AI CLOUD COMPANIES:"
+}
+}
+],
+ [
+"the poster child",
+"bars",
+{
+"items": [
+{
+"h": 560,
+"v": "$87",
+"lab": "SEP 30",
+"c": "#8f897c",
+"at": "poster child"
+},
+{
+"h": 349,
+"v": "$54",
+"lab": "OCT 23",
+"c": "#EC213F",
+"at": "lost"
+},
+{
+"h": 383,
+"v": "$60",
+"lab": "OCT 27",
+"c": "#EC213F",
+"at": "a third"
+}
+],
+"lg": [
+{
+"img": "assets/logos/coreweave.svg",
+"x": 130,
+"y": 70,
+"w": 640,
+"rot": 0,
+"at": 0.05
+}
+],
+"tags": [
+{
+"text": "−⅓",
+"cls": "stamp",
+"x": 1500,
+"y": 260,
+"rot": -10,
+"at": "a third"
+}
+],
+"src": "CRWV closing price · Motley Fool, Yahoo Finance",
+"co": [
+{
+"img": "assets/img/memes/pablo.png",
+"x": 20,
+"y": 600,
+"w": 300,
+"at": "lost",
+"from": "l"
+}
+]
+}
+],
+ [
+"And last week",
+"blank",
+{
+"tags": [
+{
+"text": "NVIDIA'S CEO:",
+"cls": "lab",
+"x": 640,
+"y": 90,
+"rot": -2,
+"at": "boss"
+}
+],
+"co": [
+{
+"img": "assets/img/people/jensen-1.png",
+"x": -60,
+"y": 260,
+"w": 620,
+"at": "last week",
+"from": "l",
+"rot": -6
+},
+{
+"img": "assets/img/people/jensen-4.png",
+"x": 1320,
+"y": 300,
+"w": 600,
+"at": "boss",
+"from": "r",
+"rot": 5
+},
+{
+"img": "assets/img/people/jensen-3.png",
+"x": 1480,
+"y": -60,
+"w": 440,
+"at": "Nvidia",
+"from": "r",
+"rot": 180
+},
+{
+"img": "assets/img/people/jensen-2.png",
+"x": 620,
+"y": 380,
+"w": 700,
+"at": "said",
+"from": "b"
+}
+]
+}
+],
+ [
+"^said this|+0.2",
+"qc",
+{
+"clip": "jensen",
+"name": "Jensen Huang",
+"role": "CEO, Nvidia",
+"q": "The demand for the neo-clouds is off the charts.",
+"src": "CNBC · GTC Berlin · <b>22 Oct 2026</b>",
+"punch": 3.5,
+"punchOrigin": "50% 38%"
+}
+],
+ [
+"And on Monday",
+"ev",
+{
+"img": "ev-s1cover",
+"w": 1800,
+"rot": -1,
+"glitch": true,
+"hl": [
+{
+"p": "Nasdaq Global Select Market under the symbol",
+"at": "go public"
+}
+],
+"src": "Anthropic Form S-1 · SEC · <b>26 Oct 2026</b>",
+"focus": "Nasdaq Global Select Market under the symbol",
+"co": [
+{
+"img": "assets/img/people/dario-1.png",
+"x": 1360,
+"y": 330,
+"w": 600,
+"at": "Anthropic",
+"from": "r"
+}
+]
+}
+],
+ [
+"lost over",
+"stat",
+{
+"v": "−$80.7B",
+"cls": "r",
+"y": 220,
+"lab": "LOST IN SIX MONTHS",
+"labAt": "6 months",
+"src": "Anthropic Form S-1 · six months to 30 Jun 2026",
+"co": [
+{
+"img": "assets/img/memes/fry.png",
+"x": 40,
+"y": 520,
+"w": 420,
+"at": "billion",
+"from": "l"
+}
+]
+}
+],
+ [
+"So is the AI",
+"blank",
+{
+"bv": "tired-man",
+"push": [
+1.0,
+1.1
+],
+"tags": [
+{
+"text": "IS THE AI BUBBLE",
+"cls": "lab xl",
+"x": 140,
+"y": 120,
+"rot": -2,
+"at": "AI bubble"
+},
+{
+"text": "POPPING?",
+"cls": "lab xl r",
+"x": 1050,
+"y": 820,
+"rot": 2,
+"at": "finally"
+}
+]
+}
+],
+ [
+"Let's figure",
+"blank",
+{
+"bv": "money-print",
+"push": [
+1.0,
+1.08
+],
+"tags": [
+{
+"text": "THE MONEY MACHINE",
+"cls": "box",
+"x": 160,
+"y": 200,
+"rot": -2,
+"at": "money machine"
+},
+{
+"text": "WHERE IT'S CRACKING",
+"cls": "box rd",
+"x": 640,
+"y": 470,
+"rot": 1.5,
+"at": "cracking"
+},
+{
+"text": "WHAT IT MEANS FOR YOU",
+"cls": "box gr",
+"x": 980,
+"y": 740,
+"rot": -1,
+"at": "for you"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/rollsafe.png",
+"x": 1460,
+"y": 540,
+"w": 460,
+"at": "money machine",
+"from": "r"
+}
+]
+}
+],
+ [
+"Welcome to",
+"ident",
+{
+"date": "28 OCT 2026"
+}
+]
+]

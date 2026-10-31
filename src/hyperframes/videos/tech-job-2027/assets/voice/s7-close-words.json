@@ -1,0 +1,582 @@
+[
+{
+"text": "So",
+"start": 0.08,
+"end": 0.14
+},
+{
+"text": "back",
+"start": 0.14,
+"end": 0.39
+},
+{
+"text": "to",
+"start": 0.39,
+"end": 0.52
+},
+{
+"text": "that",
+"start": 0.52,
+"end": 0.78
+},
+{
+"text": "email",
+"start": 0.78,
+"end": 1.11
+},
+{
+"text": "from",
+"start": 1.11,
+"end": 1.33
+},
+{
+"text": "Microsoft,",
+"start": 1.37,
+"end": 2.1
+},
+{
+"text": "Microsoft",
+"start": 2.29,
+"end": 2.59
+},
+{
+"text": "is",
+"start": 2.59,
+"end": 2.69
+},
+{
+"text": "paying",
+"start": 2.69,
+"end": 3.04
+},
+{
+"text": "people",
+"start": 3.04,
+"end": 3.32
+},
+{
+"text": "to",
+"start": 3.32,
+"end": 3.44
+},
+{
+"text": "leave",
+"start": 3.44,
+"end": 3.72
+},
+{
+"text": "while",
+"start": 3.72,
+"end": 4.08
+},
+{
+"text": "IBM",
+"start": 4.08,
+"end": 4.68
+},
+{
+"text": "repulses",
+"start": 4.68,
+"end": 5.14
+},
+{
+"text": "juniors",
+"start": 5.3,
+"end": 5.54
+},
+{
+"text": "and",
+"start": 5.54,
+"end": 5.7
+},
+{
+"text": "both",
+"start": 5.7,
+"end": 5.92
+},
+{
+"text": "can",
+"start": 5.92,
+"end": 6.08
+},
+{
+"text": "be",
+"start": 6.08,
+"end": 6.19
+},
+{
+"text": "true",
+"start": 6.19,
+"end": 6.41
+},
+{
+"text": "because",
+"start": 6.41,
+"end": 6.79
+},
+{
+"text": "they",
+"start": 6.79,
+"end": 6.89
+},
+{
+"text": "are",
+"start": 7.07,
+"end": 7.17
+},
+{
+"text": "talking",
+"start": 7.45,
+"end": 7.55
+},
+{
+"text": "about",
+"start": 7.55,
+"end": 7.82
+},
+{
+"text": "different",
+"start": 7.82,
+"end": 8.31
+},
+{
+"text": "jobs.",
+"start": 8.31,
+"end": 8.72
+},
+{
+"text": "The",
+"start": 8.86,
+"end": 8.91
+},
+{
+"text": "old",
+"start": 8.91,
+"end": 9.1
+},
+{
+"text": "entry",
+"start": 9.1,
+"end": 9.42
+},
+{
+"text": "level",
+"start": 9.42,
+"end": 9.74
+},
+{
+"text": "job",
+"start": 9.74,
+"end": 9.93
+},
+{
+"text": "where",
+"start": 9.93,
+"end": 10.22
+},
+{
+"text": "you",
+"start": 10.26,
+"end": 10.43
+},
+{
+"text": "wrote",
+"start": 10.43,
+"end": 10.48
+},
+{
+"text": "simple",
+"start": 11.01,
+"end": 11.15
+},
+{
+"text": "code",
+"start": 11.16,
+"end": 11.41
+},
+{
+"text": "all",
+"start": 11.41,
+"end": 11.54
+},
+{
+"text": "day",
+"start": 11.61,
+"end": 11.79
+},
+{
+"text": "is",
+"start": 11.85,
+"end": 11.92
+},
+{
+"text": "shrinking.",
+"start": 11.92,
+"end": 12.8
+},
+{
+"text": "My",
+"start": 12.8,
+"end": 12.94
+},
+{
+"text": "bet",
+"start": 12.94,
+"end": 13.1
+},
+{
+"text": "is",
+"start": 13.1,
+"end": 13.21
+},
+{
+"text": "that",
+"start": 13.26,
+"end": 13.46
+},
+{
+"text": "the",
+"start": 13.46,
+"end": 13.64
+},
+{
+"text": "new",
+"start": 13.64,
+"end": 13.82
+},
+{
+"text": "one,",
+"start": 13.82,
+"end": 14.12
+},
+{
+"text": "where",
+"start": 14.12,
+"end": 14.42
+},
+{
+"text": "you",
+"start": 14.42,
+"end": 14.53
+},
+{
+"text": "check",
+"start": 14.62,
+"end": 14.89
+},
+{
+"text": "the",
+"start": 14.89,
+"end": 15.09
+},
+{
+"text": "code,",
+"start": 15.09,
+"end": 15.44
+},
+{
+"text": "explain",
+"start": 15.44,
+"end": 15.86
+},
+{
+"text": "it",
+"start": 15.93,
+"end": 15.99
+},
+{
+"text": "and",
+"start": 15.99,
+"end": 16.17
+},
+{
+"text": "own",
+"start": 16.17,
+"end": 16.35
+},
+{
+"text": "it",
+"start": 16.35,
+"end": 16.47
+},
+{
+"text": "is",
+"start": 16.47,
+"end": 16.59
+},
+{
+"text": "where",
+"start": 16.59,
+"end": 17
+},
+{
+"text": "the",
+"start": 17,
+"end": 17.08
+},
+{
+"text": "hiring",
+"start": 17.22,
+"end": 17.49
+},
+{
+"text": "goes",
+"start": 17.54,
+"end": 17.83
+},
+{
+"text": "next.",
+"start": 17.83,
+"end": 18.38
+},
+{
+"text": "The",
+"start": 18.52,
+"end": 18.54
+},
+{
+"text": "door",
+"start": 18.54,
+"end": 18.75
+},
+{
+"text": "didn't",
+"start": 18.75,
+"end": 19.05
+},
+{
+"text": "close.",
+"start": 19.06,
+"end": 19.52
+},
+{
+"text": "It",
+"start": 19.52,
+"end": 19.66
+},
+{
+"text": "moved",
+"start": 19.66,
+"end": 19.91
+},
+{
+"text": "and",
+"start": 19.91,
+"end": 20.08
+},
+{
+"text": "now",
+"start": 20.08,
+"end": 20.24
+},
+{
+"text": "you",
+"start": 20.25,
+"end": 20.42
+},
+{
+"text": "know",
+"start": 20.42,
+"end": 20.64
+},
+{
+"text": "where",
+"start": 20.64,
+"end": 20.85
+},
+{
+"text": "to",
+"start": 20.94,
+"end": 21.02
+},
+{
+"text": "knock.",
+"start": 21.02,
+"end": 21.35
+},
+{
+"text": "Tell",
+"start": 21.66,
+"end": 21.73
+},
+{
+"text": "me",
+"start": 21.73,
+"end": 21.83
+},
+{
+"text": "in",
+"start": 21.83,
+"end": 21.93
+},
+{
+"text": "the",
+"start": 21.93,
+"end": 22.09
+},
+{
+"text": "comments",
+"start": 22.09,
+"end": 22.51
+},
+{
+"text": "which",
+"start": 22.51,
+"end": 22.77
+},
+{
+"text": "country",
+"start": 22.77,
+"end": 23.14
+},
+{
+"text": "you",
+"start": 23.14,
+"end": 23.25
+},
+{
+"text": "are",
+"start": 23.25,
+"end": 23.46
+},
+{
+"text": "job",
+"start": 23.46,
+"end": 23.62
+},
+{
+"text": "hunting",
+"start": 23.81,
+"end": 23.99
+},
+{
+"text": "in",
+"start": 23.99,
+"end": 24.09
+},
+{
+"text": "and",
+"start": 24.09,
+"end": 24.25
+},
+{
+"text": "how",
+"start": 24.25,
+"end": 24.34
+},
+{
+"text": "it",
+"start": 24.41,
+"end": 24.51
+},
+{
+"text": "looks",
+"start": 24.51,
+"end": 24.77
+},
+{
+"text": "from",
+"start": 24.77,
+"end": 24.98
+},
+{
+"text": "there.",
+"start": 24.98,
+"end": 25.32
+},
+{
+"text": "So",
+"start": 25.32,
+"end": 25.46
+},
+{
+"text": "that's",
+"start": 25.46,
+"end": 25.64
+},
+{
+"text": "what",
+"start": 25.64,
+"end": 25.8
+},
+{
+"text": "actually",
+"start": 25.8,
+"end": 26.13
+},
+{
+"text": "happened.",
+"start": 26.13,
+"end": 26.48
+},
+{
+"text": "Thanks",
+"start": 26.62,
+"end": 26.75
+},
+{
+"text": "for",
+"start": 26.75,
+"end": 26.88
+},
+{
+"text": "watching",
+"start": 26.88,
+"end": 27.24
+},
+{
+"text": "the",
+"start": 27.24,
+"end": 27.37
+},
+{
+"text": "tech",
+"start": 27.37,
+"end": 27.52
+},
+{
+"text": "report",
+"start": 27.58,
+"end": 27.81
+},
+{
+"text": "and",
+"start": 27.9,
+"end": 27.95
+},
+{
+"text": "I'll",
+"start": 27.95,
+"end": 28.12
+},
+{
+"text": "see",
+"start": 28.12,
+"end": 28.21
+},
+{
+"text": "you",
+"start": 28.21,
+"end": 28.39
+},
+{
+"text": "in",
+"start": 28.39,
+"end": 28.47
+},
+{
+"text": "the",
+"start": 28.47,
+"end": 28.6
+},
+{
+"text": "next",
+"start": 28.77,
+"end": 28.78
+},
+{
+"text": "one.",
+"start": 28.78,
+"end": 29
+}
+]

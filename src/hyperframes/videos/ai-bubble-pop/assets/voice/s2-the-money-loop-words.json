@@ -1,0 +1,1257 @@
+[
+{
+"text": "Before",
+"start": 0.07,
+"end": 0.31
+},
+{
+"text": "we",
+"start": 0.31,
+"end": 0.41
+},
+{
+"text": "can",
+"start": 0.41,
+"end": 0.56
+},
+{
+"text": "talk",
+"start": 0.56,
+"end": 0.76
+},
+{
+"text": "about",
+"start": 0.76,
+"end": 1.0
+},
+{
+"text": "a",
+"start": 1.02,
+"end": 1.06
+},
+{
+"text": "bubble,",
+"start": 1.06,
+"end": 1.51
+},
+{
+"text": "we",
+"start": 1.51,
+"end": 1.62
+},
+{
+"text": "need",
+"start": 1.62,
+"end": 1.84
+},
+{
+"text": "to",
+"start": 1.84,
+"end": 1.95
+},
+{
+"text": "know",
+"start": 1.95,
+"end": 2.16
+},
+{
+"text": "how",
+"start": 2.16,
+"end": 2.34
+},
+{
+"text": "one",
+"start": 2.34,
+"end": 2.51
+},
+{
+"text": "GPU",
+"start": 2.51,
+"end": 2.72
+},
+{
+"text": "actually",
+"start": 2.72,
+"end": 3.4
+},
+{
+"text": "gets",
+"start": 3.4,
+"end": 3.74
+},
+{
+"text": "paid",
+"start": 3.74,
+"end": 3.81
+},
+{
+"text": "for.",
+"start": 4.3,
+"end": 4.34
+},
+{
+"text": "Say",
+"start": 4.4,
+"end": 4.47
+},
+{
+"text": "you",
+"start": 4.47,
+"end": 4.6
+},
+{
+"text": "run",
+"start": 4.6,
+"end": 4.73
+},
+{
+"text": "a",
+"start": 4.73,
+"end": 4.77
+},
+{
+"text": "small",
+"start": 4.77,
+"end": 4.99
+},
+{
+"text": "cloud",
+"start": 4.99,
+"end": 5.21
+},
+{
+"text": "company,",
+"start": 5.21,
+"end": 5.6
+},
+{
+"text": "you",
+"start": 5.62,
+"end": 5.74
+},
+{
+"text": "want",
+"start": 5.75,
+"end": 5.93
+},
+{
+"text": "10,000",
+"start": 5.93,
+"end": 6.7
+},
+{
+"text": "Nvidia",
+"start": 6.7,
+"end": 6.97
+},
+{
+"text": "chips,",
+"start": 6.97,
+"end": 7.27
+},
+{
+"text": "but",
+"start": 7.27,
+"end": 7.41
+},
+{
+"text": "you",
+"start": 7.41,
+"end": 7.53
+},
+{
+"text": "can't",
+"start": 7.57,
+"end": 7.76
+},
+{
+"text": "afford",
+"start": 7.76,
+"end": 8.11
+},
+{
+"text": "them.",
+"start": 8.21,
+"end": 9.14
+},
+{
+"text": "So",
+"start": 9.2,
+"end": 9.24
+},
+{
+"text": "Nvidia",
+"start": 9.24,
+"end": 9.54
+},
+{
+"text": "invests",
+"start": 9.54,
+"end": 9.88
+},
+{
+"text": "in",
+"start": 9.89,
+"end": 9.99
+},
+{
+"text": "your",
+"start": 9.99,
+"end": 10.19
+},
+{
+"text": "company,",
+"start": 10.19,
+"end": 10.64
+},
+{
+"text": "it",
+"start": 10.64,
+"end": 10.74
+},
+{
+"text": "gives",
+"start": 10.74,
+"end": 10.99
+},
+{
+"text": "you",
+"start": 10.99,
+"end": 11.14
+},
+{
+"text": "money",
+"start": 11.14,
+"end": 11.39
+},
+{
+"text": "and",
+"start": 11.39,
+"end": 11.54
+},
+{
+"text": "takes",
+"start": 11.54,
+"end": 11.79
+},
+{
+"text": "a",
+"start": 11.79,
+"end": 11.84
+},
+{
+"text": "piece",
+"start": 11.84,
+"end": 12.07
+},
+{
+"text": "of",
+"start": 12.11,
+"end": 12.19
+},
+{
+"text": "your",
+"start": 12.19,
+"end": 12.39
+},
+{
+"text": "business.",
+"start": 12.39,
+"end": 12.95
+},
+{
+"text": "Then",
+"start": 13.13,
+"end": 13.26
+},
+{
+"text": "you",
+"start": 13.27,
+"end": 13.43
+},
+{
+"text": "use",
+"start": 13.43,
+"end": 13.59
+},
+{
+"text": "that",
+"start": 13.59,
+"end": 13.8
+},
+{
+"text": "money",
+"start": 13.8,
+"end": 14.05
+},
+{
+"text": "to",
+"start": 14.06,
+"end": 14.16
+},
+{
+"text": "buy",
+"start": 14.16,
+"end": 14.31
+},
+{
+"text": "Nvidia",
+"start": 14.32,
+"end": 14.64
+},
+{
+"text": "chips.",
+"start": 14.64,
+"end": 15.1
+},
+{
+"text": "That",
+"start": 15.17,
+"end": 15.3
+},
+{
+"text": "only",
+"start": 15.31,
+"end": 15.52
+},
+{
+"text": "covers",
+"start": 15.52,
+"end": 15.83
+},
+{
+"text": "part",
+"start": 15.83,
+"end": 16.04
+},
+{
+"text": "of",
+"start": 16.04,
+"end": 16.14
+},
+{
+"text": "the",
+"start": 16.14,
+"end": 16.29
+},
+{
+"text": "bill,",
+"start": 16.29,
+"end": 16.6
+},
+{
+"text": "so",
+"start": 16.6,
+"end": 16.7
+},
+{
+"text": "you",
+"start": 16.7,
+"end": 16.85
+},
+{
+"text": "borrow",
+"start": 16.85,
+"end": 17.16
+},
+{
+"text": "the",
+"start": 17.16,
+"end": 17.31
+},
+{
+"text": "rest.",
+"start": 17.31,
+"end": 17.74
+},
+{
+"text": "And",
+"start": 17.8,
+"end": 17.89
+},
+{
+"text": "the",
+"start": 17.89,
+"end": 18.04
+},
+{
+"text": "chips",
+"start": 18.04,
+"end": 18.3
+},
+{
+"text": "themselves",
+"start": 18.3,
+"end": 18.82
+},
+{
+"text": "are",
+"start": 18.82,
+"end": 18.97
+},
+{
+"text": "the",
+"start": 18.97,
+"end": 19.12
+},
+{
+"text": "guarantee.",
+"start": 19.12,
+"end": 19.8
+},
+{
+"text": "Lenders",
+"start": 19.84,
+"end": 20.13
+},
+{
+"text": "don't",
+"start": 20.13,
+"end": 20.36
+},
+{
+"text": "usually",
+"start": 20.36,
+"end": 20.7
+},
+{
+"text": "love",
+"start": 20.7,
+"end": 20.89
+},
+{
+"text": "that",
+"start": 20.89,
+"end": 21.06
+},
+{
+"text": "deal,",
+"start": 21.08,
+"end": 21.36
+},
+{
+"text": "but",
+"start": 21.36,
+"end": 21.44
+},
+{
+"text": "Nvidia",
+"start": 21.52,
+"end": 21.79
+},
+{
+"text": "promises",
+"start": 21.79,
+"end": 22.18
+},
+{
+"text": "that",
+"start": 22.18,
+"end": 22.34
+},
+{
+"text": "if",
+"start": 22.41,
+"end": 22.46
+},
+{
+"text": "nobody",
+"start": 22.46,
+"end": 22.73
+},
+{
+"text": "rents",
+"start": 22.77,
+"end": 22.99
+},
+{
+"text": "your",
+"start": 22.99,
+"end": 23.28
+},
+{
+"text": "chips,",
+"start": 23.37,
+"end": 23.69
+},
+{
+"text": "it",
+"start": 23.69,
+"end": 23.75
+},
+{
+"text": "will",
+"start": 23.82,
+"end": 24.02
+},
+{
+"text": "rent",
+"start": 24.02,
+"end": 24.24
+},
+{
+"text": "them",
+"start": 24.24,
+"end": 24.46
+},
+{
+"text": "itself.",
+"start": 24.46,
+"end": 24.94
+},
+{
+"text": "With",
+"start": 25.09,
+"end": 25.28
+},
+{
+"text": "CoreWeave,",
+"start": 25.28,
+"end": 25.99
+},
+{
+"text": "that",
+"start": 25.99,
+"end": 26.25
+},
+{
+"text": "promise",
+"start": 26.25,
+"end": 26.66
+},
+{
+"text": "is",
+"start": 26.74,
+"end": 26.83
+},
+{
+"text": "a",
+"start": 26.83,
+"end": 26.89
+},
+{
+"text": "6.3",
+"start": 26.89,
+"end": 27.45
+},
+{
+"text": "billion",
+"start": 27.47,
+"end": 27.88
+},
+{
+"text": "dollar",
+"start": 27.94,
+"end": 28.27
+},
+{
+"text": "deal,",
+"start": 28.36,
+"end": 28.69
+},
+{
+"text": "it",
+"start": 28.69,
+"end": 28.8
+},
+{
+"text": "runs",
+"start": 28.8,
+"end": 28.88
+},
+{
+"text": "all",
+"start": 28.88,
+"end": 29.37
+},
+{
+"text": "the",
+"start": 29.37,
+"end": 29.46
+},
+{
+"text": "way",
+"start": 29.46,
+"end": 29.64
+},
+{
+"text": "to",
+"start": 29.65,
+"end": 29.78
+},
+{
+"text": "2032.",
+"start": 29.78,
+"end": 30.66
+},
+{
+"text": "So",
+"start": 30.72,
+"end": 30.76
+},
+{
+"text": "Nvidia's",
+"start": 30.76,
+"end": 31.11
+},
+{
+"text": "money",
+"start": 31.18,
+"end": 31.41
+},
+{
+"text": "buys",
+"start": 31.41,
+"end": 31.61
+},
+{
+"text": "Nvidia's",
+"start": 31.61,
+"end": 32.01
+},
+{
+"text": "chips,",
+"start": 32.01,
+"end": 32.3
+},
+{
+"text": "which",
+"start": 32.38,
+"end": 32.61
+},
+{
+"text": "Nvidia",
+"start": 32.61,
+"end": 32.91
+},
+{
+"text": "might",
+"start": 32.91,
+"end": 33.16
+},
+{
+"text": "rent",
+"start": 33.16,
+"end": 33.36
+},
+{
+"text": "back,",
+"start": 33.36,
+"end": 33.66
+},
+{
+"text": "and",
+"start": 33.66,
+"end": 33.81
+},
+{
+"text": "all",
+"start": 33.81,
+"end": 33.91
+},
+{
+"text": "of",
+"start": 34.0,
+"end": 34.14
+},
+{
+"text": "it",
+"start": 34.14,
+"end": 34.33
+},
+{
+"text": "makes",
+"start": 34.33,
+"end": 34.57
+},
+{
+"text": "Nvidia's",
+"start": 34.57,
+"end": 35.02
+},
+{
+"text": "sales",
+"start": 35.08,
+"end": 35.37
+},
+{
+"text": "look",
+"start": 35.37,
+"end": 35.62
+},
+{
+"text": "amazing.",
+"start": 35.62,
+"end": 36.26
+},
+{
+"text": "On",
+"start": 36.33,
+"end": 36.34
+},
+{
+"text": "Wall",
+"start": 36.34,
+"end": 36.47
+},
+{
+"text": "Street,",
+"start": 36.51,
+"end": 36.85
+},
+{
+"text": "this",
+"start": 36.85,
+"end": 37.02
+},
+{
+"text": "is",
+"start": 37.02,
+"end": 37.1
+},
+{
+"text": "called",
+"start": 37.1,
+"end": 37.36
+},
+{
+"text": "circular",
+"start": 37.36,
+"end": 37.68
+},
+{
+"text": "financing.",
+"start": 37.7,
+"end": 38.26
+},
+{
+"text": "It's",
+"start": 38.32,
+"end": 38.46
+},
+{
+"text": "a",
+"start": 38.46,
+"end": 38.51
+},
+{
+"text": "bit",
+"start": 38.51,
+"end": 38.66
+},
+{
+"text": "like",
+"start": 38.66,
+"end": 38.87
+},
+{
+"text": "lending",
+"start": 38.87,
+"end": 39.24
+},
+{
+"text": "your",
+"start": 39.24,
+"end": 39.45
+},
+{
+"text": "friend",
+"start": 39.45,
+"end": 39.76
+},
+{
+"text": "money",
+"start": 39.76,
+"end": 40.02
+},
+{
+"text": "to",
+"start": 40.02,
+"end": 40.12
+},
+{
+"text": "buy",
+"start": 40.12,
+"end": 40.27
+},
+{
+"text": "a",
+"start": 40.27,
+"end": 40.32
+},
+{
+"text": "car,",
+"start": 40.32,
+"end": 40.57
+},
+{
+"text": "then",
+"start": 40.57,
+"end": 40.78
+},
+{
+"text": "renting",
+"start": 40.78,
+"end": 41.12
+},
+{
+"text": "the",
+"start": 41.19,
+"end": 41.3
+},
+{
+"text": "car",
+"start": 41.3,
+"end": 41.45
+},
+{
+"text": "back",
+"start": 41.45,
+"end": 41.66
+},
+{
+"text": "so",
+"start": 41.66,
+"end": 41.73
+},
+{
+"text": "his",
+"start": 41.93,
+"end": 42.06
+},
+{
+"text": "business",
+"start": 42.06,
+"end": 42.6
+},
+{
+"text": "looks",
+"start": 42.6,
+"end": 42.95
+},
+{
+"text": "busy.",
+"start": 42.95,
+"end": 43.46
+},
+{
+"text": "And",
+"start": 43.53,
+"end": 43.62
+},
+{
+"text": "it",
+"start": 43.62,
+"end": 43.72
+},
+{
+"text": "isn't",
+"start": 43.72,
+"end": 43.91
+},
+{
+"text": "just",
+"start": 43.98,
+"end": 44.19
+},
+{
+"text": "CoreWeave.",
+"start": 44.19,
+"end": 44.86
+},
+{
+"text": "Nvidia",
+"start": 44.93,
+"end": 45.39
+},
+{
+"text": "has",
+"start": 45.39,
+"end": 45.62
+},
+{
+"text": "done",
+"start": 45.68,
+"end": 46.0
+},
+{
+"text": "versions",
+"start": 46.0,
+"end": 46.71
+},
+{
+"text": "of",
+"start": 46.71,
+"end": 46.88
+},
+{
+"text": "this",
+"start": 46.88,
+"end": 47.23
+},
+{
+"text": "with",
+"start": 47.23,
+"end": 47.58
+},
+{
+"text": "Lambda,",
+"start": 47.58,
+"end": 48.27
+},
+{
+"text": "Nebius,",
+"start": 48.27,
+"end": 48.96
+},
+{
+"text": "Iron,",
+"start": 49.17,
+"end": 49.48
+},
+{
+"text": "and",
+"start": 49.48,
+"end": 49.74
+},
+{
+"text": "even",
+"start": 49.74,
+"end": 50.04
+},
+{
+"text": "OpenAI,",
+"start": 50.13,
+"end": 50.78
+},
+{
+"text": "AGPU",
+"start": 50.78,
+"end": 51.06
+},
+{
+"text": "also",
+"start": 51.12,
+"end": 51.62
+},
+{
+"text": "loses",
+"start": 51.62,
+"end": 51.9
+},
+{
+"text": "value",
+"start": 51.97,
+"end": 52.2
+},
+{
+"text": "every",
+"start": 52.2,
+"end": 52.5
+},
+{
+"text": "single",
+"start": 52.5,
+"end": 52.85
+},
+{
+"text": "year,",
+"start": 52.85,
+"end": 53.2
+},
+{
+"text": "because",
+"start": 53.2,
+"end": 53.54
+},
+{
+"text": "a",
+"start": 53.62,
+"end": 53.67
+},
+{
+"text": "faster",
+"start": 53.67,
+"end": 54.02
+},
+{
+"text": "one",
+"start": 54.02,
+"end": 54.2
+},
+{
+"text": "always",
+"start": 54.2,
+"end": 54.55
+},
+{
+"text": "comes",
+"start": 54.55,
+"end": 54.83
+},
+{
+"text": "out.",
+"start": 54.87,
+"end": 55.26
+},
+{
+"text": "So",
+"start": 55.32,
+"end": 55.36
+},
+{
+"text": "this",
+"start": 55.36,
+"end": 55.57
+},
+{
+"text": "loop",
+"start": 55.57,
+"end": 55.71
+},
+{
+"text": "only",
+"start": 55.78,
+"end": 55.99
+},
+{
+"text": "works",
+"start": 55.99,
+"end": 56.24
+},
+{
+"text": "while",
+"start": 56.25,
+"end": 56.5
+},
+{
+"text": "three",
+"start": 56.5,
+"end": 56.77
+},
+{
+"text": "things",
+"start": 56.77,
+"end": 57.09
+},
+{
+"text": "stay",
+"start": 57.09,
+"end": 57.3
+},
+{
+"text": "true.",
+"start": 57.3,
+"end": 57.72
+},
+{
+"text": "The",
+"start": 57.79,
+"end": 57.88
+},
+{
+"text": "chips",
+"start": 57.88,
+"end": 58.15
+},
+{
+"text": "earn",
+"start": 58.15,
+"end": 58.35
+},
+{
+"text": "more",
+"start": 58.36,
+"end": 58.56
+},
+{
+"text": "in",
+"start": 58.56,
+"end": 58.67
+},
+{
+"text": "rent",
+"start": 58.67,
+"end": 58.88
+},
+{
+"text": "than",
+"start": 58.88,
+"end": 59.09
+},
+{
+"text": "they",
+"start": 59.09,
+"end": 59.3
+},
+{
+"text": "lose",
+"start": 59.3,
+"end": 59.51
+},
+{
+"text": "in",
+"start": 59.51,
+"end": 59.61
+},
+{
+"text": "value.",
+"start": 59.61,
+"end": 60.1
+},
+{
+"text": "AI",
+"start": 60.16,
+"end": 60.2
+},
+{
+"text": "labs",
+"start": 60.2,
+"end": 60.4
+},
+{
+"text": "keep",
+"start": 60.4,
+"end": 60.55
+},
+{
+"text": "renting",
+"start": 60.62,
+"end": 60.95
+},
+{
+"text": "and",
+"start": 60.95,
+"end": 61.1
+},
+{
+"text": "lenders",
+"start": 61.1,
+"end": 61.45
+},
+{
+"text": "keep",
+"start": 61.45,
+"end": 61.65
+},
+{
+"text": "lending,",
+"start": 61.65,
+"end": 62.1
+},
+{
+"text": "take",
+"start": 62.1,
+"end": 62.29
+},
+{
+"text": "away",
+"start": 62.29,
+"end": 62.5
+},
+{
+"text": "any",
+"start": 62.5,
+"end": 62.64
+},
+{
+"text": "one",
+"start": 62.71,
+"end": 62.8
+},
+{
+"text": "of",
+"start": 62.8,
+"end": 62.9
+},
+{
+"text": "those",
+"start": 62.9,
+"end": 63.15
+},
+{
+"text": "and",
+"start": 63.15,
+"end": 63.29
+},
+{
+"text": "the",
+"start": 63.33,
+"end": 63.45
+},
+{
+"text": "whole",
+"start": 63.45,
+"end": 63.57
+},
+{
+"text": "thing",
+"start": 63.7,
+"end": 63.91
+},
+{
+"text": "starts",
+"start": 64.13,
+"end": 64.48
+},
+{
+"text": "to",
+"start": 64.48,
+"end": 64.62
+},
+{
+"text": "wobble.",
+"start": 64.62,
+"end": 65.26
+},
+{
+"text": "And",
+"start": 65.32,
+"end": 65.4
+},
+{
+"text": "three",
+"start": 65.4,
+"end": 65.64
+},
+{
+"text": "weeks",
+"start": 65.64,
+"end": 65.88
+},
+{
+"text": "ago,",
+"start": 65.88,
+"end": 66.11
+},
+{
+"text": "the",
+"start": 66.11,
+"end": 66.24
+},
+{
+"text": "third",
+"start": 66.25,
+"end": 66.49
+},
+{
+"text": "one",
+"start": 66.49,
+"end": 66.63
+},
+{
+"text": "started",
+"start": 66.63,
+"end": 66.9
+},
+{
+"text": "to",
+"start": 66.98,
+"end": 67.05
+},
+{
+"text": "crack.",
+"start": 67.05,
+"end": 67.34
+}
+]

@@ -1,0 +1,129 @@
+[
+ [
+0,
+"blank",
+{
+"bv": "party",
+"glitch": true,
+"push": [
+1.0,
+1.1
+],
+"tags": [
+{
+"text": "3 WEEKS AGO…",
+"cls": "lab xl",
+"x": 170,
+"y": 420,
+"rot": -2,
+"at": 0.05
+}
+]
+}
+],
+ [
+"Now the money",
+"blank",
+{
+"bv": "jenga-fire",
+"push": [
+1.0,
+1.1
+],
+"tags": [
+{
+"text": "MONEY: NERVOUS",
+"cls": "lab r",
+"x": 150,
+"y": 160,
+"rot": -2,
+"at": "nervous"
+},
+{
+"text": "AI: STILL IMPROVING",
+"cls": "lab g",
+"x": 700,
+"y": 800,
+"rot": 2,
+"at": "better"
+}
+]
+}
+],
+ [
+"bubbles usually pop",
+"blank",
+{
+"bv": "bubble",
+"push": [
+1.0,
+1.15
+],
+"tags": [
+{
+"text": "BUBBLES POP WHEN",
+"cls": "lab",
+"x": 150,
+"y": 140,
+"rot": -2,
+"at": "pop"
+},
+{
+"text": "THE MONEY RUNS OUT",
+"cls": "lab r",
+"x": 560,
+"y": 800,
+"rot": 2,
+"at": "money runs"
+}
+]
+}
+],
+ [
+"Tell me",
+"blank",
+{
+"tags": [
+{
+"text": "POP OR DIP?",
+"cls": "lab xl",
+"x": 520,
+"y": 330,
+"rot": -2,
+"at": 0.05
+},
+{
+"text": "👇 tell me in the comments",
+"cls": "px",
+"x": 620,
+"y": 600,
+"at": "comments"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/fry.png",
+"x": 1500,
+"y": 520,
+"w": 380,
+"at": 0.3,
+"from": "r"
+}
+]
+}
+],
+ [
+"So that's what",
+"ident",
+{
+"date": "THANKS FOR WATCHING"
+}
+],
+ [
+"^next one|+0.4",
+"end",
+{
+"p": "👇 Sources & filings in the description"
+}
+]
+]

@@ -1,0 +1,712 @@
+[
+{
+"text": "Right",
+"start": 0.08,
+"end": 0.22
+},
+{
+"text": "in",
+"start": 0.22,
+"end": 0.26
+},
+{
+"text": "the",
+"start": 0.3,
+"end": 0.43
+},
+{
+"text": "middle",
+"start": 0.43,
+"end": 0.69
+},
+{
+"text": "of",
+"start": 0.69,
+"end": 0.71
+},
+{
+"text": "all",
+"start": 0.78,
+"end": 0.9
+},
+{
+"text": "this,",
+"start": 0.9,
+"end": 1.17
+},
+{
+"text": "anthropic",
+"start": 1.36,
+"end": 1.76
+},
+{
+"text": "filed",
+"start": 1.88,
+"end": 2.09
+},
+{
+"text": "to",
+"start": 2.14,
+"end": 2.27
+},
+{
+"text": "go",
+"start": 2.27,
+"end": 2.44
+},
+{
+"text": "public,",
+"start": 2.44,
+"end": 3.05
+},
+{
+"text": "reports",
+"start": 3.06,
+"end": 3.35
+},
+{
+"text": "say",
+"start": 3.47,
+"end": 3.52
+},
+{
+"text": "it",
+"start": 3.52,
+"end": 3.61
+},
+{
+"text": "wants",
+"start": 3.61,
+"end": 3.88
+},
+{
+"text": "to",
+"start": 3.88,
+"end": 3.89
+},
+{
+"text": "raise",
+"start": 4.1,
+"end": 4.33
+},
+{
+"text": "over",
+"start": 4.33,
+"end": 4.59
+},
+{
+"text": "$100",
+"start": 4.59,
+"end": 5.1
+},
+{
+"text": "billion.",
+"start": 5.36,
+"end": 5.96
+},
+{
+"text": "At",
+"start": 5.96,
+"end": 6.06
+},
+{
+"text": "around",
+"start": 6.06,
+"end": 6.3
+},
+{
+"text": "$2",
+"start": 6.3,
+"end": 6.47
+},
+{
+"text": "trillion,",
+"start": 6.47,
+"end": 6.9
+},
+{
+"text": "it",
+"start": 6.9,
+"end": 6.98
+},
+{
+"text": "would",
+"start": 6.98,
+"end": 7.12
+},
+{
+"text": "be",
+"start": 7.12,
+"end": 7.32
+},
+{
+"text": "one",
+"start": 7.32,
+"end": 7.4
+},
+{
+"text": "of",
+"start": 7.4,
+"end": 7.41
+},
+{
+"text": "the",
+"start": 7.48,
+"end": 7.6
+},
+{
+"text": "10",
+"start": 7.61,
+"end": 7.87
+},
+{
+"text": "biggest",
+"start": 7.87,
+"end": 8.16
+},
+{
+"text": "companies",
+"start": 8.17,
+"end": 8.56
+},
+{
+"text": "in",
+"start": 8.56,
+"end": 8.63
+},
+{
+"text": "America.",
+"start": 8.63,
+"end": 9.16
+},
+{
+"text": "Three",
+"start": 9.24,
+"end": 9.4
+},
+{
+"text": "of",
+"start": 9.4,
+"end": 9.49
+},
+{
+"text": "the",
+"start": 9.49,
+"end": 9.63
+},
+{
+"text": "companies",
+"start": 9.63,
+"end": 10.07
+},
+{
+"text": "still",
+"start": 10.07,
+"end": 10.26
+},
+{
+"text": "bigger",
+"start": 10.3,
+"end": 10.6
+},
+{
+"text": "than",
+"start": 10.6,
+"end": 10.79
+},
+{
+"text": "it",
+"start": 10.79,
+"end": 10.88
+},
+{
+"text": "are",
+"start": 10.88,
+"end": 10.92
+},
+{
+"text": "Microsoft,",
+"start": 11.05,
+"end": 11.5
+},
+{
+"text": "Google",
+"start": 11.55,
+"end": 11.83
+},
+{
+"text": "and",
+"start": 11.83,
+"end": 11.88
+},
+{
+"text": "Amazon.",
+"start": 12.22,
+"end": 12.5
+},
+{
+"text": "It",
+"start": 12.58,
+"end": 12.61
+},
+{
+"text": "rents",
+"start": 12.61,
+"end": 12.9
+},
+{
+"text": "its",
+"start": 12.9,
+"end": 13.06
+},
+{
+"text": "computing",
+"start": 13.06,
+"end": 13.58
+},
+{
+"text": "power",
+"start": 13.58,
+"end": 13.88
+},
+{
+"text": "from",
+"start": 13.88,
+"end": 14.11
+},
+{
+"text": "those",
+"start": 14.11,
+"end": 14.4
+},
+{
+"text": "same",
+"start": 14.4,
+"end": 14.59
+},
+{
+"text": "three.",
+"start": 14.64,
+"end": 15.14
+},
+{
+"text": "The",
+"start": 15.22,
+"end": 15.33
+},
+{
+"text": "filing",
+"start": 15.33,
+"end": 15.72
+},
+{
+"text": "says",
+"start": 15.72,
+"end": 15.98
+},
+{
+"text": "it",
+"start": 15.98,
+"end": 16.1
+},
+{
+"text": "has",
+"start": 16.1,
+"end": 16.24
+},
+{
+"text": "promised",
+"start": 16.5,
+"end": 16.82
+},
+{
+"text": "them",
+"start": 16.85,
+"end": 17.09
+},
+{
+"text": "about",
+"start": 17.09,
+"end": 17.42
+},
+{
+"text": "$270",
+"start": 17.42,
+"end": 17.81
+},
+{
+"text": "billion.",
+"start": 18.2,
+"end": 18.62
+},
+{
+"text": "Its",
+"start": 18.7,
+"end": 18.79
+},
+{
+"text": "spending",
+"start": 18.79,
+"end": 19.25
+},
+{
+"text": "plans",
+"start": 19.25,
+"end": 19.53
+},
+{
+"text": "run",
+"start": 19.53,
+"end": 19.7
+},
+{
+"text": "all",
+"start": 19.7,
+"end": 19.79
+},
+{
+"text": "the",
+"start": 19.96,
+"end": 20.04
+},
+{
+"text": "way",
+"start": 20.04,
+"end": 20.21
+},
+{
+"text": "to",
+"start": 20.21,
+"end": 20.27
+},
+{
+"text": "2045.",
+"start": 20.33,
+"end": 21.22
+},
+{
+"text": "Then",
+"start": 21.32,
+"end": 21.5
+},
+{
+"text": "there",
+"start": 21.52,
+"end": 21.87
+},
+{
+"text": "is",
+"start": 21.87,
+"end": 22.01
+},
+{
+"text": "a",
+"start": 22.01,
+"end": 22.08
+},
+{
+"text": "loss,",
+"start": 22.08,
+"end": 22.39
+},
+{
+"text": "$80.7",
+"start": 22.56,
+"end": 23.46
+},
+{
+"text": "billion",
+"start": 23.46,
+"end": 23.89
+},
+{
+"text": "in",
+"start": 23.97,
+"end": 24.05
+},
+{
+"text": "six",
+"start": 24.28,
+"end": 24.33
+},
+{
+"text": "months.",
+"start": 24.33,
+"end": 25.06
+},
+{
+"text": "That's",
+"start": 25.14,
+"end": 25.4
+},
+{
+"text": "more",
+"start": 25.4,
+"end": 25.62
+},
+{
+"text": "than",
+"start": 25.63,
+"end": 25.86
+},
+{
+"text": "half",
+"start": 25.86,
+"end": 26.09
+},
+{
+"text": "the",
+"start": 26.09,
+"end": 26.22
+},
+{
+"text": "countries",
+"start": 26.42,
+"end": 26.74
+},
+{
+"text": "on",
+"start": 26.77,
+"end": 26.82
+},
+{
+"text": "earth",
+"start": 26.95,
+"end": 27.15
+},
+{
+"text": "produce",
+"start": 27.2,
+"end": 27.56
+},
+{
+"text": "in",
+"start": 27.56,
+"end": 27.67
+},
+{
+"text": "a",
+"start": 27.67,
+"end": 27.72
+},
+{
+"text": "whole",
+"start": 27.72,
+"end": 27.79
+},
+{
+"text": "year.",
+"start": 28.12,
+"end": 28.41
+},
+{
+"text": "Most",
+"start": 28.54,
+"end": 28.67
+},
+{
+"text": "of",
+"start": 28.67,
+"end": 28.76
+},
+{
+"text": "it",
+"start": 28.77,
+"end": 28.87
+},
+{
+"text": "is",
+"start": 28.87,
+"end": 28.97
+},
+{
+"text": "an",
+"start": 28.97,
+"end": 29.07
+},
+{
+"text": "accounting",
+"start": 29.07,
+"end": 29.56
+},
+{
+"text": "charge",
+"start": 29.59,
+"end": 29.91
+},
+{
+"text": "rather",
+"start": 29.91,
+"end": 30.22
+},
+{
+"text": "than",
+"start": 30.22,
+"end": 30.43
+},
+{
+"text": "cash",
+"start": 30.43,
+"end": 30.64
+},
+{
+"text": "leaving",
+"start": 30.64,
+"end": 31.01
+},
+{
+"text": "the",
+"start": 31.01,
+"end": 31.13
+},
+{
+"text": "building.",
+"start": 31.16,
+"end": 31.81
+},
+{
+"text": "Still",
+"start": 31.92,
+"end": 32.13
+},
+{
+"text": "it's",
+"start": 32.13,
+"end": 32.37
+},
+{
+"text": "a",
+"start": 32.37,
+"end": 32.43
+},
+{
+"text": "wide",
+"start": 32.43,
+"end": 32.67
+},
+{
+"text": "number",
+"start": 32.67,
+"end": 32.96
+},
+{
+"text": "to",
+"start": 32.96,
+"end": 33.18
+},
+{
+"text": "show",
+"start": 33.18,
+"end": 33.4
+},
+{
+"text": "people",
+"start": 33.4,
+"end": 33.77
+},
+{
+"text": "you",
+"start": 33.77,
+"end": 33.91
+},
+{
+"text": "want",
+"start": 33.96,
+"end": 34.16
+},
+{
+"text": "money",
+"start": 34.21,
+"end": 34.49
+},
+{
+"text": "from.",
+"start": 34.49,
+"end": 35.0
+},
+{
+"text": "The",
+"start": 35.08,
+"end": 35.17
+},
+{
+"text": "filing",
+"start": 35.17,
+"end": 35.52
+},
+{
+"text": "also",
+"start": 35.52,
+"end": 35.71
+},
+{
+"text": "has",
+"start": 35.78,
+"end": 35.92
+},
+{
+"text": "about",
+"start": 35.92,
+"end": 36.1
+},
+{
+"text": "90",
+"start": 36.36,
+"end": 36.56
+},
+{
+"text": "pages",
+"start": 36.56,
+"end": 36.76
+},
+{
+"text": "of",
+"start": 36.89,
+"end": 36.96
+},
+{
+"text": "risk",
+"start": 36.96,
+"end": 37.19
+},
+{
+"text": "factors",
+"start": 37.19,
+"end": 37.6
+},
+{
+"text": "and",
+"start": 37.6,
+"end": 37.71
+},
+{
+"text": "a",
+"start": 37.76,
+"end": 37.81
+},
+{
+"text": "few",
+"start": 37.82,
+"end": 37.83
+},
+{
+"text": "of",
+"start": 38.06,
+"end": 38.1
+},
+{
+"text": "them",
+"start": 38.1,
+"end": 38.33
+},
+{
+"text": "are",
+"start": 38.33,
+"end": 38.5
+},
+{
+"text": "strange.",
+"start": 38.5,
+"end": 39.0
+}
+]

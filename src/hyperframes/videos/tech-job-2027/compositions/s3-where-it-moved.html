@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [0, "blank", {"pt": {"e": "🚪", "size": 280, "steps": [{"x": 1300, "y": 330, "at": 0.05}]}, "tags": [{"text": "WHERE'S THE RIGHT DOOR?", "cls": "lab", "x": 180, "y": 420, "at": 0.1}]}],
+ ["mostly somewhere", "blank", {"gv": {"src": "deal-with-it", "cap": "“BORING” COMPANIES, HIRING NEW GRADS:", "w": 760, "y": 260, "rot": 1.5}}],
+ ["there is a free", "ev", {"img": "ev-simplify", "w": 1300, "rot": -1, "point": [{"p": "Browse 536 New Grad Roles", "at": "list"}], "hl": [{"p": "Browse 536 New Grad Roles", "at": "list"}], "src": "SimplifyJobs/New-Grad-Positions README · snapshot <b>27 Oct 2026</b>"}],
+ ["On October 27th", "ev", {"img": "ev-simplify", "w": 2400, "focus": "(308)", "fx": 1150, "fy": 470, "point": [{"p": "Software Engineering", "at": "308"}], "hl": [{"p": "(308)", "at": "308"}], "tags": [{"text": "308 OPEN · 183 COMPANIES", "cls": "lab", "x": 300, "y": 820, "rot": -2, "at": "183"}], "src": "our count · SimplifyJobs/New-Grad-Positions README · snapshot <b>27 Oct 2026</b>"}],
+ ["Want to guess", "blank", {"gv": {"src": "blinking-guy", "cap": "YOU, GUESSING “GOOGLE”:", "w": 560, "y": 250, "rot": -1.5}}],
+ ["Palantir", "lgs", {"items": [{"img": "assets/logos/palantir.svg", "n": 16, "lab": "Palantir", "at": "Palantir"}, {"img": "assets/logos/tiktok.svg", "n": 11, "lab": "TikTok", "at": "TikTok"}], "src": "SimplifyJobs/New-Grad-Positions README · snapshot <b>27 Oct 2026</b>"}],
+ ["and then Garmin", "blank", {"gv": {"src": "surprised-pikachu", "cap": "THE WATCH COMPANY?", "w": 760, "y": 250, "rot": 1.5, "logos": [{"img": "assets/logos/garmin.svg", "x": 1250, "y": 180, "w": 260}]}}],
+ ["With 8", "lgs", {"items": [{"img": "assets/logos/garmin.svg", "n": 8, "lab": "Garmin", "at": "8"}, {"img": "assets/logos/amazon.svg", "n": 7, "lab": "Amazon", "at": "Amazon"}], "src": "SimplifyJobs/New-Grad-Positions README · snapshot <b>27 Oct 2026</b>"}],
+ ["So today", "blank", {"stk": [{"e": "⌚", "x": 260, "y": 300, "rot": -8, "at": "smartwatch"}], "tags": [{"text": "8", "cls": "lab xl g", "x": 300, "y": 560, "at": "smartwatch"}, {"text": "WATCH > WAREHOUSE", "cls": "lab", "x": 200, "y": 110, "rot": -2, "at": "hiring more"}], "gv": {"src": "jonah-jameson-laughing", "cap": "AMAZON, READING THIS:", "at": "delivered", "w": 820, "x": 980, "y": 340, "rot": 2}}],
+ ["and the big names", "lgs", {"y": 470, "items": [{"img": "assets/logos/amazon.svg", "n": 7, "at": 0.1}, {"img": "assets/logos/nvidia.svg", "n": 4, "at": 0.25}, {"img": "assets/logos/google.svg", "n": 1, "at": 0.4}], "tags": [{"text": "12 OF 308", "cls": "lab r", "x": 720, "y": 60, "at": "12"}]}],
+ ["Apple", "lgs", {"items": [{"img": "assets/logos/apple.svg", "n": 0, "at": "Apple"}, {"img": "assets/logos/meta.svg", "n": 0, "at": "Meta"}, {"img": "assets/logos/microsoft.svg", "n": 0, "at": "Microsoft"}, {"img": "assets/logos/netflix.svg", "n": 0, "at": "Netflix"}], "tags": [{"text": "ZERO. NOT ONE.", "cls": "lab r", "x": 600, "y": 60, "at": "Not 1"}]}],
+ ["A lot of the rest", "blank", {"tags": [{"text": "DEFENSE", "cls": "box", "x": 330, "y": 300, "rot": -3, "at": 0.05}, {"text": "SPACE", "cls": "box rd", "x": 1150, "y": 300, "rot": 2, "at": "Pays"}, {"text": "<img src=\"assets/logos/spacex.svg\" style=\"height:110px;display:block\">", "cls": "box", "x": 1100, "y": 480, "rot": -2, "at": "Pays"}]}],
+ ["banks", "lgs", {"items": [{"img": "assets/logos/americanexpress.svg", "n": 5, "lab": "American Express", "at": "banks"}, {"img": "assets/logos/stripe.svg", "n": 4, "lab": "Stripe", "at": "payments"}, {"img": "assets/logos/nvidia.svg", "n": 4, "lab": "NVIDIA", "at": "chipmakers"}], "src": "open new-grad software roles · README snapshot 27 Oct 2026"}],
+ ["The companies nobody", "blank", {"gv": {"src": "fellow-kids-buscemi", "cap": "BANKS & DEFENSE COMPANIES ON LINKEDIN:", "w": 1000, "y": 260, "rot": -1.5}}],
+ ["India tells", "word", {"b": "MEANWHILE, IN INDIA…"}],
+ ["September report", "ev", {"img": "ev-nk-index", "w": 1300, "from": "card", "to": "card", "pad": 4, "point": [{"p": "Steady 2%", "at": "2%"}, {"p": "AI/ML 20%", "at": "20%"}], "hl": [{"p": "Steady 2%", "at": "2%"}, {"p": "AI/ML 20%", "at": "20%"}], "src": "Naukri JobSpeak · <b>Sep 2026</b> (Info Edge)"}],
+ ["Fresher hiring grew", "ev", {"img": "ev-nk-exp", "w": 1300, "from": "top", "to": "top", "pad": 4, "point": [{"p": "fresher 1%", "at": "1%"}], "hl": [{"p": "fresher 1%", "at": "1%"}], "src": "Naukri JobSpeak · <b>Sep 2026</b> (Info Edge)"}],
+ ["and IT services", "ev", {"img": "ev-nk-ind", "w": 1250, "from": "grid", "to": "grid", "pad": 4, "point": [{"p": "IT -4%", "at": "IT services"}], "hl": [{"p": "IT -4%", "at": "fell"}], "co": [{"img": "assets/img/pablo.png", "x": 1560, "y": 680, "w": 360, "from": "r", "at": "classic"}], "src": "Naukri JobSpeak · <b>Sep 2026</b> (Info Edge)"}],
+ ["Meanwhile banks", "ev", {"img": "ev-nk-ind", "w": 1150, "x": 90, "y": 220, "from": "note", "to": "note", "pad": 6, "point": [{"p": "+14% fresher", "at": "banks"}], "hl": [{"p": "+14% fresher", "at": "14%"}], "gv": {"src": "stonks", "cap": "BANK FRESHER HIRING:", "at": "14%", "w": 600, "x": 1240, "y": 440, "rot": 2}, "src": "Naukri JobSpeak · <b>Sep 2026</b> (Info Edge)"}],
+ ["And Hyderabad", "ev", {"img": "ev-nk-map", "w": 640, "x": 640, "y": 40, "tags": [{"text": "HYDERABAD +9%", "cls": "box gr", "x": 90, "y": 380, "rot": -2, "at": "Hyderabad"}, {"text": "MUMBAI −6%", "cls": "box rd", "x": 1340, "y": 300, "rot": 2, "at": "Mumbai"}, {"text": "DELHI −6%", "cls": "box rd", "x": 1360, "y": 520, "rot": -2, "at": "Delhi"}], "src": "Naukri JobSpeak · city annexure · <b>Sep 2026</b>"}],
+ ["The CEO of", "ev", {"img": "ev-nk-quote", "w": 1050, "from": "card", "to": "card", "pad": 4, "point": [{"p": "steady, but more selective", "at": "Steady"}], "hl": [{"p": "steady, but more selective", "at": "Steady"}], "src": "Hitesh Oberoi, MD & CEO, Info Edge · Naukri JobSpeak <b>Sep 2026</b>"}]
+]
+    -->
+    <template>
+      <style>
+        /* Shared story kit (src/hyperframes/kits/story), inlined into every section as @STORY_CSS by build/assemble.py.
+   Base = story look C "charcoal" (captions, evidence crops, photo cards, stat slams), recovered from the php2shell backup 2026-10-27.
+   Stage class "sm" = The Tech Report story mode (.claude/skills/story-mode/edit.md): black canvas, no captions, Lilita labels,
+   cutouts, ident, quote clips with audio. The renderer is story.js. */
+.st { position: absolute; inset: 0; overflow: hidden; --bg: #1f1f1f; --ink: #f4f4f2; --sub: #a7a7a2; --hl: #ffd23f; --red: #ff4d3d; --grn: #3ddc84; --blu: #4da3ff;
+  font-family: "Inter", "Helvetica Neue", sans-serif; color: var(--ink); }
+.st .bg { position: absolute; inset: 0; background: var(--bg); }
+.st .bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(255,255,255,.035), rgba(0,0,0,.35) 100%); }
+.st .shot { position: absolute; inset: 0; opacity: 0; }
+.st .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st .mark { position: absolute; top: 30px; right: 44px; font: 700 22px "JetBrains Mono", monospace; color: #fff; opacity: .35; z-index: 40; }
+.st .w { display: inline-block; opacity: 0; }
+/* captions: the base layer between shots */
+.st .cap { position: absolute; left: 160px; right: 160px; top: 50%; transform: translateY(-50%); text-align: center;
+  font: 800 82px/1.16 "Inter", sans-serif; letter-spacing: -0.01em; color: var(--ink); text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 34px rgba(0,0,0,.65), 0 0 6px rgba(0,0,0,.5); }
+.st .cap.lo { top: auto; bottom: 120px; transform: none; font-size: 64px; }
+.st .cap .y { color: var(--hl); } .st .cap .r { color: var(--red); } .st .cap .g { color: var(--grn); }
+.st .cap .e { font-size: 1.1em; margin-left: .15em; }
+.st .capimg { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); height: 560px; border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+.st .capimg ~ .cap { top: auto; bottom: 150px; transform: none; }
+/* evidence crops: a real page, white, framed, source label */
+.st .ev { position: absolute; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); color: #111; }
+.st .ev.dk { background: #0b0b0b; }
+.st .ev > img { display: block; width: 100%; }
+.st .hl { position: absolute; background: var(--hl); mix-blend-mode: multiply; opacity: .8; transform-origin: 0 50%; transform: scaleX(0); border-radius: 6px; }
+.st .hl.scr { mix-blend-mode: screen; opacity: .5; }
+.st .src { position: absolute; left: 48px; bottom: 40px; z-index: 35; font: 600 24px "JetBrains Mono", monospace; color: #ddd; background: rgba(0,0,0,.72); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 8px 16px; }
+.st .src b { color: var(--hl); font-weight: 700; }
+.st .tag { position: absolute; padding: 14px 30px; border-radius: 14px; font: 800 48px "Inter", sans-serif; color: #111; background: var(--hl); box-shadow: 0 14px 30px rgba(0,0,0,.45); opacity: 0; white-space: nowrap; }
+.st .tag.r { background: var(--red); color: #fff; } .st .tag.g { background: var(--grn); color: #062; } .st .tag.k { background: #f4f4f2; color: #111; }
+.st .tag small { display: block; font: 700 24px "Inter", sans-serif; opacity: .75; letter-spacing: .03em; text-transform: uppercase; }
+/* photo cards: stills, stock, memes; tilted, white border */
+.st .pc { position: absolute; background: #fff; padding: 14px; border-radius: 6px; box-shadow: 0 34px 80px rgba(0,0,0,.7); }
+.st .pc > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st .pc .pcap { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font: 900 64px "Inter", sans-serif; color: #fff; text-transform: uppercase;
+  -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 4px 0 #000; }
+/* tweet / post card (text from the post; real crop where capturable) */
+.st .tw { position: absolute; width: 1240px; background: #000; border: 1px solid #2f3336; border-radius: 26px; padding: 42px 50px; box-shadow: 0 40px 90px rgba(0,0,0,.7); color: #e7e9ea; }
+.st .tw .who { display: flex; align-items: center; gap: 22px; }
+.st .tw .av { width: 86px; height: 86px; border-radius: 50%; background: linear-gradient(135deg, #555, #222); display: flex; align-items: center; justify-content: center; font: 800 38px "Inter"; color: #fff; overflow: hidden; }
+.st .tw .av img { width: 100%; height: 100%; object-fit: cover; }
+.st .tw .nm { font: 800 38px "Inter"; } .st .tw .hd { font: 500 32px "Inter"; color: #71767b; }
+.st .tw .tx { margin-top: 30px; font: 500 52px/1.32 "Inter"; color: #e7e9ea; }
+.st .tw .tx .u { background: linear-gradient(transparent 60%, rgba(255,210,63,.55) 60%); background-size: 0% 100%; background-repeat: no-repeat; }
+.st .tw .dt { margin-top: 26px; font: 500 30px "Inter"; color: #71767b; }
+/* big moments */
+.st .stat { position: absolute; left: 0; right: 0; text-align: center; font: 900 300px/1 "Inter", sans-serif; letter-spacing: -0.04em; color: var(--hl); opacity: 0; text-shadow: 0 10px 0 rgba(0,0,0,.4); }
+.st .stat.r { color: var(--red); } .st .stat.w { color: var(--ink); }
+.st .slab { position: absolute; left: 160px; right: 160px; text-align: center; font: 800 58px/1.2 "Inter", sans-serif; color: var(--ink); opacity: 0; }
+.st .date { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+.st .date b { display: block; font: 900 170px/1 "Inter", sans-serif; letter-spacing: .04em; color: var(--ink); }
+.st .date small { display: block; margin-top: 18px; font: 700 54px "Inter"; letter-spacing: .4em; color: var(--hl); }
+.st .chap { position: absolute; inset: 0; background: #0d0d0d; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.st .chap .k { font: 700 34px "JetBrains Mono", monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--hl); opacity: 0; }
+.st .chap .t { font: 900 150px/1.04 "Inter", sans-serif; letter-spacing: -0.03em; color: var(--ink); margin-top: 24px; opacity: 0; text-align: center; }
+.st .stk { position: absolute; font-size: 170px; line-height: 1; opacity: 0; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); }
+.st .xx { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: var(--red); color: #fff; font: 900 74px/110px "Inter", sans-serif; text-align: center; transform: rotate(-12deg) scale(0); }
+.st svg.ink { position: absolute; overflow: visible; pointer-events: none; }
+.st svg.ink path { fill: none; stroke: var(--red); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+/* two bars */
+.st .bars { position: absolute; left: 0; right: 0; bottom: 190px; display: flex; justify-content: center; gap: 220px; align-items: flex-end; }
+.st .bar { width: 300px; position: relative; }
+.st .bar i { display: block; width: 100%; border-radius: 18px 18px 0 0; transform-origin: 50% 100%; transform: scaleY(0); }
+.st .bar b { position: absolute; left: 0; right: 0; text-align: center; font: 900 110px "Inter"; color: var(--ink); opacity: 0; }
+.st .bar em { position: absolute; left: -60px; right: -60px; top: 100%; margin-top: 22px; text-align: center; font: 700 44px "Inter"; font-style: normal; color: var(--sub); }
+/* code card */
+.st .code { position: absolute; background: #0b0b0b; border: 1px solid #2a2a2a; border-radius: 20px; padding: 40px 54px; font: 500 52px/1.5 "JetBrains Mono", "Menlo", monospace; color: #e8e8e8; white-space: pre; box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+.st .code .k { color: #c792ea; } .st .code .s { color: #c3e88d; } .st .code .c { color: #7f848e; } .st .code .r { color: var(--red); }
+/* two-up */
+.st .duo { position: absolute; top: 150px; width: 760px; height: 560px; }
+.st .duo .pc { position: absolute; inset: 0; }
+.st .duo h3 { position: absolute; left: 0; right: 0; top: 100%; margin-top: 48px; text-align: center; font: 900 84px "Inter"; letter-spacing: .02em; color: var(--ink); opacity: 0; }
+/* b-roll behind captions (assemble.py writes the <video>s from each shot's "bv"): darkened so white words stay crisp */
+.st video.bv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.56) saturate(.95) contrast(1.05); transform-origin: 50% 50%; }
+.st .bvv { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.18), rgba(0,0,0,.42)); opacity: 0; }
+/* meme clip card (shot "gv"): white frame, above the shot, under the watermark */
+.st video.gv { position: absolute; z-index: 30; height: auto; background: #fff; border: 12px solid #fff; border-radius: 6px; box-shadow: 0 34px 80px rgba(0,0,0,.7); opacity: 0; }
+.st .pc.mm { padding: 12px; }
+.st .pc.mm > img { object-fit: contain; background: #fff; }
+.st video.gv { box-sizing: border-box; object-fit: contain; }
+
+
+/* ================= story mode: .st.sm (The Tech Report, edit.md §1/§4/§6) ================= */
+@font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-latin.woff2") format("woff2"); }
+@font-face { font-family: "Pixelify Sans"; font-weight: 700; src: url("assets/fonts/PixelifySans-700-latin.woff2") format("woff2"); }
+.st.sm { --bg: #0F0D0E; --ink: #F7F1D7; --red: #EC213F; --yel: #F7C12D; --hl: #FFA552; --grn: #22C55E; --sub: #8f897c; --stroke: #0d0b0b; }
+.st.sm .bg::after { display: none; }
+.st.sm .mark { font: 700 20px "JetBrains Mono", monospace; color: var(--ink); opacity: .22; }
+.st.sm .ev { border-radius: 6px; box-shadow: 0 30px 70px rgba(0,0,0,.65); }
+.st.sm .hl { opacity: .6; }
+.st.sm .src { left: auto; right: 40px; bottom: 34px; font: 600 28px "Inter", sans-serif; color: #d9d3c0; background: rgba(20,18,19,.88); border: 1px solid rgba(247,241,215,.16); border-radius: 999px; padding: 8px 20px; }
+.st.sm .src b { color: var(--ink); }
+/* display labels (tags with cls): lab = cream Lilita caps, stroke + hard shadow; s smaller, r/g/y colours */
+.st .lab { position: absolute; font: 400 96px/1.02 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; white-space: nowrap; opacity: 0; z-index: 30;
+  -webkit-text-stroke: 11px var(--stroke); paint-order: stroke fill; text-shadow: 7px 7px 0 var(--stroke); }
+.st .lab small { display: block; font-size: .5em; color: var(--red); -webkit-text-stroke-width: 7px; text-shadow: 4px 4px 0 var(--stroke); }
+.st .lab.s { font-size: 64px; -webkit-text-stroke-width: 8px; text-shadow: 5px 5px 0 var(--stroke); }
+.st .lab.xl { font-size: 150px; } .st .lab.r { color: var(--red); } .st .lab.g { color: var(--grn); } .st .lab.y { color: var(--yel); }
+.st .stamp { position: absolute; font: 400 62px/1 "Lilita One", sans-serif; color: var(--red); text-transform: uppercase; white-space: nowrap; border: 7px solid var(--red); border-radius: 12px;
+  padding: 10px 24px 6px; background: rgba(15,13,14,.85); opacity: 0; z-index: 30; }
+.st .px { position: absolute; font: 700 36px "Pixelify Sans", monospace; color: var(--ink); white-space: nowrap; text-shadow: 3px 3px 0 #000; opacity: 0; z-index: 30; }
+.st .px.r { color: var(--red); }
+.st .ntag { position: absolute; font: 400 54px/1 "Lilita One", sans-serif; color: #111; background: var(--yel); padding: 10px 22px 6px; text-transform: uppercase; white-space: nowrap; opacity: 0; z-index: 30; }
+.st .ntag small { display: block; font-size: .56em; letter-spacing: .04em; margin-top: 4px; }
+.st .box { position: absolute; font: 400 52px/1 "Lilita One", sans-serif; text-transform: uppercase; white-space: nowrap; padding: 12px 24px 8px; border-radius: 8px; opacity: 0; z-index: 30;
+  box-shadow: 6px 6px 0 var(--stroke); background: var(--ink); color: #111; }
+.st .box.rd { background: var(--red); color: #fff; } .st .box.gr { background: var(--grn); color: #062; } .st .box.yw { background: var(--yel); color: #111; }
+.st .bub { position: absolute; max-width: 620px; font: 700 42px/1.22 "Inter", sans-serif; color: #111; background: #fff; border-radius: 28px; padding: 26px 34px; opacity: 0; z-index: 31; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.st .bub::after { content: ""; position: absolute; right: 70px; bottom: -34px; border: 20px solid transparent; border-top: 22px solid #fff; border-left-width: 6px; }
+.st.sm .tag { font: 400 54px/1 "Lilita One", sans-serif; color: #111; background: var(--yel); border-radius: 0; padding: 10px 22px 6px; text-transform: uppercase; box-shadow: none; }
+/* cutouts and pointers */
+.st .co { position: absolute; z-index: 25; opacity: 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+.st .co img { display: block; width: 100%; }
+.st .pt { position: absolute; font-size: 120px; line-height: 1; z-index: 32; opacity: 0; filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)); }
+.st svg.arw { position: absolute; overflow: visible; z-index: 32; opacity: 0; transform-origin: 0 50%; }
+/* word / day / numbered cards */
+.st.sm .date b { font: 400 150px/1 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; letter-spacing: .01em; -webkit-text-stroke: 12px var(--stroke); paint-order: stroke fill; text-shadow: 8px 8px 0 var(--stroke); }
+.st.sm .date small { font: 700 40px "JetBrains Mono", monospace; letter-spacing: .25em; color: var(--red); }
+.st.sm .chap { background: transparent; flex-direction: row; gap: 40px; }
+.st.sm .chap .k { font: 400 150px/1 "Lilita One", sans-serif; letter-spacing: 0; color: #fff; background: var(--red); width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 16px; }
+.st.sm .chap .t { font: 400 112px/1.02 "Lilita One", sans-serif; letter-spacing: 0; color: var(--ink); text-transform: uppercase; margin: 0; text-align: left; max-width: 1350px;
+  -webkit-text-stroke: 10px var(--stroke); paint-order: stroke fill; text-shadow: 7px 7px 0 var(--stroke); }
+.st.sm .stat { font: 400 290px/1 "Lilita One", sans-serif; letter-spacing: 0; color: var(--ink); -webkit-text-stroke: 16px var(--stroke); paint-order: stroke fill; text-shadow: 12px 12px 0 var(--stroke); }
+.st.sm .stat.r { color: var(--red); } .st.sm .stat.y { color: var(--yel); } .st.sm .stat.g { color: var(--grn); }
+.st.sm .slab { font: 400 70px/1.1 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; -webkit-text-stroke: 9px var(--stroke); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--stroke); }
+/* ident (decision 4, refs/ident-spec.png) */
+.st .idt { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 46%, #1d1b1c, #0F0D0E 70%); opacity: 0; }
+.st .idt .t { position: absolute; left: 0; right: 0; top: 390px; text-align: center; font: 700 156px/1 "Inter", sans-serif; letter-spacing: -0.02em; color: var(--ink); white-space: pre; }
+.st .idt .t span { opacity: 0; }
+.st .idt .u { position: absolute; left: 590px; width: 740px; top: 590px; height: 8px; border-radius: 4px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+.st .idt .d { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font: 700 46px "JetBrains Mono", monospace; letter-spacing: .22em; color: #8a857b; opacity: 0; }
+/* quote clip (the subject's own words, with audio): full-frame video under the shot, name tag + source pill + their verbatim line */
+.st video.qc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.st .qq { position: absolute; left: 260px; right: 260px; top: 46px; text-align: center; font: 400 64px/1.12 "Lilita One", sans-serif; color: var(--ink); opacity: 0;
+  -webkit-text-stroke: 9px var(--stroke); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--stroke); }
+/* full-bleed meme clip in story mode (gv with full: true) */
+.st video.gv.full { border: 0; border-radius: 0; box-shadow: none; background: #000; object-fit: cover; }
+/* year chart (our own data): stacked bars, cream total + red part */
+.st .ych { position: absolute; left: 150px; right: 150px; bottom: 170px; height: 640px; display: flex; align-items: flex-end; justify-content: space-between; }
+.st .ych .yb { position: relative; width: 120px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.st .ych .tot { width: 100%; background: var(--ink); border-radius: 10px 10px 0 0; transform-origin: 50% 100%; transform: scaleY(0); position: relative; }
+.st .ych .prt { position: absolute; left: 0; right: 0; bottom: 0; background: var(--red); transform-origin: 50% 100%; transform: scaleY(0); }
+.st .ych .v { position: absolute; left: -40px; right: -40px; text-align: center; font: 400 48px "Lilita One", sans-serif; color: var(--ink); opacity: 0; -webkit-text-stroke: 6px var(--stroke); paint-order: stroke fill; }
+.st .ych .pv { color: #fff; }
+.st .ych .yl { position: absolute; left: -30px; right: -30px; top: 100%; margin-top: 16px; text-align: center; font: 700 36px "JetBrains Mono", monospace; color: var(--sub); }
+.st .ych .yb.dim .tot { filter: brightness(.35); }
+/* logo grid with count chips */
+.st .lgs { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 46px 56px; padding: 0 140px; }
+.st .lgs .li { position: relative; width: 260px; height: 260px; background: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; opacity: 0; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+.st .lgs .li img { max-width: 72%; max-height: 62%; }
+.st .lgs .li b { position: absolute; right: -22px; top: -26px; min-width: 96px; height: 96px; padding: 0 16px; border-radius: 48px; background: var(--red); color: #fff; font: 400 58px/96px "Lilita One"; text-align: center; box-shadow: 4px 4px 0 var(--stroke); }
+.st .lgs .li b.z { background: #3a3536; color: var(--ink); }
+.st .lgs .li em { position: absolute; left: -20px; right: -20px; top: 100%; margin-top: 12px; text-align: center; font: 700 30px "Inter"; font-style: normal; color: var(--ink); }
+/* job-description card: lines get struck and replaced */
+.st .jd { position: absolute; left: 460px; top: 120px; width: 1000px; background: #F7F1D7; color: #1b1817; border-radius: 10px; padding: 50px 64px; box-shadow: 0 30px 70px rgba(0,0,0,.6); transform: rotate(-1.5deg); }
+.st .jd h4 { font: 400 72px "Lilita One"; margin-bottom: 20px; }
+.st .jd p { position: relative; font: 600 44px/1.5 "Inter"; }
+.st .jd p i { position: absolute; left: -6px; right: -6px; top: 52%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+.st .jd p.n { color: var(--red); font: 700 46px/1.5 "Pixelify Sans"; opacity: 0; }
+/* end card */
+.st .endc { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, #2a1418, #0F0D0E 75%); }
+.st .endc .t { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font: 700 110px "Inter"; color: var(--ink); letter-spacing: -0.02em; }
+.st .endc .u { position: absolute; left: 700px; width: 520px; top: 440px; height: 7px; background: var(--red); border-radius: 4px; transform-origin: 0 50%; }
+.st .endc .p { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 700 44px "Pixelify Sans"; color: var(--ink); }
+/* story mode b-roll is full brightness (no caption layer to protect) */
+.st.sm video.bv { filter: none; }
+.st.sm .bvv { display: none; }
+/* story mode: tight crops get a page margin (outline sits outside the box, so the phrase-box maths is untouched) */
+.st.sm .ev { outline: 26px solid #fff; }
+.st.sm .ev.dk { outline-color: #0b0b0b; }
+.st .qscrim { position: absolute; left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(rgba(10,8,9,.78), rgba(10,8,9,0)); }
+.st .ych.dt .tot { background: #3a3536; }
+.st .ych.dt .tot > .v:not(.pv) { color: #8f897c; }
+.st.sm .bar b { font: 400 110px "Lilita One", sans-serif; -webkit-text-stroke: 10px var(--stroke); paint-order: stroke fill; }
+.st.sm .bar em { font: 400 44px "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; }
+/* meme clip labels (gv cap / lab / logos), drawn in the clip's layer */
+.st .gcap { position: absolute; background: #0d0b0b; color: #fff; font: 700 46px/1.15 "Inter", sans-serif; padding: 18px 26px; box-sizing: border-box; opacity: 0; }
+.st .glogo { position: absolute; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.st .glogo img { display: block; width: 100%; }
+.st video.gv { border-width: 0; border-radius: 4px; }
+
+      </style>
+
+      <div id="s3-where-it-moved-root" data-composition-id="s3-where-it-moved" data-width="1920" data-height="1080" data-duration="67.8">
+        <div class="st sm"><div class="bg"></div><video id="s3-where-it-moved-gv1" class="clip gv" data-shot="1" src="assets/gif/deal-with-it.mp4" muted playsinline data-start="1.940" data-duration="2.980" data-ar="1.31" data-track-index="23"></video><video id="s3-where-it-moved-gv4" class="clip gv" data-shot="4" src="assets/gif/blinking-guy.mp4" muted playsinline data-start="14.570" data-duration="1.710" data-ar="0.8261" data-track-index="22"></video><video id="s3-where-it-moved-gv6" class="clip gv" data-shot="6" src="assets/gif/surprised-pikachu.mp4" muted playsinline data-start="18.410" data-duration="1.750" data-ar="1.1483" data-track-index="22"></video><video id="s3-where-it-moved-gv8" class="clip gv" data-shot="8" src="assets/gif/jonah-jameson-laughing.mp4" muted playsinline data-start="26.570" data-duration="0.680" data-ar="2.3077" data-track-index="22"></video><video id="s3-where-it-moved-gv13" class="clip gv" data-shot="13" src="assets/gif/fellow-kids-buscemi.mp4" muted playsinline data-start="37.960" data-duration="1.683" data-ar="1.791" data-track-index="23"></video><video id="s3-where-it-moved-gv18" class="clip gv" data-shot="18" src="assets/gif/stonks.mp4" muted playsinline data-start="56.560" data-duration="1.058" data-ar="1.4" data-track-index="22"></video><div class="mark" data-layout-ignore>@codenik</div></div>
+        <audio id="s3-where-it-moved-vo" src="assets/voice/s3-where-it-moved.wav" data-start="0.5" data-duration="66.789" data-track-index="10" data-volume="1" data-audio-group="voiceover"></audio>
+        <audio id="s3-where-it-moved-sfx" src="assets/sfx/s3-where-it-moved.wav" data-start="0" data-duration="67.800" data-track-index="12" data-volume="1" data-audio-group="sfx"></audio>
+      </div>
+
+      <script>
+        /* Shared story renderer (src/hyperframes/kits/story), inlined into every section as @STORY_JS by build/assemble.py.
+   const ST = STORY(root, tl, D, WORDS, VO); ST.run(SHOTS)
+   SHOTS come from the section's <!--@SHOTS [...] --> block, cue phrases already resolved to local seconds by assemble.py:
+     {t, end, type, ...opts}, and every nested {at} is a number.
+   Base types: cap, ev, tw, pc, mm, stat, date, chap, bars, code, duo (story look C, recovered from the php2shell backup).
+   Story mode (stage class "sm", .claude/skills/story-mode/edit.md §6):
+     blank (nothing; extras only)  evs {items:[ev opts + at]}  ident {date}  qc {clip, name, role, q, punch, punchOrigin} (video from assemble.py, audio on)
+     ych {items:[{y, v, p}], max, partAt, pvals, dim, suffix, step}  lgs {items:[{img, n, lab, at}]}  jd {title, lines:[{x, strikeAt, nx, nxAt}]}  end {t, p}
+   Extras on any shot: tags [{text, small, cls, x, y, rot, at, out}] (cls lab|stamp|px|ntag|box|bub + modifiers; none = yellow tag),
+     co [{img, x, y, w, from, at, out, rot, flip}] (cutout from an edge), pt {e, steps:[{x, y, at}]}, arw [{x, y, w, rot, cls, at}],
+     stk, xx, ring, push [s0, s1], src, bv (muted b-roll), gv {src, at, dur, full, x, y, w, rot, cap, lab, labCls, labX, labY, logos:[{img,x,y,w}]} (silent meme clip + its labels);
+     ev {point: [{p, at}]} = a 👉 that slides to each phrase; pt {e, size, steps, pop, stay} slides in from the right and out at the shot end. */
+window.STORY = window.STORY || function (root, tl, D, WORDS, VO) {
+  const ir = { immediateRender: false };
+  const mk = (cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) Object.assign(d.style, style); return d; };
+  const px = (o) => { const s = {}; for (const k of ["left", "top", "right", "bottom", "width", "height"]) if (o[k] != null) s[k] = typeof o[k] === "number" ? o[k] + "px" : o[k]; return s; };
+  const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9.%']/g, "").replace(/\.$/, "");
+  const words = WORDS.map((w) => ({ t: w.start + VO, e: w.end + VO, x: w.text }));
+  const stage = root.querySelector(".st");
+  const FIX = { ai: "AI", "a.i.": "AI", "a.i": "AI", api: "API", "a.p.i.": "API", github: "GitHub", andre: "Andrej", karpathy: "Karpathy", stack: "Stack", overflow: "Overflow", python: "Python" };
+
+  function show(el, a, b, whip) {
+    if (a <= 0.001) gsap.set(el, { opacity: 1 });
+    else {
+      tl.set(el, { opacity: 1 }, a);
+      if (whip) tl.fromTo(el, { x: 140, filter: "blur(10px)" }, Object.assign({ x: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, ir), a);
+    }
+    if (b < D) tl.set(el, { opacity: 0 }, b);
+  }
+  const pop = (el, t, rot) => tl.fromTo(el, { opacity: 0, scale: 0.4, rotate: (rot || 0) * 2 }, Object.assign({ opacity: 1, scale: 1, rotate: rot || 0, duration: 0.3, ease: "back.out(2.2)" }, ir), t);
+  const rise = (el, t, dy) => tl.fromTo(el, { opacity: 0, y: dy == null ? 40 : dy }, Object.assign({ opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, ir), t);
+  const slam = (el, t) => {
+    tl.fromTo(el, { scale: 1.7, opacity: 0 }, Object.assign({ scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, ir), t - 0.15);
+    tl.to(el, { keyframes: [{ x: -14, y: 8 }, { x: 11, y: -6 }, { x: -4, y: 2 }, { x: 0, y: 0 }], duration: 0.13, ease: "none" }, t + 0.12);
+  };
+  const ev = (el, t) => tl.fromTo(el, { opacity: 0, y: 90, filter: "blur(26px)" }, Object.assign({ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.27, ease: "power3.out" }, ir), t);
+
+  // ---- captions: group the shot's words into short lines, each line replaces the last, words pop in on their own time
+  function cap(cam, s) {
+    const ws = words.filter((w) => w.t >= s.t - 0.01 && w.t < s.end - 0.05);
+    const max = s.max || 6, lines = [];
+    // phrases break on punctuation or a pause; a long phrase is cut into even chunks (no one-word orphans)
+    const phrases = [];
+    let cur = [];
+    ws.forEach((w, i) => {
+      const prev = ws[i - 1];
+      if (cur.length && (/[.?!,:;]$/.test(prev.x) || w.t - prev.e > 0.38)) { phrases.push(cur); cur = []; }
+      cur.push(w);
+    });
+    if (cur.length) phrases.push(cur);
+    phrases.forEach((ph) => {
+      const k = Math.ceil(ph.length / max), n = Math.ceil(ph.length / k);
+      for (let i = 0; i < ph.length; i += n) lines.push(ph.slice(i, i + n));
+    });
+    cur = [];
+    const emph = s.emph || {}, emo = s.emo || {}, emoAt = {}, F = Object.assign({}, FIX, s.fix || {});
+    ws.forEach((w, i) => { if (emo[norm(w.x)]) emoAt[norm(w.x)] = i; });
+    if (s.img) cam.appendChild(Object.assign(document.createElement("img"), { className: "capimg", src: s.img }));
+    lines.forEach((ln, li) => {
+      const a = li ? ln[0].t - 0.04 : s.t, b = li + 1 < lines.length ? lines[li + 1][0].t - 0.04 : s.end;
+      const el = mk("cap" + (s.lo ? " lo" : ""), ln.map((w) => {
+        const n = norm(w.x);
+        let txt = F[n] ? w.x.replace(/[A-Za-z.']+/, F[n]) : w.x;
+        if (w === ln[0]) txt = txt.charAt(0).toUpperCase() + txt.slice(1);
+        return `<span class="w ${emph[n] || ""}">${txt}${emo[n] && emoAt[n] === ws.indexOf(w) ? `<span class="e">${emo[n]}</span>` : ""}</span>`;
+      }).join(" "));
+      cam.appendChild(el);
+      gsap.set(el, { opacity: 0 });
+      tl.set(el, { opacity: 1 }, Math.max(0, a));
+      tl.fromTo(el, { scale: 1.05 }, Object.assign({ scale: 1, duration: 0.18, ease: "power2.out" }, ir), Math.max(0, a));
+      if (b < D) tl.set(el, { opacity: 0 }, b);
+      [...el.querySelectorAll(".w")].forEach((sp, k) => tl.fromTo(sp, { opacity: 0, y: 14, scale: 0.92 },
+        Object.assign({ opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, ir), Math.max(a, ln[k].t - 0.03)));
+    });
+  }
+
+  const MM_TOP = 60, MM_H = 760;  // meme card area: above the lower caption, fully on screen
+  const mmBox = (ar, w) => { let W = Math.min(w || 1500, MM_H * ar), H = W / ar; return [Math.round(W), Math.round(H)]; };
+  const T = {
+    cap,
+    blank() {},
+    evs(cam, s) { s.items.forEach((x) => T.ev(cam, Object.assign({}, x, { t: x.at != null ? x.at : s.t }))); },  // several crops stacked/tilted, each in on its own cue
+    ident(cam, s) {  // calm title card: soft fade in, title types in, red underline draws, date fades up
+      const title = s.title || "The Tech Report", el = mk("idt", `<div class="t">${[...title].map((c) => `<span>${c}</span>`).join("")}</div><div class="u"></div><div class="d">${s.date || ""}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.45, ease: "power1.out" }, ir), s.t);
+      el.querySelectorAll(".t span").forEach((c, i) => tl.set(c, { opacity: 1 }, s.t + 0.35 + i * 0.065));
+      const u0 = s.t + 0.35 + title.length * 0.065 + 0.05;
+      tl.to(el.querySelector(".u"), { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, u0);
+      tl.fromTo(el.querySelector(".d"), { opacity: 0, y: 14 }, Object.assign({ opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, ir), u0 + 0.45);
+      if (s.end < D) tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, s.end - 0.35);
+    },
+    qc(cam, s) {  // the clip itself is a <video class="qc"> from assemble.py; here: their verbatim line, name tag, source pill (run adds src)
+      if (s.q) { cam.appendChild(mk("qscrim")); const q = mk("qq", `“${s.q}”`); cam.appendChild(q); rise(q, s.t + 0.25, 20); }
+      const n = mk("ntag", `${s.name}${s.role ? `<small>${s.role}</small>` : ""}`, { left: "70px", bottom: "110px" });
+      cam.appendChild(n); tl.fromTo(n, { opacity: 0, x: -60 }, Object.assign({ opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, ir), s.t + 0.15);
+    },
+    ych(cam, s) {  // our own data: one bar per year, total rises; the red part (p) grows in at partAt; dimAt greys every bar but the last
+      const max = s.max || Math.max(...s.items.map((b) => b.v)), H = 560;
+      const el = mk("ych", s.items.map((b) => `<div class="yb"><div class="tot" style="height:${(b.v / max) * H}px"><div class="prt" style="height:${((b.p || 0) / b.v) * 100}%"></div>
+        <div class="v" style="bottom:calc(100% + 10px)">${b.v}${s.suffix || ""}</div>${b.p != null ? `<div class="v pv" style="bottom:4px">${b.p}</div>` : ""}</div><div class="yl">${b.y}</div></div>`).join(""));
+      if (s.dim) el.classList.add("dt");  // grey totals: the red part is the story
+      cam.appendChild(el);
+      [...el.children].forEach((bar, i) => {
+        const at = (s.at != null ? s.at : s.t + 0.1) + i * (s.step || 0.09), tot = bar.querySelector(".tot");
+        tl.to(tot, { scaleY: 1, duration: 0.45, ease: "power3.out" }, at);
+        tl.fromTo(tot.querySelector(".v"), { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.2 }, ir), at + 0.3);
+        if (s.partAt != null) {
+          tl.to(tot.querySelector(".prt"), { scaleY: 1, duration: 0.45, ease: "power3.out" }, s.partAt + i * 0.06);
+          const pv = tot.querySelector(".pv"); if (pv && s.pvals) tl.fromTo(pv, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.2 }, ir), s.partAt + 0.3 + i * 0.06);
+        }
+      });
+    },
+    lgs(cam, s) {  // logo tiles that pop as they are read, each with a red count chip
+      const el = mk("lgs", s.items.map((g) => `<div class="li"><img src="${g.img}">${g.n != null ? `<b class="${g.n === 0 ? "z" : ""}">${g.n}</b>` : ""}${g.lab ? `<em>${g.lab}</em>` : ""}</div>`).join(""));
+      if (s.y != null) el.style.top = s.y + "px";
+      cam.appendChild(el);
+      s.items.forEach((g, i) => pop(el.children[i], g.at != null ? g.at : s.t + 0.1 + i * 0.12, 0));
+    },
+    jd(cam, s) {  // a job-description card: old lines struck out, new lines written in
+      const el = mk("jd", `<h4>${s.title}</h4>` + s.lines.map((l) => `<p>${l.x}<i></i></p>${l.nx ? `<p class="n">${l.nx}</p>` : ""}`).join(""));
+      cam.appendChild(el); ev(el, s.t + 0.02);
+      s.lines.forEach((l) => {
+        const p = [...el.querySelectorAll("p:not(.n)")].find((q) => q.textContent === l.x);
+        if (l.strikeAt != null) tl.to(p.querySelector("i"), { scaleX: 1, duration: 0.3, ease: "power2.out" }, l.strikeAt);
+        if (l.nx) rise(p.nextElementSibling, l.nxAt != null ? l.nxAt : (l.strikeAt || s.t) + 0.3, 16);
+      });
+    },
+    end(cam, s) {
+      const el = mk("endc", `<div class="t">${s.title || "The Tech Report"}</div><div class="u"></div><div class="p">${s.p || "👇 Sources below"}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.5 }, ir), s.t);
+    },
+    ev(cam, s) {  // real capture + its phrase boxes (capture.cjs HL= -> <img>.json), framed from phrase `from` to `to`
+      const meta = window.EVMETA[s.img], el = mk("ev" + (s.dark ? " dk" : ""), `<img src="assets/img/${s.img}.png">`), img = el.firstChild;
+      const sc = s.w / meta.w, pad = s.pad == null ? 14 : s.pad;
+      const box = (p) => { if (!meta.hl[p]) throw new Error(s.img + ": no phrase box " + p); return meta.hl[p]; };
+      const y0 = s.from ? Math.max(0, Math.min(...box(s.from).map((r) => r[1])) - pad) : 0;
+      const y1 = s.to ? Math.min(meta.h, Math.max(...box(s.to).map((r) => r[1] + r[3])) + pad) : meta.h;
+      const h = (y1 - y0) * sc;
+      Object.assign(el.style, { width: s.w + "px", height: h + "px", left: (s.x != null ? s.x : (1920 - s.w) / 2) + "px", top: (s.y != null ? s.y : Math.max(70, (1080 - h) / 2 - 20)) + "px", transform: `rotate(${s.rot || 0}deg)` });
+      Object.assign(img.style, { position: "absolute", left: "0px", top: -y0 * sc + "px", width: s.w + "px" });
+      if (s.focus) {  // put this phrase's centre at (fx, fy) of the frame
+        const r = box(s.focus), cx = (Math.min(...r.map((q) => q[0])) + Math.max(...r.map((q) => q[0] + q[2]))) / 2 * sc, cy = ((Math.min(...r.map((q) => q[1])) + Math.max(...r.map((q) => q[1] + q[3]))) / 2 - y0) * sc;
+        const cl = (v, size, full) => (size > full ? Math.max(full - 60 - size, Math.min(60, v)) : v);  // a crop wider/taller than the frame never shows its edge
+        if (s.w > 1840) el.style.left = cl((s.fx || 960) - cx, s.w, 1920) + "px";  // a column that fits stays centred; only wide crops slide
+        el.style.top = cl((s.fy || 520) - cy, h, 1080) + "px";
+      }
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+      if (s.point && s.point.length) {  // 👉 at the left of each phrase box, in order; slides in, steps, slides out
+        const X0 = parseFloat(el.style.left), Y0 = parseFloat(el.style.top), P = s.point.map((q) => { const r = box(q.p)[0]; return { x: X0 + r[0] * sc - 150, y: Y0 + (r[1] - y0 + r[3] / 2) * sc - 62, at: q.at }; });
+        const f = mk("pt", "👉", px({ left: P[0].x, top: P[0].y })); f.style.zIndex = 33; cam.appendChild(f);
+        tl.fromTo(f, { opacity: 1, x: -700 }, Object.assign({ opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, ir), P[0].at);
+        P.slice(1).forEach((q) => tl.to(f, { x: q.x - P[0].x, y: q.y - P[0].y, duration: 0.25, ease: "power2.inOut" }, q.at - 0.12));
+        if (s.end < D) tl.to(f, { x: "-=800", duration: 0.22, ease: "power2.in" }, s.end - 0.24);
+      }
+      (s.hl || []).forEach((h) => box(h.p).forEach((r, i) => {
+        const d = mk("hl" + (s.dark ? " scr" : ""), null, { left: r[0] * sc - 5 + "px", top: (r[1] - y0) * sc - 1 + "px", width: r[2] * sc + 10 + "px", height: r[3] * sc + 2 + "px" });
+        el.appendChild(d);
+        tl.to(d, { scaleX: 1, duration: 0.35, ease: "power2.out" }, h.at + i * 0.25);
+      }));
+      return el;
+    },
+    tw(cam, s) {
+      const el = mk("tw", `<div class="who"><div class="av">${s.av ? `<img src="${s.av}">` : (s.name || "?")[0]}</div><div><div class="nm">${s.name}</div><div class="hd">${s.handle || ""}</div></div></div>
+        <div class="tx">${s.text}</div><div class="dt">${s.date || ""}</div>`, { left: (s.x != null ? s.x : 340) + "px", top: (s.y != null ? s.y : 200) + "px", transform: `rotate(${s.rot || -1.5}deg)` });
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+      (s.u || []).forEach((u, i) => { const sp = el.querySelectorAll(".u")[i]; if (sp) tl.to(sp, { backgroundSize: "100% 100%", duration: 0.4, ease: "power2.out" }, u.at); });
+      return el;
+    },
+    pc(cam, s) {
+      const el = mk("pc", `<img src="${s.img}">${s.cap ? `<div class="pcap">${s.cap}</div>` : ""}`, Object.assign({ transform: `rotate(${s.rot || 0}deg)` },
+        px({ left: s.x != null ? s.x : (1920 - (s.w || 1100)) / 2, top: s.y != null ? s.y : (1080 - (s.h || 700)) / 2, width: s.w || 1100, height: s.h || 700 })));
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0, scale: 1.12, rotate: (s.rot || 0) * 2.5 }, Object.assign({ opacity: 1, scale: 1, rotate: s.rot || 0, duration: 0.24, ease: "power3.out" }, ir), s.t);
+      return el;
+    },
+    mm(cam, s) {  // meme beat: one big centred card for the whole sentence (still = s.img, clip = s.gv via assemble.py), the spoken line as a lower caption
+      if (s.img) {
+        const [W, H] = mmBox(s.ar || 1.4, s.w);
+        const el = mk("pc mm", `<img src="${s.img}">`, Object.assign({ transform: `rotate(${s.rot == null ? -1.5 : s.rot}deg)` }, px({ left: (1920 - W) / 2, top: MM_TOP + (MM_H - H) / 2, width: W, height: H })));
+        cam.appendChild(el);
+        pop(el, s.t + 0.02, s.rot == null ? -1.5 : s.rot);
+      }
+      if (s.cap !== false) cap(cam, Object.assign({}, s, { lo: true, img: null, max: s.max || 7 }));
+    },
+    stat(cam, s) {
+      const n = mk("stat " + (s.cls || ""), s.v, { top: (s.y || 260) + "px" }), l = mk("slab", s.lab || "", { top: (s.y || 260) + 330 + "px" });
+      cam.append(n, l);
+      slam(n, s.at != null ? s.at : s.t + 0.1); rise(l, (s.labAt != null ? s.labAt : s.t + 0.35));
+    },
+    word(cam, s) { T.date(cam, s); },
+    date(cam, s) {
+      const el = mk("date", `<b>${s.b}</b>${s.s ? `<small>${s.s}</small>` : ""}`);
+      cam.appendChild(el);
+      [...el.children].forEach((c, i) => rise(c, s.t + 0.04 + i * 0.12, 30));
+    },
+    chap(cam, s) {
+      const el = mk("chap", `<div class="k">${s.k}</div><div class="t">${s.title}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el.children[0], { opacity: 0, y: 20 }, Object.assign({ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, ir), s.t + 0.05);
+      tl.fromTo(el.children[1], { opacity: 0, y: 40, scale: 1.04 }, Object.assign({ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, ir), s.t + 0.15);
+    },
+    bars(cam, s) {
+      const el = mk("bars", s.items.map((b) => `<div class="bar"><i style="height:${b.h}px;background:${b.c || "var(--sub)"}"></i><b style="bottom:${b.h + 20}px">${b.v}</b><em>${b.lab}</em></div>`).join(""));
+      cam.appendChild(el);
+      s.items.forEach((b, i) => {
+        const bar = el.children[i], at = b.at != null ? b.at : s.t + 0.15 + i * 0.3;
+        tl.to(bar.querySelector("i"), { scaleY: 1, duration: 0.5, ease: "power3.out" }, at);
+        rise(bar.querySelector("b"), at + 0.3, 20);
+      });
+    },
+    code(cam, s) {
+      const el = mk("code", s.html, px({ left: s.x != null ? s.x : 260, top: s.y != null ? s.y : 330 }));
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+    },
+    duo(cam, s) {
+      [s.l, s.r].forEach((d, i) => {
+        const el = mk("duo", `<div class="pc"><img src="${d.img}"></div><h3>${d.h}</h3>`, { left: (i ? 1040 : 120) + "px", transform: `rotate(${i ? 2 : -2}deg)` });
+        cam.appendChild(el);
+        gsap.set(el, { opacity: 0 });
+        tl.fromTo(el, { opacity: 0, y: 60 }, Object.assign({ opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, ir), d.at);
+        rise(el.querySelector("h3"), d.at + 0.2, 20);
+      });
+    },
+  };
+
+  function extras(cam, s) {
+    const LAB = ["lab", "stamp", "px", "ntag", "box", "bub"];
+    (s.tags || []).forEach((g) => {
+      const cls = g.cls || "", el = mk(LAB.includes(cls.split(" ")[0]) ? cls : "tag " + cls, g.text + (g.small ? `<small>${g.small}</small>` : ""), px({ left: g.x, top: g.y }));
+      cam.appendChild(el);
+      if (cls.startsWith("stamp")) { tl.fromTo(el, { opacity: 0, scale: 2.2, rotate: g.rot || -8 }, Object.assign({ opacity: 1, scale: 1, rotate: g.rot || -8, duration: 0.22, ease: "power4.in" }, ir), g.at); }
+      else pop(el, g.at, g.rot || 0);
+      if (g.out != null) tl.set(el, { opacity: 0 }, g.out);
+    });
+    (s.co || []).forEach((g) => {  // frameless cutout entering from a frame edge (r, l or b), cropped by the frame
+      const el = mk("co", `<img src="${g.img}">`, px({ left: g.x, top: g.y, width: g.w || 600 }));
+      cam.appendChild(el);
+      gsap.set(el, { scaleX: g.flip ? -1 : 1, rotate: g.rot || 0 });
+      const f = g.from || "r", d = { x: f === "r" ? 520 : f === "l" ? -520 : 0, y: f === "b" ? 520 : 0 };
+      tl.fromTo(el, Object.assign({ opacity: 1 }, d), Object.assign({ opacity: 1, x: 0, y: 0, duration: 0.32, ease: "power3.out" }, ir), g.at);
+      if (g.out != null) tl.to(el, Object.assign({ duration: 0.22, ease: "power2.in" }, { x: d.x, y: d.y }), g.out - 0.22);
+    });
+    if (s.pt) {  // a pointer emoji that walks from step to step
+      const st = s.pt.steps, el = mk("pt", s.pt.e || "👉", Object.assign(px({ left: st[0].x, top: st[0].y }), s.pt.size ? { fontSize: s.pt.size + "px" } : {}));
+      cam.appendChild(el);
+      if (s.pt.pop) pop(el, st[0].at, 0);
+      else tl.fromTo(el, { opacity: 1, x: 900 }, Object.assign({ opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, ir), st[0].at);
+      st.slice(1).forEach((p) => tl.to(el, { x: p.x - st[0].x, y: p.y - st[0].y, duration: 0.22, ease: "power2.inOut" }, p.at - 0.1));
+      if (s.end < D && !s.pt.stay) tl.to(el, { x: "+=1100", duration: 0.24, ease: "power2.in" }, s.end - 0.26);
+    }
+    (s.arw || []).forEach((g) => {  // marker arrow: red with a white outline (cls "c" = cream), pointing along +x before rotation
+      const ns = "http://www.w3.org/2000/svg", w = g.w || 260, svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "arw"); svg.setAttribute("viewBox", `0 -40 ${w} 80`);
+      Object.assign(svg.style, px({ left: g.x, top: g.y - 40, width: w, height: 80 }), { transform: `rotate(${g.rot || 0}deg)` });
+      const col = g.cls === "c" ? "#F7F1D7" : "#EC213F", d = `M 8 0 L ${w - 46} 0 M ${w - 70} -30 L ${w - 12} 0 L ${w - 70} 30`;
+      svg.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+      cam.appendChild(svg);
+      tl.fromTo(svg, { opacity: 0, scale: 0.3 }, Object.assign({ opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, ir), g.at);
+    });
+    (s.stk || []).forEach((g) => { const el = mk("stk", g.e, px({ left: g.x, top: g.y })); cam.appendChild(el); pop(el, g.at, g.rot || 0); });
+    (s.xx || []).forEach((g) => {
+      const el = mk("xx", "✕", px({ left: g.x, top: g.y })); el.setAttribute("data-layout-allow-overlap", ""); cam.appendChild(el);
+      tl.fromTo(el, { scale: 0 }, Object.assign({ scale: 1, duration: 0.22, ease: "back.out(3)" }, ir), g.at);
+    });
+    (s.ring || []).forEach((g) => {  // hand-drawn ellipse around a box
+      const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+      svg.setAttribute("class", "ink"); Object.assign(svg.style, px({ left: g.x - 30, top: g.y - 26, width: g.w + 60, height: g.h + 52 }));
+      const W = g.w + 60, H = g.h + 52;
+      p.setAttribute("d", `M ${W * 0.55} 6 C ${W * 0.95} 4, ${W - 4} ${H * 0.3}, ${W - 6} ${H * 0.55} C ${W - 10} ${H - 4}, ${W * 0.2} ${H - 2}, 8 ${H * 0.6} C 2 ${H * 0.3}, ${W * 0.25} 8, ${W * 0.62} 14`);
+      p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1"; p.style.strokeDashoffset = "1";
+      svg.appendChild(p); cam.appendChild(svg);
+      tl.to(p, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, g.at);
+    });
+  }
+
+  return {
+    run(SHOTS) {
+      SHOTS.forEach((s, i) => {
+        const shot = mk("shot"), cam = mk("cam");
+        shot.appendChild(cam);
+        stage.insertBefore(shot, stage.querySelector(".mark"));
+        T[s.type](cam, s);
+        extras(cam, s);
+        if (s.src) shot.appendChild(mk("src", s.src));
+        if (s.bv) {  // the b-roll clip is a static <video> (framework-decoded); give it a slow push and a vignette on the caption shot
+          const v = root.querySelector('video.bv[data-shot="' + i + '"]');
+          if (v) tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: 1.08, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+          const g = mk("bvv"); cam.prepend(g); gsap.set(g, { opacity: 1 });
+          shot.style.background = "transparent";
+        }
+        if (s.type === "qc") {  // the subject's own clip (audio on): full frame under this shot's overlays
+          const v = root.querySelector('video.qc[data-shot="' + i + '"]');
+          if (v && s.punch != null) {  // a hard punch-in on the key words: slow push, cut tighter, slow push
+            tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: 1.03, duration: Math.max(0.1, s.punch - s.t), ease: "none" }, ir), s.t);
+            tl.fromTo(v, { scale: 1.18, transformOrigin: s.punchOrigin || "50% 40%" }, Object.assign({ scale: 1.21, duration: Math.max(0.1, s.end - s.punch), ease: "none" }, ir), s.punch);
+          } else if (v) tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: s.zoom || 1.04, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+        }
+        const gvLabels = (v, g, a, b) => {  // labels must sit in the clip's layer (the clip is outside the shot's stacking context)
+          const ar = +v.dataset.ar || 1.6, full = !!g.full, w = full ? 1920 : (g.w || 760), x = full ? 0 : (g.x != null ? g.x : (1920 - w) / 2), y = full ? 0 : (g.y != null ? g.y : 190), h = full ? 1080 : w / ar;
+          const add = (el) => { el.style.zIndex = 31; stage.insertBefore(el, stage.querySelector(".mark")); gsap.set(el, { opacity: 0 }); tl.set(el, { opacity: 1 }, a + 0.05); tl.set(el, { opacity: 0 }, b); };
+          if (g.cap) add(mk("gcap", g.cap, px({ left: x, top: full ? 40 : y - 96, width: full ? null : w })));
+          if (g.lab) add(mk("lab " + (g.labCls || ""), g.lab, px({ left: g.labX != null ? g.labX : x + 30, top: g.labY != null ? g.labY : y + h - 150 })));
+          (g.logos || []).forEach((l) => add(mk("glogo", `<img src="${l.img}">`, px({ left: l.x, top: l.y, width: l.w || 120 }))));
+        };
+        if (s.gv && s.gv.full) {  // story mode: silent meme clip full-bleed (≤ 3 s), over the shot
+          const v = root.querySelector('video.gv[data-shot="' + i + '"]'), a = s.gv.at != null ? s.gv.at : s.t;
+          if (v) { v.classList.add("full"); gsap.set(v, { left: 0, top: 0, width: "1920px", height: "1080px", opacity: 0 }); tl.set(v, { opacity: 1 }, a); tl.set(v, { opacity: 0 }, Math.min(s.end, a + (s.gv.dur || 3))); gvLabels(v, s.gv, a, Math.min(s.end, a + (s.gv.dur || 3))); }
+        } else if (s.gv) {  // meme clip card: a static <video> from assemble.py, framed white and popped in above the shot
+          const v = root.querySelector('video.gv[data-shot="' + i + '"]'), g = s.gv, a = g.at != null ? g.at : s.t;
+          if (v && s.type === "mm") {  // centred and big, for the whole shot
+            const [W, H] = mmBox(+v.dataset.ar || 1.6, s.w);
+            gsap.set(v, { left: (1920 - W) / 2 + "px", top: MM_TOP + (MM_H - H) / 2 + "px", width: W + "px", height: H + "px", opacity: 0 });
+            pop(v, a, g.rot == null ? -1.5 : g.rot);
+            tl.set(v, { opacity: 0 }, s.end);
+          } else if (v) {
+            const w = g.w || 760;
+            gsap.set(v, { left: (g.x != null ? g.x : (1920 - w) / 2) + "px", top: (g.y != null ? g.y : 190) + "px", width: w + "px", opacity: 0 });
+            pop(v, a, g.rot == null ? -3 : g.rot);
+            tl.set(v, { opacity: 0 }, Math.min(s.end, a + (g.dur || 3)));
+            gvLabels(v, g, a, Math.min(s.end, a + (g.dur || 3)));
+          }
+        }
+        show(shot, s.t, s.end, s.type !== "cap" && s.type !== "chap" && s.whip !== false);
+        const [a, b] = s.push || (s.type === "cap" ? [1, 1.025] : [1, 1.06]);
+        if (s.origin) gsap.set(cam, { transformOrigin: s.origin });
+        tl.fromTo(cam, { scale: a }, Object.assign({ scale: b, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+      });
+    },
+  };
+};
+
+
+window.EVMETA = Object.assign(window.EVMETA || {}, {"ev-nk-exp":{"w": 446.28, "h": 631.56, "hl": {"top": [[30, 110, 390, 120]], "fresher 1%": [[37, 113, 45, 30], [37, 150, 165, 13]], "bars": [[25, 370, 400, 160]], "0-3yrs": [[30, 425, 75, 50]]}, "dpr": 3},"ev-nk-ind":{"w": 446.28, "h": 631.56, "hl": {"grid": [[20, 95, 410, 285]], "IT -4%": [[240, 100, 172, 18]], "AI/ML +20%": [[228, 348, 197, 28]], "GCC +4%": [[228, 312, 197, 28]], "note": [[30, 488, 190, 60]], "+14% fresher": [[37, 521, 140, 14], [37, 536, 76, 14]]}, "dpr": 3},"ev-nk-index":{"w": 446.28, "h": 631.56, "hl": {"card": [[30, 163, 390, 280]], "Steady 2%": [[52, 186, 95, 16]], "AI/ML 20%": [[243, 186, 117, 16], [52, 206, 70, 15]]}, "dpr": 3},"ev-nk-map":{"w": 446.28, "h": 631.56, "hl": {}, "dpr": 3},"ev-nk-quote":{"w": 446.28, "h": 631.56, "hl": {"card": [[40, 112, 370, 348]], "steady, but more selective": [[134, 197, 101, 15]]}, "dpr": 3},"ev-simplify":{"w":900,"h":563.59375,"hl":{"Browse 536 New Grad Roles":[[40,239.6,260.7,23]],"Software Engineering":[[64.2,282.6,163,18]],"(308)":[[231.3,282.6,41,18]]},"dpr":3}});
+        (function () {
+          const D = 67.8, VO = 0.5;
+          const WORDS = [{"text":"So","start":0.08,"end":0.09},{"text":"where","start":0.16,"end":0.42},{"text":"is","start":0.42,"end":0.54},{"text":"the","start":0.54,"end":0.72},{"text":"right","start":0.72,"end":1.02},{"text":"door,","start":1.02,"end":1.4},{"text":"mostly","start":1.5,"end":1.8},{"text":"somewhere","start":1.8,"end":2.2},{"text":"a","start":2.2,"end":2.24},{"text":"little","start":2.24,"end":2.52},{"text":"boring,","start":2.52,"end":3.07},{"text":"and","start":3.11,"end":3.2},{"text":"I","start":3.2,"end":3.28},{"text":"mean","start":3.28,"end":3.44},{"text":"that","start":3.44,"end":3.58},{"text":"as","start":3.6,"end":3.71},{"text":"a","start":3.71,"end":3.76},{"text":"compliment,","start":3.76,"end":4.32},{"text":"there","start":4.48,"end":4.67},{"text":"is","start":4.67,"end":4.81},{"text":"a","start":4.81,"end":4.86},{"text":"free","start":4.9,"end":5.16},{"text":"GitHub","start":5.16,"end":5.43},{"text":"list","start":5.82,"end":5.86},{"text":"run","start":5.86,"end":6.0},{"text":"by","start":6.08,"end":6.16},{"text":"Simplify","start":6.21,"end":6.76},{"text":"that","start":6.78,"end":7.05},{"text":"tracks","start":7.05,"end":7.47},{"text":"new","start":7.47,"end":7.68},{"text":"grad","start":7.68,"end":7.96},{"text":"jobs.","start":7.96,"end":8.32},{"text":"On","start":8.4,"end":8.41},{"text":"October","start":8.48,"end":8.98},{"text":"27th,","start":8.99,"end":9.74},{"text":"it","start":9.82,"end":9.89},{"text":"had","start":9.89,"end":10.11},{"text":"308","start":10.11,"end":10.76},{"text":"open","start":10.78,"end":11.08},{"text":"software","start":11.08,"end":11.68},{"text":"roles","start":11.68,"end":12.08},{"text":"at","start":12.08,"end":12.27},{"text":"183","start":12.27,"end":13.04},{"text":"companies.","start":13.17,"end":14.1},{"text":"Want","start":14.13,"end":14.3},{"text":"to","start":14.3,"end":14.4},{"text":"guess","start":14.4,"end":14.62},{"text":"who","start":14.66,"end":14.74},{"text":"had","start":14.79,"end":14.96},{"text":"the","start":15.09,"end":15.12},{"text":"most?","start":15.41,"end":15.68},{"text":"Palantir,","start":15.84,"end":16.72},{"text":"then","start":16.72,"end":16.79},{"text":"TikTok,","start":17.18,"end":17.97},{"text":"and","start":17.97,"end":18.28},{"text":"then","start":18.28,"end":18.62},{"text":"Garmin,","start":18.79,"end":19.6},{"text":"the","start":19.6,"end":19.74},{"text":"watch","start":19.74,"end":19.98},{"text":"company.","start":20.0,"end":20.4},{"text":"With","start":20.53,"end":20.78},{"text":"8,","start":20.8,"end":21.2},{"text":"Amazon","start":21.2,"end":21.67},{"text":"had","start":21.67,"end":21.91},{"text":"7.","start":21.91,"end":22.32},{"text":"So","start":22.44,"end":22.63},{"text":"today,","start":22.77,"end":22.96},{"text":"your","start":23.12,"end":23.19},{"text":"smartwatch","start":23.19,"end":23.77},{"text":"is","start":23.77,"end":23.85},{"text":"hiring","start":23.85,"end":24.07},{"text":"more","start":24.07,"end":24.46},{"text":"new","start":24.46,"end":24.63},{"text":"grads","start":24.72,"end":24.91},{"text":"than","start":24.91,"end":25.14},{"text":"the","start":25.14,"end":25.31},{"text":"company","start":25.31,"end":25.72},{"text":"that","start":25.72,"end":25.91},{"text":"delivered","start":26.07,"end":26.48},{"text":"it,","start":26.48,"end":26.76},{"text":"and","start":26.81,"end":26.88},{"text":"the","start":26.88,"end":26.95},{"text":"big","start":27.01,"end":27.12},{"text":"names","start":27.12,"end":27.44},{"text":"everyone","start":27.6,"end":27.86},{"text":"applies","start":27.86,"end":28.22},{"text":"to.","start":28.22,"end":28.47},{"text":"Put","start":28.47,"end":28.55},{"text":"them","start":28.55,"end":28.94},{"text":"all","start":28.94,"end":28.98},{"text":"together","start":28.98,"end":29.4},{"text":"and","start":29.4,"end":29.55},{"text":"you","start":29.55,"end":29.7},{"text":"get","start":29.7,"end":29.83},{"text":"12.","start":29.87,"end":30.39},{"text":"Apple,","start":30.4,"end":30.72},{"text":"Meta,","start":30.72,"end":30.99},{"text":"Microsoft,","start":30.99,"end":31.52},{"text":"and","start":31.52,"end":31.6},{"text":"Netflix","start":31.6,"end":32.08},{"text":"had","start":32.08,"end":32.32},{"text":"0.","start":32.32,"end":32.88},{"text":"Not","start":33.04,"end":33.08},{"text":"1.","start":33.08,"end":33.48},{"text":"A","start":33.48,"end":33.54},{"text":"lot","start":33.54,"end":33.74},{"text":"of","start":33.74,"end":33.87},{"text":"the","start":33.87,"end":33.99},{"text":"rest","start":33.99,"end":34.38},{"text":"is","start":34.38,"end":34.47},{"text":"defense.","start":34.47,"end":35.14},{"text":"Pays,","start":35.14,"end":35.6},{"text":"banks,","start":35.6,"end":35.99},{"text":"payments,","start":35.99,"end":36.56},{"text":"and","start":36.56,"end":36.73},{"text":"chipmakers.","start":36.75,"end":37.52},{"text":"The","start":37.52,"end":37.6},{"text":"companies","start":37.73,"end":38.24},{"text":"nobody","start":38.24,"end":38.48},{"text":"brags","start":38.64,"end":38.81},{"text":"about","start":38.81,"end":39.06},{"text":"on","start":39.06,"end":39.16},{"text":"LinkedIn.","start":39.16,"end":39.67},{"text":"India","start":39.7,"end":39.71},{"text":"tells","start":40.06,"end":40.21},{"text":"the","start":40.21,"end":40.36},{"text":"same","start":40.36,"end":40.56},{"text":"story","start":40.56,"end":40.81},{"text":"with","start":40.81,"end":41.0},{"text":"different","start":41.02,"end":41.46},{"text":"names.","start":41.46,"end":41.92},{"text":"Now,","start":41.92,"end":42.24},{"text":"Chris","start":42.24,"end":42.46},{"text":"September","start":42.46,"end":42.86},{"text":"report","start":43.04,"end":43.22},{"text":"says","start":43.22,"end":43.42},{"text":"overall","start":43.46,"end":43.83},{"text":"hiring","start":43.83,"end":43.99},{"text":"barely","start":44.38,"end":44.51},{"text":"moved","start":44.51,"end":44.79},{"text":"up","start":44.79,"end":44.9},{"text":"2%.","start":44.9,"end":45.27},{"text":"But","start":45.31,"end":45.46},{"text":"AI","start":45.46,"end":45.57},{"text":"and","start":45.57,"end":45.74},{"text":"machine","start":45.74,"end":46.13},{"text":"learning","start":46.13,"end":46.58},{"text":"jobs","start":46.58,"end":46.8},{"text":"jumped","start":46.8,"end":47.14},{"text":"20%.","start":47.14,"end":47.76},{"text":"Fresher","start":47.76,"end":48.88},{"text":"hiring","start":48.88,"end":48.99},{"text":"grew","start":48.99,"end":49.37},{"text":"just","start":49.37,"end":49.75},{"text":"1%","start":49.75,"end":50.12},{"text":"and","start":50.22,"end":50.4},{"text":"IT","start":50.48,"end":50.55},{"text":"services.","start":50.61,"end":51.66},{"text":"The","start":51.68,"end":51.88},{"text":"classic","start":51.88,"end":52.32},{"text":"first","start":52.34,"end":52.67},{"text":"job","start":52.67,"end":52.88},{"text":"actually","start":52.88,"end":53.25},{"text":"fell","start":53.25,"end":53.44},{"text":"4.","start":53.44,"end":54.08},{"text":"Meanwhile,","start":54.08,"end":54.56},{"text":"banks","start":54.72,"end":54.9},{"text":"quietly","start":54.9,"end":55.38},{"text":"hired","start":55.38,"end":55.67},{"text":"14%","start":56.06,"end":56.19},{"text":"more","start":56.19,"end":56.46},{"text":"freshers.","start":56.46,"end":57.2},{"text":"And","start":57.2,"end":57.4},{"text":"Hyderabad","start":57.4,"end":58.01},{"text":"grew","start":58.01,"end":58.28},{"text":"9%","start":58.28,"end":58.64},{"text":"while","start":58.64,"end":58.91},{"text":"Mumbai","start":58.97,"end":59.28},{"text":"and","start":59.41,"end":59.44},{"text":"Delhi","start":59.44,"end":59.8},{"text":"East","start":59.85,"end":60.08},{"text":"dropped","start":60.08,"end":60.48},{"text":"6%.","start":60.48,"end":61.2},{"text":"The","start":61.2,"end":61.227},{"text":"CEO","start":61.227,"end":61.253},{"text":"of","start":61.253,"end":61.28},{"text":"Infoyage,","start":61.28,"end":61.38},{"text":"the","start":61.38,"end":61.41},{"text":"company","start":61.41,"end":61.48},{"text":"behind","start":61.48,"end":61.56},{"text":"Nokia,","start":61.56,"end":63.92},{"text":"summed","start":63.92,"end":64.14},{"text":"it","start":64.31,"end":64.41},{"text":"up","start":64.41,"end":64.53},{"text":"in","start":64.53,"end":64.65},{"text":"4","start":64.65,"end":64.78},{"text":"words.","start":64.82,"end":65.36},{"text":"Steady","start":65.36,"end":65.68},{"text":"but","start":65.68,"end":65.84},{"text":"more","start":65.84,"end":65.92},{"text":"selective.","start":66.05,"end":66.56}];
+          const root = document.getElementById("s3-where-it-moved-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run([{"pt": {"e": "\ud83d\udeaa", "size": 280, "steps": [{"x": 1300, "y": 330, "at": 0.0}]}, "tags": [{"text": "WHERE'S THE RIGHT DOOR?", "cls": "lab", "x": 180, "y": 420, "at": 0.05}], "t": 0.0, "type": "blank", "end": 1.94}, {"gv": {"src": "deal-with-it", "cap": "\u201cBORING\u201d COMPANIES, HIRING NEW GRADS:", "w": 760, "y": 260, "rot": 1.5}, "t": 1.94, "type": "blank", "end": 4.92}, {"img": "ev-simplify", "w": 1300, "rot": -1, "point": [{"p": "Browse 536 New Grad Roles", "at": 6.32}], "hl": [{"p": "Browse 536 New Grad Roles", "at": 6.32}], "src": "SimplifyJobs/New-Grad-Positions README \u00b7 snapshot <b>27 Oct 2026</b>", "t": 4.92, "type": "ev", "end": 8.84}, {"img": "ev-simplify", "w": 2400, "focus": "(308)", "fx": 1150, "fy": 470, "point": [{"p": "Software Engineering", "at": 10.61}], "hl": [{"p": "(308)", "at": 10.61}], "tags": [{"text": "308 OPEN \u00b7 183 COMPANIES", "cls": "lab", "x": 300, "y": 820, "rot": -2, "at": 12.77}], "src": "our count \u00b7 SimplifyJobs/New-Grad-Positions README \u00b7 snapshot <b>27 Oct 2026</b>", "t": 8.84, "type": "ev", "end": 14.57}, {"gv": {"src": "blinking-guy", "cap": "YOU, GUESSING \u201cGOOGLE\u201d:", "w": 560, "y": 250, "rot": -1.5}, "t": 14.57, "type": "blank", "end": 16.28}, {"items": [{"img": "assets/logos/palantir.svg", "n": 16, "lab": "Palantir", "at": 16.34}, {"img": "assets/logos/tiktok.svg", "n": 11, "lab": "TikTok", "at": 17.68}], "src": "SimplifyJobs/New-Grad-Positions README \u00b7 snapshot <b>27 Oct 2026</b>", "t": 16.28, "type": "lgs", "end": 18.41}, {"gv": {"src": "surprised-pikachu", "cap": "THE WATCH COMPANY?", "w": 760, "y": 250, "rot": 1.5, "logos": [{"img": "assets/logos/garmin.svg", "x": 1250, "y": 180, "w": 260}]}, "t": 18.41, "type": "blank", "end": 20.97}, {"items": [{"img": "assets/logos/garmin.svg", "n": 8, "lab": "Garmin", "at": 21.3}, {"img": "assets/logos/amazon.svg", "n": 7, "lab": "Amazon", "at": 21.7}], "src": "SimplifyJobs/New-Grad-Positions README \u00b7 snapshot <b>27 Oct 2026</b>", "t": 20.97, "type": "lgs", "end": 22.88}, {"stk": [{"e": "\u231a", "x": 260, "y": 300, "rot": -8, "at": 23.69}], "tags": [{"text": "8", "cls": "lab xl g", "x": 300, "y": 560, "at": 23.69}, {"text": "WATCH > WAREHOUSE", "cls": "lab", "x": 200, "y": 110, "rot": -2, "at": 24.35}], "gv": {"src": "jonah-jameson-laughing", "cap": "AMAZON, READING THIS:", "at": 26.57, "w": 820, "x": 980, "y": 340, "rot": 2}, "t": 22.88, "type": "blank", "end": 27.25}, {"y": 470, "items": [{"img": "assets/logos/amazon.svg", "n": 7, "at": 27.3}, {"img": "assets/logos/nvidia.svg", "n": 4, "at": 27.45}, {"img": "assets/logos/google.svg", "n": 1, "at": 27.599999999999998}], "tags": [{"text": "12 OF 308", "cls": "lab r", "x": 720, "y": 60, "at": 30.37}], "t": 27.25, "type": "lgs", "end": 30.84}, {"items": [{"img": "assets/logos/apple.svg", "n": 0, "at": 30.9}, {"img": "assets/logos/meta.svg", "n": 0, "at": 31.22}, {"img": "assets/logos/microsoft.svg", "n": 0, "at": 31.49}, {"img": "assets/logos/netflix.svg", "n": 0, "at": 32.1}], "tags": [{"text": "ZERO. NOT ONE.", "cls": "lab r", "x": 600, "y": 60, "at": 33.54}], "t": 30.84, "type": "lgs", "end": 33.92}, {"tags": [{"text": "DEFENSE", "cls": "box", "x": 330, "y": 300, "rot": -3, "at": 33.919999999999995}, {"text": "SPACE", "cls": "box rd", "x": 1150, "y": 300, "rot": 2, "at": 35.64}, {"text": "<img src=\"assets/logos/spacex.svg\" style=\"height:110px;display:block\">", "cls": "box", "x": 1100, "y": 480, "rot": -2, "at": 35.64}], "t": 33.92, "type": "blank", "end": 36.04}, {"items": [{"img": "assets/logos/americanexpress.svg", "n": 5, "lab": "American Express", "at": 36.1}, {"img": "assets/logos/stripe.svg", "n": 4, "lab": "Stripe", "at": 36.49}, {"img": "assets/logos/nvidia.svg", "n": 4, "lab": "NVIDIA", "at": 37.25}], "src": "open new-grad software roles \u00b7 README snapshot 27 Oct 2026", "t": 36.04, "type": "lgs", "end": 37.96}, {"gv": {"src": "fellow-kids-buscemi", "cap": "BANKS & DEFENSE COMPANIES ON LINKEDIN:", "w": 1000, "y": 260, "rot": -1.5}, "t": 37.96, "type": "blank", "end": 40.14}, {"b": "MEANWHILE, IN INDIA\u2026", "t": 40.14, "type": "word", "end": 42.9}, {"img": "ev-nk-index", "w": 1300, "from": "card", "to": "card", "pad": 4, "point": [{"p": "Steady 2%", "at": 45.4}, {"p": "AI/ML 20%", "at": 47.64}], "hl": [{"p": "Steady 2%", "at": 45.4}, {"p": "AI/ML 20%", "at": 47.64}], "src": "Naukri JobSpeak \u00b7 <b>Sep 2026</b> (Info Edge)", "t": 42.9, "type": "ev", "end": 48.2}, {"img": "ev-nk-exp", "w": 1300, "from": "top", "to": "top", "pad": 4, "point": [{"p": "fresher 1%", "at": 50.25}], "hl": [{"p": "fresher 1%", "at": 50.25}], "src": "Naukri JobSpeak \u00b7 <b>Sep 2026</b> (Info Edge)", "t": 48.2, "type": "ev", "end": 50.66}, {"img": "ev-nk-ind", "w": 1250, "from": "grid", "to": "grid", "pad": 4, "point": [{"p": "IT -4%", "at": 50.98}], "hl": [{"p": "IT -4%", "at": 53.75}], "co": [{"img": "assets/img/pablo.png", "x": 1560, "y": 680, "w": 360, "from": "r", "at": 52.38}], "src": "Naukri JobSpeak \u00b7 <b>Sep 2026</b> (Info Edge)", "t": 50.66, "type": "ev", "end": 54.52}, {"img": "ev-nk-ind", "w": 1150, "x": 90, "y": 220, "from": "note", "to": "note", "pad": 6, "point": [{"p": "+14% fresher", "at": 55.22}], "hl": [{"p": "+14% fresher", "at": 56.56}], "gv": {"src": "stonks", "cap": "BANK FRESHER HIRING:", "at": 56.56, "w": 600, "x": 1240, "y": 440, "rot": 2}, "src": "Naukri JobSpeak \u00b7 <b>Sep 2026</b> (Info Edge)", "t": 54.52, "type": "ev", "end": 57.64}, {"img": "ev-nk-map", "w": 640, "x": 640, "y": 40, "tags": [{"text": "HYDERABAD +9%", "cls": "box gr", "x": 90, "y": 380, "rot": -2, "at": 57.9}, {"text": "MUMBAI \u22126%", "cls": "box rd", "x": 1340, "y": 300, "rot": 2, "at": 59.47}, {"text": "DELHI \u22126%", "cls": "box rd", "x": 1360, "y": 520, "rot": -2, "at": 59.94}], "src": "Naukri JobSpeak \u00b7 city annexure \u00b7 <b>Sep 2026</b>", "t": 57.64, "type": "ev", "end": 61.64}, {"img": "ev-nk-quote", "w": 1050, "from": "card", "to": "card", "pad": 4, "point": [{"p": "steady, but more selective", "at": 65.86}], "hl": [{"p": "steady, but more selective", "at": 65.86}], "src": "Hitesh Oberoi, MD & CEO, Info Edge \u00b7 Naukri JobSpeak <b>Sep 2026</b>", "t": 61.64, "type": "ev", "end": 67.8}]);
+          window.__timelines["s3-where-it-moved"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

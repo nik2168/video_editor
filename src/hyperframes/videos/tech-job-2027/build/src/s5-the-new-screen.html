@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [0, "blank", {"pt": {"e": "🚪", "size": 260, "steps": [{"x": 820, "y": 320, "at": 0.1}]}, "tags": [{"text": "FOUND THE DOOR?", "cls": "lab", "x": 560, "y": 120, "at": 0.15}]}],
+ ["the next problem", "blank", {"bv": "45922", "push": [1.0, 1.12], "tags": [{"text": "THE LINE", "cls": "lab", "x": 120, "y": 120, "at": "line"}]}],
+ ["Greenhouse looked", "stat", {"v": "640M", "y": 200, "lab": "APPLICATIONS · 2022–2025", "labAt": "applications", "src": "Greenhouse · The Hire Standard · <b>Mar 2026</b>"}],
+ ["The average job", "ev", {"img": "ev-ghbench", "w": 820, "rot": 1.5, "hl": [{"p": "116", "at": "116"}, {"p": "244", "at": "244"}], "tags": [{"text": "×2 PER JOB", "cls": "lab r", "x": 1330, "y": 760, "rot": -3, "at": "244"}], "src": "Greenhouse · The Hire Standard · <b>Mar 2026</b>"}],
+ ["Part of that", "blank", {"bv": "8904", "tags": [{"text": "AI WRITES THE APPLICATION", "cls": "lab", "x": 160, "y": 820, "at": "writing"}]}],
+ ["So naturally", "blank", {"bv": "android", "tags": [{"text": "AI READS IT", "cls": "lab r", "x": 1050, "y": 820, "at": "read them"}]}],
+ ["In a greenhouse survey", "ev", {"img": "ev-gh63", "w": 1550, "rot": -1, "hl": [{"p": "have now been interviewed by an AI", "at": "interviewed"}], "tags": [{"text": "63%", "cls": "lab xl r", "x": 1500, "y": 760, "rot": -4, "at": "63%"}], "src": "Greenhouse 2026 Candidate AI Interview Report · <b>1 May 2026</b>"}],
+ ["So in some hiring", "blank", {"gv": {"src": "pointing-spiderman", "w": 1000, "y": 250, "rot": -1.5, "cap": "AI APPLICANT vs AI RECRUITER:"}}],
+ ["and you're just", "word", {"b": "YOU = THE TOPIC 🧍"}],
+ ["Canva now expects", "ev", {"img": "ev-canva", "w": 1600, "rot": 1, "hl": [{"p": "use AI tools like Copilot, Cursor, and Claude during our technical interviews", "at": "AI tools"}], "tags": [{"text": "AI ALLOWED", "cls": "box gr", "x": 760, "y": 800, "rot": -3, "at": "expects"}], "src": "Canva Engineering Blog · <b>Jun 2025</b>"}],
+ ["and Meta has", "ev", {"img": "ev-wired", "w": 1650, "rot": -1.5, "hl": [{"p": "Meta", "at": "Meta"}], "tags": [{"text": "TESTED", "cls": "stamp", "x": 1300, "y": 700, "rot": -8, "at": "tested"}], "src": "WIRED · <b>Jul 2025</b>"}],
+ ["Meanwhile", "blank", {"co": [{"img": "assets/img/monkey.png", "x": 1480, "y": 640, "w": 440, "from": "r", "at": "AI coding tool"}], "tags": [{"text": "ANTHROPIC", "cls": "lab", "x": 200, "y": 300, "at": 0.1}, {"text": "(sells an AI coding tool)", "cls": "px", "x": 220, "y": 470, "at": "sells"}]}],
+ ["asks candidates", "ev", {"img": "ev-anth", "w": 1400, "rot": 1, "hl": [{"p": "no AI assistance unless we indicate otherwise", "at": "live interviews"}], "tags": [{"text": "NO AI (LIVE)", "cls": "box rd", "x": 260, "y": 820, "rot": -3, "at": "not to use"}], "src": "Anthropic · candidate AI guidance · <b>Jul 2025</b>", "y": 250}],
+ ["And last year", "word", {"b": "AND GOOGLE…"}],
+ ["^said this|+0.2", "qc", {"clip": "pichai", "name": "Sundar Pichai", "role": "Google CEO", "q": "we'll introduce at least one round of in-person interviews for people just to make sure the fundamentals are there.", "punch": 4.0, "punchOrigin": "50% 35%", "src": "Lex Fridman Podcast #471 · <b>Jun 2025</b>"}],
+ ["So the same tool", "blank", {"tags": [{"text": "AI REQUIRED", "cls": "box gr", "x": 240, "y": 300, "rot": -3, "at": "required"}, {"text": "AI BANNED", "cls": "box rd", "x": 1240, "y": 300, "rot": 3, "at": "banned"}]}],
+ ["It looks messy", "blank", {"gv": {"src": "table-flip", "w": 960, "y": 260, "rot": 1.5, "cap": "HIRING RULES IN 2027:", "lab": "MESSY", "labCls": "r", "labX": 1300, "labY": 800}}],
+ ["whether you actually", "word", {"b": "DO YOU UNDERSTAND IT?"}]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+      </style>
+
+      <div id="s5-the-new-screen-root" data-composition-id="s5-the-new-screen" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s5-the-new-screen-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s5-the-new-screen"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,358 @@
+[
+ [
+0,
+"ev",
+{
+"img": "ev-s1cover",
+"w": 1800,
+"focus": "Nasdaq Global Select Market under the symbol",
+"rot": -1,
+"hl": [
+{
+"p": "Nasdaq Global Select Market under the symbol",
+"at": "go public"
+}
+],
+"src": "Anthropic Form S-1 · SEC · <b>26 Oct 2026</b>",
+"lg": [
+{
+"img": "assets/logos/anthropic.svg",
+"x": 1560,
+"y": 70,
+"w": 230,
+"rot": 6,
+"at": "Anthropic"
+}
+],
+"co": [
+{
+"img": "assets/img/people/dario-1.png",
+"x": 1360,
+"y": 320,
+"w": 600,
+"at": "Anthropic",
+"from": "r"
+}
+]
+}
+],
+ [
+"reports say",
+"ev",
+{
+"img": "ev-raise",
+"w": 1600,
+"rot": 1.5,
+"hl": [
+{
+"p": "around $100 billion at a $2 trillion valuation",
+"at": "raise over"
+}
+],
+"src": "Axios · <b>26 Oct 2026</b>",
+"tags": [
+{
+"text": "(reported, not in the filing)",
+"cls": "px",
+"x": 640,
+"y": 830,
+"at": "reports"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/gigachad.png",
+"x": 1420,
+"y": 480,
+"w": 480,
+"at": "trillion",
+"from": "r"
+}
+]
+}
+],
+ [
+"At around",
+"stat",
+{
+"v": "$2T?",
+"cls": "y",
+"y": 200,
+"lab": "≈ TOP 10 US COMPANIES",
+"labAt": "biggest companies"
+}
+],
+ [
+"Three of the companies",
+"lgs",
+{
+"items": [
+{
+"img": "assets/logos/microsoft.svg",
+"lab": "BIGGER",
+"at": 0.15
+},
+{
+"img": "assets/logos/google.svg",
+"lab": "BIGGER",
+"at": 0.33
+},
+{
+"img": "assets/logos/amazon.svg",
+"lab": "BIGGER",
+"at": 0.51
+}
+],
+"tags": [
+{
+"text": "BIGGER THAN ANTHROPIC:",
+"cls": "lab",
+"x": 470,
+"y": 110,
+"rot": -1,
+"at": 0.05
+},
+{
+"text": "…AND ITS LANDLORDS",
+"cls": "lab r",
+"x": 560,
+"y": 850,
+"rot": -2,
+"at": "rents"
+}
+],
+"co": [
+{
+"img": "assets/img/people/satya-1.png",
+"x": -40,
+"y": 500,
+"w": 420,
+"at": 0.1,
+"from": "l"
+}
+]
+}
+],
+ [
+"The filing says",
+"ev",
+{
+"img": "ev-s1msft",
+"w": 1800,
+"focus": "at least $44.9 billion",
+"rot": -1,
+"hl": [
+{
+"p": "at least $44.9 billion",
+"at": "promised"
+}
+],
+"src": "Anthropic Form S-1 · Microsoft"
+}
+],
+ [
+"them about",
+"ev",
+{
+"img": "ev-s1goog",
+"w": 1800,
+"focus": "at least approximately $114.5 billion",
+"rot": 1,
+"hl": [
+{
+"p": "at least approximately $114.5 billion",
+"at": 0.05
+}
+],
+"src": "Anthropic Form S-1 · Google"
+}
+],
+ [
+"^270|-0.6",
+"ev",
+{
+"img": "ev-s1amzn",
+"w": 1800,
+"focus": "at least $110.0 billion",
+"rot": -1,
+"hl": [
+{
+"p": "at least $110.0 billion",
+"at": 0.05
+}
+],
+"src": "Anthropic Form S-1 · Amazon"
+}
+],
+ [
+"billion its spending",
+"stat",
+{
+"v": "$270B",
+"cls": "r",
+"y": 160,
+"lab": "PROMISED · RUNS TO 2045",
+"labAt": "2045",
+"src": "Anthropic Form S-1 · $44.9B + $114.5B + $110.0B fixed",
+"co": [
+{
+"img": "assets/img/memes/co-sad-pablo-escobar.png",
+"x": 1480,
+"y": 540,
+"w": 420,
+"at": "2045",
+"from": "r"
+}
+]
+}
+],
+ [
+"Then there is",
+"ev",
+{
+"img": "ev-s1loss",
+"w": 1800,
+"focus": "$80.7 billion for the six months ended June 30, 2026",
+"rot": -1,
+"glitch": true,
+"hl": [
+{
+"p": "$80.7 billion for the six months ended June 30, 2026",
+"at": "80.7"
+}
+],
+"src": "Anthropic Form S-1 · Risk Factors"
+}
+],
+ [
+"That's more than half",
+"stat",
+{
+"v": "119 / 200",
+"y": 180,
+"lab": "COUNTRIES MAKE LESS IN A YEAR",
+"labAt": "produce",
+"src": "World Bank GDP 2024 · our count (median $43.7B)",
+"co": [
+{
+"img": "assets/img/memes/co-something-of-a-scientist.png",
+"x": 1360,
+"y": 520,
+"w": 560,
+"at": "countries",
+"from": "r"
+}
+]
+}
+],
+ [
+"Most of it",
+"ev",
+{
+"img": "ev-s1fv",
+"w": 1800,
+"focus": "72.4 billion",
+"rot": 1,
+"hl": [
+{
+"p": "change in fair value",
+"at": "accounting"
+},
+{
+"p": "72.4 billion",
+"at": "charge"
+}
+],
+"src": "Anthropic Form S-1 · $72.4B fair-value change",
+"tags": [
+{
+"text": "MOSTLY NOT CASH",
+"cls": "stamp",
+"x": 1240,
+"y": 800,
+"rot": -8,
+"at": "cash leaving"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/rollsafe.png",
+"x": -40,
+"y": 560,
+"w": 440,
+"at": "accounting",
+"from": "l"
+}
+]
+}
+],
+ [
+"Still it's a",
+"blank",
+{
+"co": [
+{
+"img": "assets/img/memes/harold.png",
+"x": 560,
+"y": 300,
+"w": 800,
+"from": "b",
+"at": 0.05
+}
+],
+"tags": [
+{
+"text": "INVESTORS, PAGE ONE:",
+"cls": "lab",
+"x": 470,
+"y": 80,
+"at": 0.1
+}
+]
+}
+],
+ [
+"The filing also",
+"ev",
+{
+"img": "ev-s1toc",
+"w": 1300,
+"rot": -1,
+"hl": [
+{
+"p": "RISK FACTORS",
+"at": "risk factors"
+}
+],
+"src": "Anthropic Form S-1 · table of contents",
+"tags": [
+{
+"text": "pp. 26–119 ≈ 94 PAGES",
+"cls": "stamp",
+"x": 1180,
+"y": 780,
+"rot": -6,
+"at": "90 pages"
+},
+{
+"text": "A FEW ARE STRANGE",
+"cls": "lab r",
+"x": 140,
+"y": 860,
+"rot": -2,
+"at": "strange"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/monkey.png",
+"x": 1500,
+"y": 200,
+"w": 400,
+"at": "strange",
+"from": "r"
+}
+]
+}
+]
+]

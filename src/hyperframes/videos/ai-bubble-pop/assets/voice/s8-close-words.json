@@ -1,0 +1,367 @@
+[
+{
+"text": "3",
+"start": 0.15,
+"end": 0.2
+},
+{
+"text": "weeks",
+"start": 0.2,
+"end": 0.53
+},
+{
+"text": "ago,",
+"start": 0.53,
+"end": 0.79
+},
+{
+"text": "it",
+"start": 0.96,
+"end": 0.99
+},
+{
+"text": "felt",
+"start": 0.99,
+"end": 1.26
+},
+{
+"text": "like",
+"start": 1.26,
+"end": 1.53
+},
+{
+"text": "nothing",
+"start": 1.53,
+"end": 2.0
+},
+{
+"text": "could",
+"start": 2.0,
+"end": 2.33
+},
+{
+"text": "go",
+"start": 2.33,
+"end": 2.4
+},
+{
+"text": "wrong.",
+"start": 2.45,
+"end": 2.96
+},
+{
+"text": "Now",
+"start": 3.11,
+"end": 3.16
+},
+{
+"text": "the",
+"start": 3.16,
+"end": 3.34
+},
+{
+"text": "money",
+"start": 3.34,
+"end": 3.66
+},
+{
+"text": "behind",
+"start": 3.92,
+"end": 4.11
+},
+{
+"text": "AI",
+"start": 4.11,
+"end": 4.23
+},
+{
+"text": "is",
+"start": 4.24,
+"end": 4.37
+},
+{
+"text": "nervous.",
+"start": 4.37,
+"end": 5.08
+},
+{
+"text": "Even",
+"start": 5.23,
+"end": 5.28
+},
+{
+"text": "while",
+"start": 5.28,
+"end": 5.53
+},
+{
+"text": "the",
+"start": 5.53,
+"end": 5.68
+},
+{
+"text": "AI",
+"start": 5.68,
+"end": 5.78
+},
+{
+"text": "itself",
+"start": 5.78,
+"end": 6.08
+},
+{
+"text": "keeps",
+"start": 6.08,
+"end": 6.33
+},
+{
+"text": "getting",
+"start": 6.33,
+"end": 6.68
+},
+{
+"text": "better,",
+"start": 6.75,
+"end": 7.09
+},
+{
+"text": "bubbles",
+"start": 7.09,
+"end": 7.44
+},
+{
+"text": "usually",
+"start": 7.44,
+"end": 7.61
+},
+{
+"text": "pop",
+"start": 7.61,
+"end": 7.99
+},
+{
+"text": "when",
+"start": 7.99,
+"end": 8.16
+},
+{
+"text": "the",
+"start": 8.16,
+"end": 8.31
+},
+{
+"text": "money",
+"start": 8.31,
+"end": 8.56
+},
+{
+"text": "runs",
+"start": 8.56,
+"end": 8.76
+},
+{
+"text": "out",
+"start": 8.76,
+"end": 9.0
+},
+{
+"text": "before",
+"start": 9.15,
+"end": 9.26
+},
+{
+"text": "the",
+"start": 9.26,
+"end": 9.38
+},
+{
+"text": "idea",
+"start": 9.38,
+"end": 9.55
+},
+{
+"text": "pays",
+"start": 9.55,
+"end": 9.71
+},
+{
+"text": "off.",
+"start": 9.75,
+"end": 10.0
+},
+{
+"text": "Tell",
+"start": 10.15,
+"end": 10.25
+},
+{
+"text": "me",
+"start": 10.25,
+"end": 10.34
+},
+{
+"text": "in",
+"start": 10.37,
+"end": 10.49
+},
+{
+"text": "the",
+"start": 10.49,
+"end": 10.68
+},
+{
+"text": "comments",
+"start": 10.68,
+"end": 11.19
+},
+{
+"text": "whether",
+"start": 11.19,
+"end": 11.6
+},
+{
+"text": "you",
+"start": 11.67,
+"end": 11.79
+},
+{
+"text": "think",
+"start": 11.84,
+"end": 12.13
+},
+{
+"text": "this",
+"start": 12.13,
+"end": 12.36
+},
+{
+"text": "is",
+"start": 12.36,
+"end": 12.41
+},
+{
+"text": "a",
+"start": 12.48,
+"end": 12.56
+},
+{
+"text": "pop",
+"start": 12.56,
+"end": 12.75
+},
+{
+"text": "or",
+"start": 12.75,
+"end": 12.91
+},
+{
+"text": "just",
+"start": 12.91,
+"end": 13.12
+},
+{
+"text": "a",
+"start": 13.12,
+"end": 13.18
+},
+{
+"text": "dip.",
+"start": 13.18,
+"end": 13.64
+},
+{
+"text": "So",
+"start": 13.64,
+"end": 13.79
+},
+{
+"text": "that's",
+"start": 13.79,
+"end": 13.96
+},
+{
+"text": "what",
+"start": 13.96,
+"end": 14.12
+},
+{
+"text": "actually",
+"start": 14.12,
+"end": 14.35
+},
+{
+"text": "happened.",
+"start": 14.6,
+"end": 14.92
+},
+{
+"text": "Thanks",
+"start": 15.07,
+"end": 15.18
+},
+{
+"text": "for",
+"start": 15.18,
+"end": 15.3
+},
+{
+"text": "watching",
+"start": 15.3,
+"end": 15.62
+},
+{
+"text": "the",
+"start": 15.67,
+"end": 15.71
+},
+{
+"text": "tech",
+"start": 15.88,
+"end": 15.95
+},
+{
+"text": "report",
+"start": 16.06,
+"end": 16.22
+},
+{
+"text": "and",
+"start": 16.22,
+"end": 16.34
+},
+{
+"text": "I'll",
+"start": 16.35,
+"end": 16.52
+},
+{
+"text": "see",
+"start": 16.52,
+"end": 16.65
+},
+{
+"text": "you",
+"start": 16.65,
+"end": 16.78
+},
+{
+"text": "in",
+"start": 16.78,
+"end": 16.86
+},
+{
+"text": "the",
+"start": 16.86,
+"end": 16.99
+},
+{
+"text": "next",
+"start": 16.99,
+"end": 17.16
+},
+{
+"text": "one.",
+"start": 17.16,
+"end": 17.36
+}
+]

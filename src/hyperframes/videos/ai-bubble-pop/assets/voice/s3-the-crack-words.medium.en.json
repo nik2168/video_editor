@@ -1,0 +1,957 @@
+[
+{
+"text": "Corewave",
+"start": 0.09,
+"end": 0.41
+},
+{
+"text": "is",
+"start": 0.42,
+"end": 0.52
+},
+{
+"text": "the",
+"start": 0.52,
+"end": 0.67
+},
+{
+"text": "biggest",
+"start": 0.67,
+"end": 1.03
+},
+{
+"text": "company",
+"start": 1.08,
+"end": 1.41
+},
+{
+"text": "in",
+"start": 1.41,
+"end": 1.51
+},
+{
+"text": "this",
+"start": 1.51,
+"end": 1.72
+},
+{
+"text": "loop,",
+"start": 1.72,
+"end": 2.0
+},
+{
+"text": "it",
+"start": 2.03,
+"end": 2.09
+},
+{
+"text": "started",
+"start": 2.11,
+"end": 2.44
+},
+{
+"text": "out",
+"start": 2.44,
+"end": 2.6
+},
+{
+"text": "in",
+"start": 2.6,
+"end": 2.74
+},
+{
+"text": "2017",
+"start": 2.74,
+"end": 3.6
+},
+{
+"text": "mining",
+"start": 3.6,
+"end": 4.0
+},
+{
+"text": "Ethereum,",
+"start": 4.0,
+"end": 4.71
+},
+{
+"text": "so",
+"start": 4.73,
+"end": 4.8
+},
+{
+"text": "it",
+"start": 4.89,
+"end": 4.9
+},
+{
+"text": "has",
+"start": 4.9,
+"end": 5.05
+},
+{
+"text": "already",
+"start": 5.05,
+"end": 5.41
+},
+{
+"text": "lived",
+"start": 5.41,
+"end": 5.67
+},
+{
+"text": "through",
+"start": 5.67,
+"end": 6.01
+},
+{
+"text": "one",
+"start": 6.05,
+"end": 6.18
+},
+{
+"text": "bubble,",
+"start": 6.18,
+"end": 6.59
+},
+{
+"text": "this",
+"start": 6.59,
+"end": 6.64
+},
+{
+"text": "would",
+"start": 6.83,
+"end": 7.06
+},
+{
+"text": "be",
+"start": 7.06,
+"end": 7.16
+},
+{
+"text": "its",
+"start": 7.16,
+"end": 7.31
+},
+{
+"text": "second.",
+"start": 7.31,
+"end": 7.76
+},
+{
+"text": "To",
+"start": 7.85,
+"end": 7.87
+},
+{
+"text": "buy",
+"start": 7.87,
+"end": 8.04
+},
+{
+"text": "all",
+"start": 8.04,
+"end": 8.21
+},
+{
+"text": "those",
+"start": 8.21,
+"end": 8.48
+},
+{
+"text": "chips,",
+"start": 8.48,
+"end": 8.88
+},
+{
+"text": "it",
+"start": 8.88,
+"end": 8.98
+},
+{
+"text": "took",
+"start": 9.01,
+"end": 9.21
+},
+{
+"text": "on",
+"start": 9.21,
+"end": 9.32
+},
+{
+"text": "about",
+"start": 9.32,
+"end": 9.59
+},
+{
+"text": "50",
+"start": 9.6,
+"end": 9.92
+},
+{
+"text": "billion",
+"start": 9.97,
+"end": 10.33
+},
+{
+"text": "dollars",
+"start": 10.33,
+"end": 10.72
+},
+{
+"text": "in",
+"start": 10.72,
+"end": 10.83
+},
+{
+"text": "debt",
+"start": 10.83,
+"end": 11.05
+},
+{
+"text": "and",
+"start": 11.05,
+"end": 11.21
+},
+{
+"text": "leases,",
+"start": 11.22,
+"end": 11.76
+},
+{
+"text": "then",
+"start": 11.76,
+"end": 11.85
+},
+{
+"text": "in",
+"start": 11.93,
+"end": 11.96
+},
+{
+"text": "mid-October",
+"start": 12.05,
+"end": 12.68
+},
+{
+"text": "its",
+"start": 12.73,
+"end": 12.89
+},
+{
+"text": "bonds",
+"start": 12.89,
+"end": 13.22
+},
+{
+"text": "fell",
+"start": 13.22,
+"end": 13.49
+},
+{
+"text": "so",
+"start": 13.49,
+"end": 13.55
+},
+{
+"text": "far",
+"start": 13.65,
+"end": 13.8
+},
+{
+"text": "that",
+"start": 13.99,
+"end": 14.09
+},
+{
+"text": "they",
+"start": 14.17,
+"end": 14.36
+},
+{
+"text": "now",
+"start": 14.36,
+"end": 14.56
+},
+{
+"text": "pay",
+"start": 14.56,
+"end": 14.76
+},
+{
+"text": "investors",
+"start": 14.76,
+"end": 15.37
+},
+{
+"text": "over",
+"start": 15.37,
+"end": 15.64
+},
+{
+"text": "15%",
+"start": 15.64,
+"end": 16.05
+},
+{
+"text": "a",
+"start": 16.13,
+"end": 16.16
+},
+{
+"text": "year.",
+"start": 16.16,
+"end": 16.72
+},
+{
+"text": "Lenders",
+"start": 16.76,
+"end": 17.04
+},
+{
+"text": "only",
+"start": 17.04,
+"end": 17.22
+},
+{
+"text": "ask",
+"start": 17.22,
+"end": 17.36
+},
+{
+"text": "for",
+"start": 17.36,
+"end": 17.5
+},
+{
+"text": "that",
+"start": 17.5,
+"end": 17.68
+},
+{
+"text": "much",
+"start": 17.68,
+"end": 17.86
+},
+{
+"text": "when",
+"start": 17.86,
+"end": 18.04
+},
+{
+"text": "they",
+"start": 18.04,
+"end": 18.22
+},
+{
+"text": "are",
+"start": 18.22,
+"end": 18.31
+},
+{
+"text": "worried",
+"start": 18.36,
+"end": 18.56
+},
+{
+"text": "about",
+"start": 18.75,
+"end": 18.89
+},
+{
+"text": "getting",
+"start": 18.93,
+"end": 19.25
+},
+{
+"text": "paid",
+"start": 19.25,
+"end": 19.43
+},
+{
+"text": "back,",
+"start": 19.43,
+"end": 19.8
+},
+{
+"text": "when",
+"start": 19.8,
+"end": 19.95
+},
+{
+"text": "a",
+"start": 19.95,
+"end": 19.99
+},
+{
+"text": "chart",
+"start": 19.99,
+"end": 20.2
+},
+{
+"text": "of",
+"start": 20.29,
+"end": 20.32
+},
+{
+"text": "those",
+"start": 20.32,
+"end": 20.63
+},
+{
+"text": "bonds",
+"start": 20.63,
+"end": 20.92
+},
+{
+"text": "went",
+"start": 20.97,
+"end": 21.17
+},
+{
+"text": "viral,",
+"start": 21.23,
+"end": 21.61
+},
+{
+"text": "Elon",
+"start": 21.61,
+"end": 21.79
+},
+{
+"text": "replied",
+"start": 21.89,
+"end": 22.28
+},
+{
+"text": "with",
+"start": 22.28,
+"end": 22.52
+},
+{
+"text": "one",
+"start": 22.52,
+"end": 22.7
+},
+{
+"text": "word,",
+"start": 22.7,
+"end": 23.09
+},
+{
+"text": "yikes,",
+"start": 23.13,
+"end": 23.57
+},
+{
+"text": "and",
+"start": 23.57,
+"end": 23.76
+},
+{
+"text": "the",
+"start": 23.76,
+"end": 23.95
+},
+{
+"text": "stock",
+"start": 23.95,
+"end": 24.28
+},
+{
+"text": "dropped",
+"start": 24.28,
+"end": 24.62
+},
+{
+"text": "hard",
+"start": 24.93,
+"end": 25.04
+},
+{
+"text": "the",
+"start": 25.13,
+"end": 25.3
+},
+{
+"text": "next",
+"start": 25.3,
+"end": 25.65
+},
+{
+"text": "day.",
+"start": 25.65,
+"end": 26.2
+},
+{
+"text": "Then",
+"start": 26.29,
+"end": 26.39
+},
+{
+"text": "on",
+"start": 26.39,
+"end": 26.48
+},
+{
+"text": "Sunday",
+"start": 26.48,
+"end": 26.76
+},
+{
+"text": "night,",
+"start": 26.76,
+"end": 27.1
+},
+{
+"text": "he",
+"start": 27.1,
+"end": 27.17
+},
+{
+"text": "went",
+"start": 27.23,
+"end": 27.38
+},
+{
+"text": "further,",
+"start": 27.38,
+"end": 27.79
+},
+{
+"text": "he",
+"start": 27.89,
+"end": 27.9
+},
+{
+"text": "said",
+"start": 27.9,
+"end": 28.04
+},
+{
+"text": "lenders",
+"start": 28.23,
+"end": 28.43
+},
+{
+"text": "have",
+"start": 28.44,
+"end": 28.62
+},
+{
+"text": "almost",
+"start": 28.62,
+"end": 28.91
+},
+{
+"text": "completely",
+"start": 28.91,
+"end": 29.36
+},
+{
+"text": "shut",
+"start": 29.42,
+"end": 29.59
+},
+{
+"text": "the",
+"start": 29.59,
+"end": 29.88
+},
+{
+"text": "door",
+"start": 29.97,
+"end": 30.11
+},
+{
+"text": "on",
+"start": 30.11,
+"end": 30.22
+},
+{
+"text": "any",
+"start": 30.22,
+"end": 30.39
+},
+{
+"text": "company",
+"start": 30.39,
+"end": 30.8
+},
+{
+"text": "that",
+"start": 30.8,
+"end": 31.03
+},
+{
+"text": "only",
+"start": 31.03,
+"end": 31.26
+},
+{
+"text": "makes",
+"start": 31.26,
+"end": 31.47
+},
+{
+"text": "money",
+"start": 31.57,
+"end": 31.72
+},
+{
+"text": "from",
+"start": 31.91,
+"end": 32.05
+},
+{
+"text": "AI",
+"start": 32.08,
+"end": 32.18
+},
+{
+"text": "data",
+"start": 32.18,
+"end": 32.41
+},
+{
+"text": "centers.",
+"start": 32.41,
+"end": 33.04
+},
+{
+"text": "And",
+"start": 33.13,
+"end": 33.23
+},
+{
+"text": "he",
+"start": 33.23,
+"end": 33.35
+},
+{
+"text": "said",
+"start": 33.35,
+"end": 33.6
+},
+{
+"text": "the",
+"start": 33.6,
+"end": 33.76
+},
+{
+"text": "200",
+"start": 33.81,
+"end": 34.36
+},
+{
+"text": "plus",
+"start": 34.36,
+"end": 34.61
+},
+{
+"text": "new",
+"start": 34.61,
+"end": 34.8
+},
+{
+"text": "clouds",
+"start": 34.8,
+"end": 35.18
+},
+{
+"text": "are",
+"start": 35.24,
+"end": 35.37
+},
+{
+"text": "going",
+"start": 35.37,
+"end": 35.69
+},
+{
+"text": "to",
+"start": 35.69,
+"end": 35.8
+},
+{
+"text": "see,",
+"start": 35.81,
+"end": 36.12
+},
+{
+"text": "in",
+"start": 36.12,
+"end": 36.2
+},
+{
+"text": "his",
+"start": 36.26,
+"end": 36.43
+},
+{
+"text": "words,",
+"start": 36.43,
+"end": 36.87
+},
+{
+"text": "guppy",
+"start": 36.87,
+"end": 37.13
+},
+{
+"text": "level",
+"start": 37.21,
+"end": 37.46
+},
+{
+"text": "death.",
+"start": 37.77,
+"end": 38.12
+},
+{
+"text": "If",
+"start": 38.21,
+"end": 38.23
+},
+{
+"text": "you",
+"start": 38.23,
+"end": 38.39
+},
+{
+"text": "are",
+"start": 38.39,
+"end": 38.54
+},
+{
+"text": "wondering,",
+"start": 38.54,
+"end": 39.09
+},
+{
+"text": "a",
+"start": 39.09,
+"end": 39.2
+},
+{
+"text": "new",
+"start": 39.2,
+"end": 39.34
+},
+{
+"text": "cloud",
+"start": 39.37,
+"end": 39.63
+},
+{
+"text": "is",
+"start": 39.63,
+"end": 39.71
+},
+{
+"text": "a",
+"start": 39.71,
+"end": 39.81
+},
+{
+"text": "company",
+"start": 39.81,
+"end": 40.17
+},
+{
+"text": "that",
+"start": 40.17,
+"end": 40.39
+},
+{
+"text": "rents",
+"start": 40.39,
+"end": 40.66
+},
+{
+"text": "out",
+"start": 40.66,
+"end": 40.82
+},
+{
+"text": "GPUs",
+"start": 40.82,
+"end": 41.01
+},
+{
+"text": "and",
+"start": 41.05,
+"end": 41.2
+},
+{
+"text": "sells",
+"start": 41.2,
+"end": 41.47
+},
+{
+"text": "nothing",
+"start": 41.47,
+"end": 41.85
+},
+{
+"text": "else.",
+"start": 41.85,
+"end": 42.32
+},
+{
+"text": "And",
+"start": 42.41,
+"end": 42.49
+},
+{
+"text": "in",
+"start": 42.49,
+"end": 42.6
+},
+{
+"text": "that",
+"start": 42.6,
+"end": 42.83
+},
+{
+"text": "same",
+"start": 42.83,
+"end": 43.04
+},
+{
+"text": "post,",
+"start": 43.09,
+"end": 43.35
+},
+{
+"text": "he",
+"start": 43.4,
+"end": 43.51
+},
+{
+"text": "pointed",
+"start": 43.51,
+"end": 43.91
+},
+{
+"text": "out",
+"start": 43.91,
+"end": 44.09
+},
+{
+"text": "that",
+"start": 44.09,
+"end": 44.16
+},
+{
+"text": "SpaceX",
+"start": 44.35,
+"end": 44.67
+},
+{
+"text": "is",
+"start": 44.67,
+"end": 44.78
+},
+{
+"text": "fine,",
+"start": 44.78,
+"end": 45.12
+},
+{
+"text": "because",
+"start": 45.12,
+"end": 45.48
+},
+{
+"text": "it",
+"start": 45.54,
+"end": 45.64
+},
+{
+"text": "also",
+"start": 45.64,
+"end": 45.87
+},
+{
+"text": "sells",
+"start": 45.87,
+"end": 46.16
+},
+{
+"text": "rockets",
+"start": 46.16,
+"end": 46.66
+},
+{
+"text": "and",
+"start": 46.75,
+"end": 46.85
+},
+{
+"text": "internet,",
+"start": 46.85,
+"end": 47.48
+},
+{
+"text": "which",
+"start": 47.48,
+"end": 47.8
+},
+{
+"text": "is",
+"start": 47.8,
+"end": 47.92
+},
+{
+"text": "a",
+"start": 47.92,
+"end": 47.98
+},
+{
+"text": "great",
+"start": 47.98,
+"end": 48.25
+},
+{
+"text": "backup",
+"start": 48.3,
+"end": 48.5
+},
+{
+"text": "plan,",
+"start": 48.69,
+"end": 49.05
+},
+{
+"text": "most",
+"start": 49.05,
+"end": 49.3
+},
+{
+"text": "startups",
+"start": 49.3,
+"end": 49.81
+},
+{
+"text": "just",
+"start": 49.81,
+"end": 50.06
+},
+{
+"text": "don't",
+"start": 50.06,
+"end": 50.37
+},
+{
+"text": "have",
+"start": 50.37,
+"end": 50.62
+},
+{
+"text": "rockets.",
+"start": 50.62,
+"end": 51.2
+}
+]

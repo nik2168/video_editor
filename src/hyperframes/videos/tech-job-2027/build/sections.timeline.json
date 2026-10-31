@@ -1,0 +1,51 @@
+[
+ {
+  "id": "s1-cold-open",
+  "start": 0.0,
+  "duration": 53.867,
+  "voice": 52.958,
+  "built": true
+ },
+ {
+  "id": "s2-the-hn-dig",
+  "start": 53.867,
+  "duration": 62.367,
+  "voice": 61.372,
+  "built": true
+ },
+ {
+  "id": "s3-where-it-moved",
+  "start": 116.234,
+  "duration": 67.8,
+  "voice": 66.789,
+  "built": true
+ },
+ {
+  "id": "s4-junior-redefined",
+  "start": 184.034,
+  "duration": 58.833,
+  "voice": 57.842,
+  "built": true
+ },
+ {
+  "id": "s5-the-new-screen",
+  "start": 242.867,
+  "duration": 67.667,
+  "voice": 66.677,
+  "built": true
+ },
+ {
+  "id": "s6-your-2027-plan",
+  "start": 310.534,
+  "duration": 60.5,
+  "voice": 59.406,
+  "built": true
+ },
+ {
+  "id": "s7-close",
+  "start": 371.034,
+  "duration": 35.233,
+  "voice": 29.028,
+  "built": true
+ }
+]

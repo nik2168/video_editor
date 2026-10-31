@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [0, "blank", {"pt": {"e": "🚪", "size": 260, "steps": [{"x": 820, "y": 320, "at": 0.1}]}, "tags": [{"text": "FOUND THE DOOR?", "cls": "lab", "x": 560, "y": 120, "at": 0.15}]}],
+ ["the next problem", "blank", {"bv": "45922", "push": [1.0, 1.12], "tags": [{"text": "THE LINE", "cls": "lab", "x": 120, "y": 120, "at": "line"}]}],
+ ["Greenhouse looked", "stat", {"v": "640M", "y": 200, "lab": "APPLICATIONS · 2022–2025", "labAt": "applications", "src": "Greenhouse · The Hire Standard · <b>Mar 2026</b>"}],
+ ["The average job", "ev", {"img": "ev-ghbench", "w": 820, "rot": 1.5, "hl": [{"p": "116", "at": "116"}, {"p": "244", "at": "244"}], "tags": [{"text": "×2 PER JOB", "cls": "lab r", "x": 1330, "y": 760, "rot": -3, "at": "244"}], "src": "Greenhouse · The Hire Standard · <b>Mar 2026</b>"}],
+ ["Part of that", "blank", {"bv": "8904", "tags": [{"text": "AI WRITES THE APPLICATION", "cls": "lab", "x": 160, "y": 820, "at": "writing"}]}],
+ ["So naturally", "blank", {"bv": "android", "tags": [{"text": "AI READS IT", "cls": "lab r", "x": 1050, "y": 820, "at": "read them"}]}],
+ ["In a greenhouse survey", "ev", {"img": "ev-gh63", "w": 1550, "rot": -1, "hl": [{"p": "have now been interviewed by an AI", "at": "interviewed"}], "tags": [{"text": "63%", "cls": "lab xl r", "x": 1500, "y": 760, "rot": -4, "at": "63%"}], "src": "Greenhouse 2026 Candidate AI Interview Report · <b>1 May 2026</b>"}],
+ ["So in some hiring", "blank", {"gv": {"src": "pointing-spiderman", "w": 1000, "y": 250, "rot": -1.5, "cap": "AI APPLICANT vs AI RECRUITER:"}}],
+ ["and you're just", "word", {"b": "YOU = THE TOPIC 🧍"}],
+ ["Canva now expects", "ev", {"img": "ev-canva", "w": 1600, "rot": 1, "hl": [{"p": "use AI tools like Copilot, Cursor, and Claude during our technical interviews", "at": "AI tools"}], "tags": [{"text": "AI ALLOWED", "cls": "box gr", "x": 760, "y": 800, "rot": -3, "at": "expects"}], "src": "Canva Engineering Blog · <b>Jun 2025</b>"}],
+ ["and Meta has", "ev", {"img": "ev-wired", "w": 1650, "rot": -1.5, "hl": [{"p": "Meta", "at": "Meta"}], "tags": [{"text": "TESTED", "cls": "stamp", "x": 1300, "y": 700, "rot": -8, "at": "tested"}], "src": "WIRED · <b>Jul 2025</b>"}],
+ ["Meanwhile", "blank", {"co": [{"img": "assets/img/monkey.png", "x": 1480, "y": 640, "w": 440, "from": "r", "at": "AI coding tool"}], "tags": [{"text": "ANTHROPIC", "cls": "lab", "x": 200, "y": 300, "at": 0.1}, {"text": "(sells an AI coding tool)", "cls": "px", "x": 220, "y": 470, "at": "sells"}]}],
+ ["asks candidates", "ev", {"img": "ev-anth", "w": 1400, "rot": 1, "hl": [{"p": "no AI assistance unless we indicate otherwise", "at": "live interviews"}], "tags": [{"text": "NO AI (LIVE)", "cls": "box rd", "x": 260, "y": 820, "rot": -3, "at": "not to use"}], "src": "Anthropic · candidate AI guidance · <b>Jul 2025</b>", "y": 250}],
+ ["And last year", "word", {"b": "AND GOOGLE…"}],
+ ["^said this|+0.2", "qc", {"clip": "pichai", "name": "Sundar Pichai", "role": "Google CEO", "q": "we'll introduce at least one round of in-person interviews for people just to make sure the fundamentals are there.", "punch": 4.0, "punchOrigin": "50% 35%", "src": "Lex Fridman Podcast #471 · <b>Jun 2025</b>"}],
+ ["So the same tool", "blank", {"tags": [{"text": "AI REQUIRED", "cls": "box gr", "x": 240, "y": 300, "rot": -3, "at": "required"}, {"text": "AI BANNED", "cls": "box rd", "x": 1240, "y": 300, "rot": 3, "at": "banned"}]}],
+ ["It looks messy", "blank", {"gv": {"src": "table-flip", "w": 960, "y": 260, "rot": 1.5, "cap": "HIRING RULES IN 2027:", "lab": "MESSY", "labCls": "r", "labX": 1300, "labY": 800}}],
+ ["whether you actually", "word", {"b": "DO YOU UNDERSTAND IT?"}]
+]
+    -->
+    <template>
+      <style>
+        /* Shared story kit (src/hyperframes/kits/story), inlined into every section as @STORY_CSS by build/assemble.py.
+   Base = story look C "charcoal" (captions, evidence crops, photo cards, stat slams), recovered from the php2shell backup 2026-10-27.
+   Stage class "sm" = The Tech Report story mode (.claude/skills/story-mode/edit.md): black canvas, no captions, Lilita labels,
+   cutouts, ident, quote clips with audio. The renderer is story.js. */
+.st { position: absolute; inset: 0; overflow: hidden; --bg: #1f1f1f; --ink: #f4f4f2; --sub: #a7a7a2; --hl: #ffd23f; --red: #ff4d3d; --grn: #3ddc84; --blu: #4da3ff;
+  font-family: "Inter", "Helvetica Neue", sans-serif; color: var(--ink); }
+.st .bg { position: absolute; inset: 0; background: var(--bg); }
+.st .bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(255,255,255,.035), rgba(0,0,0,.35) 100%); }
+.st .shot { position: absolute; inset: 0; opacity: 0; }
+.st .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st .mark { position: absolute; top: 30px; right: 44px; font: 700 22px "JetBrains Mono", monospace; color: #fff; opacity: .35; z-index: 40; }
+.st .w { display: inline-block; opacity: 0; }
+/* captions: the base layer between shots */
+.st .cap { position: absolute; left: 160px; right: 160px; top: 50%; transform: translateY(-50%); text-align: center;
+  font: 800 82px/1.16 "Inter", sans-serif; letter-spacing: -0.01em; color: var(--ink); text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 34px rgba(0,0,0,.65), 0 0 6px rgba(0,0,0,.5); }
+.st .cap.lo { top: auto; bottom: 120px; transform: none; font-size: 64px; }
+.st .cap .y { color: var(--hl); } .st .cap .r { color: var(--red); } .st .cap .g { color: var(--grn); }
+.st .cap .e { font-size: 1.1em; margin-left: .15em; }
+.st .capimg { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); height: 560px; border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+.st .capimg ~ .cap { top: auto; bottom: 150px; transform: none; }
+/* evidence crops: a real page, white, framed, source label */
+.st .ev { position: absolute; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); color: #111; }
+.st .ev.dk { background: #0b0b0b; }
+.st .ev > img { display: block; width: 100%; }
+.st .hl { position: absolute; background: var(--hl); mix-blend-mode: multiply; opacity: .8; transform-origin: 0 50%; transform: scaleX(0); border-radius: 6px; }
+.st .hl.scr { mix-blend-mode: screen; opacity: .5; }
+.st .src { position: absolute; left: 48px; bottom: 40px; z-index: 35; font: 600 24px "JetBrains Mono", monospace; color: #ddd; background: rgba(0,0,0,.72); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 8px 16px; }
+.st .src b { color: var(--hl); font-weight: 700; }
+.st .tag { position: absolute; padding: 14px 30px; border-radius: 14px; font: 800 48px "Inter", sans-serif; color: #111; background: var(--hl); box-shadow: 0 14px 30px rgba(0,0,0,.45); opacity: 0; white-space: nowrap; }
+.st .tag.r { background: var(--red); color: #fff; } .st .tag.g { background: var(--grn); color: #062; } .st .tag.k { background: #f4f4f2; color: #111; }
+.st .tag small { display: block; font: 700 24px "Inter", sans-serif; opacity: .75; letter-spacing: .03em; text-transform: uppercase; }
+/* photo cards: stills, stock, memes; tilted, white border */
+.st .pc { position: absolute; background: #fff; padding: 14px; border-radius: 6px; box-shadow: 0 34px 80px rgba(0,0,0,.7); }
+.st .pc > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st .pc .pcap { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font: 900 64px "Inter", sans-serif; color: #fff; text-transform: uppercase;
+  -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 4px 0 #000; }
+/* tweet / post card (text from the post; real crop where capturable) */
+.st .tw { position: absolute; width: 1240px; background: #000; border: 1px solid #2f3336; border-radius: 26px; padding: 42px 50px; box-shadow: 0 40px 90px rgba(0,0,0,.7); color: #e7e9ea; }
+.st .tw .who { display: flex; align-items: center; gap: 22px; }
+.st .tw .av { width: 86px; height: 86px; border-radius: 50%; background: linear-gradient(135deg, #555, #222); display: flex; align-items: center; justify-content: center; font: 800 38px "Inter"; color: #fff; overflow: hidden; }
+.st .tw .av img { width: 100%; height: 100%; object-fit: cover; }
+.st .tw .nm { font: 800 38px "Inter"; } .st .tw .hd { font: 500 32px "Inter"; color: #71767b; }
+.st .tw .tx { margin-top: 30px; font: 500 52px/1.32 "Inter"; color: #e7e9ea; }
+.st .tw .tx .u { background: linear-gradient(transparent 60%, rgba(255,210,63,.55) 60%); background-size: 0% 100%; background-repeat: no-repeat; }
+.st .tw .dt { margin-top: 26px; font: 500 30px "Inter"; color: #71767b; }
+/* big moments */
+.st .stat { position: absolute; left: 0; right: 0; text-align: center; font: 900 300px/1 "Inter", sans-serif; letter-spacing: -0.04em; color: var(--hl); opacity: 0; text-shadow: 0 10px 0 rgba(0,0,0,.4); }
+.st .stat.r { color: var(--red); } .st .stat.w { color: var(--ink); }
+.st .slab { position: absolute; left: 160px; right: 160px; text-align: center; font: 800 58px/1.2 "Inter", sans-serif; color: var(--ink); opacity: 0; }
+.st .date { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+.st .date b { display: block; font: 900 170px/1 "Inter", sans-serif; letter-spacing: .04em; color: var(--ink); }
+.st .date small { display: block; margin-top: 18px; font: 700 54px "Inter"; letter-spacing: .4em; color: var(--hl); }
+.st .chap { position: absolute; inset: 0; background: #0d0d0d; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.st .chap .k { font: 700 34px "JetBrains Mono", monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--hl); opacity: 0; }
+.st .chap .t { font: 900 150px/1.04 "Inter", sans-serif; letter-spacing: -0.03em; color: var(--ink); margin-top: 24px; opacity: 0; text-align: center; }
+.st .stk { position: absolute; font-size: 170px; line-height: 1; opacity: 0; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); }
+.st .xx { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: var(--red); color: #fff; font: 900 74px/110px "Inter", sans-serif; text-align: center; transform: rotate(-12deg) scale(0); }
+.st svg.ink { position: absolute; overflow: visible; pointer-events: none; }
+.st svg.ink path { fill: none; stroke: var(--red); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+/* two bars */
+.st .bars { position: absolute; left: 0; right: 0; bottom: 190px; display: flex; justify-content: center; gap: 220px; align-items: flex-end; }
+.st .bar { width: 300px; position: relative; }
+.st .bar i { display: block; width: 100%; border-radius: 18px 18px 0 0; transform-origin: 50% 100%; transform: scaleY(0); }
+.st .bar b { position: absolute; left: 0; right: 0; text-align: center; font: 900 110px "Inter"; color: var(--ink); opacity: 0; }
+.st .bar em { position: absolute; left: -60px; right: -60px; top: 100%; margin-top: 22px; text-align: center; font: 700 44px "Inter"; font-style: normal; color: var(--sub); }
+/* code card */
+.st .code { position: absolute; background: #0b0b0b; border: 1px solid #2a2a2a; border-radius: 20px; padding: 40px 54px; font: 500 52px/1.5 "JetBrains Mono", "Menlo", monospace; color: #e8e8e8; white-space: pre; box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+.st .code .k { color: #c792ea; } .st .code .s { color: #c3e88d; } .st .code .c { color: #7f848e; } .st .code .r { color: var(--red); }
+/* two-up */
+.st .duo { position: absolute; top: 150px; width: 760px; height: 560px; }
+.st .duo .pc { position: absolute; inset: 0; }
+.st .duo h3 { position: absolute; left: 0; right: 0; top: 100%; margin-top: 48px; text-align: center; font: 900 84px "Inter"; letter-spacing: .02em; color: var(--ink); opacity: 0; }
+/* b-roll behind captions (assemble.py writes the <video>s from each shot's "bv"): darkened so white words stay crisp */
+.st video.bv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.56) saturate(.95) contrast(1.05); transform-origin: 50% 50%; }
+.st .bvv { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.18), rgba(0,0,0,.42)); opacity: 0; }
+/* meme clip card (shot "gv"): white frame, above the shot, under the watermark */
+.st video.gv { position: absolute; z-index: 30; height: auto; background: #fff; border: 12px solid #fff; border-radius: 6px; box-shadow: 0 34px 80px rgba(0,0,0,.7); opacity: 0; }
+.st .pc.mm { padding: 12px; }
+.st .pc.mm > img { object-fit: contain; background: #fff; }
+.st video.gv { box-sizing: border-box; object-fit: contain; }
+
+
+/* ================= story mode: .st.sm (The Tech Report, edit.md §1/§4/§6) ================= */
+@font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-latin.woff2") format("woff2"); }
+@font-face { font-family: "Pixelify Sans"; font-weight: 700; src: url("assets/fonts/PixelifySans-700-latin.woff2") format("woff2"); }
+.st.sm { --bg: #0F0D0E; --ink: #F7F1D7; --red: #EC213F; --yel: #F7C12D; --hl: #FFA552; --grn: #22C55E; --sub: #8f897c; --stroke: #0d0b0b; }
+.st.sm .bg::after { display: none; }
+.st.sm .mark { font: 700 20px "JetBrains Mono", monospace; color: var(--ink); opacity: .22; }
+.st.sm .ev { border-radius: 6px; box-shadow: 0 30px 70px rgba(0,0,0,.65); }
+.st.sm .hl { opacity: .6; }
+.st.sm .src { left: auto; right: 40px; bottom: 34px; font: 600 28px "Inter", sans-serif; color: #d9d3c0; background: rgba(20,18,19,.88); border: 1px solid rgba(247,241,215,.16); border-radius: 999px; padding: 8px 20px; }
+.st.sm .src b { color: var(--ink); }
+/* display labels (tags with cls): lab = cream Lilita caps, stroke + hard shadow; s smaller, r/g/y colours */
+.st .lab { position: absolute; font: 400 96px/1.02 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; white-space: nowrap; opacity: 0; z-index: 30;
+  -webkit-text-stroke: 11px var(--stroke); paint-order: stroke fill; text-shadow: 7px 7px 0 var(--stroke); }
+.st .lab small { display: block; font-size: .5em; color: var(--red); -webkit-text-stroke-width: 7px; text-shadow: 4px 4px 0 var(--stroke); }
+.st .lab.s { font-size: 64px; -webkit-text-stroke-width: 8px; text-shadow: 5px 5px 0 var(--stroke); }
+.st .lab.xl { font-size: 150px; } .st .lab.r { color: var(--red); } .st .lab.g { color: var(--grn); } .st .lab.y { color: var(--yel); }
+.st .stamp { position: absolute; font: 400 62px/1 "Lilita One", sans-serif; color: var(--red); text-transform: uppercase; white-space: nowrap; border: 7px solid var(--red); border-radius: 12px;
+  padding: 10px 24px 6px; background: rgba(15,13,14,.85); opacity: 0; z-index: 30; }
+.st .px { position: absolute; font: 700 36px "Pixelify Sans", monospace; color: var(--ink); white-space: nowrap; text-shadow: 3px 3px 0 #000; opacity: 0; z-index: 30; }
+.st .px.r { color: var(--red); }
+.st .ntag { position: absolute; font: 400 54px/1 "Lilita One", sans-serif; color: #111; background: var(--yel); padding: 10px 22px 6px; text-transform: uppercase; white-space: nowrap; opacity: 0; z-index: 30; }
+.st .ntag small { display: block; font-size: .56em; letter-spacing: .04em; margin-top: 4px; }
+.st .box { position: absolute; font: 400 52px/1 "Lilita One", sans-serif; text-transform: uppercase; white-space: nowrap; padding: 12px 24px 8px; border-radius: 8px; opacity: 0; z-index: 30;
+  box-shadow: 6px 6px 0 var(--stroke); background: var(--ink); color: #111; }
+.st .box.rd { background: var(--red); color: #fff; } .st .box.gr { background: var(--grn); color: #062; } .st .box.yw { background: var(--yel); color: #111; }
+.st .bub { position: absolute; max-width: 620px; font: 700 42px/1.22 "Inter", sans-serif; color: #111; background: #fff; border-radius: 28px; padding: 26px 34px; opacity: 0; z-index: 31; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.st .bub::after { content: ""; position: absolute; right: 70px; bottom: -34px; border: 20px solid transparent; border-top: 22px solid #fff; border-left-width: 6px; }
+.st.sm .tag { font: 400 54px/1 "Lilita One", sans-serif; color: #111; background: var(--yel); border-radius: 0; padding: 10px 22px 6px; text-transform: uppercase; box-shadow: none; }
+/* cutouts and pointers */
+.st .co { position: absolute; z-index: 25; opacity: 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+.st .co img { display: block; width: 100%; }
+.st .pt { position: absolute; font-size: 120px; line-height: 1; z-index: 32; opacity: 0; filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)); }
+.st svg.arw { position: absolute; overflow: visible; z-index: 32; opacity: 0; transform-origin: 0 50%; }
+/* word / day / numbered cards */
+.st.sm .date b { font: 400 150px/1 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; letter-spacing: .01em; -webkit-text-stroke: 12px var(--stroke); paint-order: stroke fill; text-shadow: 8px 8px 0 var(--stroke); }
+.st.sm .date small { font: 700 40px "JetBrains Mono", monospace; letter-spacing: .25em; color: var(--red); }
+.st.sm .chap { background: transparent; flex-direction: row; gap: 40px; }
+.st.sm .chap .k { font: 400 150px/1 "Lilita One", sans-serif; letter-spacing: 0; color: #fff; background: var(--red); width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 16px; }
+.st.sm .chap .t { font: 400 112px/1.02 "Lilita One", sans-serif; letter-spacing: 0; color: var(--ink); text-transform: uppercase; margin: 0; text-align: left; max-width: 1350px;
+  -webkit-text-stroke: 10px var(--stroke); paint-order: stroke fill; text-shadow: 7px 7px 0 var(--stroke); }
+.st.sm .stat { font: 400 290px/1 "Lilita One", sans-serif; letter-spacing: 0; color: var(--ink); -webkit-text-stroke: 16px var(--stroke); paint-order: stroke fill; text-shadow: 12px 12px 0 var(--stroke); }
+.st.sm .stat.r { color: var(--red); } .st.sm .stat.y { color: var(--yel); } .st.sm .stat.g { color: var(--grn); }
+.st.sm .slab { font: 400 70px/1.1 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; -webkit-text-stroke: 9px var(--stroke); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--stroke); }
+/* ident (decision 4, refs/ident-spec.png) */
+.st .idt { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 46%, #1d1b1c, #0F0D0E 70%); opacity: 0; }
+.st .idt .t { position: absolute; left: 0; right: 0; top: 390px; text-align: center; font: 700 156px/1 "Inter", sans-serif; letter-spacing: -0.02em; color: var(--ink); white-space: pre; }
+.st .idt .t span { opacity: 0; }
+.st .idt .u { position: absolute; left: 590px; width: 740px; top: 590px; height: 8px; border-radius: 4px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+.st .idt .d { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font: 700 46px "JetBrains Mono", monospace; letter-spacing: .22em; color: #8a857b; opacity: 0; }
+/* quote clip (the subject's own words, with audio): full-frame video under the shot, name tag + source pill + their verbatim line */
+.st video.qc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.st .qq { position: absolute; left: 260px; right: 260px; top: 46px; text-align: center; font: 400 64px/1.12 "Lilita One", sans-serif; color: var(--ink); opacity: 0;
+  -webkit-text-stroke: 9px var(--stroke); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--stroke); }
+/* full-bleed meme clip in story mode (gv with full: true) */
+.st video.gv.full { border: 0; border-radius: 0; box-shadow: none; background: #000; object-fit: cover; }
+/* year chart (our own data): stacked bars, cream total + red part */
+.st .ych { position: absolute; left: 150px; right: 150px; bottom: 170px; height: 640px; display: flex; align-items: flex-end; justify-content: space-between; }
+.st .ych .yb { position: relative; width: 120px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.st .ych .tot { width: 100%; background: var(--ink); border-radius: 10px 10px 0 0; transform-origin: 50% 100%; transform: scaleY(0); position: relative; }
+.st .ych .prt { position: absolute; left: 0; right: 0; bottom: 0; background: var(--red); transform-origin: 50% 100%; transform: scaleY(0); }
+.st .ych .v { position: absolute; left: -40px; right: -40px; text-align: center; font: 400 48px "Lilita One", sans-serif; color: var(--ink); opacity: 0; -webkit-text-stroke: 6px var(--stroke); paint-order: stroke fill; }
+.st .ych .pv { color: #fff; }
+.st .ych .yl { position: absolute; left: -30px; right: -30px; top: 100%; margin-top: 16px; text-align: center; font: 700 36px "JetBrains Mono", monospace; color: var(--sub); }
+.st .ych .yb.dim .tot { filter: brightness(.35); }
+/* logo grid with count chips */
+.st .lgs { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 46px 56px; padding: 0 140px; }
+.st .lgs .li { position: relative; width: 260px; height: 260px; background: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; opacity: 0; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+.st .lgs .li img { max-width: 72%; max-height: 62%; }
+.st .lgs .li b { position: absolute; right: -22px; top: -26px; min-width: 96px; height: 96px; padding: 0 16px; border-radius: 48px; background: var(--red); color: #fff; font: 400 58px/96px "Lilita One"; text-align: center; box-shadow: 4px 4px 0 var(--stroke); }
+.st .lgs .li b.z { background: #3a3536; color: var(--ink); }
+.st .lgs .li em { position: absolute; left: -20px; right: -20px; top: 100%; margin-top: 12px; text-align: center; font: 700 30px "Inter"; font-style: normal; color: var(--ink); }
+/* job-description card: lines get struck and replaced */
+.st .jd { position: absolute; left: 460px; top: 120px; width: 1000px; background: #F7F1D7; color: #1b1817; border-radius: 10px; padding: 50px 64px; box-shadow: 0 30px 70px rgba(0,0,0,.6); transform: rotate(-1.5deg); }
+.st .jd h4 { font: 400 72px "Lilita One"; margin-bottom: 20px; }
+.st .jd p { position: relative; font: 600 44px/1.5 "Inter"; }
+.st .jd p i { position: absolute; left: -6px; right: -6px; top: 52%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+.st .jd p.n { color: var(--red); font: 700 46px/1.5 "Pixelify Sans"; opacity: 0; }
+/* end card */
+.st .endc { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, #2a1418, #0F0D0E 75%); }
+.st .endc .t { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font: 700 110px "Inter"; color: var(--ink); letter-spacing: -0.02em; }
+.st .endc .u { position: absolute; left: 700px; width: 520px; top: 440px; height: 7px; background: var(--red); border-radius: 4px; transform-origin: 0 50%; }
+.st .endc .p { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 700 44px "Pixelify Sans"; color: var(--ink); }
+/* story mode b-roll is full brightness (no caption layer to protect) */
+.st.sm video.bv { filter: none; }
+.st.sm .bvv { display: none; }
+/* story mode: tight crops get a page margin (outline sits outside the box, so the phrase-box maths is untouched) */
+.st.sm .ev { outline: 26px solid #fff; }
+.st.sm .ev.dk { outline-color: #0b0b0b; }
+.st .qscrim { position: absolute; left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(rgba(10,8,9,.78), rgba(10,8,9,0)); }
+.st .ych.dt .tot { background: #3a3536; }
+.st .ych.dt .tot > .v:not(.pv) { color: #8f897c; }
+.st.sm .bar b { font: 400 110px "Lilita One", sans-serif; -webkit-text-stroke: 10px var(--stroke); paint-order: stroke fill; }
+.st.sm .bar em { font: 400 44px "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; }
+/* meme clip labels (gv cap / lab / logos), drawn in the clip's layer */
+.st .gcap { position: absolute; background: #0d0b0b; color: #fff; font: 700 46px/1.15 "Inter", sans-serif; padding: 18px 26px; box-sizing: border-box; opacity: 0; }
+.st .glogo { position: absolute; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.st .glogo img { display: block; width: 100%; }
+.st video.gv { border-width: 0; border-radius: 4px; }
+
+      </style>
+
+      <div id="s5-the-new-screen-root" data-composition-id="s5-the-new-screen" data-width="1920" data-height="1080" data-duration="67.667">
+        <div class="st sm"><div class="bg"></div><video id="s5-the-new-screen-bv1" class="clip bv" data-shot="1" src="assets/broll/45922.mp4" muted playsinline data-start="2.65" data-duration="2.290" data-track-index="21"></video><video id="s5-the-new-screen-bv4" class="clip bv" data-shot="4" src="assets/broll/8904.mp4" muted playsinline data-start="13.9" data-duration="2.400" data-track-index="20"></video><video id="s5-the-new-screen-bv5" class="clip bv" data-shot="5" src="assets/broll/android.mp4" muted playsinline data-start="16.3" data-duration="2.540" data-track-index="21"></video><video id="s5-the-new-screen-gv7" class="clip gv" data-shot="7" src="assets/gif/pointing-spiderman.mp4" muted playsinline data-start="23.820" data-duration="2.483" data-ar="1.791" data-track-index="23"></video><video id="s5-the-new-screen-gv16" class="clip gv" data-shot="16" src="assets/gif/table-flip.mp4" muted playsinline data-start="61.725" data-duration="1.550" data-ar="1.7778" data-track-index="22"></video><video id="s5-the-new-screen-qc14" class="clip qc" data-shot="14" src="assets/clips/pichai.mp4" playsinline data-has-audio="true" data-start="50.000" data-duration="7.980" data-volume="1" data-track-index="24"></video><div class="mark" data-layout-ignore>@codenik</div></div>
+        <audio id="s5-the-new-screen-vo" src="assets/voice/s5-the-new-screen.wav" data-start="0.5" data-duration="66.677" data-track-index="10" data-volume="1" data-audio-group="voiceover"></audio>
+        <audio id="s5-the-new-screen-sfx" src="assets/sfx/s5-the-new-screen.wav" data-start="0" data-duration="67.667" data-track-index="12" data-volume="1" data-audio-group="sfx"></audio>
+      </div>
+
+      <script>
+        /* Shared story renderer (src/hyperframes/kits/story), inlined into every section as @STORY_JS by build/assemble.py.
+   const ST = STORY(root, tl, D, WORDS, VO); ST.run(SHOTS)
+   SHOTS come from the section's <!--@SHOTS [...] --> block, cue phrases already resolved to local seconds by assemble.py:
+     {t, end, type, ...opts}, and every nested {at} is a number.
+   Base types: cap, ev, tw, pc, mm, stat, date, chap, bars, code, duo (story look C, recovered from the php2shell backup).
+   Story mode (stage class "sm", .claude/skills/story-mode/edit.md §6):
+     blank (nothing; extras only)  evs {items:[ev opts + at]}  ident {date}  qc {clip, name, role, q, punch, punchOrigin} (video from assemble.py, audio on)
+     ych {items:[{y, v, p}], max, partAt, pvals, dim, suffix, step}  lgs {items:[{img, n, lab, at}]}  jd {title, lines:[{x, strikeAt, nx, nxAt}]}  end {t, p}
+   Extras on any shot: tags [{text, small, cls, x, y, rot, at, out}] (cls lab|stamp|px|ntag|box|bub + modifiers; none = yellow tag),
+     co [{img, x, y, w, from, at, out, rot, flip}] (cutout from an edge), pt {e, steps:[{x, y, at}]}, arw [{x, y, w, rot, cls, at}],
+     stk, xx, ring, push [s0, s1], src, bv (muted b-roll), gv {src, at, dur, full, x, y, w, rot, cap, lab, labCls, labX, labY, logos:[{img,x,y,w}]} (silent meme clip + its labels);
+     ev {point: [{p, at}]} = a 👉 that slides to each phrase; pt {e, size, steps, pop, stay} slides in from the right and out at the shot end. */
+window.STORY = window.STORY || function (root, tl, D, WORDS, VO) {
+  const ir = { immediateRender: false };
+  const mk = (cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) Object.assign(d.style, style); return d; };
+  const px = (o) => { const s = {}; for (const k of ["left", "top", "right", "bottom", "width", "height"]) if (o[k] != null) s[k] = typeof o[k] === "number" ? o[k] + "px" : o[k]; return s; };
+  const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9.%']/g, "").replace(/\.$/, "");
+  const words = WORDS.map((w) => ({ t: w.start + VO, e: w.end + VO, x: w.text }));
+  const stage = root.querySelector(".st");
+  const FIX = { ai: "AI", "a.i.": "AI", "a.i": "AI", api: "API", "a.p.i.": "API", github: "GitHub", andre: "Andrej", karpathy: "Karpathy", stack: "Stack", overflow: "Overflow", python: "Python" };
+
+  function show(el, a, b, whip) {
+    if (a <= 0.001) gsap.set(el, { opacity: 1 });
+    else {
+      tl.set(el, { opacity: 1 }, a);
+      if (whip) tl.fromTo(el, { x: 140, filter: "blur(10px)" }, Object.assign({ x: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, ir), a);
+    }
+    if (b < D) tl.set(el, { opacity: 0 }, b);
+  }
+  const pop = (el, t, rot) => tl.fromTo(el, { opacity: 0, scale: 0.4, rotate: (rot || 0) * 2 }, Object.assign({ opacity: 1, scale: 1, rotate: rot || 0, duration: 0.3, ease: "back.out(2.2)" }, ir), t);
+  const rise = (el, t, dy) => tl.fromTo(el, { opacity: 0, y: dy == null ? 40 : dy }, Object.assign({ opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, ir), t);
+  const slam = (el, t) => {
+    tl.fromTo(el, { scale: 1.7, opacity: 0 }, Object.assign({ scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, ir), t - 0.15);
+    tl.to(el, { keyframes: [{ x: -14, y: 8 }, { x: 11, y: -6 }, { x: -4, y: 2 }, { x: 0, y: 0 }], duration: 0.13, ease: "none" }, t + 0.12);
+  };
+  const ev = (el, t) => tl.fromTo(el, { opacity: 0, y: 90, filter: "blur(26px)" }, Object.assign({ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.27, ease: "power3.out" }, ir), t);
+
+  // ---- captions: group the shot's words into short lines, each line replaces the last, words pop in on their own time
+  function cap(cam, s) {
+    const ws = words.filter((w) => w.t >= s.t - 0.01 && w.t < s.end - 0.05);
+    const max = s.max || 6, lines = [];
+    // phrases break on punctuation or a pause; a long phrase is cut into even chunks (no one-word orphans)
+    const phrases = [];
+    let cur = [];
+    ws.forEach((w, i) => {
+      const prev = ws[i - 1];
+      if (cur.length && (/[.?!,:;]$/.test(prev.x) || w.t - prev.e > 0.38)) { phrases.push(cur); cur = []; }
+      cur.push(w);
+    });
+    if (cur.length) phrases.push(cur);
+    phrases.forEach((ph) => {
+      const k = Math.ceil(ph.length / max), n = Math.ceil(ph.length / k);
+      for (let i = 0; i < ph.length; i += n) lines.push(ph.slice(i, i + n));
+    });
+    cur = [];
+    const emph = s.emph || {}, emo = s.emo || {}, emoAt = {}, F = Object.assign({}, FIX, s.fix || {});
+    ws.forEach((w, i) => { if (emo[norm(w.x)]) emoAt[norm(w.x)] = i; });
+    if (s.img) cam.appendChild(Object.assign(document.createElement("img"), { className: "capimg", src: s.img }));
+    lines.forEach((ln, li) => {
+      const a = li ? ln[0].t - 0.04 : s.t, b = li + 1 < lines.length ? lines[li + 1][0].t - 0.04 : s.end;
+      const el = mk("cap" + (s.lo ? " lo" : ""), ln.map((w) => {
+        const n = norm(w.x);
+        let txt = F[n] ? w.x.replace(/[A-Za-z.']+/, F[n]) : w.x;
+        if (w === ln[0]) txt = txt.charAt(0).toUpperCase() + txt.slice(1);
+        return `<span class="w ${emph[n] || ""}">${txt}${emo[n] && emoAt[n] === ws.indexOf(w) ? `<span class="e">${emo[n]}</span>` : ""}</span>`;
+      }).join(" "));
+      cam.appendChild(el);
+      gsap.set(el, { opacity: 0 });
+      tl.set(el, { opacity: 1 }, Math.max(0, a));
+      tl.fromTo(el, { scale: 1.05 }, Object.assign({ scale: 1, duration: 0.18, ease: "power2.out" }, ir), Math.max(0, a));
+      if (b < D) tl.set(el, { opacity: 0 }, b);
+      [...el.querySelectorAll(".w")].forEach((sp, k) => tl.fromTo(sp, { opacity: 0, y: 14, scale: 0.92 },
+        Object.assign({ opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, ir), Math.max(a, ln[k].t - 0.03)));
+    });
+  }
+
+  const MM_TOP = 60, MM_H = 760;  // meme card area: above the lower caption, fully on screen
+  const mmBox = (ar, w) => { let W = Math.min(w || 1500, MM_H * ar), H = W / ar; return [Math.round(W), Math.round(H)]; };
+  const T = {
+    cap,
+    blank() {},
+    evs(cam, s) { s.items.forEach((x) => T.ev(cam, Object.assign({}, x, { t: x.at != null ? x.at : s.t }))); },  // several crops stacked/tilted, each in on its own cue
+    ident(cam, s) {  // calm title card: soft fade in, title types in, red underline draws, date fades up
+      const title = s.title || "The Tech Report", el = mk("idt", `<div class="t">${[...title].map((c) => `<span>${c}</span>`).join("")}</div><div class="u"></div><div class="d">${s.date || ""}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.45, ease: "power1.out" }, ir), s.t);
+      el.querySelectorAll(".t span").forEach((c, i) => tl.set(c, { opacity: 1 }, s.t + 0.35 + i * 0.065));
+      const u0 = s.t + 0.35 + title.length * 0.065 + 0.05;
+      tl.to(el.querySelector(".u"), { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, u0);
+      tl.fromTo(el.querySelector(".d"), { opacity: 0, y: 14 }, Object.assign({ opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, ir), u0 + 0.45);
+      if (s.end < D) tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, s.end - 0.35);
+    },
+    qc(cam, s) {  // the clip itself is a <video class="qc"> from assemble.py; here: their verbatim line, name tag, source pill (run adds src)
+      if (s.q) { cam.appendChild(mk("qscrim")); const q = mk("qq", `“${s.q}”`); cam.appendChild(q); rise(q, s.t + 0.25, 20); }
+      const n = mk("ntag", `${s.name}${s.role ? `<small>${s.role}</small>` : ""}`, { left: "70px", bottom: "110px" });
+      cam.appendChild(n); tl.fromTo(n, { opacity: 0, x: -60 }, Object.assign({ opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, ir), s.t + 0.15);
+    },
+    ych(cam, s) {  // our own data: one bar per year, total rises; the red part (p) grows in at partAt; dimAt greys every bar but the last
+      const max = s.max || Math.max(...s.items.map((b) => b.v)), H = 560;
+      const el = mk("ych", s.items.map((b) => `<div class="yb"><div class="tot" style="height:${(b.v / max) * H}px"><div class="prt" style="height:${((b.p || 0) / b.v) * 100}%"></div>
+        <div class="v" style="bottom:calc(100% + 10px)">${b.v}${s.suffix || ""}</div>${b.p != null ? `<div class="v pv" style="bottom:4px">${b.p}</div>` : ""}</div><div class="yl">${b.y}</div></div>`).join(""));
+      if (s.dim) el.classList.add("dt");  // grey totals: the red part is the story
+      cam.appendChild(el);
+      [...el.children].forEach((bar, i) => {
+        const at = (s.at != null ? s.at : s.t + 0.1) + i * (s.step || 0.09), tot = bar.querySelector(".tot");
+        tl.to(tot, { scaleY: 1, duration: 0.45, ease: "power3.out" }, at);
+        tl.fromTo(tot.querySelector(".v"), { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.2 }, ir), at + 0.3);
+        if (s.partAt != null) {
+          tl.to(tot.querySelector(".prt"), { scaleY: 1, duration: 0.45, ease: "power3.out" }, s.partAt + i * 0.06);
+          const pv = tot.querySelector(".pv"); if (pv && s.pvals) tl.fromTo(pv, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.2 }, ir), s.partAt + 0.3 + i * 0.06);
+        }
+      });
+    },
+    lgs(cam, s) {  // logo tiles that pop as they are read, each with a red count chip
+      const el = mk("lgs", s.items.map((g) => `<div class="li"><img src="${g.img}">${g.n != null ? `<b class="${g.n === 0 ? "z" : ""}">${g.n}</b>` : ""}${g.lab ? `<em>${g.lab}</em>` : ""}</div>`).join(""));
+      if (s.y != null) el.style.top = s.y + "px";
+      cam.appendChild(el);
+      s.items.forEach((g, i) => pop(el.children[i], g.at != null ? g.at : s.t + 0.1 + i * 0.12, 0));
+    },
+    jd(cam, s) {  // a job-description card: old lines struck out, new lines written in
+      const el = mk("jd", `<h4>${s.title}</h4>` + s.lines.map((l) => `<p>${l.x}<i></i></p>${l.nx ? `<p class="n">${l.nx}</p>` : ""}`).join(""));
+      cam.appendChild(el); ev(el, s.t + 0.02);
+      s.lines.forEach((l) => {
+        const p = [...el.querySelectorAll("p:not(.n)")].find((q) => q.textContent === l.x);
+        if (l.strikeAt != null) tl.to(p.querySelector("i"), { scaleX: 1, duration: 0.3, ease: "power2.out" }, l.strikeAt);
+        if (l.nx) rise(p.nextElementSibling, l.nxAt != null ? l.nxAt : (l.strikeAt || s.t) + 0.3, 16);
+      });
+    },
+    end(cam, s) {
+      const el = mk("endc", `<div class="t">${s.title || "The Tech Report"}</div><div class="u"></div><div class="p">${s.p || "👇 Sources below"}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.5 }, ir), s.t);
+    },
+    ev(cam, s) {  // real capture + its phrase boxes (capture.cjs HL= -> <img>.json), framed from phrase `from` to `to`
+      const meta = window.EVMETA[s.img], el = mk("ev" + (s.dark ? " dk" : ""), `<img src="assets/img/${s.img}.png">`), img = el.firstChild;
+      const sc = s.w / meta.w, pad = s.pad == null ? 14 : s.pad;
+      const box = (p) => { if (!meta.hl[p]) throw new Error(s.img + ": no phrase box " + p); return meta.hl[p]; };
+      const y0 = s.from ? Math.max(0, Math.min(...box(s.from).map((r) => r[1])) - pad) : 0;
+      const y1 = s.to ? Math.min(meta.h, Math.max(...box(s.to).map((r) => r[1] + r[3])) + pad) : meta.h;
+      const h = (y1 - y0) * sc;
+      Object.assign(el.style, { width: s.w + "px", height: h + "px", left: (s.x != null ? s.x : (1920 - s.w) / 2) + "px", top: (s.y != null ? s.y : Math.max(70, (1080 - h) / 2 - 20)) + "px", transform: `rotate(${s.rot || 0}deg)` });
+      Object.assign(img.style, { position: "absolute", left: "0px", top: -y0 * sc + "px", width: s.w + "px" });
+      if (s.focus) {  // put this phrase's centre at (fx, fy) of the frame
+        const r = box(s.focus), cx = (Math.min(...r.map((q) => q[0])) + Math.max(...r.map((q) => q[0] + q[2]))) / 2 * sc, cy = ((Math.min(...r.map((q) => q[1])) + Math.max(...r.map((q) => q[1] + q[3]))) / 2 - y0) * sc;
+        const cl = (v, size, full) => (size > full ? Math.max(full - 60 - size, Math.min(60, v)) : v);  // a crop wider/taller than the frame never shows its edge
+        if (s.w > 1840) el.style.left = cl((s.fx || 960) - cx, s.w, 1920) + "px";  // a column that fits stays centred; only wide crops slide
+        el.style.top = cl((s.fy || 520) - cy, h, 1080) + "px";
+      }
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+      if (s.point && s.point.length) {  // 👉 at the left of each phrase box, in order; slides in, steps, slides out
+        const X0 = parseFloat(el.style.left), Y0 = parseFloat(el.style.top), P = s.point.map((q) => { const r = box(q.p)[0]; return { x: X0 + r[0] * sc - 150, y: Y0 + (r[1] - y0 + r[3] / 2) * sc - 62, at: q.at }; });
+        const f = mk("pt", "👉", px({ left: P[0].x, top: P[0].y })); f.style.zIndex = 33; cam.appendChild(f);
+        tl.fromTo(f, { opacity: 1, x: -700 }, Object.assign({ opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, ir), P[0].at);
+        P.slice(1).forEach((q) => tl.to(f, { x: q.x - P[0].x, y: q.y - P[0].y, duration: 0.25, ease: "power2.inOut" }, q.at - 0.12));
+        if (s.end < D) tl.to(f, { x: "-=800", duration: 0.22, ease: "power2.in" }, s.end - 0.24);
+      }
+      (s.hl || []).forEach((h) => box(h.p).forEach((r, i) => {
+        const d = mk("hl" + (s.dark ? " scr" : ""), null, { left: r[0] * sc - 5 + "px", top: (r[1] - y0) * sc - 1 + "px", width: r[2] * sc + 10 + "px", height: r[3] * sc + 2 + "px" });
+        el.appendChild(d);
+        tl.to(d, { scaleX: 1, duration: 0.35, ease: "power2.out" }, h.at + i * 0.25);
+      }));
+      return el;
+    },
+    tw(cam, s) {
+      const el = mk("tw", `<div class="who"><div class="av">${s.av ? `<img src="${s.av}">` : (s.name || "?")[0]}</div><div><div class="nm">${s.name}</div><div class="hd">${s.handle || ""}</div></div></div>
+        <div class="tx">${s.text}</div><div class="dt">${s.date || ""}</div>`, { left: (s.x != null ? s.x : 340) + "px", top: (s.y != null ? s.y : 200) + "px", transform: `rotate(${s.rot || -1.5}deg)` });
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+      (s.u || []).forEach((u, i) => { const sp = el.querySelectorAll(".u")[i]; if (sp) tl.to(sp, { backgroundSize: "100% 100%", duration: 0.4, ease: "power2.out" }, u.at); });
+      return el;
+    },
+    pc(cam, s) {
+      const el = mk("pc", `<img src="${s.img}">${s.cap ? `<div class="pcap">${s.cap}</div>` : ""}`, Object.assign({ transform: `rotate(${s.rot || 0}deg)` },
+        px({ left: s.x != null ? s.x : (1920 - (s.w || 1100)) / 2, top: s.y != null ? s.y : (1080 - (s.h || 700)) / 2, width: s.w || 1100, height: s.h || 700 })));
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0, scale: 1.12, rotate: (s.rot || 0) * 2.5 }, Object.assign({ opacity: 1, scale: 1, rotate: s.rot || 0, duration: 0.24, ease: "power3.out" }, ir), s.t);
+      return el;
+    },
+    mm(cam, s) {  // meme beat: one big centred card for the whole sentence (still = s.img, clip = s.gv via assemble.py), the spoken line as a lower caption
+      if (s.img) {
+        const [W, H] = mmBox(s.ar || 1.4, s.w);
+        const el = mk("pc mm", `<img src="${s.img}">`, Object.assign({ transform: `rotate(${s.rot == null ? -1.5 : s.rot}deg)` }, px({ left: (1920 - W) / 2, top: MM_TOP + (MM_H - H) / 2, width: W, height: H })));
+        cam.appendChild(el);
+        pop(el, s.t + 0.02, s.rot == null ? -1.5 : s.rot);
+      }
+      if (s.cap !== false) cap(cam, Object.assign({}, s, { lo: true, img: null, max: s.max || 7 }));
+    },
+    stat(cam, s) {
+      const n = mk("stat " + (s.cls || ""), s.v, { top: (s.y || 260) + "px" }), l = mk("slab", s.lab || "", { top: (s.y || 260) + 330 + "px" });
+      cam.append(n, l);
+      slam(n, s.at != null ? s.at : s.t + 0.1); rise(l, (s.labAt != null ? s.labAt : s.t + 0.35));
+    },
+    word(cam, s) { T.date(cam, s); },
+    date(cam, s) {
+      const el = mk("date", `<b>${s.b}</b>${s.s ? `<small>${s.s}</small>` : ""}`);
+      cam.appendChild(el);
+      [...el.children].forEach((c, i) => rise(c, s.t + 0.04 + i * 0.12, 30));
+    },
+    chap(cam, s) {
+      const el = mk("chap", `<div class="k">${s.k}</div><div class="t">${s.title}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el.children[0], { opacity: 0, y: 20 }, Object.assign({ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, ir), s.t + 0.05);
+      tl.fromTo(el.children[1], { opacity: 0, y: 40, scale: 1.04 }, Object.assign({ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, ir), s.t + 0.15);
+    },
+    bars(cam, s) {
+      const el = mk("bars", s.items.map((b) => `<div class="bar"><i style="height:${b.h}px;background:${b.c || "var(--sub)"}"></i><b style="bottom:${b.h + 20}px">${b.v}</b><em>${b.lab}</em></div>`).join(""));
+      cam.appendChild(el);
+      s.items.forEach((b, i) => {
+        const bar = el.children[i], at = b.at != null ? b.at : s.t + 0.15 + i * 0.3;
+        tl.to(bar.querySelector("i"), { scaleY: 1, duration: 0.5, ease: "power3.out" }, at);
+        rise(bar.querySelector("b"), at + 0.3, 20);
+      });
+    },
+    code(cam, s) {
+      const el = mk("code", s.html, px({ left: s.x != null ? s.x : 260, top: s.y != null ? s.y : 330 }));
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+    },
+    duo(cam, s) {
+      [s.l, s.r].forEach((d, i) => {
+        const el = mk("duo", `<div class="pc"><img src="${d.img}"></div><h3>${d.h}</h3>`, { left: (i ? 1040 : 120) + "px", transform: `rotate(${i ? 2 : -2}deg)` });
+        cam.appendChild(el);
+        gsap.set(el, { opacity: 0 });
+        tl.fromTo(el, { opacity: 0, y: 60 }, Object.assign({ opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, ir), d.at);
+        rise(el.querySelector("h3"), d.at + 0.2, 20);
+      });
+    },
+  };
+
+  function extras(cam, s) {
+    const LAB = ["lab", "stamp", "px", "ntag", "box", "bub"];
+    (s.tags || []).forEach((g) => {
+      const cls = g.cls || "", el = mk(LAB.includes(cls.split(" ")[0]) ? cls : "tag " + cls, g.text + (g.small ? `<small>${g.small}</small>` : ""), px({ left: g.x, top: g.y }));
+      cam.appendChild(el);
+      if (cls.startsWith("stamp")) { tl.fromTo(el, { opacity: 0, scale: 2.2, rotate: g.rot || -8 }, Object.assign({ opacity: 1, scale: 1, rotate: g.rot || -8, duration: 0.22, ease: "power4.in" }, ir), g.at); }
+      else pop(el, g.at, g.rot || 0);
+      if (g.out != null) tl.set(el, { opacity: 0 }, g.out);
+    });
+    (s.co || []).forEach((g) => {  // frameless cutout entering from a frame edge (r, l or b), cropped by the frame
+      const el = mk("co", `<img src="${g.img}">`, px({ left: g.x, top: g.y, width: g.w || 600 }));
+      cam.appendChild(el);
+      gsap.set(el, { scaleX: g.flip ? -1 : 1, rotate: g.rot || 0 });
+      const f = g.from || "r", d = { x: f === "r" ? 520 : f === "l" ? -520 : 0, y: f === "b" ? 520 : 0 };
+      tl.fromTo(el, Object.assign({ opacity: 1 }, d), Object.assign({ opacity: 1, x: 0, y: 0, duration: 0.32, ease: "power3.out" }, ir), g.at);
+      if (g.out != null) tl.to(el, Object.assign({ duration: 0.22, ease: "power2.in" }, { x: d.x, y: d.y }), g.out - 0.22);
+    });
+    if (s.pt) {  // a pointer emoji that walks from step to step
+      const st = s.pt.steps, el = mk("pt", s.pt.e || "👉", Object.assign(px({ left: st[0].x, top: st[0].y }), s.pt.size ? { fontSize: s.pt.size + "px" } : {}));
+      cam.appendChild(el);
+      if (s.pt.pop) pop(el, st[0].at, 0);
+      else tl.fromTo(el, { opacity: 1, x: 900 }, Object.assign({ opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, ir), st[0].at);
+      st.slice(1).forEach((p) => tl.to(el, { x: p.x - st[0].x, y: p.y - st[0].y, duration: 0.22, ease: "power2.inOut" }, p.at - 0.1));
+      if (s.end < D && !s.pt.stay) tl.to(el, { x: "+=1100", duration: 0.24, ease: "power2.in" }, s.end - 0.26);
+    }
+    (s.arw || []).forEach((g) => {  // marker arrow: red with a white outline (cls "c" = cream), pointing along +x before rotation
+      const ns = "http://www.w3.org/2000/svg", w = g.w || 260, svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "arw"); svg.setAttribute("viewBox", `0 -40 ${w} 80`);
+      Object.assign(svg.style, px({ left: g.x, top: g.y - 40, width: w, height: 80 }), { transform: `rotate(${g.rot || 0}deg)` });
+      const col = g.cls === "c" ? "#F7F1D7" : "#EC213F", d = `M 8 0 L ${w - 46} 0 M ${w - 70} -30 L ${w - 12} 0 L ${w - 70} 30`;
+      svg.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+      cam.appendChild(svg);
+      tl.fromTo(svg, { opacity: 0, scale: 0.3 }, Object.assign({ opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, ir), g.at);
+    });
+    (s.stk || []).forEach((g) => { const el = mk("stk", g.e, px({ left: g.x, top: g.y })); cam.appendChild(el); pop(el, g.at, g.rot || 0); });
+    (s.xx || []).forEach((g) => {
+      const el = mk("xx", "✕", px({ left: g.x, top: g.y })); el.setAttribute("data-layout-allow-overlap", ""); cam.appendChild(el);
+      tl.fromTo(el, { scale: 0 }, Object.assign({ scale: 1, duration: 0.22, ease: "back.out(3)" }, ir), g.at);
+    });
+    (s.ring || []).forEach((g) => {  // hand-drawn ellipse around a box
+      const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+      svg.setAttribute("class", "ink"); Object.assign(svg.style, px({ left: g.x - 30, top: g.y - 26, width: g.w + 60, height: g.h + 52 }));
+      const W = g.w + 60, H = g.h + 52;
+      p.setAttribute("d", `M ${W * 0.55} 6 C ${W * 0.95} 4, ${W - 4} ${H * 0.3}, ${W - 6} ${H * 0.55} C ${W - 10} ${H - 4}, ${W * 0.2} ${H - 2}, 8 ${H * 0.6} C 2 ${H * 0.3}, ${W * 0.25} 8, ${W * 0.62} 14`);
+      p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1"; p.style.strokeDashoffset = "1";
+      svg.appendChild(p); cam.appendChild(svg);
+      tl.to(p, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, g.at);
+    });
+  }
+
+  return {
+    run(SHOTS) {
+      SHOTS.forEach((s, i) => {
+        const shot = mk("shot"), cam = mk("cam");
+        shot.appendChild(cam);
+        stage.insertBefore(shot, stage.querySelector(".mark"));
+        T[s.type](cam, s);
+        extras(cam, s);
+        if (s.src) shot.appendChild(mk("src", s.src));
+        if (s.bv) {  // the b-roll clip is a static <video> (framework-decoded); give it a slow push and a vignette on the caption shot
+          const v = root.querySelector('video.bv[data-shot="' + i + '"]');
+          if (v) tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: 1.08, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+          const g = mk("bvv"); cam.prepend(g); gsap.set(g, { opacity: 1 });
+          shot.style.background = "transparent";
+        }
+        if (s.type === "qc") {  // the subject's own clip (audio on): full frame under this shot's overlays
+          const v = root.querySelector('video.qc[data-shot="' + i + '"]');
+          if (v && s.punch != null) {  // a hard punch-in on the key words: slow push, cut tighter, slow push
+            tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: 1.03, duration: Math.max(0.1, s.punch - s.t), ease: "none" }, ir), s.t);
+            tl.fromTo(v, { scale: 1.18, transformOrigin: s.punchOrigin || "50% 40%" }, Object.assign({ scale: 1.21, duration: Math.max(0.1, s.end - s.punch), ease: "none" }, ir), s.punch);
+          } else if (v) tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: s.zoom || 1.04, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+        }
+        const gvLabels = (v, g, a, b) => {  // labels must sit in the clip's layer (the clip is outside the shot's stacking context)
+          const ar = +v.dataset.ar || 1.6, full = !!g.full, w = full ? 1920 : (g.w || 760), x = full ? 0 : (g.x != null ? g.x : (1920 - w) / 2), y = full ? 0 : (g.y != null ? g.y : 190), h = full ? 1080 : w / ar;
+          const add = (el) => { el.style.zIndex = 31; stage.insertBefore(el, stage.querySelector(".mark")); gsap.set(el, { opacity: 0 }); tl.set(el, { opacity: 1 }, a + 0.05); tl.set(el, { opacity: 0 }, b); };
+          if (g.cap) add(mk("gcap", g.cap, px({ left: x, top: full ? 40 : y - 96, width: full ? null : w })));
+          if (g.lab) add(mk("lab " + (g.labCls || ""), g.lab, px({ left: g.labX != null ? g.labX : x + 30, top: g.labY != null ? g.labY : y + h - 150 })));
+          (g.logos || []).forEach((l) => add(mk("glogo", `<img src="${l.img}">`, px({ left: l.x, top: l.y, width: l.w || 120 }))));
+        };
+        if (s.gv && s.gv.full) {  // story mode: silent meme clip full-bleed (≤ 3 s), over the shot
+          const v = root.querySelector('video.gv[data-shot="' + i + '"]'), a = s.gv.at != null ? s.gv.at : s.t;
+          if (v) { v.classList.add("full"); gsap.set(v, { left: 0, top: 0, width: "1920px", height: "1080px", opacity: 0 }); tl.set(v, { opacity: 1 }, a); tl.set(v, { opacity: 0 }, Math.min(s.end, a + (s.gv.dur || 3))); gvLabels(v, s.gv, a, Math.min(s.end, a + (s.gv.dur || 3))); }
+        } else if (s.gv) {  // meme clip card: a static <video> from assemble.py, framed white and popped in above the shot
+          const v = root.querySelector('video.gv[data-shot="' + i + '"]'), g = s.gv, a = g.at != null ? g.at : s.t;
+          if (v && s.type === "mm") {  // centred and big, for the whole shot
+            const [W, H] = mmBox(+v.dataset.ar || 1.6, s.w);
+            gsap.set(v, { left: (1920 - W) / 2 + "px", top: MM_TOP + (MM_H - H) / 2 + "px", width: W + "px", height: H + "px", opacity: 0 });
+            pop(v, a, g.rot == null ? -1.5 : g.rot);
+            tl.set(v, { opacity: 0 }, s.end);
+          } else if (v) {
+            const w = g.w || 760;
+            gsap.set(v, { left: (g.x != null ? g.x : (1920 - w) / 2) + "px", top: (g.y != null ? g.y : 190) + "px", width: w + "px", opacity: 0 });
+            pop(v, a, g.rot == null ? -3 : g.rot);
+            tl.set(v, { opacity: 0 }, Math.min(s.end, a + (g.dur || 3)));
+            gvLabels(v, g, a, Math.min(s.end, a + (g.dur || 3)));
+          }
+        }
+        show(shot, s.t, s.end, s.type !== "cap" && s.type !== "chap" && s.whip !== false);
+        const [a, b] = s.push || (s.type === "cap" ? [1, 1.025] : [1, 1.06]);
+        if (s.origin) gsap.set(cam, { transformOrigin: s.origin });
+        tl.fromTo(cam, { scale: a }, Object.assign({ scale: b, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+      });
+    },
+  };
+};
+
+
+window.EVMETA = Object.assign(window.EVMETA || {}, {"ev-anth":{"w":439.609375,"h":124.453125,"hl":{"no AI assistance unless we indicate otherwise":[[289.7,2,123.3,20],[0,26.9,218.1,20]]},"dpr":3},"ev-canva":{"w":620,"h":120,"hl":{"use AI tools like Copilot, Cursor, and Claude during our technical interviews":[[451.3,73,119.2,22],[0,97,453.5,22]]},"dpr":3},"ev-gh63":{"w":666.671875,"h":244.75,"hl":{"have now been interviewed by an AI":[[54.3,95.8,292,22]]},"dpr":3},"ev-ghbench":{"w":550,"h":495.109375,"hl":{"116":[[52,301.1,46.1,42]],"244":[[410.5,212.1,64.4,42]]},"dpr":3},"ev-wired":{"w":1004,"h":112,"hl":{"Meta":[[0,-5,83.4,65]]},"dpr":3}});
+        (function () {
+          const D = 67.667, VO = 0.5;
+          const WORDS = [{"text":"Now","start":0.1,"end":0.19},{"text":"let's","start":0.19,"end":0.49},{"text":"say","start":0.52,"end":0.69},{"text":"you","start":0.69,"end":0.84},{"text":"found","start":0.9,"end":1.2},{"text":"the","start":1.2,"end":1.39},{"text":"right","start":1.39,"end":1.71},{"text":"door,","start":1.71,"end":2.08},{"text":"the","start":2.21,"end":2.26},{"text":"next","start":2.26,"end":2.48},{"text":"problem","start":2.59,"end":2.96},{"text":"is","start":2.96,"end":3.12},{"text":"the","start":3.12,"end":3.28},{"text":"line","start":3.28,"end":3.6},{"text":"in","start":3.6,"end":3.76},{"text":"front","start":3.76,"end":4.0},{"text":"of","start":4.0,"end":4.08},{"text":"it.","start":4.08,"end":4.4},{"text":"Greenhouse","start":4.5,"end":4.88},{"text":"looked","start":5.04,"end":5.42},{"text":"at","start":5.42,"end":5.54},{"text":"640","start":5.54,"end":6.11},{"text":"million","start":6.11,"end":6.15},{"text":"applications.","start":6.61,"end":7.36},{"text":"The","start":7.46,"end":7.56},{"text":"average","start":7.56,"end":8.04},{"text":"job","start":8.04,"end":8.2},{"text":"went","start":8.26,"end":8.51},{"text":"from","start":8.51,"end":8.78},{"text":"about","start":8.78,"end":9.09},{"text":"116","start":9.57,"end":9.74},{"text":"applicants","start":9.74,"end":10.43},{"text":"in","start":10.43,"end":10.56},{"text":"2022","start":10.56,"end":11.44},{"text":"to","start":11.44,"end":11.64},{"text":"244","start":11.64,"end":12.53},{"text":"last","start":12.54,"end":12.94},{"text":"year.","start":12.94,"end":13.36},{"text":"Part","start":13.46,"end":13.57},{"text":"of","start":13.57,"end":13.67},{"text":"that","start":13.67,"end":13.85},{"text":"is","start":13.85,"end":14.0},{"text":"AI","start":14.0,"end":14.08},{"text":"writing","start":14.08,"end":14.45},{"text":"applications","start":14.45,"end":15.08},{"text":"for","start":15.08,"end":15.11},{"text":"people.","start":15.55,"end":15.76},{"text":"So","start":15.86,"end":15.88},{"text":"naturally","start":15.88,"end":16.41},{"text":"companies","start":16.41,"end":16.94},{"text":"brought","start":16.94,"end":17.35},{"text":"in","start":17.35,"end":17.47},{"text":"AI","start":17.47,"end":17.5},{"text":"to","start":17.5,"end":17.735},{"text":"read","start":17.735,"end":17.97},{"text":"them.","start":17.97,"end":18.4},{"text":"In","start":18.4,"end":18.5},{"text":"a","start":18.5,"end":18.55},{"text":"greenhouse","start":18.55,"end":19.08},{"text":"survey","start":19.08,"end":19.39},{"text":"this","start":19.39,"end":19.6},{"text":"year,","start":19.6,"end":20.01},{"text":"63%","start":20.01,"end":20.64},{"text":"of","start":20.64,"end":20.76},{"text":"job","start":20.76,"end":20.87},{"text":"seekers","start":20.99,"end":21.36},{"text":"said","start":21.36,"end":21.52},{"text":"they'd","start":21.52,"end":21.76},{"text":"already","start":21.76,"end":22.0},{"text":"been","start":22.0,"end":22.16},{"text":"interviewed","start":22.16,"end":22.52},{"text":"by","start":22.61,"end":22.71},{"text":"an","start":22.93,"end":23.0},{"text":"AI.","start":23.0,"end":23.28},{"text":"So","start":23.38,"end":23.4},{"text":"in","start":23.4,"end":23.52},{"text":"some","start":23.52,"end":23.76},{"text":"hiring","start":23.77,"end":24.12},{"text":"pipelines,","start":24.18,"end":24.88},{"text":"the","start":24.88,"end":25.01},{"text":"first","start":25.02,"end":25.03},{"text":"two","start":25.03,"end":25.49},{"text":"conversations","start":25.49,"end":26.08},{"text":"happened","start":26.08,"end":26.4},{"text":"between","start":26.4,"end":26.72},{"text":"two","start":26.72,"end":26.88},{"text":"pieces","start":26.88,"end":27.2},{"text":"of","start":27.2,"end":27.36},{"text":"software","start":27.46,"end":27.88},{"text":"and","start":28.0,"end":28.2},{"text":"you're","start":28.2,"end":28.66},{"text":"just","start":28.66,"end":28.97},{"text":"the","start":28.97,"end":29.09},{"text":"topic.","start":29.57,"end":29.84},{"text":"Once","start":29.94,"end":30.07},{"text":"you","start":30.07,"end":30.24},{"text":"reach","start":30.24,"end":30.52},{"text":"a","start":30.52,"end":30.57},{"text":"human,","start":30.57,"end":30.96},{"text":"the","start":30.96,"end":31.13},{"text":"rules","start":31.13,"end":31.41},{"text":"depend","start":31.41,"end":31.58},{"text":"on","start":31.7,"end":31.86},{"text":"who's","start":32.03,"end":32.14},{"text":"asking.","start":32.14,"end":32.72},{"text":"Canva","start":32.82,"end":33.0},{"text":"now","start":33.0,"end":33.17},{"text":"expects","start":33.17,"end":33.56},{"text":"engineering","start":33.62,"end":34.19},{"text":"candidates","start":34.19,"end":34.46},{"text":"to","start":34.93,"end":34.96},{"text":"use","start":34.96,"end":35.2},{"text":"AI","start":35.31,"end":35.52},{"text":"tools","start":35.52,"end":35.84},{"text":"in","start":35.84,"end":35.92},{"text":"the","start":35.92,"end":36.0},{"text":"technical","start":36.0,"end":36.54},{"text":"interviews","start":36.6,"end":37.02},{"text":"and","start":37.3,"end":37.41},{"text":"Meta","start":37.41,"end":37.68},{"text":"has","start":37.69,"end":37.9},{"text":"tested","start":37.9,"end":38.33},{"text":"the","start":38.33,"end":38.54},{"text":"same","start":38.54,"end":38.82},{"text":"idea.","start":38.82,"end":39.36},{"text":"Meanwhile,","start":39.46,"end":40.08},{"text":"Antropic,","start":40.08,"end":40.72},{"text":"a","start":40.72,"end":40.78},{"text":"company","start":40.78,"end":41.09},{"text":"that","start":41.09,"end":41.57},{"text":"sells","start":41.57,"end":41.83},{"text":"an","start":41.83,"end":41.96},{"text":"AI","start":41.96,"end":42.09},{"text":"coding","start":42.09,"end":42.48},{"text":"tool,","start":42.48,"end":42.8},{"text":"asks","start":42.9,"end":43.08},{"text":"candidates","start":43.08,"end":43.77},{"text":"not","start":43.77,"end":43.98},{"text":"to","start":43.98,"end":44.12},{"text":"use","start":44.12,"end":44.33},{"text":"AI","start":44.33,"end":44.47},{"text":"in","start":44.47,"end":44.53},{"text":"live","start":44.6,"end":44.71},{"text":"interviews","start":45.01,"end":45.58},{"text":"unless","start":45.58,"end":45.98},{"text":"they","start":45.99,"end":46.27},{"text":"are","start":46.27,"end":46.48},{"text":"told","start":46.48,"end":46.76},{"text":"they","start":46.76,"end":47.04},{"text":"can.","start":47.04,"end":47.28},{"text":"And","start":47.38,"end":47.47},{"text":"last","start":47.47,"end":47.73},{"text":"year,","start":47.73,"end":48.11},{"text":"Google's","start":48.11,"end":48.61},{"text":"CEO","start":48.61,"end":48.8},{"text":"said","start":48.8,"end":49.01},{"text":"this.","start":49.06,"end":49.36},{"text":"So","start":57.995,"end":58.015},{"text":"the","start":58.075,"end":58.175},{"text":"same","start":58.175,"end":58.345},{"text":"tool","start":58.395,"end":58.595},{"text":"can","start":58.625,"end":58.775},{"text":"be","start":58.775,"end":58.875},{"text":"required","start":58.895,"end":59.325},{"text":"in","start":59.325,"end":59.435},{"text":"one","start":59.435,"end":59.595},{"text":"interview","start":59.595,"end":60.135},{"text":"and","start":60.145,"end":60.275},{"text":"banned","start":60.275,"end":60.545},{"text":"in","start":60.545,"end":60.635},{"text":"the","start":60.635,"end":60.785},{"text":"next.","start":60.785,"end":61.135},{"text":"It","start":61.285,"end":61.365},{"text":"looks","start":61.405,"end":61.825},{"text":"messy","start":61.825,"end":62.305},{"text":"but","start":62.305,"end":62.435},{"text":"I","start":62.435,"end":62.465},{"text":"think","start":62.555,"end":62.705},{"text":"they're","start":62.705,"end":63.015},{"text":"all","start":63.015,"end":63.185},{"text":"checking","start":63.185,"end":63.505},{"text":"whether","start":63.505,"end":63.825},{"text":"you","start":63.825,"end":63.985},{"text":"actually","start":63.985,"end":64.245},{"text":"understand","start":64.285,"end":64.705},{"text":"the","start":64.705,"end":64.865},{"text":"code","start":64.865,"end":65.105},{"text":"with","start":65.105,"end":65.415},{"text":"or","start":65.515,"end":65.535},{"text":"without","start":65.595,"end":66.005},{"text":"the","start":66.005,"end":66.195},{"text":"tool.","start":66.195,"end":66.465}];
+          const root = document.getElementById("s5-the-new-screen-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run([{"pt": {"e": "\ud83d\udeaa", "size": 260, "steps": [{"x": 820, "y": 320, "at": 0.05}]}, "tags": [{"text": "FOUND THE DOOR?", "cls": "lab", "x": 560, "y": 120, "at": 0.09999999999999999}], "t": 0.0, "type": "blank", "end": 2.65}, {"bv": "45922", "push": [1.0, 1.12], "tags": [{"text": "THE LINE", "cls": "lab", "x": 120, "y": 120, "at": 3.78}], "t": 2.65, "type": "blank", "end": 4.94}, {"v": "640M", "y": 200, "lab": "APPLICATIONS \u00b7 2022\u20132025", "labAt": 7.11, "src": "Greenhouse \u00b7 The Hire Standard \u00b7 <b>Mar 2026</b>", "t": 4.94, "type": "stat", "end": 7.9}, {"img": "ev-ghbench", "w": 820, "rot": 1.5, "hl": [{"p": "116", "at": 10.07}, {"p": "244", "at": 12.14}], "tags": [{"text": "\u00d72 PER JOB", "cls": "lab r", "x": 1330, "y": 760, "rot": -3, "at": 12.14}], "src": "Greenhouse \u00b7 The Hire Standard \u00b7 <b>Mar 2026</b>", "t": 7.9, "type": "ev", "end": 13.9}, {"bv": "8904", "tags": [{"text": "AI WRITES THE APPLICATION", "cls": "lab", "x": 160, "y": 820, "at": 14.58}], "t": 13.9, "type": "blank", "end": 16.3}, {"bv": "android", "tags": [{"text": "AI READS IT", "cls": "lab r", "x": 1050, "y": 820, "at": 18.235}], "t": 16.3, "type": "blank", "end": 18.84}, {"img": "ev-gh63", "w": 1550, "rot": -1, "hl": [{"p": "have now been interviewed by an AI", "at": 22.66}], "tags": [{"text": "63%", "cls": "lab xl r", "x": 1500, "y": 760, "rot": -4, "at": 20.51}], "src": "Greenhouse 2026 Candidate AI Interview Report \u00b7 <b>1 May 2026</b>", "t": 18.84, "type": "ev", "end": 23.82}, {"gv": {"src": "pointing-spiderman", "w": 1000, "y": 250, "rot": -1.5, "cap": "AI APPLICANT vs AI RECRUITER:"}, "t": 23.82, "type": "blank", "end": 28.44}, {"b": "YOU = THE TOPIC \ud83e\uddcd", "t": 28.44, "type": "word", "end": 33.26}, {"img": "ev-canva", "w": 1600, "rot": 1, "hl": [{"p": "use AI tools like Copilot, Cursor, and Claude during our technical interviews", "at": 35.81}], "tags": [{"text": "AI ALLOWED", "cls": "box gr", "x": 760, "y": 800, "rot": -3, "at": 33.67}], "src": "Canva Engineering Blog \u00b7 <b>Jun 2025</b>", "t": 33.26, "type": "ev", "end": 37.74}, {"img": "ev-wired", "w": 1650, "rot": -1.5, "hl": [{"p": "Meta", "at": 37.91}], "tags": [{"text": "TESTED", "cls": "stamp", "x": 1300, "y": 700, "rot": -8, "at": 38.4}], "src": "WIRED \u00b7 <b>Jul 2025</b>", "t": 37.74, "type": "ev", "end": 39.9}, {"co": [{"img": "assets/img/monkey.png", "x": 1480, "y": 640, "w": 440, "from": "r", "at": 42.46}], "tags": [{"text": "ANTHROPIC", "cls": "lab", "x": 200, "y": 300, "at": 39.95}, {"text": "(sells an AI coding tool)", "cls": "px", "x": 220, "y": 470, "at": 42.07}], "t": 39.9, "type": "blank", "end": 43.34}, {"img": "ev-anth", "w": 1400, "rot": 1, "hl": [{"p": "no AI assistance unless we indicate otherwise", "at": 45.1}], "tags": [{"text": "NO AI (LIVE)", "cls": "box rd", "x": 260, "y": 820, "rot": -3, "at": 44.27}], "src": "Anthropic \u00b7 candidate AI guidance \u00b7 <b>Jul 2025</b>", "y": 250, "t": 43.34, "type": "ev", "end": 47.82}, {"b": "AND GOOGLE\u2026", "t": 47.82, "type": "word", "end": 50.0}, {"clip": "pichai", "name": "Sundar Pichai", "role": "Google CEO", "q": "we'll introduce at least one round of in-person interviews for people just to make sure the fundamentals are there.", "punch": 53.95, "punchOrigin": "50% 35%", "src": "Lex Fridman Podcast #471 \u00b7 <b>Jun 2025</b>", "t": 50.0, "type": "qc", "end": 58.435}, {"tags": [{"text": "AI REQUIRED", "cls": "box gr", "x": 240, "y": 300, "rot": -3, "at": 59.395}, {"text": "AI BANNED", "cls": "box rd", "x": 1240, "y": 300, "rot": 3, "at": 60.775}], "t": 58.435, "type": "blank", "end": 61.725}, {"gv": {"src": "table-flip", "w": 960, "y": 260, "rot": 1.5, "cap": "HIRING RULES IN 2027:", "lab": "MESSY", "labCls": "r", "labX": 1300, "labY": 800}, "t": 61.725, "type": "blank", "end": 63.945}, {"b": "DO YOU UNDERSTAND IT?", "t": 63.945, "type": "word", "end": 67.667}]);
+          window.__timelines["s5-the-new-screen"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

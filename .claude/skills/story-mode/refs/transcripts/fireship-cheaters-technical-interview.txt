@@ -1,0 +1,90 @@
+# Fireship — Cheaters are breaking the technical interview... how? (6:18, 1,074,281 views, 20241125)
+# https://youtu.be/Lf883rNZjSE  ·  source: YouTube auto captions, [mm:ss] = line start
+
+[00:00.3] There are two kinds of people in the world I don't trust.
+[00:02.9] People who don't put swear words in their code comments and people who don't tell the truth.
+[00:07.0] With the rise of remote work and large language models over the last few years, we've also seen a rise in the number of people cheating on technical interviews with
+[00:15.0] an estimated 10% of people attempting to cheat.
+[00:17.6] And today we'll look at the actual techniques these clever wannabe programmers use to land a high-paying developer job in this highly competitive job market.
+[00:25.6] And most importantly, the disastrous consequences for those who get caught.
+[00:29.3] Oh my god.
+[00:30.6] It is November 25th, 2024, and you're watching the Code Report.
+[00:34.6] Some of my biggest inspirations growing up as a kid were athletes like Lance Armstrong, Barry Bonds, the entire Russian Olympic team, and Mike Tyson.
+[00:42.5] They're all elite athletes, but they also bent the rules a little bit to get ahead.
+[00:46.6] Now, I'm not recommending you bite your interviewer's ear off when you can't figure out how to invert a binary tree.
+[00:51.8] But the reality of the modern tech job market is that many people out there are cheating to get ahead.
+[00:56.3] And sometimes it actually works.
+[00:58.0] But cheating happens in virtually every industry.
+[01:00.4] Academics like to plagiarize.
+[01:02.1] Investors like to do Ponzi schemes.
+[01:04.0] And chess players like to allegedly use remotec controlled Morris code emmitting implants that transmit Stockfish moves directly to the sphincter.
+[01:11.0] That's brilliant if true, but this technique wouldn't work very well in a programming interview.
+[01:15.2] So now let's take a look at some real world cheating techniques.
+[01:18.2] The most basic technique is cribbing the answers.
+[01:20.7] In high school, you may have written math equations in your palm before a big exam.
+[01:24.7] In a remote technical interview, you can do the same thing by having a secret laptop out of the view of your webcam with a million browser tabs open to different
+[01:32.3] leak code solutions.
+[01:33.6] This works because many technical interview questions are reused over and over again.
+[01:37.8] There are classics like FSBuzz, inverted binary tree, and a magical string.
+[01:42.3] And if you're lucky enough to get one of these questions, you can secretly look at your laptop to solve it.
+[01:46.9] But solving the problem is only one part of the test.
+[01:49.3] You also need to understand the logic behind the code.
+[01:51.8] If you quickly solve a problem in code, but can't explain how it actually works, the interviewer will think one of two things.
+[01:57.7] This guy is an autistic 10x developer unicorn, or more likely, you're just a filthy cheater.
+[02:02.5] In a technical interview, it's crucial that you explain your thought process clearly as you solve a problem.
+[02:07.5] You're expected to make errors and work towards a solution iteratively, just like you would in real life.
+[02:12.5] But the most likely reason this cheating technique will fail is because you simply won't be asked a question on your secret laptop.
+[02:18.0] A more sophisticated cheating technique is to study interview questions that have been leaked on the internet.
+[02:23.0] Companies are always updating their interview questions, but that doesn't stop people from screenshotting or taking that content from the interview, then sharing
+[02:30.1] it on various low-key websites and Discord channels.
+[02:32.9] I'm not going to share these resources with you.
+[02:34.8] Actually, no.
+[02:35.6] It you can find leaked questions all over GitHub as well as this weird Chinese website called 1.3acres.com.
+[02:41.4] They compile things like the most common interview questions asked in the last 6 months at companies like Meta.
+[02:46.7] But most of these are just public leak code questions anyway.
+[02:49.4] But it becomes a gray area when proprietary non-standard questions become leaked.
+[02:53.3] What doesn't constitute cheating though is discussing interviews with like-minded colleagues on awesome websites like daily.dev, the sponsor of today's video.
+[03:01.5] It's a completely free social platform that curates all the best developer content on the internet and helps you connect with other like-minded people.
+[03:08.9] Instead of scouring the bowels of Reddit for an update on your favorite JavaScript framework, you can rely on daily.dev to pull content from over a thousand top sources
+[03:17.0] to get all the content you need in one place.
+[03:19.2] And when you install their highly rated browser extension is staying uptodate becomes an easy daily habit.
+[03:24.5] Join over 1 million other developers on daily.dev by using my invite link on the screen.
+[03:29.6] But if you're not skilled enough to pass the technical interview, another way to cheat is to ask your bros for help.
+[03:34.8] Pay a friend or two to sit next to you during the interview and deliver the solution to you in sign language.
+[03:39.9] And typically, this needs to be done in person because if you try to use some screen sharing software during the interview, you'll likely get caught because many
+[03:46.6] interview tools use pre-screen tests to check to make sure that you're not using a remote desktop or some other collaboration tool.
+[03:52.9] The main reason this won't work, though, is because most aspiring programmers don't have friends.
+[03:57.2] But luckily nowadays we have artificial programmers in the form of chat GPT cla and Gemini.
+[04:02.5] Nowadays you can simply screenshot a question, feed it into one of these AI tools and get the solution immediately.
+[04:08.3] But does this actually work?
+[04:09.7] Earlier this year, interview.io conducted a study to answer that question.
+[04:13.7] They conducted interviews where the interviewers had no idea that the interviewees were using chat GPT.
+[04:19.3] They tested verbatim le code questions, modified leak code questions, and completely custom questions.
+[04:24.8] On verbatim questions, the pass rate was 73% for the cheaters and only 53% on the non-cheing control group.
+[04:31.9] On modified leak code questions, the pass rate went down to about 67% is still beating the control group.
+[04:38.2] However, when it came to custom questions, the cheaters started to bomb and only passed at 25%.
+[04:43.7] That's better than 0%.
+[04:45.2] But the thing is, AI tools often spit out code that looks correct, but is actually nonsense.
+[04:50.2] And if you try to pass that code off as legit in an interview, it'll be blatantly obvious that you're cheating.
+[04:55.3] And that's exactly what happened to some guy who was trying to use Claude during an XAI interview.
+[04:59.9] The interviewer called him out.
+[05:01.2] Then they had a nice discussion about how cheating actually occurs nowadays.
+[05:04.6] One thing to keep in mind with this study, though, is that it was conducted about a year ago, and AI tools have already gotten much better at coding since then.
+[05:11.0] And what's crazy is that in their experiment, nobody actually got caught in the act of cheating.
+[05:15.0] Now, even if you manage to get away with cheating with AI during an interview, it's still a very bad idea because if you interview with Fang, the next step is typically
+[05:22.5] an in-person interview where you'll have to problem solve on a whiteboard.
+[05:25.9] And your only hope of cheating there is with some kind of brain chip or remotec controlled suppository.
+[05:30.8] But if you can pull that off, you deserve the job.
+[05:33.5] But the main reason you shouldn't cheat is that you'll likely get caught.
+[05:36.5] And when that happens, all kinds of bad things will happen.
+[05:39.2] First of all, you'll be automatically rejected from that position.
+[05:42.2] Second, you might even be blacklisted from reapplying to that company in the future.
+[05:45.9] Third, if you're building a public profile on places like Twitter and LinkedIn, you'll find that tech is actually a pretty tight-knit community, and if people find
+[05:53.1] out you're a cheater, it could permanently damage your reputation.
+[05:56.2] Before, it'll be extremely embarrassing and will be a bad decision that haunts you for the rest of your life.
+[06:00.9] And five, in the unlikely case that you actually do get the job, you'll likely end up being a low performer who's at the top of the chopping block for the next round
+[06:08.0] of layoffs.
+[06:08.8] Ultimately though, cheating is not a mistake, it's a choice.
+[06:11.8] So, make sure to choose wisely.
+[06:13.5] This has been the code report.
+[06:14.7] Thanks for watching and I will see you in the next one.

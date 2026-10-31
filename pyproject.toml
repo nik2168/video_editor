@@ -1,19 +1,26 @@
 [project]
 name = "video-editor-tools"
 version = "0.1.0"
-description = "Python side of the Code Nik video workspace: local TTS (Kokoro, Qwen3-TTS, Chatterbox), voice cloning, playground."
+description = "Python side of the Code Nik video workspace: voice cloning TTS (Qwen3-TTS Base, Chatterbox Multilingual), playground."
 requires-python = ">=3.11,<3.12"
 dependencies = [
-    # engines/mlx_engine.py and tools/voice/clone.py use mlx-audio internals, so keep these pinned
+    # engines/mlx_engine.py and src/tools/voice/clone.py use mlx-audio internals, so keep these pinned
     "mlx-audio[tts]==0.5.7",
     "mlx==0.32.3",
-    "kokoro-onnx==0.6.1",
     "huggingface_hub>=1.0",
     "numpy>=2.0.2",
     "psutil>=7.0",
     "scipy>=1.10",
     "soundfile>=0.13",
+    "pedalboard>=0.9.26",
 ]
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+# src/tools/youtube-upload only: `uv run --group youtube ...` (kept apart from the pinned TTS stack)
+youtube = [
+    "google-api-python-client>=2.150",
+    "google-auth-oauthlib>=1.2",
+]

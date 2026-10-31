@@ -1,1 +1,0 @@
-For example, this mod stops Claude from ever editing your dot env file. Even slash diff is now built as a mod. One warning: mods run with full access to your machine, so only install ones you trust. Which mod would you build?

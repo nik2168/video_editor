@@ -13,12 +13,12 @@ video_editor/
 │   │   ├── thumbnails/<slug>/   vertical/, landscape/ (static HyperFrames compositions)
 │   │   ├── kit/                 local music, sfx, footage, and parked voiceovers (not in git)
 │   │   └── branding/rushborn/   second channel's brand kit (build.mjs → logo/, banner/; export.sh → output/rushborn-brand/)
-├── voices/                      voice library for cloning: <name>.wav (5–15 s) + .txt transcript + .json defaults
-├── tools/                       engine-agnostic helpers
+├── src/assets/voices/                      voice library for cloning: <name>.wav (5–15 s) + .txt transcript + .json defaults
+├── src/tools/                       engine-agnostic helpers
 │   ├── voice/clone.py           clone a voice (Chatterbox / Qwen Base) → output/voice-tests/
 │   ├── tts-playground/          local TTS playground (Kokoro, Qwen, Qwen Clone, Chatterbox)
 │   ├── kokoro/                  Kokoro v1.0 ONNX weights
-│   └── voice-clean.sh, master-loudness.sh, deep-filter, enhance-setup.sh   (audio)
+│   └── voice-clean.sh, master-loudness.sh, deep-filter, voice/pro_voice.py   (audio)
 ├── Makefile                     one-command entry points (`make help`)
 └── pyproject.toml, uv.lock      the Python env (uv → .venv/)
 ```
@@ -32,9 +32,9 @@ The same **slug** (kebab-case, e.g. `claude-mods-short`) names a video everywher
 
 ## New video checklist
 1. Drop the raw files in `input/<slug>/`.
-2. Clean the voice: `tools/voice-clean.sh input/<slug>/voiceover.m4a <assets dir>`. This gives you `-tight.wav` (transcribe it; its timings drive the edit) and `-clean.wav`. Add `--enhance` for the best voice (≈5 min per minute of audio on CPU). Word timings: `npx hyperframes transcribe <tight.wav>`.
+2. Clean the voice: `src/tools/voice-clean.sh input/<slug>/voiceover.m4a <assets dir>`. This gives you `-tight.wav` (transcribe it; its timings drive the edit) and `-clean.wav`. Add `--enhance` for the best voice (≈5 min per minute of audio on CPU). Word timings: `npx hyperframes transcribe <tight.wav>`.
 3. Build: `cp -R src/hyperframes/templates/shorts-9x16 src/hyperframes/videos/<slug>`, then ask Claude with `/hyperframes`.
-4. Render into `output/<slug>/`, then master: `tools/master-loudness.sh <render.mp4> output/<slug>/<slug>.mp4` (−14 LUFS / −1 dBTP).
+4. Render into `output/<slug>/`, then master: `src/tools/master-loudness.sh <render.mp4> output/<slug>/<slug>.mp4` (−14 LUFS / −1 dBTP).
 5. Add the thumbnail and `<slug>.upload.txt` (title, description, tags, pinned comment) to `output/<slug>/`.
 
 ## Commands
@@ -47,27 +47,27 @@ npx hyperframes render -q delivery -o ../../../../output/<slug>/<slug>-premaster
 npx hyperframes transcribe <wav>    # word timings (whisper-cpp)
 ```
 
-**Audio tools** (`tools/`):
+**Audio tools** (`src/tools/`):
 | Tool | Does |
 |---|---|
-| `voice-clean.sh <in> <outdir> [--no-tighten] [--enhance] [--studio]` | DeepFilterNet denoise on the raw take, tighten pauses, optional AI speech restoration (`--enhance`, Resemble Enhance), de-ess, −16 LUFS; `--studio` bakes in the EQ/compressor chain. |
+| `voice-clean.sh <in> <outdir> [--no-tighten] [--pro]` | DeepFilterNet denoise on the raw take, tighten pauses, de-ess, −16 LUFS; `--pro` writes `<name>-pro.wav` via `voice/pro_voice.py` (`PRO_AMOUNT=0.6` = gentler). |
+| `voice/pro_voice.py <in> <out.wav>` | Auto "sound engineer": measures the voice's tone, EQs it toward a broadcast-voice curve (±4 dB, pedalboard), compressor, de-ess, −14 LUFS / −1 dBTP. Prints the EQ it chose. |
 | `master-loudness.sh <in.mp4> <out.mp4>` | Two-pass loudnorm to −14 LUFS / −1 dBTP, video stream copied. |
 | `deep-filter` | DeepFilterNet 0.5.6 binary (Apple Silicon). |
-| `enhance-setup.sh` | One-time install of Resemble Enhance into `tools/.venv-enhance` (PyTorch + 713 MB model). |
 
 ## Voices & TTS (Python, uv)
 All Python runs in one uv env (`.venv/`, Python 3.11, pinned `mlx-audio` 0.5.7 + `kokoro-onnx` 0.6.1). Models live in the Hugging Face cache and run offline.
 ```bash
 make setup                         # uv sync + check every model is downloaded (make models fetches missing ones)
 make playground                    # TTS playground at http://127.0.0.1:8000 (stops an old one first)
-make voices                        # list voices/
+make voices                        # list src/assets/voices/
 make clone VOICE=elevenlabs MODEL=chatterbox TEXT="Hello there." PLAY=1
 make clone VOICE=~/Downloads/someone.mp4 MODEL=qwen TEXT_FILE=input/<slug>/script.txt
 ```
-- `VOICE` is a name in `voices/` or any audio/video file. A file is cut to ≤15 s at a pause, transcribed with whisper and saved to `voices/`, so the playground can use it too. Uploads in the playground are transcribed the same way.
-- `MODEL=chatterbox` (Chatterbox Turbo) or `qwen` (Qwen3-TTS Base, in-context: it uses the clip's transcript). `TEMP`, `SEED`, `NAME` are optional; per-voice defaults live in `voices/<name>.json`.
+- `VOICE` is a name in `src/assets/voices/` or any audio/video file. A file is cut to ≤15 s at a pause, transcribed with whisper and saved to `src/assets/voices/`, so the playground can use it too. Uploads in the playground are transcribed the same way.
+- `MODEL=chatterbox` (Chatterbox Turbo) or `qwen` (Qwen3-TTS Base, in-context: it uses the clip's transcript). `TEMP`, `SEED`, `NAME` are optional; per-voice defaults live in `src/assets/voices/<name>.json`.
 - Kokoro can't clone; it has 54 preset voices. Qwen CustomVoice has 9 preset speakers plus style instructions.
-- `elevenlabs` is the ElevenLabs Brian voice from `claude-mods-short`. Chatterbox at t 0.8 is the approved match (`voices/samples/elevenlabs-chatterbox-t0.8.wav`). `nikhils-personal-voice` is your own recording (shown as Nikhil's Personal Voice). `fireship` is the Fireship reference clip.
+- `nikhils-personal-voice` is your own recording used in videos; `nikhil_hindi_personal_voice` is the Hindi variant.
 - `hyperframes tts` needs `HYPERFRAMES_PYTHON=.venv/bin/python`. The machine has 8 GB, so run one big model at a time (stop the playground before `make clone`).
 
 ## Brand (Code Nik)

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [
+0,
+"blank",
+{
+"bv": "bubble",
+"push": [
+1.0,
+1.15
+],
+"tags": [
+{
+"text": "SO… IS IT",
+"cls": "lab xl",
+"x": 160,
+"y": 140,
+"rot": -2,
+"at": 0.05
+},
+{
+"text": "POPPING?",
+"cls": "lab xl r",
+"x": 980,
+"y": 800,
+"rot": 2,
+"at": 0.7
+}
+]
+}
+],
+ [
+"It depends",
+"word",
+{
+"b": "IT DEPENDS."
+}
+],
+ [
+"If your whole",
+"dia",
+{
+"nodes": [
+{
+"id": "you",
+"label": "YOUR CLOUD CO.",
+"x": 1460,
+"y": 300,
+"w": 420,
+"c": "pur",
+"at": 0
+},
+{
+"id": "gpu",
+"label": "GPUs",
+"sub": "10,000 chips",
+"x": 960,
+"y": 690,
+"w": 300,
+"c": "gry",
+"at": 0
+},
+{
+"id": "nv",
+"label": "NVIDIA",
+"x": 440,
+"y": 300,
+"w": 340,
+"c": "grn",
+"at": 0
+},
+{
+"id": "len",
+"label": "LENDERS",
+"x": 1460,
+"y": 900,
+"w": 340,
+"c": "cyn",
+"at": 0
+}
+],
+"edges": [
+{
+"a": "nv",
+"b": "you",
+"label": "INVESTMENT",
+"c": "grn",
+"off": 36,
+"at": 0
+},
+{
+"a": "you",
+"b": "nv",
+"label": "EQUITY",
+"c": "pur",
+"off": 36,
+"side": 1,
+"at": 0
+},
+{
+"a": "you",
+"b": "gpu",
+"label": "BUYS",
+"c": "pur",
+"at": 0
+},
+{
+"a": "len",
+"b": "you",
+"label": "LOAN",
+"c": "cyn",
+"at": 0
+},
+{
+"a": "gpu",
+"b": "len",
+"label": "COLLATERAL",
+"c": "cyn",
+"dash": true,
+"at": 0
+},
+{
+"a": "nv",
+"b": "gpu",
+"label": "RENTS IF UNUSED",
+"c": "grn",
+"dash": true,
+"at": 0
+}
+],
+"snap": [
+{
+"edge": "len>you",
+"at": "lent you"
+}
+],
+"tags": [
+{
+"text": "LOOKS ROUGH",
+"cls": "stamp",
+"x": 160,
+"y": 820,
+"rot": -8,
+"at": "rough"
+}
+]
+}
+],
+ [
+"But on the same",
+"ev",
+{
+"img": "ev-openai",
+"w": 1500,
+"rot": -1.5,
+"glitch": true,
+"hl": [
+{
+"p": "OpenAI",
+"at": "OpenAI"
+}
+],
+"src": "Interesting Engineering · <b>26 Oct 2026</b>",
+"lg": [],
+"tags": [
+{
+"text": "27-YEAR-OLD ASSUMPTION",
+"cls": "lab",
+"x": 160,
+"y": 820,
+"rot": -2,
+"at": "27 years"
+}
+],
+"co": [
+{
+"img": "assets/img/people/altman-2.png",
+"x": 1320,
+"y": 340,
+"w": 620,
+"at": "OpenAI",
+"from": "r"
+}
+]
+}
+],
+ [
+"Experts haven't",
+"ev",
+{
+"img": "ev-openai",
+"w": 1500,
+"rot": 1,
+"src": "OpenAI's claim · review led by Impagliazzo, Paturi and Williams",
+"tags": [
+{
+"text": "NOT CONFIRMED YET",
+"cls": "stamp",
+"x": 560,
+"y": 760,
+"rot": -6,
+"at": "confirmed"
+}
+],
+"co": [
+{
+"img": "assets/img/memes/fry.png",
+"x": -20,
+"y": 420,
+"w": 400,
+"at": "confirmed",
+"from": "l"
+}
+]
+}
+],
+ [
+"About six hours",
+"ev",
+{
+"img": "ev-ethrepo",
+"w": 1500,
+"rot": -1,
+"hl": [
+{
+"p": "eth",
+"at": "did it too"
+}
+],
+"src": "github.com/anthropics/formal-math · <b>Oct 2026</b>",
+"lg": [],
+"co": [
+{
+"img": "assets/img/people/dario-1.png",
+"x": 1380,
+"y": 360,
+"w": 560,
+"at": "Anthropic",
+"from": "r"
+}
+]
+}
+],
+ [
+"Even math proofs",
+"blank",
+{
+"gv": {
+"src": "pointing-spiderman",
+"w": 1000,
+"y": 260,
+"rot": -2,
+"dur": 3,
+"cap": "OPENAI AND ANTHROPIC:"
+}
+}
+],
+ [
+"the money looks",
+"blank",
+{
+"bv": "server-blue",
+"push": [
+1.0,
+1.08
+],
+"tags": [
+{
+"text": "MONEY: SHAKY",
+"cls": "lab r",
+"x": 150,
+"y": 200,
+"rot": -2,
+"at": "shaky"
+},
+{
+"text": "TECH: SPEEDING UP",
+"cls": "lab g",
+"x": 800,
+"y": 760,
+"rot": 2,
+"at": "speeding"
+}
+]
+}
+]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+      </style>
+
+      <div id="s6-is-it-popping-root" data-composition-id="s6-is-it-popping" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s6-is-it-popping-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s6-is-it-popping"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

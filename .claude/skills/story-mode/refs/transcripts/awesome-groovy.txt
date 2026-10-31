@@ -1,0 +1,69 @@
+# Awesome — Groovy first impressions (8:56, 33,060 views, 20261023)
+# https://youtu.be/jchXu7wiO5U  ·  source: YouTube manual captions, [mm:ss] = line start
+
+[00:00.2] If there is one thing software engineers should  celebrate in 2026 is actual technical releases.
+[00:05.8] As I keep saying in my videos, great things  are still happening in the software world, but you have to plow through piles of  garbage and cheap hype to get to them.
+[00:13.8] Apache Groovy reached version 6 at the end of  September, and I think this is the perfect time to step away from all the cheap hype noise and  do an actual programming language review like
+[00:22.6] we used to do in the good old days of 2025. If this is your first time hearing about it, Groovy, is a general-purpose language that runs  on the Java Virtual Machine, alongside the best
+[00:32.0] programming language in the world and Kotlin. Of course, JVM is the runtime that was supposed to run on every device of earth ranging  from your fridge to your coffee maker,
+[00:40.5] and which is in charge of executing your  compiled bytecode while handling things like memory management and garbage collection. Groovy targets that same runtime, which means
+[00:48.9] it can directly use existing Java classes  and libraries, so you get all the benefits of the mature Java ecosystem while avoiding the  terrible dev experience of writing 10 lines of
+[00:58.2] boilerplate code to simply start a program. And what’s interesting is that even though Groovy might not be that popular,  it is actually used quite heavily.
+[01:07.0] Gradle supports it for build scripts, Jenkins  uses it as the foundation for its pipelines and it also works well for automation and small  scripts that need access to Java libraries.
+[01:16.8] The funny thing is that you might have already  written Groovy while trying to fix your build.
+[01:21.2] And what’s even more important is that thanks to  its flexible nature, Groovy is actually really easy to pick up. So here are five key language  features you should know about to impress your
+[01:30.3] colleagues by showing them you’re still learning  programming languages while they’re busy buying into Elon’s idea that all software will be  generated directly as bytecode, preferably
+[01:39.1] by his LLM, with you paying for every token. First, Groovy lets you choose how much you want the compiler to check. By default, it supports  dynamic typing, so you can declare a variable
+[01:48.7] with def and let the actual object determine  which operations are available at runtime.
+[01:53.1] This is convenient for scripts, but it also  means certain mistakes only show up when you execute the code. So for code where you want  stronger guarantees, you can use the Type
+[02:01.8] Checked annotation, and if you also want static  compilation, you can use Compile Static which resolves method calls at compile time and avoids  Groovy’s normal dynamic dispatch for that code.
+[02:12.2] And the convenient thing is that you can apply  this to individual methods or entire classes, so you can keep the flexibility where it helps  and use static checks where mistakes would be
+[02:21.7] expensive. Remember that just writing a type next  to a variable does not automatically switch on static compilation, but, in the end, it doesn’t  really matter because if your project becomes
+[02:30.9] successful, you’ll rewrite it into Rust anyway. Second, Groovy makes everyday data manipulation remarkably compact. Lists and maps have literal syntax, and collections come with operations for filtering,  transforming, and grouping their contents,
+[02:44.0] so, for instance, you can very easily filter  through a list of users and extract their names.
+[02:48.6] In my opinion, expressiveness and readable syntax  matter more than ever in 2026 and beyond, because, whether we like it or not, we’ll spend far more  time reading code than actually writing it.
+[02:59.5] Well, if we’re being completely honest, that  was always true. The difference now is that we can generate code far faster than we  can review and understand it, and there
+[03:08.7] is only so much patience and goodwill you can  expect from the humans when they are expected to review thousands of lines of code each day. Third, Groovy is particularly good at building
+[03:18.0] domain-specific languages, which might sound fancy  at first, but it’s really not that intimidating.
+[03:23.4] The idea is to create an API that reads like a  language designed specifically for the problem you’re solving. Groovy supports closures,  optional parentheses in certain method calls,
+[03:33.1] and delegation, which lets a block resolve methods  and properties against a particular object.
+[03:38.4] This is how you get those nested  blocks for configuring dependencies and build tasks in Gradle, for instance. Underneath, you’re still working with method calls and executable code, but the syntax follows  the structure of the thing you’re describing.
+[03:51.0] This is what makes Groovy useful for build  tools, automation, and business rules. Of course, the flexibility also means you can create  a language so clever that nobody else on
+[03:59.9] your team understands it, at which  point you can just simply use Rust.
+[04:03.4] Another really interesting feature is that  Groovy can generate repetitive code during compilation through AST transformations. This is a must in any modern language,
+[04:12.0] but before looking into that, please let me  tell you a few words about today’s sponsor.
+[04:17.0] I’m really excited about this collaboration,  because Supabase is a tool I am actually using and discussed it multiple times in the past. As a real case example, I want to let you guys
+[04:25.9] send me feedback and suggestions, so let me show  you how I can build that with just a few clicks.
+[04:30.6] I can start by jumping into their dashboard,  and create a feedback table containing a title, a comment, and a timestamp. It's important to  note that there is a real postgres database
+[04:40.6] powering this under the hood, so this is a normal  table that I can inspect and query with SQL.
+[04:45.5] And since I don’t want to worry  about any backend implementation, I’m connecting the form component directly to  Supabase, and when someone submits feedback, the JavaScript client inserts a new row in  the database. It’s worth noting that Row Level
+[04:57.7] Security lets us allow submissions without giving  visitors access to read everyone else’s feedback.
+[05:03.0] Finally, I can add a database webhook so that  every new row triggers a Supabase Edge Function, which sends out a notification email.  So your suggestion goes into Postgres,
+[05:11.7] and I get a notification telling me  what you think I should cover next.
+[05:15.4] Please check out the link in the  description to find out more about Supabase.
+[05:19.5] The abstract syntax tree is the compiler’s  structured representation of your program.
+[05:24.4] Groovy lets transformations modify that  structure before it becomes bytecode, which means the compiler can add behavior you  would otherwise have to implement manually.
+[05:33.0] For example, you can annotate a suitable class  with Immutable, and Groovy generates constructors, getters, equality checks, hashing, and  a string representation, along with the
+[05:42.9] restrictions needed to keep its state immutable. On top of that you have access to transformations for generating builders, delegating methods  to another object, or memoizing method calls,
+[05:52.5] which means caching their results so repeated  calls with the same arguments can reuse them.
+[05:57.1] In broader terms, this concept is called  compile-time metaprogramming, which basically means writing code that runs during compilation  to inspect, generate, or specialize other code.
+[06:07.0] So if the compiler already knows the fields in  your data model, you shouldn’t have to manually describe those same fields again to implement  equality checks, serialization, or a builder.
+[06:17.0] You define the rules once, and the  implementation can be generated consistently, including when that model changes. And since this is so useful, other programming languages offer similar  solutions as well. Rust has procedural macros,
+[06:29.9] including custom derive macros, which consume  tokens and generate code during compilation, C# exposes source generators that inspect your  program and add code to the compilation and Zig
+[06:40.1] offers comptime which lets ordinary code  execute during compilation, inspect types, and produce specialized implementations. Back to Groovy, another big improvement over Java
+[06:49.3] is its native async and await support, which makes  concurrent operations much easier to express.
+[06:54.6] Imagine you need to fetch a user’s profile  and their order history from two separate services. Since neither request depends on  the other, you can start both with async,
+[07:02.9] then await their results when you need them. The important part is that you start both operations before waiting so keep in mind that  putting await immediately after every request
+[07:11.8] would simply make them happen one after another. Note that on JDK 21 and newer, Groovy uses virtual threads by default, while JDK 17 through 20 use a  cached thread pool, and this brings us to Groovy’s
+[07:23.4] most recent major update which is actually  focused on concurrency among other things.
+[07:27.7] In Groovy 6 you get structured concurrency for  managing related tasks within a defined scope, channels for passing data between them, and  actors and agents for coordinating work and state.
+[07:38.0] But, to be fair, parts of this toolkit are also  available through a standalone Java library, without requiring the Groovy runtime. So even if you have absolutely no intention
+[07:46.9] of switching languages, some of this work can  still be useful in the best language in the world.
+[07:51.7] Another useful addition is the new HTTP  builder module, which takes Java’s existing HTTP client and puts a more convenient  Groovy API around it. For simple scripts,
+[08:01.2] you can configure requests through a DSL  and access JSON or XML responses directly.
+[08:05.8] But the more interesting part is that you can  also declare an interface, describe the endpoints through annotations, and let Groovy generate  the client implementation during compilation.
+[08:15.1] So that metaprogramming we discussed earlier now  has a very concrete use. You declare a method for fetching a user, specify the endpoint and return  type, and the generated implementation handles
+[08:25.5] the HTTP request and response conversion. Finally, the new NullChecker adds optional compile-time checks for null-related mistakes. For  example, if a parameter is marked as nullable and
+[08:36.2] you try to call a method on it without checking  it first, the compiler can flag the problem.
+[08:40.8] It also understands common guards, like checking  that a value is not null before using it, so the analysis follows what your code actually does. If you liked this video, please like and
+[08:49.8] subscribe because it helps a lot, and,  until next time, thank you for watching!

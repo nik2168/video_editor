@@ -1,0 +1,87 @@
+# Code Bear — NCM: The LLM Killer? (6:33, 543,749 views, 20261019)
+# https://youtu.be/iNVP35lZVNE  ·  source: YouTube auto captions, [mm:ss] = line start
+
+[00:01.0] Here's a sentence written by an AI.
+[00:03.3] However, it is a important to the the the and the.
+[00:09.1] It looks broken and it is.
+[00:11.5] It's a German sentence halfway through being translated after the first of 11 passes.
+[00:16.7] By pass 11, it reads, "However, there is concern that small and medium-sized enterprises will remain vulnerable to hacking and surveillance." Here's another one.
+[00:26.0] Wait, I me the the speed of speed in air at 20° is about 343 m per second, but I should verify that.
+[00:35.6] Let me do a search search to be sure.
+[00:37.8] Nobody wrote that one down.
+[00:39.5] The model thought it in silence as raw numbers and this is a rough readout of those numbers.
+[00:45.3] Both come from research papers posted 4 days apart this October.
+[00:49.0] Both out of Stanford with help from Together AI and both are trying to break AI out of the same habit.
+[00:56.8] That habit is producing one token at a time.
+[00:59.7] Google research explains it with a 12 token sentence.
+[01:03.0] The model has to run 12 times and each run needs the one before it.
+[01:07.3] Reasoning models make the chain longer because they think in tokens, too.
+[01:11.2] OpenAI's own guide says those reasoning tokens are hidden from you, take up space in the context window, and are billed as output.
+[01:17.9] [music] So, the first paper goes after the writing and the second goes after the thinking.
+[01:24.0] The first one is called next concept modeling or NCM.
+[01:27.9] Instead of writing left to right, it writes the whole answer at once, very rough, and then sharpens all of it together.
+[01:34.5] The authors say they took that plan from image models that draw a picture at low resolution first.
+[01:39.8] To make it work, NCM stores text as a stack of layers.
+[01:43.6] The top layer is only a few codes, a rough outline of the whole passage.
+[01:47.7] Every layer below is longer and each one only stores what the layers above got wrong.
+[01:53.0] The bottom layer has one code for every token.
+[01:55.8] Add the layers up and you get the text back.
+[01:58.1] On new summaries, the rebuild is 99.8% accurate.
+[02:02.5] A writer model then fills in one full layer per pass, every position at once.
+[02:07.5] That's why our German sentence took 11 passes.
+[02:10.5] It had 11 layers.
+[02:12.1] The in-between drafts don't always improve, by the way.
+[02:14.9] >> [music] >> In that same example, pass eight scores better than pass nine.
+[02:18.7] During training, the authors also swapped some codes for wrong ones on purpose to make the writer more robust to errors that pile up while it generates.
+[02:27.9] All of NCM's speed tests are against diffusion models of similar size, another family of models that also write in parallel.
+[02:34.8] On new summaries, NCM ran 31 times faster on one Nvidia H100 at a similar score.
+[02:41.6] On two other text sets, the authors measured 21 and 10 times faster.
+[02:46.0] On one of those, training used about five times fewer tokens.
+[02:49.8] Then there's Sudoku.
+[02:51.2] With tiny models of about 25 million parameters on hard boards with only 30 clues, a normal left-to-right model solved 1%.
+[02:59.6] NCM solved 86.
+[03:01.7] The authors' explanation is that left-to-right can't take back a digit, while NCM keeps refining the whole board.
+[03:08.0] In one puzzle, the correct cells go from 16 to all 81 over 12 passes.
+[03:13.5] It's not a clean sweep.
+[03:14.9] The best diffusion model solved 81% of those boards.
+[03:18.3] On translation, NCM came in behind a diffusion model and behind a small left-to-right model.
+[03:23.9] And the biggest version tested has 725 million parameters, far smaller than the chatbots you use.
+[03:32.1] The second paper is Hybrid Reasoning Agents led by Jiaru Zou.
+[03:36.2] Let's follow one question from it.
+[03:38.0] Where is the company that Sachin Warrior worked for as a software engineer headquartered?
+[03:42.4] First, the agent writes 30 steps of normal text, making a [music] plan.
+[03:46.6] Then it writes a special token and goes quiet.
+[03:49.5] For 56 steps, it writes nothing.
+[03:51.9] Its hidden state, a long list of numbers, passes through a small add-on called hybrid link and feeds right back into the model.
+[03:59.0] After every quiet step, it checks which word in its vocabulary sits closest to its current thought.
+[04:04.6] If that nearest word is the end quiet token, it switches back to text and fires off a web search.
+[04:10.2] The result mentions Tata Consultancy Services.
+[04:13.2] A few steps later, after another 49 quiet ones, it answers Mumbai.
+[04:18.1] The team built 54,000 training examples automatically with no human labeling.
+[04:23.5] They never rewarded the model for going quiet.
+[04:25.9] It learned on its own when to do it.
+[04:29.0] On Gaia, one of the agent tests, their 14 billion parameter agent averaged 52.4.
+[04:35.1] GPT-5.6 Luna, a frontier model, scored 37.9.
+[04:40.2] Coconut, an older silent thinking method from Meta, scored 6.8 on the same test.
+[04:45.6] [music] Compared with text-only agents they trained the same way, the authors report 35 to 55% fewer tokens, about twice the speed, and a cost 2.7 to 3.7 times lower.
+[04:57.7] That cost is their own estimate from compute time, not an API bill.
+[05:01.8] And it loses some tests.
+[05:03.8] On Humanity's last exam, two frontier models scored almost twice as [music] high.
+[05:09.8] Remember that line from OpenAI about hidden reasoning?
+[05:12.8] The paper goes there, too.
+[05:14.2] It says, "Frontier labs hide the chain of thought to protect their intellectual property.
+[05:18.9] With hybrid agents, the silent thoughts can only be read through the provider's own hybrid link, so no text exists to leak." >> [music] >> The authors also tested
+[05:27.6] what those thoughts are worth.
+[05:29.2] Swap in the quiet steps from a different problem, and the 14 billion model's math score falls from 88.2 to 48.6.
+[05:37.1] Swap each quiet step for its closest word, and the score barely moves to 87.2.
+[05:43.0] Not everyone sees this as good news.
+[05:45.3] Reply to the announcement, Peter Barnett wrote that it undermines one of the only ways we have to monitor AIs and called it very bad for safety.
+[05:54.8] You can download both today.
+[05:56.5] NCM's models are out under an MIT license without the training code.
+[06:00.7] Hybrid Agents released its 8 and 14 billion models and its training data.
+[06:05.2] Standard serving engines can't handle the switch between text and silence, so the team modified their own.
+[06:10.9] Both papers end with a next step.
+[06:12.9] The NCM authors say a version that picks its number of layers per input could match its effort to how hard the text is.
+[06:19.5] The Hybrid Agents authors want agent tools built around silent working memory from the start.
+[06:24.6] Links to both papers are in the description.
+[06:28.4] >> [music]

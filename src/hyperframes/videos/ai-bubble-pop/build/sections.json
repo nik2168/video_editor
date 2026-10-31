@@ -1,0 +1,10 @@
+[
+ {"id": "s1-cold-open", "pre": 0.3, "tail": 0.6},
+ {"id": "s2-the-money-loop", "pre": 0.5, "tail": 0.5},
+ {"id": "s3-the-crack", "pre": 0.5, "tail": 0.5},
+ {"id": "s4-the-filing", "pre": 0.5, "tail": 0.4},
+ {"id": "s5-the-risk-factors", "pre": 0.4, "tail": 0.5},
+ {"id": "s6-is-it-popping", "pre": 0.5, "tail": 0.5},
+ {"id": "s7-what-it-means-for-you", "pre": 0.5, "tail": 0.5},
+ {"id": "s8-close", "pre": 0.6, "tail": 5.6}
+]
