@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+[0, "lava", {"text": "The\nbet"}],
+
+["Google didn't jump", "blue", {"meme": [{"img": "assets/logos/google.svg", "logo": true, "x": 200, "y": 300, "w": 380, "at": 0.05, "rot": -3}], "bh": [{"rig": "pichai", "x": 1080, "y": 260, "w": 620, "at": 0.05, "bob": [{"at": "straight to", "a": 7}]}], "tags": [{"text": "Step by step", "cls": "callout md", "x": 140, "y": 80, "rot": -2, "at": 0.1}]}],
+
+["It first partnered", "graph", {"photo": {"img": "assets/img/real/fervo-project-red.jpg", "cap": "Project Red, Nevada", "w": 640, "h": 760}, "title": {"text": "Google × Fervo", "at": 0.05}, "notes": [{"text": "2021: partners", "x": 880, "y": 330, "at": "back in", "cls": "lg"}, {"text": "Project Red → Nevada grid", "x": 880, "y": 500, "at": "feeds the grid", "cls": "sm"}, {"text": "→ Google data centers", "x": 880, "y": 610, "at": "data centers", "cls": "sm"}]}],
+
+["Then came approval", "map", {"pins": [{"lon": -118.1, "lat": 41.0, "big": "115 MW", "name": "Nevada · approved", "at": "approval for", "side": "l"}], "cam": [{"at": 0, "lon": -112, "lat": 40, "z": 4.5}]}],
+
+["Then, this year", "map", {"pins": [{"lon": -118.1, "lat": 41.0, "name": "Project Red", "at": 0.1, "side": "l"}, {"lon": -113.0, "lat": 38.4, "big": "396 MW", "name": "Cape Station · Utah", "at": "megawatts from", "side": "l", "dy": 10}], "cam": [{"at": 0, "lon": -106, "lat": 39.5, "z": 4.5}], "gv": {"src": "oprah-you-get-a", "at": "megawatts from|+0.6", "dur": 2.2, "x": 1000, "y": 300, "w": 860, "rot": 2, "cap": "You get 396 megawatts!"}}],
+
+["Fervo calls it", "paper", {"quote": {"text": "...the <b>world's largest enhanced geothermal PPA</b> to date.", "src": "Fervo Energy · 1 Sep 2026", "at": 0.05, "hlAt": "largest"}}],
+
+["^world|+0.25", "qc", {"clip": "news-05", "name": "CNBC", "role": "to Fervo CEO Tim Latimer"}],
+
+["Part of Cape Station", "blank", {"bv": "broll-02", "src": "Footage: <b>Fervo Energy</b>", "tags": [{"text": "Already running", "cls": "callout md", "x": 120, "y": 110, "rot": -3, "at": "already running"}]}],
+
+["Its first", "xsec", {"desert": true, "seed": 91, "objs": [{"art": "plant", "x": 520, "w": 420, "at": 0.05}, {"art": "plant", "x": 1000, "w": 420, "at": "another|-0.2"}, {"art": "plant", "x": 1480, "w": 420, "at": "under construction"}], "cam": [{"at": 0, "km": -0.3, "z": 1.0}], "tags": [{"text": "33 MW online", "cls": "callout md", "x": 160, "y": 100, "rot": -2, "at": "started selling"}, {"text": "500 MW being built", "cls": "callout md w", "x": 900, "y": 260, "rot": 2, "at": "another"}]}],
+
+["On top of that", "graph", {"title": {"text": "Google × Fervo: up to 3 GW", "at": 0.05, "x": 300, "y": 90}, "chart": {"pts": [["2028", 0.4], ["2030", 1.0], ["2033", 3.0]], "unit": " GW", "max": 3.4, "at": 0.2, "dur": 2.0, "x": 300, "w": 1300}, "notes": [{"text": "a framework, not a firm contract (yet)", "x": 360, "y": 960, "at": "firm", "cls": "sm"}]}],
+
+["And it is not only", "blue", {"meme": [{"img": "assets/logos/google.svg", "logo": true, "x": 230, "y": 300, "w": 300, "at": 0.05, "rot": -3}, {"img": "assets/logos/meta.svg", "logo": true, "x": 810, "y": 300, "w": 300, "at": "Meta", "rot": 2}, {"img": "assets/logos/amazon.svg", "logo": true, "x": 1390, "y": 300, "w": 300, "at": "Amazon", "rot": -2}], "tags": [{"text": "2 deals", "cls": "chip", "x": 880, "y": 560, "at": "two geothermal"}, {"text": "1 deal", "cls": "chip", "x": 1460, "y": 560, "at": "Amazon"}, {"text": "They all want power that never stops", "cls": "callout md w", "x": 180, "y": 90, "rot": -2, "at": 0.1}]}]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+        /*@CUT_CSS*/
+      </style>
+
+      <div id="s8-bet-root" data-composition-id="s8-bet" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm ca" style="--accent: #1FD1FF"><div class="bg"></div><div class="mark" data-layout-ignore>@itsrushborn</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        window.CUT_ACCENT = "#1FD1FF"; window.CUT_COLD = "#2C7EE1";
+        /*@STORY_JS*/
+        /*@CUT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s8-bet-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s8-bet"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

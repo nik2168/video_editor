@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>/*@KIT_CSS*/</style>
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="@D@" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="bgd" class="bg"></div>
+        <div id="bgp" class="bg"></div>
+
+        <div id="hk" class="sc"><div class="lg"><img src="assets/img/canva.jpg" alt="" /></div><div id="big">1,271</div><div id="bigs">employees affected</div><canvas id="cH"></canvas>
+          <div class="pill org" id="p22">22% of the company</div></div>
+
+        <div id="fh" class="sc"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>fortune.com/2026/11/06/canva-layoffs-severance-package</span></div>
+          <div class="vp"><div class="pg" id="pg1"><img src="assets/img/fort-head.png" alt="" /><div class="hl" id="h1" style="left:277px;top:114px;width:78px;height:39px"></div><div class="hl" id="h2" style="left:89px;top:312px;width:199px;height:24px"></div></div></div></div></div>
+
+        <div id="qt" class="sc"><canvas id="org" width="1080" height="1920"></canvas><div class="who" id="who"><img src="assets/img/perkins.png" alt="" /><div><b>Melanie Perkins</b><small>Canva co-founder &amp; CEO</small></div></div>
+          <div class="brw"><div class="bar"><i></i><i></i><i></i><span>fortune.com/2026/11/06/canva-layoffs-severance-package</span></div>
+          <div class="vp"><div class="pg" id="pg2"><img src="assets/img/fort-slowed.png" alt="" /><div class="hl" id="h3" style="left:664px;top:30px;width:97px;height:24px"></div><div class="hl" id="h4" style="left:0px;top:59px;width:286px;height:24px"></div><div class="hl" id="h5" style="left:356px;top:256px;width:387px;height:24px"></div><div class="hl" id="h6" style="left:0px;top:284px;width:134px;height:24px"></div></div></div></div></div>
+
+        <div id="pk" class="sc"><div id="pBig">the exit package</div><div class="pill hd" id="pHd" style="left:490px">What leaving Canva gets you</div>
+          <div class="pc" id="c0" style="top:520px"><div class="tl" style="background:#3f77f5">6 mo</div><div><h3>At least <b>6 months</b> of salary</h3><p>wherever you live</p></div></div>
+          <div class="pc" id="c1" style="top:690px"><div class="tl" style="background:#2fbf57"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></div><div><h3><b>12 months</b> of healthcare</h3><p>where Canva already provides it</p></div></div>
+          <div class="pc" id="c2" style="top:860px"><div class="tl" style="background:#8a4dff">1:1</div><div><h3>Career <b>coaching</b></h3><p>one-on-one, plus interview prep</p></div></div>
+          <div class="pc" id="c3" style="top:1030px"><div class="tl" style="background:#55555f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="5" width="15" height="10" rx="1.500"/><path d="M2.500 19h19"/></svg></div><div><h3>Keep your <b>MacBook</b></h3><p>one-year vesting cliff removed</p></div></div>
+          <div class="pc" id="c4" style="top:1200px"><div class="tl" style="background:linear-gradient(135deg,#ffcf5c,#f4a92a);color:#2a1a00">$10K</div><div><h3><b>$10,000</b> grant</h3><p>start a business or project · no equity taken</p></div></div>
+          <div class="astra cv" id="aPk"></div></div>
+
+        <div id="wh" class="sc"><canvas id="cW"></canvas><div id="qq">?</div>
+          <div class="pill green" id="w1" style="left:290px;top:1220px">new role</div>
+          <div class="pill blue" id="w2" style="left:690px;top:1220px">move to Sydney</div>
+          <div class="pill red" id="w3" style="top:1320px">how many actually leave: not said</div></div>
+
+        <div id="mc" class="sc"><div class="q"><span class="qm">“</span><span class="qt">a <span class="mk" id="mk">master class</span> in how to handle layoffs</span></div>
+          <div class="src" id="src"><i>F</i>Fortune headline, Nov 6</div></div>
+
+        <div id="mark">@codenik</div>
+        <div id="caps"></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@KIT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s1-root");
+          const $ = (s) => root.querySelector(s);
+          const at = RL.cues(WORDS, VO), { keys, win, lerp, clamp01, E, rng } = RL;
+          const tl = gsap.timeline({ paused: true });
+          const S = RL.scene(D);
+
+          // ---- cues (whisper spellings) -------------------------------------------------------
+          const t0 = at("canva"), tNum = at("1,271"), tThat = at("that's"), t22 = at("22%"), tEv = at("everyone"), tPra = at("praising"), tHow = at("how they"),
+            tFo = at("the founder"), tGrow = at("growth"), tSlow = at("slowed"), tDec = at("decade."), tSo = at("so they're"), tCut = at("cutting"), tLay = at("layers"), tMerg = at("merging"), tOv = at("overlap."),
+            tBut = at("but look"), tSix = at("six"), tFull = at("a full"), tHc = at("healthcare,"), tOne = at("one-on-one"), tEven = at("you even"), tAnd = at("and there's"), tGr = at("grant"), tEq = at("no equity"),
+            tHas = at("canva hasn't"), tAct = at("actually"), tLv = at("leave,", tHas), tLi = at("but linkedin"), tMc = at("masterclass");
+
+          // ---- helpers ------------------------------------------------------------------------
+          const fade = (el, p, b) => { el.style.opacity = p; el.style.filter = p < 0.995 && p > 0 ? `blur(${(1 - p) * (b || 12)}px)` : "none"; };
+          function scene(id, a, b, fi, fo, draw) {
+            const el = $("#" + id);
+            S.bind((t) => {
+              const p = win(t, a, b, fi || 0.26, fo || 0.22);
+              el.style.visibility = p > 0 ? "visible" : "hidden";
+              if (p <= 0) return;
+              el.style.opacity = p;
+              el.style.filter = p < 0.995 ? `blur(${(1 - p) * 24}px)` : "none";
+              el.style.transform = `scale(${(0.97 + 0.03 * E.o3(p)) * (1 + 0.025 * clamp01((t - a) / (b - a)))})`;
+              if (draw) draw(t);
+            });
+          }
+          function pop(id, a, b, base) {
+            const el = $("#" + id), B = base === undefined ? "translateX(-50%)" : base;
+            S.bind((t) => { const p = win(t, a, b, 0.24, 0.2); el.style.opacity = p; el.style.filter = p > 0 && p < 0.995 ? `blur(${(1 - p) * 10}px)` : "none";
+              el.style.transform = `${B} scale(${0.9 + 0.1 * E.o3(p)})`; });
+          }
+          const cv = (id, w, h) => { const c = $("#" + id); if (!c.width || c.width === 300) { c.width = w || 1080; c.height = h || 1920; } return c.getContext("2d"); };
+          const CUR = '<svg viewBox="0 0 24 24"><path d="M4 2l15 12-7 .8-4 6.700z" fill="#a78bff" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg>';
+          $("#aPk").innerHTML = CUR + '<span><img src="assets/img/canva.jpg" alt="" /></span>';
+          const place = (el, x, y, p) => { el.style.transform = `translate(${x}px,${y}px)`; el.style.opacity = p === undefined ? 1 : p; };
+          const sx = (id, t, a, b) => { $(id).style.transform = `scaleX(${keys([[a, 0], [b, 1, "o3"]], t)})`; };
+
+          // ---- captions -----------------------------------------------------------------------
+          // ^bold  _italic serif_  [selection box]; one token per whisper word, asserted below
+          const LINES = ["^Canva just told", "[^1,271] people _their_", "_jobs_ are [^changing.]", "That's [^22%] of the company,", "and everyone is _praising_", "how they did it.",
+            "The _founder,_ ^Melanie ^Perkins,", "said, growth [_slowed_ this ^year]", "for the first time in a [^decade.]", "So they're ^cutting ^layers", "and _merging_ teams that [^overlap.]",
+            "But look at ^what you ^get", "when you [^leave.]", "At least [^six ^months] of salary,", "no matter where you _live._", "A full ^year of [^healthcare,]", "where Canva already covers it.",
+            "[^One-on-one ^career ^coaching.]", "You even keep your [^MacBook.]", "And there's a [^$10,000] ^grant", "to start a _business_", "or a project of your _own_", "with no [^equity ^taken.]",
+            "Canva hasn't said how many", "people actually ^leave,", "but ^LinkedIn is calling it", "a [_masterclass_]", "in how to handle ^layoffs."];
+          const caps = $("#caps"); const phrases = []; let wi = 0;
+          LINES.forEach((src) => {
+            const big = src[0] === "!"; const el = document.createElement("div"); el.className = "cap" + (big ? " big" : "");
+            const ph = { el, words: [], sels: [] }; let host = el, sel = null;
+            src.replace(/^!/, "").split(" ").forEach((raw) => {
+              let tk = raw;
+              if (tk[0] === "[") { tk = tk.slice(1); sel = document.createElement("span"); sel.className = "sel"; const bx = document.createElement("i"); bx.className = "box"; sel.appendChild(bx); el.appendChild(sel); host = sel; ph.sels.push({ bx, sel, t: WORDS[wi].start + VO, ws: [] }); }
+              const close = tk.endsWith("]"); if (close) tk = tk.slice(0, -1);
+              const w = document.createElement("span"); w.className = "w";
+              if (tk[0] === "^") { tk = tk.slice(1); w.classList.add("b"); }
+              if (tk[0] === "_") { tk = tk.replace(/_/g, ""); w.classList.add("i"); }
+              w.textContent = tk; host.appendChild(w);
+              if (!WORDS[wi]) throw new Error("caption has more words than whisper: " + tk);
+              ph.words.push({ w, s: WORDS[wi].start + VO, e: WORDS[wi].end + VO }); if (sel) ph.sels[ph.sels.length - 1].ws.push(ph.words[ph.words.length - 1]); wi++;
+              if (close) { host = el; sel = null; }
+            });
+            caps.appendChild(el); phrases.push(ph);
+          });
+          if (wi !== WORDS.length) throw new Error("caption words " + wi + " != whisper " + WORDS.length);
+          phrases.forEach((ph, i) => { ph.a = ph.words[0].s - 0.1; const nx = phrases[i + 1]; ph.b = nx ? nx.words[0].s - 0.1 : D + 1;
+            const last = ph.words[ph.words.length - 1].e; ph.b = Math.min(ph.b, last + 0.7); });
+          phrases[0].a = -1;
+          S.bind((t) => {
+            caps.classList.toggle("paper", t >= tLi - 0.04 && t < D + 2); $("#mark").classList.toggle("paper", t >= tLi - 0.04 && t < D + 2);
+            phrases.forEach((ph) => {
+              if (t < ph.a || t > ph.b + 0.2) { ph.el.style.display = "none"; return; }
+              ph.el.style.display = "block";
+              const out = clamp01((t - ph.b) / 0.2);
+              ph.el.style.opacity = 1 - out; ph.el.style.filter = out > 0 ? `blur(${out * 14}px)` : "none";
+              const right = (w) => w.offsetLeft + w.offsetWidth + (w.parentNode.classList.contains("sel") ? w.parentNode.offsetLeft + 12 : 0);
+              let edge = 0;
+              ph.words.forEach((o, k) => {
+                const p = ph === phrases[0] && k === 0 ? 1 : clamp01((t - o.s + 0.08) / 0.16);
+                const r = right(o.w); edge = lerp(edge, r, E.o3(p));
+                o.w.style.opacity = p; o.w.style.filter = p < 0.995 ? `blur(${(1 - p) * 9}px)` : "none";
+                o.w.classList.toggle("on", t >= o.s - 0.05 && t < o.e + 0.1);
+              });
+              const lastW = ph.words[ph.words.length - 1].w, wrapped = lastW.offsetTop !== ph.words[0].w.offsetTop && !lastW.parentNode.classList.contains("sel");
+              ph.el.style.transform = wrapped ? "none" : `translateX(${(right(lastW) - edge) / 2}px)`;
+              ph.sels.forEach((s) => { s.bx.style.opacity = clamp01((t - s.t + 0.02) / 0.1);
+                let r = 0; s.ws.forEach((o) => { r = lerp(r, o.w.offsetLeft + o.w.offsetWidth + 12, E.o3(clamp01((t - o.s + 0.08) / 0.16))); });
+                s.bx.style.right = Math.max(0, s.sel.offsetWidth - r) + "px"; });
+            });
+          });
+
+          // ---- backgrounds: the only hard cuts -------------------------------------------------
+          const bgp = $("#bgp");
+          S.bind((t) => { bgp.style.opacity = t >= tLi - 0.04 && t < D + 2 ? 1 : 0; });
+
+          // ---- 1. hook: 1,271 and the 22% ------------------------------------------------------
+          const cH = cv("cH"), GX = 250, GY = 960, GS = 48, rg = rng(3), ord = Array.from({ length: 100 }, (_, i) => i);
+          for (let i = 99; i > 0; i--) { const j = Math.floor(rg() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+          const rank = new Array(100); ord.forEach((v, k) => { rank[v] = k; });
+          scene("hk", -1, tEv + 0.12, 0.2, 0.22, (t) => {
+            cH.clearRect(0, 0, 1080, 1920);
+            for (let i = 0; i < 100; i++) { const x = GX + (i % 10) * GS + GS / 2, y = GY + Math.floor(i / 10) * GS + GS / 2, k = rank[i];
+              const on = k < 22 ? clamp01((t - t22 - k * 0.03) / 0.2) : 0, pu = k < 22 ? Math.sin(clamp01((t - t22 - k * 0.03) / 0.35) * Math.PI) * 5 : 0;
+              cH.fillStyle = on > 0.5 ? "#ff7a45" : "rgba(255,255,255,.38)"; cH.shadowColor = "#ff7a45"; cH.shadowBlur = on > 0.5 ? 18 : 0;
+              cH.beginPath(); cH.arc(x, y, 14 + pu, 0, 7); cH.fill(); cH.shadowBlur = 0; }
+            const bp = 1 + 0.05 * Math.sin(clamp01((t - tNum) / 0.4) * Math.PI); $("#big").style.transform = `scale(${bp})`;
+          });
+          pop("p22", t22 - 0.05, tEv + 0.1);
+
+          // ---- 2. Fortune headline + lede -------------------------------------------------------
+          scene("fh", tEv - 0.12, tFo - 0.05, 0.2, 0.01, (t) => {
+            sx("#h1", t, tPra, tPra + 0.4); sx("#h2", t, tHow, tHow + 0.5);
+            $("#pg1").style.transform = `translateY(${keys([[tEv, 0], [tFo, -10, "lin"]], t)}px)`;
+          });
+
+          // ---- 3. Perkins' note + layers collapse -----------------------------------------------
+          const cO = cv("org"), rows = [[0.5], [0.17, 0.5, 0.83], [0.17, 0.5, 0.83], [0.1, 0.3, 0.5, 0.7, 0.9]], RY = [1110, 1195, 1280, 1365];
+          scene("qt", tFo - 0.1, tBut - 0.05, 0.01, 0.01, (t) => {
+            fade($("#who"), keys([[tFo, 0], [tFo + 0.3, 1, "o3"]], t));
+            sx("#h3", t, tGrow + 0.1, tGrow + 0.6); sx("#h4", t, tGrow + 0.55, tDec + 0.15); sx("#h5", t, tCut + 0.1, tCut + 0.7); sx("#h6", t, tCut + 0.65, tOv);
+            cO.clearRect(0, 0, 1080, 1920);
+            const a = win(t, tSo - 0.05, tBut - 0.1, 0.25, 0.2); if (a <= 0) return; cO.globalAlpha = a;
+            const col = clamp01((t - tLay) / 0.45), mg = clamp01((t - tMerg - 0.2) / 0.5), X0 = 160, W = 660;
+            rows.forEach((r, ri) => {
+              let y = RY[ri]; if (ri > 1) y -= 85 * E.o3(col); if (ri === 2 && col > 0) return drawRow(r, y, 1 - col, ri);
+              drawRow(r, y, 1, ri, ri === 3 ? mg : 0);
+            });
+            function drawRow(r, y, al, ri, mer) {
+              if (ri === 2) { al = 1 - col; if (al <= 0) return; y = RY[2]; }
+              cO.globalAlpha = a * al;
+              r.forEach((f, i) => {
+                let x = X0 + f * W, w = 96; if (ri === 3 && mer) { if (i === 2) return; if (i === 1) { x = lerp(x, X0 + (0.5 + 0.1) * W, mer); w = 96 + mer * 92; } else if (i === 3) { x = lerp(x, X0 + 0.7 * W, mer); } }
+                cO.fillStyle = ri === 3 && mer > 0.4 && i === 1 ? "#ff7a45" : "#1d1d26"; cO.strokeStyle = ri === 3 && mer > 0.4 && i === 1 ? "#ff7a45" : "#5b6bff"; cO.lineWidth = 3;
+                cO.beginPath(); cO.roundRect(x - w / 2, y - 26, w, 52, 12); cO.fill(); cO.stroke();
+              });
+            }
+          });
+
+          // ---- 4. what leaving gets you ---------------------------------------------------------
+          const CT = [tSix - 0.2, tFull, tOne, tEven, tAnd], CY = [595, 765, 935, 1105, 1275];
+          const cards = [0, 1, 2, 3, 4].map((i) => $("#c" + i)), aPk = $("#aPk");
+          scene("pk", tBut - 0.1, tHas - 0.05, 0, 0, (t) => {
+            fade($("#pBig"), win(t, tBut + 0.1, tSix - 0.1, 0.3, 0.25)); fade($("#pHd"), win(t, tSix - 0.35, tHas, 0.25, 0.2));
+            cards.forEach((el, i) => { const p = win(t, CT[i], tHas - 0.1, 0.28, 0.2); el.style.opacity = p; el.style.filter = p > 0 && p < 0.995 ? `blur(${(1 - p) * 12}px)` : "none";
+              el.style.transform = `translateY(${(1 - E.o3(p)) * 40}px) scale(${0.94 + 0.06 * E.o3(p)})`;
+              const nx = i < 4 ? CT[i + 1] : tHas; el.classList.toggle("on", t >= CT[i] + 0.1 && t < nx - 0.05); });
+            let k = 0; CT.forEach((c, i) => { if (t >= c - 0.1) k = i; });
+            const cy = keys(CT.map((c, i) => [c, CY[i] - 62]), t), cx = keys(CT.map((c, i) => [c, 735 + (i % 2) * 20]), t);
+            place(aPk, cx, cy, win(t, tSix - 0.1, tHas - 0.1, 0.2, 0.2));
+          });
+
+          // ---- 5. who actually leaves -----------------------------------------------------------
+          const cW2 = cv("cW"), WX = 250, WY = 560;
+          scene("wh", tHas - 0.1, tLi - 0.05, 0, 0, (t) => {
+            cW2.clearRect(0, 0, 1080, 1920);
+            for (let i = 0; i < 100; i++) { const x = WX + (i % 10) * GS + GS / 2, y = WY + Math.floor(i / 10) * GS + GS / 2;
+              const h = ((i * 7919 + Math.floor(t * 7) * 104729) % 97) / 97, st = t < tAct ? -1 : h < 0.34 ? 0 : h < 0.62 ? 1 : 2;
+              cW2.fillStyle = st === 0 ? "#3ddc68" : st === 1 ? "#5b8cff" : st === 2 ? "#6b6b74" : "rgba(255,255,255,.38)";
+              cW2.beginPath(); cW2.arc(x, y, 14, 0, 7); cW2.fill(); }
+            const q = win(t, tLv - 0.05, tLi - 0.05, 0.2, 0.15); $("#qq").style.opacity = q * 0.9; $("#qq").style.transform = `scale(${0.85 + 0.15 * E.o4(q)})`;
+          });
+          pop("w1", tHas + 0.15, tLi - 0.1); pop("w2", tHas + 0.55, tLi - 0.1); pop("w3", tAct, tLi - 0.1);
+
+          // ---- 6. paper: the quote ---------------------------------------------------------------
+          scene("mc", tLi - 0.04, D + 1, 0.01, 0, (t) => {
+            $("#mk").style.setProperty("--k", keys([[tMc - 0.05, 0], [tMc + 0.5, 100, "o3"]], t) + "%");
+            fade($("#src"), keys([[tLi + 0.2, 0], [tLi + 0.5, 1, "o3"]], t));
+          });
+
+          S.attach(tl);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,538 @@
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "Deeper"
+  }
+ ],
+ [
+  "What happens",
+  "xsec",
+  {
+   "seed": 111,
+   "scenery": 4,
+   "layers": [
+    {
+     "to": 0.12,
+     "c": "#7A4A2C",
+     "tex": "peb"
+    },
+    {
+     "to": 0.7,
+     "c": "#874336",
+     "tex": "dash",
+     "band": true
+    },
+    {
+     "to": 1.6,
+     "c": "#9C5A3A",
+     "tex": "dots",
+     "band": true
+    },
+    {
+     "to": 2.6,
+     "c": "#BD7042",
+     "tex": "dash",
+     "band": true
+    },
+    {
+     "to": 3.6,
+     "c": "#C9542E",
+     "tex": "dots",
+     "band": true,
+     "hot": true
+    },
+    {
+     "to": 5.0,
+     "c": "#E2502A",
+     "tex": "dots",
+     "hot": true
+    }
+   ],
+   "bores": [
+    {
+     "id": "a",
+     "x": 860,
+     "to": 4.6,
+     "w": 40,
+     "at": "deeper",
+     "dur": 3.0,
+     "pod": "bit"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.2,
+     "z": 1.0
+    },
+    {
+     "at": "deeper",
+     "km": 4.3,
+     "x": 900,
+     "dur": 3.0
+    }
+   ],
+   "gauge": {
+    "max": 5,
+    "temp": true,
+    "at": "deeper",
+    "keys": [
+     {
+      "at": 0,
+      "d": 0,
+      "temp": 15
+     },
+     {
+      "at": "deeper",
+      "d": 4.6,
+      "temp": 300,
+      "dur": 3.0
+     }
+    ]
+   }
+  }
+ ],
+ [
+  "^go|+0.25",
+  "qc",
+  {
+   "clip": "movie-03",
+   "name": "The Core (2003)"
+  }
+ ],
+ [
+  "Above",
+  "xsec",
+  {
+   "seed": 111,
+   "scenery": 4,
+   "layers": [
+    {
+     "to": 0.12,
+     "c": "#7A4A2C",
+     "tex": "peb"
+    },
+    {
+     "to": 0.7,
+     "c": "#874336",
+     "tex": "dash",
+     "band": true
+    },
+    {
+     "to": 1.6,
+     "c": "#9C5A3A",
+     "tex": "dots",
+     "band": true
+    },
+    {
+     "to": 2.6,
+     "c": "#BD7042",
+     "tex": "dash",
+     "band": true
+    },
+    {
+     "to": 3.6,
+     "c": "#C9542E",
+     "tex": "dots",
+     "band": true,
+     "hot": true
+    },
+    {
+     "to": 5.0,
+     "c": "#E2502A",
+     "tex": "dots",
+     "hot": true
+    }
+   ],
+   "bores": [
+    {
+     "id": "a",
+     "x": 860,
+     "to": 4.6,
+     "w": 40,
+     "pod": "bit"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 4.2,
+     "x": 900,
+     "z": 1.0
+    }
+   ],
+   "gauge": {
+    "max": 5,
+    "temp": true,
+    "keys": [
+     {
+      "at": 0,
+      "d": 4.6,
+      "temp": 380
+     }
+    ]
+   },
+   "brk": [
+    {
+     "x": 1060,
+     "from": 3.6,
+     "to": 4.6,
+     "text": "374°C+",
+     "sub": "superhot rock",
+     "at": "374"
+    }
+   ],
+   "fl": [
+    {
+     "side": "l",
+     "at": "374"
+    },
+    {
+     "side": "r",
+     "at": "374"
+    }
+   ]
+  }
+ ],
+ [
+  "water turns",
+  "graph",
+  {
+   "title": {
+    "text": "Above 374°C...",
+    "at": 0.1,
+    "x": 300,
+    "y": 100
+   },
+   "notes": [
+    {
+     "text": "liquid",
+     "x": 360,
+     "y": 380,
+     "at": "liquid",
+     "cls": "lg"
+    },
+    {
+     "text": "gas",
+     "x": 1300,
+     "y": 380,
+     "at": "gas",
+     "cls": "lg"
+    },
+    {
+     "text": "supercritical = a bit of both",
+     "x": 520,
+     "y": 620,
+     "at": "supercritical",
+     "cls": "lg r"
+    },
+    {
+     "text": "and it carries way more energy",
+     "x": 560,
+     "y": 800,
+     "at": "more energy",
+     "cls": "sm"
+    }
+   ],
+   "circles": [
+    {
+     "x": 900,
+     "y": 690,
+     "r": 520,
+     "at": "supercritical|+0.3"
+    }
+   ]
+  }
+ ],
+ [
+  "Some researchers",
+  "blue",
+  {
+   "nums": [
+    {
+     "big": "5–10×",
+     "small": "more power per well (modelled)",
+     "x": 560,
+     "y": 300,
+     "at": "five"
+    }
+   ],
+   "prop": {
+    "art": "plant",
+    "w": 420,
+    "dy": 60
+   }
+  }
+ ],
+ [
+  "In 2009",
+  "map",
+  {
+   "pins": [
+    {
+     "lon": -16.78,
+     "lat": 65.7,
+     "big": "2009",
+     "name": "Krafla, Iceland",
+     "at": "Iceland"
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/krafla-iddp.jpg",
+     "x": 1200,
+     "y": 560,
+     "w": 620,
+     "h": 400,
+     "cap": "Krafla, Iceland",
+     "at": "magma"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "lon": -10,
+     "lat": 60,
+     "z": 2.0
+    },
+    {
+     "at": "drilling team",
+     "lon": -17.5,
+     "lat": 65,
+     "z": 7,
+     "dur": 1.6
+    }
+   ]
+  }
+ ],
+ [
+  "That well",
+  "xsec",
+  {
+   "seed": 113,
+   "scenery": 3,
+   "pxkm": 600,
+   "bores": [
+    {
+     "id": "a",
+     "x": 900,
+     "to": 2.1,
+     "w": 40,
+     "pod": "bit"
+    }
+   ],
+   "glow": [
+    {
+     "x": 900,
+     "km": 2.35,
+     "rx": 520,
+     "ry": 200,
+     "to": 1,
+     "c": "#FFE24A"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.5,
+     "x": 960,
+     "z": 0.95
+    }
+   ],
+   "brk": [
+    {
+     "x": 760,
+     "from": 0,
+     "to": 2.1,
+     "text": "2.1 KM",
+     "sub": "magma!",
+     "at": 0.2,
+     "side": "l"
+    }
+   ],
+   "labs": [
+    {
+     "x": 1040,
+     "km": 1.4,
+     "big": "450°C+",
+     "small": "steam",
+     "at": "450"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/absolute-cinema.png",
+     "x": 1260,
+     "y": 120,
+     "w": 520,
+     "rot": 3,
+     "at": "most powerful"
+    }
+   ]
+  }
+ ],
+ [
+  "Now startups",
+  "xsec",
+  {
+   "seed": 119,
+   "scenery": 3,
+   "pxkm": 600,
+   "bores": [
+    {
+     "id": "a",
+     "x": 900,
+     "to": 2.4,
+     "w": 40,
+     "at": 0.1,
+     "dur": 2.4,
+     "pod": "bit"
+    }
+   ],
+   "glow": [
+    {
+     "x": 900,
+     "km": 2.45,
+     "rx": 160,
+     "ry": 120,
+     "at": "millimeter",
+     "to": 1,
+     "c": "#F4FFB0",
+     "c2": "#C9FF0B"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.4,
+     "x": 960,
+     "z": 0.95
+    }
+   ],
+   "labs": [
+    {
+     "x": 1000,
+     "km": 1.6,
+     "big": "Quaise",
+     "name": "millimeter-wave drilling",
+     "sub": "melts rock instead of grinding",
+     "at": "Quays"
+    }
+   ],
+   "tags": [
+    {
+     "text": "Not making power yet",
+     "cls": "chip",
+     "x": 1240,
+     "y": 120,
+     "at": "None of this"
+    }
+   ]
+  }
+ ],
+ [
+  "For more than",
+  "planet",
+  {
+   "photo": {
+    "img": "assets/img/earth.jpg",
+    "out": "ground under us"
+   },
+   "r": 380,
+   "cx": 960,
+   "cy": 560,
+   "rays": {
+    "at": "leaking",
+    "n": 20
+   },
+   "stat": {
+    "big": "2.5×",
+    "small": "more than we use",
+    "x": 1380,
+    "y": 300,
+    "at": "twice the energy"
+   }
+  }
+ ],
+ [
+  "So would you",
+  "xsec",
+  {
+   "seed": 117,
+   "scenery": 3,
+   "objs": [
+    {
+     "art": "house",
+     "x": 420,
+     "w": 200
+    },
+    {
+     "art": "house",
+     "x": 660,
+     "w": 180
+    },
+    {
+     "art": "plant",
+     "x": 1180,
+     "w": 480,
+     "at": "geothermal plant"
+    },
+    {
+     "art": "house",
+     "x": 1560,
+     "w": 200
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "Your town?",
+     "cls": "callout",
+     "x": 640,
+     "y": 110,
+     "rot": -3,
+     "at": "your town|-0.2"
+    },
+    {
+     "text": "Tell me in the comments",
+     "cls": "chip",
+     "x": 700,
+     "y": 330,
+     "at": "comments"
+    }
+   ]
+  }
+ ],
+ [
+  "Thanks",
+  "endcard",
+  {
+   "credits": [
+    [
+     "Voice",
+     "Russell"
+    ],
+    [
+     "Music",
+     "Kevin MacLeod · Impact Andante"
+    ],
+    [
+     "Map",
+     "Natural Earth · EOX Sentinel-2"
+    ],
+    [
+     "Sources",
+     "in the description"
+    ]
+   ]
+  }
+ ]
+]

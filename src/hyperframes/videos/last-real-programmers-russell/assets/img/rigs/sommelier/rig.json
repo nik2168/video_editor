@@ -1,0 +1,25 @@
+{
+ "body": [
+  1160,
+  1280
+ ],
+ "head": [
+  591,
+  656
+ ],
+ "head_at": [
+  227.0,
+  0.0
+ ],
+ "pivot_in_head": [
+  327.5,
+  623.0
+ ],
+ "face": [
+  290,
+  94,
+  529,
+  529
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/sommelier.png"
+}

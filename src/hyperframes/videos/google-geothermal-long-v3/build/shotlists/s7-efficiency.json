@@ -1,0 +1,262 @@
+[
+[
+0,
+"lava",
+{
+"text": "The\nmath"
+}
+],
+[
+"Okay, but how",
+"blue",
+{
+"prop": {
+"art": "plant",
+"w": 520
+},
+"tags": [
+{
+"text": "How efficient?",
+"cls": "callout",
+"x": 120,
+"y": 90,
+"rot": -3,
+"at": 0.05
+},
+{
+"text": "Sounds bad at first",
+"cls": "chip",
+"x": 140,
+"y": 880,
+"at": "sounds bad"
+}
+]
+}
+],
+[
+"A plant like this",
+"cbars",
+{
+"title": "Heat turned into electricity",
+"unit": "%",
+"labW": 560,
+"max": 100,
+"items": [
+{
+"lab": "Geothermal (binary)",
+"v": 12,
+"c": "#FF8A1E",
+"at": 0.1
+},
+{
+"lab": "Average gas plant",
+"v": 45,
+"at": "modern gas"
+},
+{
+"lab": "Best gas plant",
+"v": 63,
+"at": "best ones"
+}
+],
+"src": "DiPippo 2016 (10–13%) · U.S. EIA 2025 · GE / Guinness 2018"
+}
+],
+[
+"But nobody is buying",
+"xsec",
+{
+"desert": true,
+"seed": 71,
+"objs": [
+{
+"art": "plant",
+"x": 640,
+"w": 560
+}
+],
+"cam": [
+{
+"at": 0,
+"km": 0.2,
+"z": 0.85
+}
+],
+"glow": [
+{
+"x": 640,
+"km": 1.4,
+"rx": 900,
+"ry": 240,
+"at": 0.1,
+"to": 0.9
+}
+],
+"tags": [
+{
+"text": "~88% of the heat: wasted",
+"cls": "callout md w",
+"x": 120,
+"y": 90,
+"rot": -2,
+"at": 0.05,
+"out": "nobody|-0.1"
+},
+{
+"text": "But nobody pays for it",
+"cls": "callout",
+"x": 120,
+"y": 90,
+"rot": 2,
+"at": "nobody"
+}
+],
+"meme": [
+{
+"img": "assets/memes/drake-fuel.jpg",
+"lay": "r",
+"w": 700,
+"at": "no fuel to ship",
+"cap": "Geothermal plants:"
+}
+]
+}
+],
+[
+"What matters much more",
+"blue",
+{
+"nums": [
+{
+"big": "8,760",
+"small": "hours in a year",
+"x": 560,
+"y": 300,
+"at": 0.05
+}
+],
+"tags": [
+{
+"text": "What really counts",
+"cls": "callout md",
+"x": 160,
+"y": 80,
+"rot": -2,
+"at": 0.05
+}
+]
+}
+],
+[
+"Because of nights",
+"dots",
+{
+"title": "How much of the year a plant runs",
+"gap": 4,
+"top": 220,
+"rows": [
+{
+"lab": "Solar farm",
+"n": 365,
+"lit": 88,
+"cols": 73,
+"c": "#FFC940",
+"dur": 1.2,
+"val": 24,
+"at": "solar farm"
+},
+{
+"lab": "Wind farm",
+"n": 365,
+"lit": 124,
+"cols": 73,
+"c": "#9FC2FF",
+"dur": 1.2,
+"val": 34,
+"at": "Wind manages"
+},
+{
+"lab": "The Geysers",
+"n": 365,
+"lit": 329,
+"cols": 73,
+"dur": 1.6,
+"val": 90,
+"hi": true,
+"at": "Geysers"
+}
+],
+"meme": [
+{
+"img": "assets/memes/gigachad.jpg",
+"w": 620,
+"at": "all year|-0.2",
+"out": "So it is|-0.12",
+"cap": "The Geysers, all year long",
+"x": 1230,
+"y": 560
+}
+],
+"src": "U.S. EIA 2025 capacity factors · The Geysers 2024"
+}
+],
+[
+"So it is a pretty bad",
+"xsec",
+{
+"desert": true,
+"seed": 73,
+"objs": [
+{
+"art": "plant",
+"x": 520,
+"w": 520
+},
+{
+"art": "datacenter",
+"x": 1080,
+"w": 480
+}
+],
+"night": {
+"at": "power plant|+0.2",
+"dur": 0.8
+},
+"cam": [
+{
+"at": 0,
+"km": -0.3,
+"z": 1.0
+}
+],
+"tags": [
+{
+"text": "Bad engine",
+"cls": "callout md w",
+"x": 160,
+"y": 100,
+"rot": -3,
+"at": "engine",
+"out": "power plant|-0.2"
+},
+{
+"text": "Great power plant",
+"cls": "callout md",
+"x": 160,
+"y": 100,
+"rot": 2,
+"at": "power plant"
+}
+],
+"meme": [
+{
+"img": "assets/memes/always-has-been.png",
+"lay": "r",
+"w": 700,
+"at": "power plant|+0.3",
+"cap": "Built for 24/7"
+}
+]
+}
+]
+]

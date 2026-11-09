@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- #18 (face + arrow + 2 words, Tomorrow Engineered shape) for title "Google's Wild Plan to Power AI With Earth's Core..." (11-03).
+     Real Engineering / Bright Side shape: real Earth photo (Apollo 17, NASA PD) with the upper-left quarter cut open to a glowing core,
+     a Google DC card on the surface and one glowing pipe down to the core. Text: 5,400°C (script s2 core temp) + FREE HEAT ("that heat is free").
+     Screenshot: node shot.cjs out.png t17-core-tap.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+@font-face { font-family: Rubik; font-weight: 900; src: url(rubik-900.woff2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: Anton, sans-serif;
+  background: radial-gradient(circle at 1010px 590px, #3a1204 0, #140602 420px, #000 760px); }
+:root { --cx: 1010px; --cy: 590px; --R: 470px; }
+.earth, .cut { position: absolute; left: calc(var(--cx) - var(--R)); top: calc(var(--cy) - var(--R)); width: calc(var(--R) * 2); height: calc(var(--R) * 2); border-radius: 50%; }
+/* disk in earth.jpg: centre ~ (700,700) of 1399, radius ~620 -> scale so the disk fills the div */
+.earth { background: url(earth.jpg) center / calc(var(--R) * 2 * 1399 / 1240) no-repeat;
+  box-shadow: 0 0 80px rgba(255,120,40,.35), inset -40px -30px 90px rgba(0,0,0,.55); filter: saturate(1.15) contrast(1.08); }
+.cut { clip-path: polygon(50% 50%, 50% -5%, -5% -5%, -5% 50%); overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0, #fff8d0 60px, #ffe45a 118px, #ffd23a 128px, #ff9a12 134px, #ff8a0e 245px, #ffb02a 252px, #e0400a 258px, #c42806 340px, #8a1604 462px, #5a3420 466px, #7a5838 500px); }
+.cut::before { content: ""; position: absolute; inset: 0; background: url(lava.jpg) center / 1300px auto; mix-blend-mode: multiply; opacity: .55;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 255px, #000 262px); }
+/* shading on the two cut faces so the wedge reads as depth */
+.cut::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 49.2%, rgba(60,10,0,.55) 50%), linear-gradient(180deg, rgba(0,0,0,0) 49.2%, rgba(60,10,0,.45) 50%); }
+.pipe { position: absolute; left: calc(var(--cx) - 46px); top: 150px; width: 20px; height: calc(var(--cy) - 150px - 60px); border-radius: 10px;
+  background: linear-gradient(90deg, #ffb347, #fff6c8 45%, #ffb347);
+  box-shadow: 0 0 18px 6px rgba(255,170,40,.85), 0 0 60px 20px rgba(255,90,10,.55); }
+.dc { position: absolute; left: calc(var(--cx) - 230px); top: 22px; width: 330px; height: 180px; border-radius: 16px; border: 5px solid #fff;
+  background: url(google-dc-4k.jpg) 58% 62% / 760px auto; box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+.g { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); height: 52px; padding: 0 20px; border-radius: 26px; background: #fff;
+  display: flex; align-items: center; box-shadow: 0 6px 16px rgba(0,0,0,.45); }
+.g img { height: 28px; margin-top: 4px; }
+.face { position: absolute; left: -250px; top: 70px; height: 820px; filter: drop-shadow(14px 0 30px rgba(0,0,0,.7)); }
+.txt { position: absolute; left: 42px; top: 200px; width: 470px; }
+.big { font: 400 150px/.95 Anton, sans-serif; color: #FFD21A; letter-spacing: 1px;
+  text-shadow: 0 6px 0 rgba(0,0,0,.6), 0 0 40px rgba(255,140,0,.35); -webkit-text-stroke: 2px rgba(0,0,0,.25); }
+.sub { margin-top: 18px; font: 400 92px/.95 Anton, sans-serif; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.6); }
+.tag { position: absolute; left: 150px; top: 26px; padding: 6px 22px 2px; background: #FFD21A; color: #111; border-radius: 12px;
+  font: 400 104px/1.05 Anton, sans-serif; letter-spacing: 1px; box-shadow: 0 10px 26px rgba(0,0,0,.6); transform: rotate(-2deg); }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+</style></head><body>
+<div class="earth"></div>
+<div class="cut"></div>
+<div class="pipe"></div>
+<div class="dc"><div class="g"><img src="google-logo.png" alt=""></div></div>
+<img class="face" src="pichai-serious.png" alt="">
+<div class="tag">24/7 POWER</div>
+<svg viewBox="0 0 1280 720"><defs><filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".6"/></filter></defs>
+<g filter="url(#sh)" fill="none" stroke="#FF2A1F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+<path d="M640 200 Q 760 210, 880 470"/><path d="M836 458 L 880 470 L 878 424"/></g></svg>
+</body></html>

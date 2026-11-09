@@ -1,0 +1,245 @@
+[
+ [
+  0,
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "I don't think so",
+  "word",
+  {
+   "b": "NO."
+  }
+ ],
+ [
+  "In the same",
+  "ev",
+  {
+   "img": "ev-so48",
+   "x": 90,
+   "w": 1250,
+   "rot": 1,
+   "hl": [
+    {
+     "p": "48% indicate they trust AI when they can easily validate the answers",
+     "at": "48%"
+    }
+   ],
+   "src": "Stack Overflow Developer Survey · <b>Oct 2026</b>"
+  }
+ ],
+ [
+  "And that's the skill",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "TAB?",
+     "cls": "lab",
+     "x": 200,
+     "y": 200,
+     "rot": -2,
+     "at": "Tab"
+    },
+    {
+     "text": "AGENT?",
+     "cls": "lab",
+     "x": 620,
+     "y": 200,
+     "rot": -2,
+     "at": "agent"
+    },
+    {
+     "text": "BY HAND?",
+     "cls": "lab",
+     "x": 1080,
+     "y": 200,
+     "rot": -2,
+     "at": "hand"
+    },
+    {
+     "text": "THE SKILL THAT MATTERS NOW",
+     "cls": "lab",
+     "x": 160,
+     "y": 480,
+     "rot": -2,
+     "at": 0.1,
+     "out": "Tab|-0.15"
+    }
+   ],
+   "bh": [
+    {
+     "rig": "tab",
+     "x": 140,
+     "y": 380,
+     "w": 420,
+     "at": "Tab",
+     "from": "b",
+     "boing": 7
+    },
+    {
+     "rig": "herder",
+     "x": 560,
+     "y": 380,
+     "w": 420,
+     "at": "agent",
+     "from": "b",
+     "boing": 7
+    },
+    {
+     "rig": "torvalds",
+     "x": 1020,
+     "y": 380,
+     "w": 420,
+     "at": "hand",
+     "from": "b",
+     "boing": 7
+    }
+   ]
+  }
+ ],
+ [
+  "What matters is",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "READ",
+     "cls": "lab xl",
+     "x": 120,
+     "y": 520,
+     "rot": -2,
+     "at": "read"
+    },
+    {
+     "text": "REVIEW",
+     "cls": "lab xl",
+     "x": 620,
+     "y": 520,
+     "rot": -2,
+     "at": "review"
+    },
+    {
+     "text": "FIX",
+     "cls": "lab r xl",
+     "x": 1360,
+     "y": 520,
+     "rot": -2,
+     "at": "fix"
+    }
+   ],
+   "push": [
+    1.0,
+    1.08
+   ],
+   "bv": "pc-blue"
+  }
+ ],
+ [
+  "Even Google",
+  "ev",
+  {
+   "img": "ev-google75b",
+   "x": 70,
+   "w": 1120,
+   "rot": -1.2,
+   "hl": [
+    {
+     "p": "approved by engineers",
+     "at": "Approved"
+    }
+   ],
+   "src": "Google · Cloud Next '26 · <b>22 Apr 2026</b>",
+   "bh": [
+    {
+     "rig": "pichai",
+     "x": 1260,
+     "y": 300,
+     "w": 540,
+     "at": 0.1,
+     "nod": [
+      {
+       "at": "engineers",
+       "a": 9
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  "So the last real",
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "Tell me in the comments",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "💬 WHICH TYPE ARE YOU?",
+     "cls": "lab xl",
+     "x": 360,
+     "y": 380,
+     "rot": -2,
+     "at": 0.1
+    }
+   ],
+   "bh": [
+    {
+     "rig": "tab",
+     "x": 80,
+     "y": 640,
+     "w": 300,
+     "at": 0.2,
+     "from": "b"
+    },
+    {
+     "rig": "vibe",
+     "x": 420,
+     "y": 640,
+     "w": 300,
+     "at": 0.35,
+     "from": "b"
+    },
+    {
+     "rig": "herder",
+     "x": 760,
+     "y": 640,
+     "w": 300,
+     "at": 0.5,
+     "from": "b"
+    },
+    {
+     "rig": "torvalds",
+     "x": 1100,
+     "y": 640,
+     "w": 300,
+     "at": 0.65,
+     "from": "b"
+    },
+    {
+     "rig": "ghost",
+     "x": 1440,
+     "y": 640,
+     "w": 300,
+     "at": 0.8,
+     "from": "b"
+    }
+   ]
+  }
+ ],
+ [
+  "Thanks for watching",
+  "end",
+  {
+   "p": "👇 Sources & links in the description",
+   "title": "Thanks for watching"
+  }
+ ]
+]

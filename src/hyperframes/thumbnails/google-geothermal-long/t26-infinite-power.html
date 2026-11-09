@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- #26 (user concept 1, 11-04): house Tech Report layout, flat charcoal, line-art drill icon, INFINITE / POWER?, Pichai right. Screenshot: DPR=1.5 node shot.cjs out.png t26-infinite-power.html -->
+<html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=block" rel="stylesheet"><link rel="stylesheet" href="tr.css">
+<style>
+  html, body { background: #1C1B1B; }
+  .block { position: absolute; left: 20px; width: 700px; top: 70px; text-align: center; }
+  .block .t { position: static; display: block; line-height: 1.02; color: #FFF4D2; font-size: 158px; }
+  .block .t.r { color: #FF2A4D; font-size: 178px; }
+  .icon { display: block; margin: 0 auto 10px; filter: drop-shadow(4px 5px 0 #0d0b0b); }
+  .face { left: 425px; top: 18px; height: 975px; transform: scaleX(-1); filter: contrast(1.05) saturate(1.05); }
+  .badge { color: #FFF4D2; font-size: 34px; top: 628px; }
+  .badge::after { background: #FF2A4D; }
+</style></head><body>
+  <img class="face" src="pichai-serious-clean.png" alt="">
+  <div class="block">
+    <!-- drill rig: derrick, cross braces, drill string into the ground, bit -->
+    <svg class="icon" width="165" height="165" viewBox="0 0 120 120" fill="none" stroke="#FFF4D2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 78 L54 8 H66 L80 78"/><path d="M47 44 H73 M43 62 H77 M50 26 H70 M47 44 L77 62 M73 44 L43 62"/>
+      <path d="M14 78 H106"/><path d="M60 78 V100"/><path d="M52 100 H68 L60 116 Z"/>
+    </svg>
+    <div class="t">Infinite</div>
+    <div class="t r">Power?</div>
+  </div>
+  <div class="badge">The Tech Report</div>
+</body></html>

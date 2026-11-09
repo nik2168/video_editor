@@ -1,0 +1,9 @@
+[
+ {"id": "s1-cold-open", "pre": 0.3, "tail": 0.6},
+ {"id": "s2-canva", "pre": 0.5, "tail": 0.5},
+ {"id": "s3-the-list", "pre": 0.5, "tail": 0.5},
+ {"id": "s4-three-reasons", "pre": 0.5, "tail": 0.5},
+ {"id": "s5-india", "pre": 0.5, "tail": 0.5},
+ {"id": "s6-human", "pre": 0.6, "tail": 0.5},
+ {"id": "s7-close", "pre": 0.6, "tail": 5.6}
+]

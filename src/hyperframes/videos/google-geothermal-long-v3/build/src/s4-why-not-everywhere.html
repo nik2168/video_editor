@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+[
+0,
+"lava",
+{
+"text": "The\nold way"
+}
+],
+[
+"Geothermal itself",
+"graph",
+{
+"photo": {
+"img": "assets/img/real/larderello-1904.jpg",
+"cap": "Larderello's steam, 1930s",
+"w": 760,
+"h": 820
+},
+"title": {
+"text": "1904 · Larderello, Italy",
+"at": 0.05
+},
+"notes": [
+{
+"text": "A prince + natural steam",
+"x": 860,
+"y": 300,
+"at": "prince",
+"cls": "sm"
+},
+{
+"text": "→ a few light bulbs",
+"x": 860,
+"y": 430,
+"at": "light bulbs",
+"cls": "sm r"
+}
+]
+}
+],
+[
+"and that spot still",
+"paper",
+{
+"wins": [
+{
+"img": "assets/img/real/larderello-today.jpg",
+"x": 260,
+"y": 200,
+"w": 1400,
+"h": 640,
+"at": 0.05
+}
+],
+"pill": {
+"text": "Larderello today · still making power",
+"x": 300,
+"y": 820
+},
+"tags": [
+{
+"text": "122 years later",
+"cls": "callout md",
+"x": 300,
+"y": 50,
+"rot": -2,
+"at": 0.1
+}
+],
+"gv": {
+"src": "applause",
+"at": "power plant today|-0.1",
+"dur": 2.0,
+"x": 1040,
+"y": 330,
+"w": 800,
+"rot": 2,
+"cap": "Still running after 122 years"
+}
+}
+],
+[
+"It heats nine",
+"map",
+{
+"hi": [
+{
+"iso": "ISL",
+"at": "Iceland|-0.3"
+}
+],
+"pins": [
+{
+"lon": -19.0,
+"lat": 64.9,
+"big": "9 in 10",
+"small": "homes heated",
+"name": "Iceland",
+"at": "Iceland|+0.1",
+"side": "l"
+}
+],
+"cam": [
+{
+"at": 0,
+"lon": 10,
+"lat": 40,
+"z": 1.4
+},
+{
+"at": 0.15,
+"lon": 2,
+"lat": 63,
+"z": 4.2,
+"dur": 1.6
+}
+],
+"pics": [
+{
+"img": "assets/img/real/iceland-plant.jpg",
+"x": 1040,
+"y": 190,
+"w": 800,
+"h": 520,
+"cap": "Iceland",
+"at": "Iceland|+0.5"
+}
+]
+}
+],
+[
+"But worldwide",
+"dots",
+{
+"top": 250,
+"gap": 5,
+"rows": [
+{
+"lab": "Geothermal's share of the world's electricity",
+"n": 1000,
+"lit": 3,
+"cols": 50,
+"c": "#FF8A1E",
+"ring": true,
+"dur": 0.4,
+"val": 0.3,
+"dec": 1,
+"hi": true,
+"at": "0.3",
+"start": 523
+}
+],
+"tags": [
+{
+"text": "~16 GW worldwide",
+"cls": "chip",
+"x": 140,
+"y": 120,
+"at": "electricity"
+}
+],
+"gv": {
+"src": "surprised-pikachu",
+"at": "electricity|+0.1",
+"dur": 1.6,
+"cap": "Geothermal, after 122 years:",
+"x": 1250,
+"y": 560,
+"w": 600,
+"rot": 2
+},
+"src": "REN21 GSR 2025 · IRENA 2026"
+}
+],
+[
+"Old geothermal needs",
+"blue",
+{
+"nums": [
+{
+"big": "Heat",
+"small": "hot rock",
+"x": 120,
+"y": 330,
+"at": "Heat|-0.1",
+"rot": -3
+},
+{
+"big": "Water",
+"small": "to carry it up",
+"x": 640,
+"y": 330,
+"at": "water|+0.1",
+"rot": 2
+},
+{
+"big": "Cracks",
+"small": "so the water can move",
+"x": 1240,
+"y": 330,
+"at": "cracks in the rock",
+"rot": -2
+}
+],
+"tags": [
+{
+"text": "All in one place",
+"cls": "callout md w",
+"x": 140,
+"y": 70,
+"rot": -2,
+"at": "same place|-0.2"
+}
+]
+}
+],
+[
+"You only get all three",
+"blank",
+{
+"bv": "strokkur-video",
+"src": "Strokkur geyser, Iceland",
+"tags": [
+{
+"text": "Volcanoes & plate edges",
+"cls": "callout md",
+"x": 120,
+"y": 100,
+"rot": -2,
+"at": "volcanoes|-0.2"
+}
+],
+"meme": [
+{
+"img": "assets/memes/one-does-not-simply.jpg",
+"lay": "r",
+"w": 780,
+"at": "all three|+0.3",
+"cap": "Find all three in one place",
+"y": 80
+}
+]
+}
+],
+[
+"Everywhere else",
+"xsec",
+{
+"seed": 43,
+"scenery": 5,
+"cam": [
+{
+"at": 0,
+"km": 1.0,
+"z": 0.85
+}
+],
+"glow": [
+{
+"x": 960,
+"km": 2.0,
+"rx": 1100,
+"ry": 200,
+"at": 0.1,
+"to": 0.7
+}
+],
+"tags": [
+{
+"text": "Hot · dry · solid",
+"cls": "callout md",
+"x": 340,
+"y": 110,
+"rot": -2,
+"at": 0.1
+},
+{
+"text": "No water · no cracks",
+"cls": "chip",
+"x": 360,
+"y": 300,
+"at": "solid"
+}
+]
+}
+],
+[
+"What if we make",
+"xsec",
+{
+"seed": 45,
+"scenery": 3,
+"bores": [
+{
+"id": "a",
+"x": 420,
+"to": 2.0,
+"w": 34,
+"pod": "none"
+},
+{
+"id": "b",
+"x": 780,
+"to": 2.0,
+"w": 34,
+"pod": "none"
+}
+],
+"cracks": {
+"a": "a",
+"b": "b",
+"n": 6,
+"at": "cracks ourselves"
+},
+"cam": [
+{
+"at": 0,
+"km": 1.4,
+"x": 900,
+"z": 0.9
+}
+],
+"tags": [
+{
+"text": "Make the cracks",
+"cls": "callout md w",
+"x": 1180,
+"y": 110,
+"rot": 2,
+"at": "ourselves|+0.1"
+}
+],
+"meme": [
+{
+"img": "assets/memes/imagination-spongebob.jpg",
+"lay": "r",
+"w": 760,
+"at": "make the cracks|-0.2",
+"cap": "Just make the cracks"
+}
+]
+}
+],
+[
+"A lab in New Mexico",
+"graph",
+{
+"photo": {
+"img": "assets/img/real/fenton-hill.jpg",
+"cap": "Fenton Hill, Los Alamos",
+"w": 640,
+"h": 760
+},
+"title": {
+"text": "Los Alamos · 1970s",
+"at": 0.05
+},
+"notes": [
+{
+"text": "it worked...",
+"x": 900,
+"y": 330,
+"at": "It worked",
+"cls": "lg"
+},
+{
+"text": "...but the water moved too slowly",
+"x": 900,
+"y": 500,
+"at": "too slowly",
+"cls": "sm"
+},
+{
+"text": "to pay for the wells",
+"x": 900,
+"y": 620,
+"at": "pay for",
+"cls": "sm r"
+}
+],
+"circles": [
+{
+"x": 1120,
+"y": 370,
+"r": 200,
+"at": "It worked"
+}
+]
+}
+],
+[
+"A project in Basel",
+"map",
+{
+"pins": [
+{
+"lon": 7.59,
+"lat": 47.56,
+"big": "M3.4",
+"name": "Basel · 2006",
+"at": "Switzerland",
+"side": "l"
+}
+],
+"tags": [
+{
+"text": "Shut down",
+"cls": "callout md",
+"x": 1180,
+"y": 640,
+"rot": 2,
+"at": "shut down"
+}
+],
+"cam": [
+{
+"at": 0,
+"lon": 5,
+"lat": 45,
+"z": 1.4
+},
+{
+"at": 0.2,
+"lon": 9,
+"lat": 47.2,
+"z": 7,
+"dur": 1.4
+}
+],
+"gv": {
+"src": "this-is-fine",
+"at": "earthquake",
+"dur": 2.0,
+"cap": "Basel, 2006:",
+"x": 1120,
+"y": 150,
+"w": 740,
+"rot": 2
+}
+}
+],
+[
+"And in 2017",
+"map",
+{
+"pins": [
+{
+"lon": 129.37,
+"lat": 36.02,
+"big": "M5.4",
+"name": "Pohang · 2017",
+"at": "South Korea",
+"side": "l"
+}
+],
+"pics": [
+{
+"img": "assets/img/real/pohang.jpg",
+"x": 1010,
+"y": 220,
+"w": 820,
+"h": 560,
+"cap": "Pohang, South Korea",
+"at": "hundred people|-0.3",
+"rot": 2
+}
+],
+"cam": [
+{
+"at": 0,
+"lon": 120,
+"lat": 35,
+"z": 1.4
+},
+{
+"at": 0.3,
+"lon": 136,
+"lat": 36,
+"z": 6.5,
+"dur": 1.6
+}
+]
+}
+],
+[
+"For decades",
+"xsec",
+{
+"seed": 47,
+"scenery": 4,
+"night": {
+"at": 0.05,
+"dur": 0.6
+},
+"cam": [
+{
+"at": 0,
+"km": -0.25,
+"z": 1.0
+}
+],
+"tags": [
+{
+"text": "For decades...",
+"cls": "callout md w",
+"x": 160,
+"y": 110,
+"rot": -2,
+"at": 0.1,
+"out": "dead"
+},
+{
+"text": "Dead end",
+"cls": "callout",
+"x": 520,
+"y": 120,
+"rot": -3,
+"at": "dead"
+}
+],
+"gv": {
+"src": "coffin-dance",
+"at": "dead end|+0.15",
+"dur": 2.2,
+"full": true,
+"cap": "Homemade geothermal, for decades:"
+}
+}
+]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+        /*@CUT_CSS*/
+      </style>
+
+      <div id="s4-why-not-everywhere-root" data-composition-id="s4-why-not-everywhere" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm ca" style="--accent: #1FD1FF"><div class="bg"></div><div class="mark" data-layout-ignore>@itsrushborn</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        window.CUT_ACCENT = "#1FD1FF"; window.CUT_COLD = "#2C7EE1";
+        /*@STORY_JS*/
+        /*@CUT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s4-why-not-everywhere-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s4-why-not-everywhere"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

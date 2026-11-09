@@ -1,0 +1,25 @@
+{
+ "body": [
+  1359,
+  1744
+ ],
+ "head": [
+  778,
+  881
+ ],
+ "head_at": [
+  350.0,
+  32.0
+ ],
+ "pivot_in_head": [
+  269.1,
+  839.4
+ ],
+ "face": [
+  461,
+  350,
+  383,
+  614
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/stallman.png"
+}

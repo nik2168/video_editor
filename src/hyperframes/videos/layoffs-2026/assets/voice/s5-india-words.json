@@ -1,0 +1,732 @@
+[
+{
+"text": "But",
+"start": 0.08,
+"end": 0.2
+},
+{
+"text": "here's",
+"start": 0.2,
+"end": 0.6
+},
+{
+"text": "the",
+"start": 0.6,
+"end": 0.67
+},
+{
+"text": "part",
+"start": 0.8,
+"end": 1.07
+},
+{
+"text": "the",
+"start": 1.07,
+"end": 1.26
+},
+{
+"text": "headlines",
+"start": 1.26,
+"end": 1.7
+},
+{
+"text": "miss.",
+"start": 2.04,
+"end": 2.16
+},
+{
+"text": "Not",
+"start": 2.24,
+"end": 2.36
+},
+{
+"text": "every",
+"start": 2.36,
+"end": 2.7
+},
+{
+"text": "big",
+"start": 2.7,
+"end": 2.83
+},
+{
+"text": "company",
+"start": 2.96,
+"end": 3.38
+},
+{
+"text": "is",
+"start": 3.38,
+"end": 3.49
+},
+{
+"text": "shrinking.",
+"start": 3.53,
+"end": 4.16
+},
+{
+"text": "Some",
+"start": 4.25,
+"end": 4.4
+},
+{
+"text": "of",
+"start": 4.4,
+"end": 4.52
+},
+{
+"text": "the",
+"start": 4.52,
+"end": 4.7
+},
+{
+"text": "biggest",
+"start": 4.7,
+"end": 5.13
+},
+{
+"text": "IT",
+"start": 5.13,
+"end": 5.25
+},
+{
+"text": "services",
+"start": 5.25,
+"end": 5.75
+},
+{
+"text": "companies",
+"start": 5.75,
+"end": 5.88
+},
+{
+"text": "in",
+"start": 6.17,
+"end": 6.24
+},
+{
+"text": "the",
+"start": 6.39,
+"end": 6.4
+},
+{
+"text": "world",
+"start": 6.4,
+"end": 6.68
+},
+{
+"text": "actually",
+"start": 6.76,
+"end": 7.15
+},
+{
+"text": "added",
+"start": 7.2,
+"end": 7.35
+},
+{
+"text": "people",
+"start": 7.48,
+"end": 7.83
+},
+{
+"text": "in",
+"start": 7.83,
+"end": 7.94
+},
+{
+"text": "their",
+"start": 7.94,
+"end": 8.25
+},
+{
+"text": "latest",
+"start": 8.25,
+"end": 8.4
+},
+{
+"text": "results.",
+"start": 8.91,
+"end": 9.23
+},
+{
+"text": "HCL",
+"start": 9.34,
+"end": 9.54
+},
+{
+"text": "Tech",
+"start": 9.54,
+"end": 9.93
+},
+{
+"text": "added",
+"start": 9.93,
+"end": 10.42
+},
+{
+"text": "about",
+"start": 10.42,
+"end": 10.91
+},
+{
+"text": "6,500.",
+"start": 10.91,
+"end": 12.34
+},
+{
+"text": "Infosys",
+"start": 12.43,
+"end": 12.8
+},
+{
+"text": "added",
+"start": 12.86,
+"end": 13.21
+},
+{
+"text": "about",
+"start": 13.21,
+"end": 13.57
+},
+{
+"text": "4,500.",
+"start": 13.57,
+"end": 14.88
+},
+{
+"text": "TCS",
+"start": 14.96,
+"end": 15.12
+},
+{
+"text": "added",
+"start": 15.12,
+"end": 15.54
+},
+{
+"text": "more",
+"start": 15.54,
+"end": 15.87
+},
+{
+"text": "than",
+"start": 15.87,
+"end": 16.17
+},
+{
+"text": "4,000.",
+"start": 16.19,
+"end": 17.4
+},
+{
+"text": "But",
+"start": 17.48,
+"end": 17.57
+},
+{
+"text": "Wipro",
+"start": 17.57,
+"end": 17.84
+},
+{
+"text": "went",
+"start": 17.84,
+"end": 18.06
+},
+{
+"text": "the",
+"start": 18.06,
+"end": 18.21
+},
+{
+"text": "other",
+"start": 18.23,
+"end": 18.51
+},
+{
+"text": "way",
+"start": 18.51,
+"end": 18.69
+},
+{
+"text": "and",
+"start": 18.71,
+"end": 19.05
+},
+{
+"text": "lost",
+"start": 19.05,
+"end": 19.49
+},
+{
+"text": "6,700.",
+"start": 19.63,
+"end": 21.31
+},
+{
+"text": "So",
+"start": 21.46,
+"end": 21.49
+},
+{
+"text": "the",
+"start": 21.49,
+"end": 21.66
+},
+{
+"text": "cuts",
+"start": 21.66,
+"end": 21.84
+},
+{
+"text": "aren't",
+"start": 21.9,
+"end": 22.2
+},
+{
+"text": "everywhere.",
+"start": 22.2,
+"end": 22.98
+},
+{
+"text": "They're",
+"start": 23.07,
+"end": 23.42
+},
+{
+"text": "landing",
+"start": 23.42,
+"end": 23.86
+},
+{
+"text": "in",
+"start": 23.86,
+"end": 23.98
+},
+{
+"text": "very",
+"start": 23.98,
+"end": 24.23
+},
+{
+"text": "specific",
+"start": 24.23,
+"end": 24.68
+},
+{
+"text": "places.",
+"start": 25.01,
+"end": 25.34
+},
+{
+"text": "Oracle",
+"start": 25.42,
+"end": 25.72
+},
+{
+"text": "started",
+"start": 25.77,
+"end": 26.19
+},
+{
+"text": "a",
+"start": 26.19,
+"end": 26.25
+},
+{
+"text": "new",
+"start": 26.25,
+"end": 26.45
+},
+{
+"text": "round",
+"start": 26.45,
+"end": 26.77
+},
+{
+"text": "in",
+"start": 26.77,
+"end": 26.91
+},
+{
+"text": "September.",
+"start": 26.91,
+"end": 27.74
+},
+{
+"text": "Microsoft",
+"start": 27.82,
+"end": 28.33
+},
+{
+"text": "has",
+"start": 28.33,
+"end": 28.41
+},
+{
+"text": "been",
+"start": 28.54,
+"end": 28.78
+},
+{
+"text": "offering",
+"start": 28.78,
+"end": 29.26
+},
+{
+"text": "exit",
+"start": 29.28,
+"end": 29.45
+},
+{
+"text": "packages",
+"start": 29.97,
+"end": 30.12
+},
+{
+"text": "to",
+"start": 30.2,
+"end": 30.23
+},
+{
+"text": "people",
+"start": 30.23,
+"end": 30.58
+},
+{
+"text": "who'd",
+"start": 30.58,
+"end": 30.79
+},
+{
+"text": "rather",
+"start": 30.92,
+"end": 31.21
+},
+{
+"text": "leave",
+"start": 31.21,
+"end": 31.41
+},
+{
+"text": "on",
+"start": 31.49,
+"end": 31.61
+},
+{
+"text": "their",
+"start": 31.61,
+"end": 31.83
+},
+{
+"text": "own.",
+"start": 31.83,
+"end": 32.2
+},
+{
+"text": "And",
+"start": 32.2,
+"end": 32.3
+},
+{
+"text": "in",
+"start": 32.3,
+"end": 32.42
+},
+{
+"text": "late",
+"start": 32.42,
+"end": 32.66
+},
+{
+"text": "October,",
+"start": 32.66,
+"end": 33.24
+},
+{
+"text": "a",
+"start": 33.24,
+"end": 33.29
+},
+{
+"text": "company",
+"start": 33.29,
+"end": 33.64
+},
+{
+"text": "called",
+"start": 33.64,
+"end": 33.83
+},
+{
+"text": "InnoData",
+"start": 34.11,
+"end": 34.56
+},
+{
+"text": "reportedly",
+"start": 34.66,
+"end": 35.25
+},
+{
+"text": "let",
+"start": 35.38,
+"end": 35.53
+},
+{
+"text": "go",
+"start": 35.53,
+"end": 35.67
+},
+{
+"text": "of",
+"start": 35.67,
+"end": 35.8
+},
+{
+"text": "around",
+"start": 35.8,
+"end": 36.25
+},
+{
+"text": "550",
+"start": 36.25,
+"end": 36.91
+},
+{
+"text": "people.",
+"start": 36.91,
+"end": 37.6
+},
+{
+"text": "The",
+"start": 37.69,
+"end": 37.82
+},
+{
+"text": "ironic",
+"start": 37.82,
+"end": 38.26
+},
+{
+"text": "part?",
+"start": 38.26,
+"end": 38.79
+},
+{
+"text": "InnoData's",
+"start": 38.88,
+"end": 39.26
+},
+{
+"text": "business",
+"start": 39.26,
+"end": 39.65
+},
+{
+"text": "is",
+"start": 39.65,
+"end": 39.74
+},
+{
+"text": "preparing",
+"start": 39.74,
+"end": 40.23
+},
+{
+"text": "the",
+"start": 40.23,
+"end": 40.42
+},
+{
+"text": "data",
+"start": 40.42,
+"end": 40.52
+},
+{
+"text": "that",
+"start": 40.74,
+"end": 40.95
+},
+{
+"text": "companies",
+"start": 40.95,
+"end": 41.6
+},
+{
+"text": "use",
+"start": 41.6,
+"end": 41.8
+},
+{
+"text": "to",
+"start": 41.8,
+"end": 41.95
+},
+{
+"text": "train",
+"start": 41.95,
+"end": 42.31
+},
+{
+"text": "AI,",
+"start": 42.31,
+"end": 42.48
+},
+{
+"text": "and",
+"start": 42.56,
+"end": 42.64
+},
+{
+"text": "then",
+"start": 42.64,
+"end": 42.85
+},
+{
+"text": "there's",
+"start": 42.85,
+"end": 43.15
+},
+{
+"text": "the",
+"start": 43.28,
+"end": 43.38
+},
+{
+"text": "quieter",
+"start": 43.38,
+"end": 43.74
+},
+{
+"text": "kind,",
+"start": 43.74,
+"end": 44.0
+},
+{
+"text": "which",
+"start": 44.08,
+"end": 44.29
+},
+{
+"text": "some",
+"start": 44.29,
+"end": 44.46
+},
+{
+"text": "people",
+"start": 44.52,
+"end": 44.87
+},
+{
+"text": "call",
+"start": 44.87,
+"end": 45.1
+},
+{
+"text": "silent",
+"start": 45.1,
+"end": 45.45
+},
+{
+"text": "layoffs.",
+"start": 45.45,
+"end": 46.08
+},
+{
+"text": "No",
+"start": 46.16,
+"end": 46.19
+},
+{
+"text": "big",
+"start": 46.19,
+"end": 46.35
+},
+{
+"text": "announcement.",
+"start": 46.35,
+"end": 47.18
+},
+{
+"text": "Just",
+"start": 47.27,
+"end": 47.42
+},
+{
+"text": "a",
+"start": 47.42,
+"end": 47.48
+},
+{
+"text": "bad",
+"start": 47.48,
+"end": 47.64
+},
+{
+"text": "performance",
+"start": 47.7,
+"end": 48.31
+},
+{
+"text": "review,",
+"start": 48.31,
+"end": 48.8
+},
+{
+"text": "a",
+"start": 48.8,
+"end": 48.89
+},
+{
+"text": "role",
+"start": 48.89,
+"end": 49.08
+},
+{
+"text": "that",
+"start": 49.08,
+"end": 49.26
+},
+{
+"text": "gets",
+"start": 49.32,
+"end": 49.47
+},
+{
+"text": "restructured,",
+"start": 49.6,
+"end": 50.24
+},
+{
+"text": "and",
+"start": 50.32,
+"end": 50.41
+},
+{
+"text": "a",
+"start": 50.41,
+"end": 50.46
+},
+{
+"text": "nudge",
+"start": 50.46,
+"end": 50.7
+},
+{
+"text": "towards",
+"start": 50.76,
+"end": 51.14
+},
+{
+"text": "the",
+"start": 51.14,
+"end": 51.31
+},
+{
+"text": "door.",
+"start": 51.31,
+"end": 51.73
+}
+]

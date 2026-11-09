@@ -75,11 +75,13 @@ class Ctx:
     def L(self, t): return round(t - self.base, 3)            # absolute -> section-local
     def id(self, tag): self.n += 1; return f"{self.sid}-{tag}{self.n}"
 
+SAFE = (70, 260, 900, 1400)    # 9:16 text box (x0, y0, x1, y1): clear of the Shorts header, right-hand buttons and bottom title
+
 def default_slots():
-    """(left, width, top[, align]); 9:16 centres text above/below the subject, 16:9 runs a left-aligned column beside it"""
+    """(left, width, top[, align]); 9:16 centres text inside SAFE above/below the subject, 16:9 runs a left-aligned column beside it"""
     if V:
-        return {"top": (40, W - 80, 220), "top2": (40, W - 80, 345), "head": (40, W - 80, 470), "mid": (40, W - 80, 860),
-                "bottom": (40, W - 80, 1385), "bottom2": (40, W - 80, 1500), "low": (40, W - 80, 1640)}
+        return {"top": (70, 830, 290), "top2": (70, 830, 410), "head": (70, 830, 290), "mid": (70, 830, 860),
+                "bottom": (70, 830, 1180), "bottom2": (70, 830, 1290), "low": (70, 830, 1290)}
     return {k: (90, 1000, y, "left") for k, y in (("top", 170), ("top2", 290), ("head", 170), ("mid", 470), ("bottom", 640), ("bottom2", 760), ("low", 880))}
 
 def centred_slots():
@@ -132,6 +134,12 @@ def text_item(ctx, item):
     left, width, top = item.get("x", sl[0]), item.get("w", sl[1]), item.get("y", sl[2])
     align = item.get("align", sl[3] if len(sl) > 3 else "center")
     cls = item.get("cls", "")
+    if not item.get("noguard"):
+        txt = re.sub(r"[*!+]", "", item.get("words") or f'{item.get("prefix", "")}{item.get("to", "")}{item.get("suffix", "")}')
+        if fx == "count" and item.get("fmt") == "comma": txt += "," * (len(str(item.get("to", ""))) // 3)
+        est = len(txt) * size * 0.6
+        if V and est > width + 2: raise SystemExit(f"text too wide for its {width}px slot (~{est:.0f}px): {txt!r} - lower its size")
+        safe_check(left, top, width, size * 1.05, txt)
     parts = []
     if fx == "count":
         t0, t1 = sc.at(item.get("at", 0)), sc.at(item.get("until"), sc.at(item.get("at", 0)) + 0.6)
@@ -197,8 +205,8 @@ def bg(kind, ctx, o):
                 f'background:linear-gradient({c1},{c2} 70%,{c3})"></div>'
                 f'<div style="position:absolute;left:{-W * 1.4:.0f}px;top:{-H * 1.2:.0f}px;width:{W * 3.8:.0f}px;height:{floor_y + H * 1.2:.0f}px;'
                 'background:url(assets/img/em/grain.png);opacity:.16;mix-blend-mode:soft-light"></div>')
-        floor = (f'<div class="p3" style="left:{-W * 1.4:.0f}px;top:{floor_y}px;width:{W * 3.8:.0f}px;height:1150px;transform:translateZ(-420px) rotateX(90deg);'
-                 f'transform-origin:50% 0;background:radial-gradient(30% 40% at 50% 0%,rgba(255,255,255,.22),transparent 70%),linear-gradient({c3},#121c5a 70%)"></div>')
+        floor = (f'<div class="p3" style="left:{-W * o.get("floor_wx", 1.4):.0f}px;top:{floor_y}px;width:{W * (2 * o.get("floor_wx", 1.4) + 1):.0f}px;height:{o.get("floor_h", 1150)}px;transform:translateZ(-420px) rotateX(90deg);'
+                 f'transform-origin:50% 0;background:radial-gradient(30% 40% at 50% 0%,rgba(255,255,255,.22),transparent 70%),linear-gradient({c3},{o.get("floor_c", "#121c5a")} 70%)"></div>')
         return f'<div class="p3 layer" id="{ctx.sid}-bg" style="left:0;top:0;width:{W}px;height:{H}px;transform:translateZ(-420px)">{wall}</div>' + floor
     if kind == "velvet":
         return full(-560, f'<div style="position:absolute;left:{-W * 0.7:.0f}px;top:{-H * 0.7:.0f}px;width:{W * 2.4:.0f}px;height:{H * 2.4:.0f}px;'
@@ -255,8 +263,14 @@ LAMP = ('<svg class="lamp" data-fx="sway" viewBox="0 0 200 400" style="left:{x}p
         '<path d="M48 360 L78 250 L122 250 L152 360 Z" fill="#161a2c"/><path d="M78 250 L122 250 L116 236 L84 236 Z" fill="#23283f"/>'
         '<ellipse cx="100" cy="360" rx="52" ry="9" fill="#fff4cf"/></svg>')
 
-def podium(logo):
+def podium(logo, ctx=None, logos=None):
+    """logo: one image at rest; logos: [{img, at}] stacked on the front, each popping in on its cue"""
     lg = f'<img src="{esc(logo)}" alt="" style="position:absolute;left:205px;top:150px;width:150px">' if logo else ""
+    for k, l in enumerate(logos or []):
+        t = ctx.sc.at(l["at"]) if l.get("at") is not None else None
+        fx = f'data-fx="pop" data-t="{ctx.L(t)}"' if t is not None else ""
+        if t is not None: EV.append({"t": t, "type": "pop"})
+        lg += f'<img src="{esc(l["img"])}" alt="" {fx} style="position:absolute;left:{280 - l.get("w", 300) / 2:.0f}px;top:{110 + k * 120}px;width:{l.get("w", 300)}px">'
     return ('<svg viewBox="0 0 560 600" width="560" height="600"><defs><linearGradient id="pd" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" stop-color="#2a2e3a"/><stop offset="1" stop-color="#090a0e"/></linearGradient>'
             '<linearGradient id="pt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3f4d"/><stop offset=".5" stop-color="#6b7183"/>'
@@ -298,8 +312,8 @@ def set_stage(ctx, o):
              ]
     if o.get("podium", True):
         world.append(f'<div class="p3 layer" id="{ctx.sid}-pod" style="left:{cx - 280:.0f}px;top:{top + width * 0.955:.0f}px;width:560px;height:600px;transform:translateZ(90px)">'
-                     f'{podium(o.get("logo"))}</div>')
-    ctx.slots["head"] = (ctx.slots["head"][0], ctx.slots["head"][1], (top - 320) if V else ctx.slots["head"][2])
+                     f'{podium(o.get("logo"), ctx, o.get("logos"))}</div>')
+    ctx.slots["head"] = (ctx.slots["head"][0], ctx.slots["head"][1], max(SAFE[1] + 10, top - 320) if V else ctx.slots["head"][2])
     return "".join(world), ""
 
 def set_frame(ctx, o):
@@ -311,7 +325,7 @@ def set_frame(ctx, o):
     if not V:
         ctx.slots.update(centred_slots())
     else:
-        ctx.slots.update({"top": (40, W - 80, 400), "bottom": (40, W - 80, 1386)})
+        ctx.slots.update({"top": (70, 830, 330), "bottom": (70, 830, 1250)})
     port = o.get("portrait") or CFG["subjects"][o.get("subject") or next(iter(CFG["subjects"]))].get("portrait")
     world = [bg(o.get("bg", "velvet"), ctx, o)]
     tun = o.get("tunnel")
@@ -340,7 +354,7 @@ def set_frame(ctx, o):
         rw, rh, ry = (900, 126, cy - fh / 2 + 280) if V else (680, 96, cy - fh / 2 + 200)
         logo = f'<img class="logo" data-fx="pop" data-t="{ctx.L(rib_t + 0.12)}" src="{esc(wd["logo"])}" alt="" style="left:{rw * 0.06:.0f}px">' if wd.get("logo") else ""
         line = text_item(ctx, {"at": wd.get("at", 0), "words": wd["text"], "fx": "drop", "x": cx - rw / 2 + rw * 0.09, "w": rw * 0.86, "y": ry + rh * 0.13,
-                               "size": round(rh * 0.73 / TS), "cls": "white", "z": 0})[0]
+                               "size": round(rh * 0.73 / TS), "cls": "white", "z": 0, "noguard": True})[0]
         world.append(full(14, f'<div class="ribbon" data-fx="sweep" data-t="{ctx.L(rib_t - 0.04)}" style="left:{cx - rw / 2:.0f}px;top:{ry:.0f}px;width:{rw}px;height:{rh}px">{logo}</div>'))
         world.append(line.replace("transform:translateZ(0px)", "transform:translateZ(16px)"))
         EV.append({"t": rib_t, "type": "swish"}); EV.append({"t": rib_t + 0.12, "type": "pop"})
@@ -351,11 +365,17 @@ def set_turntable(ctx, o):
     ctx.focal = (cx, cy)
     img = o["img"]
     gh = gw * o.get("ratio", 0.445)
+    heat = ""
+    if o.get("heat"):                                   # the object turns red-hot between heat.at and heat.until
+        h0, h1 = ctx.sc.at(o["heat"]["at"]), ctx.sc.at(o["heat"]["until"])
+        heat = (f'<img class="redhot" src="{esc(img)}" alt="" {fxa(ctx, "fadein", h0, t1=h1, to=1)} style="width:{gw}px">'
+                f'<div class="hotbloom" {fxa(ctx, "fadein", h0 + (h1 - h0) * 0.4, t1=h1, to=1)}></div>')
+        EV.append({"t": h0, "t1": h1, "type": "rise_long"}); EV.append({"t": h1, "type": "hiss"})
     world = [bg("neon", ctx, {"floor_y": cy + (480 if V else 330)}),
              full(-90, f'<div class="rgb layer" data-fx="spin2d" style="left:{cx - gw * 0.41:.0f}px;top:{cy - gh * 0.75:.0f}px;width:{gw * 0.82:.0f}px;height:{gh * 0.95:.0f}px;--dof:50px;opacity:.9"></div>'),
-             full(0, f'<div class="p3" data-fx="turntable" style="left:{cx - gw / 2:.0f}px;top:{cy - gh / 2:.0f}px;width:{gw}px;height:{gh:.0f}px"><img src="{esc(img)}" alt="" style="width:{gw}px"></div>')]
+             full(0, f'<div class="p3" data-fx="turntable" style="left:{cx - gw / 2:.0f}px;top:{cy - gh / 2:.0f}px;width:{gw}px;height:{gh:.0f}px"><img src="{esc(img)}" alt="" style="width:{gw}px">{heat}</div>')]
     if V:
-        ctx.slots.update({"top": (40, W - 80, 250), "top2": (40, W - 80, 410), "bottom": (40, W - 80, 1150), "bottom2": (40, W - 80, 1400), "low": (40, W - 80, 1520)})
+        ctx.slots.update({"top": (70, 830, 290), "top2": (70, 830, 410), "bottom": (70, 830, 1150), "bottom2": (70, 830, 1270), "low": (70, 830, 1290)})
     return "".join(world), ""
 
 def brick(bid, x, y, bw, bh, bd, kind="cash", c=("#8fe23a", "#4a8710"), bill="assets/img/em/bill.jpg", extra=""):
@@ -372,6 +392,7 @@ def set_stack(ctx, o):
     sc = ctx.sc
     if not V: ctx.slots.update(centred_slots())
     BW, BH, BD = (340, 92, 140) if V else (300, 62, 120)
+    BH = o.get("bh", BH)                               # thinner bricks for tall towers (25 bricks)
     floor = 1480 if V else 930
     GX, AX = (120, 610) if V else (W / 2 - 520, W / 2 + 120)
     L, R = o.get("left", {"n": 1}), o["right"]
@@ -432,7 +453,7 @@ def set_split(ctx, o):
     if tear: EV.append({"t": tear, "type": "tear"})
     if lab: EV.append({"t": sc.at(lab["at"]), "type": "sparkle"})
     if V:
-        ctx.slots.update({"top": (40, W - 80, 230), "top2": (40, W - 80, 520), "mid": (40, W - 80, 690), "bottom": (40, W - 80, top + DH + 64), "bottom2": (40, W - 80, top + DH + 168)})
+        ctx.slots.update({"top": (70, 830, 290), "top2": (70, 830, 520), "mid": (70, 830, 690), "bottom": (70, 830, top + DH + 64), "bottom2": (70, 830, top + DH + 168)})
     return bg(o.get("bg", "radial-green"), ctx, o) + full(0, body), ""
 
 def set_cards(ctx, o):
@@ -462,7 +483,7 @@ def set_bars(ctx, o):
     if not V: ctx.slots.update(centred_slots())
     items = o["items"]
     n = len(items)
-    floor = 1500 if V else 900
+    floor = o.get("floor", 1500 if V else 900)
     maxh = o.get("max_h", 1000 if V else 640)
     bw = min(220, (W * 0.8) / n * 0.62) if V else min(200, (W * 0.5) / n * 0.62)
     x0 = (W * 0.1) if V else (W * 0.42)
@@ -500,17 +521,409 @@ def set_timeline(ctx, o):
             ctx.legs.append(["fly", ctx.L(t - 0.25), {"x": round(-(x - x0)), "y": 0, "z": 0, "ry": -6 if k % 2 else 6, "dur": 0.7}])
     return "".join(world), ""
 
+# ---------------------------------------------------------------- real-asset 3D sets: map / block / globe / plant
+# Built for google-geothermal-v2 after the flat-SVG v1 rated 40% of jensen-myth-v2: real photos and satellite tiles
+# on CSS-3D planes and cuboids, laid out on the 9:16 canvas (fit() scales them into the right of a 16:9 frame).
+def fxa(ctx, fx, t, **kw):
+    """data-fx attributes; t in absolute seconds; extra data-* from kw (t1 is absolute too)"""
+    s = f'data-fx="{fx}" data-t="{ctx.L(t)}"'
+    for k, v in kw.items():
+        v = ctx.L(v) if k == "t1" else v
+        s += f' data-{k.replace("_", "-")}="{esc(v if not isinstance(v, (list, dict)) else json.dumps(v))}"'
+    return s
+
+def fit(inner):
+    if V: return inner
+    s = H / 1920
+    return (f'<div class="p3" style="left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;'
+            f'transform:translateX({W * 0.63 - 540 * s:.0f}px) scale({s:.4f})">{inner}</div>')
+
+def safe_check(x, y, w, h, what):
+    if V and (x < SAFE[0] - 1 or y < SAFE[1] - 1 or x + w > SAFE[2] + 1 or y + h > SAFE[3] + 1):
+        raise SystemExit(f"text outside the Shorts safe zone {SAFE}: {what!r} at x {x:.0f}-{x + w:.0f}, y {y:.0f}-{y + h:.0f}")
+
+def tag(ctx, x, y, text, t, size=40, color="#fff", z=110):
+    """a small label chip in the world, centred on x"""
+    w = len(text) * size * 0.66 + 44
+    safe_check(x - w / 2, y, w, size * 1.5, text)
+    EV.append({"t": t, "type": "pop"})
+    return p3(x - w / 2, y, z, f'<div class="chiptag" {fxa(ctx, "pop", t)} style="font-size:{size}px;color:{color};width:{w:.0f}px">{esc(text)}</div>')
+
+def motes(n, seed, box):
+    rnd = random.Random(seed); x0, y0, x1, y1 = box
+    return "".join(f'<div class="p3" style="left:{rnd.uniform(x0, x1):.0f}px;top:{rnd.uniform(y0, y1):.0f}px;transform:translateZ({rnd.uniform(-400, 300):.0f}px)">'
+                   f'<div class="mote" data-float="1" style="width:{rnd.uniform(3, 8):.1f}px;height:{rnd.uniform(3, 8):.1f}px;opacity:{rnd.uniform(.25, .7):.2f}"></div></div>'
+                   for _ in range(n))
+
+def stars(seed=3):
+    rnd = random.Random(seed)
+    dots = ",".join(f"{rnd.uniform(-1600, 2700):.0f}px {rnd.uniform(-1400, 3300):.0f}px 0 {rnd.choice((0, 0, 1)):d}px rgba(255,255,255,{rnd.uniform(.3, .9):.2f})" for _ in range(260))
+    return full(-900, f'<div style="position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;box-shadow:{dots}"></div>')
+
+def set_map(ctx, o):
+    """a real satellite zoom (maptiles.py) on a 3D plane tilted under the camera.
+    opts: name, zoom [[at, level], ...] (level 0 = widest, +1 = 4x closer), tilt, cy,
+          states [{name, at, lift, color}], pin {at, flag_at, logos: [img, ...]}, pins [{name, at, logos, label}],
+          scribble {at, r}"""
+    sc = ctx.sc
+    m = json.loads((P / f"build/map-{o['name']}.json").read_text())
+    S = m["size"]; M = o.get("plane", 1500); k = M / S
+    cx, cy, tilt = 540, o.get("cy", 1040), o.get("tilt", 46)
+    keys = [[ctx.L(sc.at(a)), p] for a, p in o.get("zoom", [[0, 0]])]
+    def p_at(tl):
+        if tl <= keys[0][0]: return keys[0][1]
+        for (a, pa), (b, pb) in zip(keys, keys[1:]):
+            if tl <= b: x = (tl - a) / max(b - a, 1e-6); return pa + (pb - pa) * x * x * (3 - 2 * x)
+        return keys[-1][1]
+    imgs = "".join(f'<img data-lvl="{i}" src="assets/img/map/{o["name"]}-z{z}.jpg" alt="" style="position:absolute;left:{(M - M / 4 ** i) / 2:.2f}px;top:{(M - M / 4 ** i) / 2:.2f}px;'
+                   f'width:{M / 4 ** i:.3f}px;height:{M / 4 ** i:.3f}px">' for i, z in enumerate(m["levels"]))
+    states = ""
+    for st in o.get("states", []):
+        d = m["states"][st["name"]]; c = st.get("color", "#ffd84a"); t = sc.at(st["at"])
+        svg = lambda inner, extra="": f'<svg data-lvl="0" viewBox="0 0 {S} {S}" width="{M}" height="{M}" style="position:absolute;left:0;top:0;overflow:visible" {extra}>{inner}</svg>'
+        if st.get("lift"):
+            tlft = sc.at(st["lift"])
+            for n in range(1, 9):              # the extruded slab: copies lifted to stepped heights, the top one tinted
+                top = n == 8
+                states += f'<div class="p3" style="left:0;top:0" {fxa(ctx, "lift", tlft, z=n * 6)}>' + svg(
+                    f'<path d="{d}" fill="{c if top else "#7a5a10"}" fill-opacity="{0.32 if top else 0.1}" stroke="{c}" stroke-width="{2.2 if top else 1}"/>') + '</div>'
+            EV.append({"t": tlft, "type": "thump"}); EV.append({"t": tlft, "type": "rise_long", "t1": tlft + 0.5})
+        states += svg(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" {fxa(ctx, "draw", t, t1=t + 0.7)}/>'
+                      f'<path d="{d}" fill="{c}" fill-opacity="0" {fxa(ctx, "fadein", t + 0.5, t1=t + 0.9, to=0.28)}/>')
+        if st.get("out"):
+            states = f'<div class="p3" style="left:0;top:0" {fxa(ctx, "fadeout", sc.at(st["out"]), t1=sc.at(st["out"]) + 0.35)}>{states}</div>'
+        EV.append({"t": t, "type": "marker"})
+    plane = [f'<div class="p3 mapz" data-zoom="{j(keys)}" data-m="{M}" style="left:0;top:0;width:{M}px;height:{M}px">{imgs}{states}</div>']
+    def stand(x, y, inner, z=0):              # something standing upright on the tilted plane at plane px (x, y)
+        return f'<div class="p3" style="left:{x:.0f}px;top:{y:.0f}px;transform:translateZ({z}px) rotateX({-tilt}deg);transform-origin:0 0">{inner}</div>'
+    def pin_html(p, color):
+        t = sc.at(p["at"]); EV.append({"t": t, "type": "thump"})
+        logos = "".join(f'<img src="{esc(img)}" alt="" style="height:62px;display:block;margin:10px 0">' for img in p.get("logos", []))
+        side = "right:56px" if p.get("flag_side") == "left" else "left:56px"
+        flag = (f'<div class="pflag" {fxa(ctx, "pop", sc.at(p.get("flag_at", p["at"])) + 0.15)} style="{side};top:-250px">{logos}</div>') if logos else ""
+        if logos: EV.append({"t": sc.at(p.get("flag_at", p["at"])) + 0.15, "type": "pop"})
+        return (f'<div class="p3" {fxa(ctx, "drop", t)} style="left:0;top:0"><svg class="pin" viewBox="0 0 100 140" style="left:-50px;top:-140px;width:100px;height:140px">'
+                f'<path d="M50 136 C30 100 6 76 6 46 A44 44 0 0 1 94 46 C94 76 70 100 50 136 Z" fill="{color}" stroke="#fff" stroke-width="5"/><circle cx="50" cy="46" r="17" fill="#fff"/></svg>{flag}</div>'
+                f'<div class="pshadow" {fxa(ctx, "fadein", t, t1=t + 0.3, to=0.6)} style="left:-34px;top:-12px"></div>')
+    if o.get("pin"):
+        plane.append(stand(M / 2, M / 2, pin_html(o["pin"], o["pin"].get("color", "#e8262d"))))
+    for p in o.get("pins", []):
+        px, py = m["pins"][p["name"]]
+        sc_ = 4 ** p_at(ctx.L(sc.at(p["at"])))
+        plane.append(stand(M / 2 + (px - S / 2) * k * sc_, M / 2 + (py - S / 2) * k * sc_, pin_html(p, p.get("color", "#1fb35a"))))
+    if o.get("scribble"):
+        s = o["scribble"]; r = s.get("r", 120); t = sc.at(s["at"]); rnd = random.Random(9)
+        pts = [(M / 2 + (r + rnd.uniform(-10, 10)) * math.cos(a / 30 * 2 * math.pi + 0.3) * 1.15, M / 2 + (r + rnd.uniform(-10, 10)) * math.sin(a / 30 * 2 * math.pi + 0.3)) for a in range(37)]
+        dd = "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in pts)
+        plane.append(f'<svg viewBox="0 0 {M} {M}" width="{M}" height="{M}" style="position:absolute;left:0;top:0;overflow:visible;transform:translateZ(4px)">'
+                     f'<path d="{dd}" fill="none" stroke="#ff2d2d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" {fxa(ctx, "draw", t, t1=t + 0.55)}/></svg>')
+        EV.append({"t": t, "type": "marker"})
+    world = (bg("radial-dark", ctx, {"rays": False}) + stars()
+             + fit(f'<div class="p3" style="left:{cx - M / 2:.0f}px;top:{cy - M / 2:.0f}px;width:{M}px;height:{M}px;transform:rotateX({tilt}deg)">'
+                   f'<div class="mapedge" style="width:{M}px;height:{M}px"></div>{"".join(plane)}</div>'))
+    ctx.focal = (cx, cy)
+    return world, ""
+
+def thermo_html(ctx, x, y, h, fill):
+    """a glass thermometer standing at (x, y), h tall; fill = {at, until, from, to} (0-1 of the tube)"""
+    f = (f'<div class="tfill" {fxa(ctx, "fillv", ctx.sc.at(fill["at"]), t1=ctx.sc.at(fill["until"]), origin="50% 100%", **{"from": fill.get("from", 0), "to": fill.get("to", 1)})}'
+         f' style="height:{h - 110}px"></div>') if fill else ""
+    if fill: EV.append({"t": ctx.sc.at(fill["at"]), "t1": ctx.sc.at(fill["until"]), "type": "rise_long"})
+    return (f'<div class="thermo" style="left:{x}px;top:{y}px;height:{h}px"><div class="ttube" style="height:{h - 80}px">{f}'
+            + "".join(f'<i style="top:{30 + n * (h - 150) / 6:.0f}px"></i>' for n in range(7)) + '</div><div class="tbulb"></div></div>')
+
+def toy_house(x, y, z):
+    """a small toy house (CSS cuboid + roof) standing on (x, y) at depth z"""
+    w, h, d = 200, 140, 170
+    walls = brick("house", x, y - h, w, h, d, "solid", ("#f3e7d3", "#c9b89c"))
+    roof = (f'<div class="p3" style="left:{x - 14}px;top:{y - h - 96}px;transform:translateZ({z}px)">'
+            f'<div class="roof" style="width:{w + 28}px;height:{d + 20}px;transform:translateZ({d / 2 + 10:.0f}px) rotateX(48deg)"></div>'
+            '</div>')
+    door = f'<div class="p3" style="left:{x + w * 0.42:.0f}px;top:{y - 74}px;transform:translateZ({z + d / 2 + 1:.0f}px)"><div style="width:38px;height:74px;background:#7a4f33;border-radius:4px 4px 0 0"></div></div>'
+    win = "".join(f'<div class="p3" style="left:{x + xx}px;top:{y - 112}px;transform:translateZ({z + d / 2 + 1:.0f}px)"><div style="width:40px;height:36px;background:#8fd3ff;border:5px solid #5b4636"></div></div>' for xx in (24, 136))
+    return f'<div class="p3" style="left:0;top:0;transform:translateZ({z}px)">{walls}</div>{roof}{door}{win}'
+
+def set_block(ctx, o):
+    """the hero diorama: a floating 3D cuboid of desert. Satellite top (the map's last zoom), rock-strata front and
+    sides, real drill-rig cutouts standing on top, wells drawn on the front face.
+    opts: top, front, rig (images); a / b {at, turn, until}; tape (bool); thermo {at, until, from, to};
+          crack_at, cold_at, hot_at, oven_at, cool {at, until}, rigs_at [...], house {at, until}"""
+    sc = ctx.sc
+    BW, BH, BD = 700, 860, 520
+    X0, T = 540 - BW / 2, o.get("top_y", 700)
+    ctx.focal = (540, T + BH / 2)
+    top, front, rigimg = o.get("top", "assets/img/map/red-z13.jpg"), o.get("front", "assets/img/strata.jpg"), o.get("rig", "assets/img/rig.png")
+    ax, bx, lat_y = BW * 0.3, BW * 0.7, BH * 0.74
+    paths = {"a": f"M{ax} 0 V{lat_y - 70} Q{ax} {lat_y} {ax + 70} {lat_y} H{BW * 0.47}",
+             "b": f"M{bx} 0 V{lat_y - 70} Q{bx} {lat_y} {bx - 70} {lat_y} H{BW * 0.53}"}
+    up_b = f"M{BW * 0.53} {lat_y} H{bx - 70} Q{bx} {lat_y} {bx} {lat_y - 70} V0"
+    svg = []
+    if o.get("tape") and o.get("a"):
+        a = o["a"]; t0, t1 = sc.at(a["at"]), sc.at(a.get("turn", a["until"]))
+        ticks = "".join(f'<path d="M18 {y} H{40 if n % 4 else 52}" stroke="#2b2200" stroke-width="3"/>' for n, y in enumerate(range(0, int(lat_y), 26)))
+        svg.append(f'<g {fxa(ctx, "fillv", t0, t1=t1, origin="50% 0%")}><rect x="10" y="0" width="52" height="{lat_y:.0f}" fill="#f7c948" stroke="#8a6a00" stroke-width="3"/>{ticks}</g>')
+    for key in ("a", "b"):
+        w = o.get(key)
+        if not w: continue
+        t0, t1 = sc.at(w["at"]), sc.at(w["until"])
+        for col, sw in (("#140c08", 34), ("#c9d0dc", 9)):
+            svg.append(f'<path d="{paths[key]}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" '
+                       f'{fxa(ctx, "draw", t0, t1=t1, ease="none")}/>')
+        EV.append({"t": t0, "t1": t1, "type": "drill"})
+    for key in [k for k in ("a", "b") if not o.get(k)]:                      # a scene that starts with the wells already drilled
+        if o.get("wells_done"):
+            svg.append(f'<path d="{paths[key]}" fill="none" stroke="#140c08" stroke-width="34" stroke-linecap="round"/><path d="{paths[key]}" fill="none" stroke="#c9d0dc" stroke-width="9" stroke-linecap="round"/>')
+    if o.get("crack_at"):
+        tc = sc.at(o["crack_at"]); rnd = random.Random(5)
+        for n in range(11):
+            y = lat_y - 60 + n * 12
+            pts = [(BW * 0.43, y + rnd.uniform(-8, 8))] + [(BW * 0.43 + s * BW * 0.028, y + rnd.uniform(-20, 20)) for s in range(1, 6)]
+            dd = "M" + " L".join(f"{x:.0f} {yy:.0f}" for x, yy in pts)
+            svg.append(f'<path d="{dd}" fill="none" stroke="#ffe08a" stroke-width="{6 if n % 2 else 3}" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" '
+                       f'filter="url(#glowf)" {fxa(ctx, "draw", tc + n * 0.05, t1=tc + n * 0.05 + 0.3)}/>')
+        EV.append({"t": tc, "type": "crack"})
+    if o.get("cold_at"):
+        t = sc.at(o["cold_at"])
+        svg.append(f'<path d="{paths["a"]}" fill="none" stroke="#4fc3ff" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray=".02 .03" opacity="0" filter="url(#glowf)" {fxa(ctx, "flow", t, speed=0.45)}/>')
+        EV.append({"t": t, "type": "flow"})
+    if o.get("hot_at"):
+        t = sc.at(o["hot_at"])
+        svg.append(f'<path d="M{BW * 0.47} {lat_y} C{BW * 0.49} {lat_y - 36} {BW * 0.51} {lat_y + 36} {BW * 0.53} {lat_y}" fill="none" stroke="#ffb03a" stroke-width="12" pathLength="1" stroke-dasharray=".12 .1" opacity="0" {fxa(ctx, "flow", t - 0.3, speed=1.4)}/>'
+                   f'<path d="{up_b}" fill="none" stroke="#ff7a1a" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray=".02 .03" opacity="0" filter="url(#glowf)" {fxa(ctx, "flow", t, speed=0.45)}/>')
+        EV.append({"t": t, "type": "flow"})
+    if o.get("house"):
+        hs = o["house"]; t0, t1 = sc.at(hs["at"]), sc.at(hs["until"])
+        svg.append(f'<path d="M{BW * 0.55} 0 V{BH * 0.8}" fill="none" stroke="#140c08" stroke-width="22" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" {fxa(ctx, "draw", t0, t1=t1, ease="none")}/>')
+        EV.append({"t": t0, "t1": t1, "type": "drill"})
+    defs = '<defs><filter id="glowf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+    heat = f'<div class="heatglow" {fxa(ctx, "glow", sc.t, lo=0.55)}></div>'
+    oven = f'<div class="ovenglow" {fxa(ctx, "fadein", sc.at(o["oven_at"]), t1=sc.at(o["oven_at"]) + 0.5, to=1)}></div>' if o.get("oven_at") else ""
+    if o.get("oven_at"): EV.append({"t": sc.at(o["oven_at"]), "type": "boom_small"}); ctx.shakes.append([ctx.L(sc.at(o["oven_at"]) + 0.05), 16, 0.4])
+    cool = ""
+    if o.get("cool"):
+        c0, c1 = sc.at(o["cool"]["at"]), sc.at(o["cool"]["until"])
+        cool = f'<div class="coolglow" {fxa(ctx, "fadein", c0, t1=c1, to=1)}></div>'
+        heat = f'<div class="heatglow" {fxa(ctx, "fadeout", c0, t1=c1)} style="opacity:.9"></div>'
+        EV.append({"t": c0, "t1": c1, "type": "cool"})
+    faceimg = lambda img, extra="": f'background-image:{extra}url({esc(img)});background-size:cover;background-position:center'
+    cube = (f'<div class="p3" style="left:{X0:.0f}px;top:{T}px;width:{BW}px;height:{BH}px">'
+            f'<div class="face" style="width:{BW}px;height:{BH}px;transform:translateZ({BD // 2}px);{faceimg(front, "linear-gradient(rgba(0,0,0,.05),rgba(40,10,0,.35)),")}">'
+            f'{heat}{cool}{oven}<svg viewBox="0 0 {BW} {BH}" width="{BW}" height="{BH}" style="position:absolute;left:0;top:0;overflow:visible">{defs}{"".join(svg)}</svg></div>'
+            f'<div class="face" style="width:{BW}px;height:{BD}px;transform-origin:0 0;transform:translateZ(-{BD // 2}px) rotateX(90deg);{faceimg(top)}"></div>'
+            f'<div class="face" style="left:{BW}px;width:{BD}px;height:{BH}px;transform-origin:0 0;transform:translateZ({BD // 2}px) rotateY(90deg);{faceimg(front, "linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),")}"></div>'
+            f'<div class="face" style="left:0;width:{BD}px;height:{BH}px;transform-origin:0 0;transform:translateZ(-{BD // 2}px) rotateY(-90deg);{faceimg(front, "linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),")}"></div>'
+            '</div>')
+    RH = o.get("rig_h", 360); RW = RH * 0.717
+    props = []
+    for key, x in (("a", ax), ("b", bx)):
+        w = o.get(key)
+        if w or o.get("wells_done"):
+            t = sc.at(w["at"]) - 0.35 if w else sc.t
+            props.append(p3(X0 + x - RW / 2, T - RH + 14, BD // 2 - 26, f'<img src="{esc(rigimg)}" alt="" style="width:{RW:.0f}px" {fxa(ctx, "drop", t)}>'))
+            if w: EV.append({"t": t, "type": "thump"}); props.append(p3(X0 + x - 40, T - 30, BD // 2 - 20, f'<div class="sparks" {fxa(ctx, "glow", sc.at(w["at"]), lo=0.1)}></div>'))
+    if o.get("hot_at"):
+        props += [p3(X0 + bx - 40 + n * 22, T - RH * 0.9, BD // 2 - 10, f'<div class="steam" {fxa(ctx, "puff", sc.at(o["hot_at"]) + 0.25 + n * 0.2, per=1.0, h=360, dx=(n - 1) * 60, grow=2.6)}></div>') for n in range(4)]
+        EV.append({"t": sc.at(o["hot_at"]) + 0.25, "type": "hiss"})
+    for n, at in enumerate(o.get("rigs_at", [])):
+        t = sc.at(at); x = X0 + BW * (0.14 + 0.24 * n) - RW * 0.35; z = -BD // 2 + 130 + (n % 2) * 120
+        props.append(p3(x, T - RH * 0.7 + 10 - (BD // 2 - z) * 0.0, z, f'<img src="{esc(rigimg)}" alt="" style="width:{RW * 0.7:.0f}px" {fxa(ctx, "drop", t)}>'))
+        EV.append({"t": t, "type": "thump"})
+    if o.get("house"):
+        props.append(toy_house(X0 + BW * 0.55 - 270, T + 6, BD // 2 - 140))
+        props.append(p3(X0 + BW * 0.55 - RW * 0.25, T - RH * 0.5 + 10, BD // 2 - 30, f'<img src="{esc(rigimg)}" alt="" style="width:{RW * 0.5:.0f}px" {fxa(ctx, "drop", sc.at(o["house"]["at"]) - 0.3)}>'))
+        EV.append({"t": sc.at(o["house"]["at"]) - 0.3, "type": "thump"})
+    th = o.get("thermo")
+    if th:
+        props.append(full(BD // 2 + 60, thermo_html(ctx, 86, T + 120, 640, th)))
+    world = (bg("radial-dark", ctx, {"rays": False}) + stars(7)
+             + fit(f'<div class="p3 shadowpool" style="left:{X0 - 120:.0f}px;top:{T + BH - 40}px;width:{BW + 240}px;height:200px;transform:translateZ(-300px)"></div>'
+                   + full(0, cube) + full(0, "".join(props)) + motes(22, 4, (60, 300, 1020, 1700))))
+    if V: ctx.slots.update({"top": (70, 830, 290), "top2": (70, 830, 410)})
+    return world, ""
+
+def set_globe(ctx, o):
+    """the real Earth (Apollo 17) on a slow turntable; its top-right quarter flies off to show crust / mantle / core.
+    opts: img, open_at, labels [[text, at] x3], tag {text, at}"""
+    sc = ctx.sc
+    G, cx, cy = 860, 540, 900
+    ctx.focal = (cx, cy)
+    img = esc(o.get("img", "assets/img/earth.jpg"))
+    ta = sc.at(o.get("open_at", 0.4))
+    disc = lambda extra, mask="": (f'<div class="p3" style="left:{cx - G / 2}px;top:{cy - G / 2}px;width:{G}px;height:{G}px" {extra}>'
+                                   f'<div class="globe" style="width:{G}px;height:{G}px;background-image:url({img});{mask}"></div></div>')
+    q_hide = "-webkit-mask-image:conic-gradient(transparent 0deg 90deg,#000 90deg);mask-image:conic-gradient(transparent 0deg 90deg,#000 90deg)"
+    q_show = "-webkit-mask-image:conic-gradient(#000 0deg 90deg,transparent 90deg);mask-image:conic-gradient(#000 0deg 90deg,transparent 90deg)"
+    layers = (f'<div class="p3" style="left:{cx - G / 2}px;top:{cy - G / 2}px;width:{G}px;height:{G}px">'
+              f'<div class="layers" style="width:{G}px;height:{G}px;{q_show}"></div>'
+              f'<div class="coreglow" {fxa(ctx, "glow", ta + 0.3, lo=0.5)} style="left:{G / 2 - 170}px;top:{G / 2 - 170}px"></div></div>')
+    EV.append({"t": ta, "type": "crack"}); EV.append({"t": ta + 0.05, "type": "whoosh", "dur": 0.5})
+    labs = "".join(tag(ctx, cx + dx, cy + dy, txt, sc.at(a), 38) for (txt, a), (dx, dy) in zip(o.get("labels", []), ((250, -440), (215, -270), (120, -110))))
+    tg = o.get("tag")
+    tgh = tag(ctx, cx, cy - G / 2 - 120, tg["text"], sc.at(tg["at"]), 50, "#ffd25a") if tg else ""
+    spin = fxa(ctx, "yaw", sc.t, **{"from": -16, "to": 14})
+    world = (bg("radial-dark", ctx, {"rays": False}) + stars(11)
+             + fit(full(-60, f'<div class="globehalo" style="left:{cx - G * 0.62:.0f}px;top:{cy - G * 0.62:.0f}px;width:{G * 1.24:.0f}px;height:{G * 1.24:.0f}px"></div>')
+                   + full(0, f'<div class="p3" style="left:0;top:0" {spin}>' + layers + disc("", q_hide)
+                          + disc(fxa(ctx, "flyoff", ta, dx=520, dy=-560, rot=38), q_show) + '</div>')
+                   + full(40, labs + tgh)))
+    return world, ""
+
+# ---------------------------------------------------------------- loop: the binary (ORC) plant as a flat diagram (v1 look, user's pick)
+# One 1000x1500 viewBox drawn as stacked SVG layers at different z for parallax; sized to sit inside SAFE on 9:16.
+DGW = 0.82                                       # 9:16 diagram scale: 1000x1500 -> 820x1230 at (90, 300)
+def dbox():
+    return (90, 300, 1000 * DGW, 1500 * DGW) if V else (W * 0.63 - 333, 40, 667, 1000)
+
+def svgl(z, inner, defs="", dof=0):
+    x, y, w, h = dbox()
+    return (f'<div class="p3 layer" style="left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;transform:translateZ({z}px);--dof:{dof}px">'
+            f'<svg class="dg" viewBox="0 0 1000 1500" width="{w:.0f}" height="{h:.0f}"><defs>{defs}</defs>{inner}</svg></div>')
+
+def label(ctx, x, y, text, t, size=46, fill="#fff"):
+    """an SVG label in diagram units, centred on x; checked against SAFE in screen units"""
+    bx, by, bw, _ = dbox(); k = bw / 1000
+    w = len(text) * size * 0.62 * k
+    safe_check(bx + x * k - w / 2, by + (y - size) * k, w, size * 1.2 * k, text)
+    EV.append({"t": t, "type": "pop"})
+    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="800" fill="{fill}" text-anchor="middle" class="dgt" opacity="0" '
+            f'{fxa(ctx, "pop", t)}>{esc(text)}</text>')
+
+DG_DEFS = ('<radialGradient id="steam" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#dfe8f2" stop-opacity="0"/></radialGradient>'
+           '<linearGradient id="hotrock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b22"/><stop offset=".6" stop-color="#b8431c"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>'
+           '<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b6170"/><stop offset=".5" stop-color="#c4cad6"/><stop offset="1" stop-color="#4b505c"/></linearGradient>')
+
+def set_loop(ctx, o):
+    """binary (organic Rankine) power plant: hot water from the ground heats a second liquid in a heat exchanger,
+    its vapour spins a turbine, the generator sparks, both loops recirculate.
+    opts: boil_at, spin_at, boom_at, loop_at (numbers or phrases; "end|+1" for a cue the scene doesn't reach), labels"""
+    sc = ctx.sc
+    x, y, w, h = dbox()
+    ctx.focal = (x + w / 2, y + h / 2)
+    if not V: ctx.slots.update({k: (70, 760, yy, "left") for k, yy in (("top", 150), ("top2", 270), ("head", 150), ("mid", 470), ("bottom", 700), ("bottom2", 820), ("low", 900))})
+    gy = 1260
+    t0 = sc.t
+    boil, spin, boom_t = sc.at(o["boil_at"]), sc.at(o["spin_at"]), sc.at(o["boom_at"])
+    loop_t = sc.at(o["loop_at"]) if o.get("loop_at") else None
+    bst = {"boost": ctx.L(loop_t)} if loop_t else {}
+    ground = (f'<rect x="0" y="{gy}" width="1000" height="{1500 - gy}" fill="#6f4030"/><rect x="0" y="{gy + 150}" width="1000" height="90" fill="url(#hotrock)"/>'
+              f'<rect x="0" y="{gy - 6}" width="1000" height="12" fill="#c9925a"/>')
+    hx = '<rect x="150" y="640" width="300" height="300" rx="26" fill="#2c3240" stroke="#8b93a5" stroke-width="6"/>' \
+         + "".join(f'<path d="M180 {690 + k * 48} H420" stroke="#ff8a3a" stroke-width="10" opacity=".7"/>' for k in range(5))
+    hot_up, cold_dn = "M230 1500 V940", "M370 940 V1500"
+    pipes = f'<path d="{hot_up}" stroke="#3a3f4b" stroke-width="40" fill="none"/><path d="{cold_dn}" stroke="#3a3f4b" stroke-width="40" fill="none"/>'
+    sec = "M450 700 H620 Q720 700 720 600 V560 M720 300 V210 Q720 150 780 150 H880 Q920 150 920 200 V1030 Q920 1080 870 1080 H700 M560 1080 H500 Q450 1080 450 1020 V880"
+    pipes += f'<path d="{sec}" stroke="#3a3f4b" stroke-width="34" fill="none" stroke-linejoin="round"/>'
+    cond = '<rect x="560" y="1010" width="140" height="140" rx="20" fill="#24303e" stroke="#7fb4d8" stroke-width="5"/>'
+    fan = (f'<g {fxa(ctx, "spinc", t0, turns=1.2)}>' + "".join(f'<path d="M630 1080 L{630 + 46 * math.cos(a):.0f} {1080 + 46 * math.sin(a):.0f}" stroke="#7fb4d8" stroke-width="12" stroke-linecap="round"/>'
+                                                       for a in (0, 2.09, 4.19)) + '</g>')
+    flows = (f'<path d="{hot_up}" stroke="#ff7a1a" stroke-width="16" fill="none" pathLength="1" stroke-dasharray=".05 .06" opacity="0" {fxa(ctx, "flow", t0 + 0.2, speed=0.8, **bst)}/>'
+             f'<path d="{cold_dn}" stroke="#4fc3ff" stroke-width="16" fill="none" pathLength="1" stroke-dasharray=".05 .06" opacity="0" {fxa(ctx, "flow", t0 + 0.2, speed=0.8, **bst)}/>'
+             f'<path d="{sec}" stroke="#5ff0c8" stroke-width="12" fill="none" pathLength="1" stroke-dasharray=".012 .018" opacity="0" {fxa(ctx, "flow", boil - 0.4, speed=0.12, **bst)}/>'
+             f'<path d="M450 700 H620 Q720 700 720 600 V560" stroke="#ffffff" stroke-width="14" fill="none" pathLength="1" stroke-dasharray=".05 .05" opacity="0" {fxa(ctx, "flow", boil, speed=0.9)}/>')
+    puffs = "".join(f'<circle cx="{470 + k * 70}" cy="660" r="{34 + k * 6}" fill="url(#steam)" opacity="0" {fxa(ctx, "puff", boil + k * 0.22, per=0.9, h=170, dx=40)}/>' for k in range(4))
+    EV.append({"t": boil, "type": "hiss"})
+    blades = "".join(f'<path d="M0 0 C 40 -30 110 -40 128 -12 C 90 -6 40 6 0 0 Z" fill="#d9dee8" stroke="#7b8190" stroke-width="3" transform="rotate({k * 45})"/>' for k in range(8))
+    turbine = (f'<circle cx="720" cy="430" r="150" fill="#1f2430" stroke="url(#metal)" stroke-width="14"/>'
+               f'<g transform="translate(720 430)"><g {fxa(ctx, "spinup", spin, turns=2.2)}>{blades}<circle r="24" fill="#8b93a5"/></g></g>')
+    EV.append({"t": spin, "t1": sc.end, "type": "spinup"})
+    gen = ('<rect x="470" y="370" width="110" height="120" rx="16" fill="#3b4150" stroke="#f2b51b" stroke-width="5"/><path d="M580 430 H600" stroke="#8b93a5" stroke-width="16"/>'
+           '<path d="M525 370 V150 H300 V120" stroke="#2b2f3a" stroke-width="8" fill="none"/>')
+    dc = ('<g><rect x="150" y="10" width="240" height="120" rx="12" fill="#1c2230" stroke="#4a5368" stroke-width="4"/>'
+          + "".join(f'<rect x="{168 + k * 44}" y="30" width="30" height="80" rx="4" fill="#0e121a"/>' for k in range(5)) + '</g>')
+    leds = (f'<g opacity="0" {fxa(ctx, "spark", boom_t)}>' + "".join(f'<circle cx="{183 + k * 44}" cy="{48 + (k % 3) * 22}" r="7" fill="#7dff8f"/>' for k in range(5))
+            + '<path d="M525 368 V150 H300 V122" stroke="#ffe36a" stroke-width="8" fill="none" stroke-linejoin="round"/></g>')
+    bolt = (f'<path d="M545 250 L505 330 L540 330 L500 420 L585 310 L548 310 L580 250 Z" fill="#ffe36a" stroke="#ff9d00" stroke-width="5" opacity="0" {fxa(ctx, "spark", boom_t)}/>')
+    EV.append({"t": boom_t, "type": "zap"})
+    if loop_t: EV.append({"t": loop_t, "type": "flow"})
+    labs = ""
+    if o.get("labels", True):
+        labs = (label(ctx, 300, 995, "HEAT EXCHANGER", boil - 0.6, 40) + label(ctx, 720, 640, "TURBINE", spin, 44)
+                + label(ctx, 270, 172, "DATA CENTER", boom_t + 0.1, 36, "#7dff8f") + label(ctx, 630, 1205, "COOL + REPEAT", (loop_t or boom_t + 0.6), 38, "#8fdcff"))
+    world = (bg("radial-blue", ctx, {"rays": False})
+             + svgl(-120, ground + pipes + cond, DG_DEFS)
+             + svgl(-40, hx + flows + fan, DG_DEFS)
+             + svgl(30, turbine + gen + dc + leds, DG_DEFS)
+             + svgl(80, puffs + bolt + labs, DG_DEFS))
+    if V: ctx.slots.update({"top": (70, 830, 262), "top2": (70, 830, 262)})
+    return world, ""
+
+
+# ---------------------------------------------------------------- museum exhibit (last-real-programmers, 2026-11-01)
+def case_html(ctx, c, cx, base_y, cw=640, ch=760, cd=360):
+    """one glass case on a marble plinth: specimen (bobblehead subject / image / empty), brass plaque, dust"""
+    sc = ctx.sc
+    pw, ph = cw + 80, 330
+    plinth = (f'<div class="p3 cuboid" style="left:{cx - pw / 2:.0f}px;top:{base_y:.0f}px;width:{pw}px;height:{ph}px">'
+              f'<div class="xf marble" style="width:{pw}px;height:{ph}px;transform:translateZ({cd / 2 + 40}px)"></div>'
+              f'<div class="xf marble top" style="width:{pw}px;height:{cd + 80}px;transform-origin:0 0;transform:translateZ({cd / 2 + 40}px) rotateX(-90deg)"></div>'
+              f'<div class="xf marble side" style="width:{cd + 80}px;height:{ph}px;left:{pw}px;transform-origin:0 0;transform:translateZ({cd / 2 + 40}px) rotateY(90deg)"></div>'
+              f'<div class="xf marble side" style="width:{cd + 80}px;height:{ph}px;left:0;transform-origin:0 0;transform:translateZ({cd / 2 + 40}px) rotateY(90deg)"></div></div>')
+    plaque = ""
+    if c.get("plaque"):
+        plaque = (f'<div class="p3 plaque" style="left:{cx - 230:.0f}px;top:{base_y + 90:.0f}px;width:460px;transform:translateZ({cd / 2 + 44}px)"'
+                  + (f' data-fx="pop" data-t="{ctx.L(sc.at(c["plaque_at"]))}"' if c.get("plaque_at") is not None else "")
+                  + f'><i>{esc(c["plaque"])}</i></div>')
+    top = base_y - ch
+    spec = ""
+    if c.get("subject"):
+        w = c.get("w", 470)
+        rid, rig, bh = rig_html(ctx, c["subject"], cx, base_y - w * 1.25, w, c.get("head", 1.35))
+        imp = [[ctx.L(sc.at(b[0]) if isinstance(b, list) else sc.at(b)), b[1] if isinstance(b, list) else 6, 2.2, 0.17] for b in c.get("bob", [])]
+        if c.get("boing_at") is not None:
+            imp.insert(0, [ctx.L(sc.at(c["boing_at"])), 8, 2.1, 0.16]); EV.append({"t": sc.at(c["boing_at"]), "type": "boing"})
+        nod = [[ctx.L(sc.at(n)), 14] for n in c.get("nod", [])]
+        ghost = f' data-fx="fadein" data-t="{ctx.L(sc.at(c["ghost_at"]))}"' if c.get("ghost_at") is not None else ""
+        spec = (f'<div class="p3" style="left:0;top:0;transform:translateZ(0px);{"opacity:.0;" if ghost else ""}"{ghost}>'
+                + rig.replace(f'id="{rid}"', f'id="{rid}" data-bob="{j(imp)}" data-tilt="[]" data-nod="{j(nod)}"')
+                + f'<div class="cutclip" style="left:{cx - cw / 2:.0f}px;top:{base_y - 4:.0f}px;width:{cw}px;height:2000px"></div></div>')
+    elif c.get("img"):
+        iw = c.get("w", 420)
+        spec = f'<img class="p3" src="{esc(c["img"])}" alt="" style="left:{cx - iw / 2:.0f}px;top:{base_y - c.get("h", 260):.0f}px;width:{iw}px;transform:translateZ(0)">'
+    glass = (f'<div class="p3 cuboid" style="left:{cx - cw / 2:.0f}px;top:{top:.0f}px;width:{cw}px;height:{ch}px">'
+             f'<div class="xf glass back" style="width:{cw}px;height:{ch}px;transform:translateZ({-cd / 2}px)"></div>'
+             f'<div class="xf glass side" style="width:{cd}px;height:{ch}px;left:0;transform-origin:0 0;transform:translateZ({cd / 2}px) rotateY(90deg)"></div>'
+             f'<div class="xf glass side" style="width:{cd}px;height:{ch}px;left:{cw}px;transform-origin:0 0;transform:translateZ({cd / 2}px) rotateY(90deg)"></div>'
+             f'<div class="xf glass lid" style="width:{cw}px;height:{cd}px;transform-origin:0 0;transform:translateZ({cd / 2}px) rotateX(-90deg)"></div></div>')
+    front = (f'<div class="p3 glass front" style="left:{cx - cw / 2:.0f}px;top:{top:.0f}px;width:{cw}px;height:{ch}px;transform:translateZ({cd / 2}px)">'
+             f'<div class="streak"></div>{"<div class=dusty></div>" if c.get("dust") else ""}</div>')
+    stamp = ""
+    if c.get("stamp"):
+        st = c["stamp"]
+        stamp = (f'<div class="p3" style="left:{cx - 300:.0f}px;top:{top + ch * 0.38:.0f}px;width:600px;transform:translateZ({cd / 2 + 30}px) rotate(-9deg)">'
+                 f'<div class="exstamp" data-fx="slam" data-t="{ctx.L(sc.at(st["at"]))}">{esc(st["text"])}</div></div>')
+        EV.append({"t": sc.at(st["at"]), "type": "slam"})
+    return plinth + spec + glass + front + plaque + stamp
+
+def set_exhibit(ctx, o):
+    """museum hall: dark gallery wall, spotlights, 1..n glass cases on marble plinths.
+    opts: cases [{subject|img, x, w, head, bob, nod, boing_at, ghost_at, plaque, plaque_at, dust, stamp {text, at}}], wall, motes"""
+    cases = o.get("cases", [{}])
+    base_y = o.get("base_y", 760 if not V else 1260)
+    floor_y = base_y + 330
+    out = [bg("studio", ctx, {"floor_y": floor_y, "wall": tuple(o.get("wall", ("#2c2620", "#1d1813", "#0d0a07"))), "floor_c": "#060504", "floor_h": 3600, "floor_wx": 3.2})]
+    n = len(cases)
+    xs = [c.get("x", (W / 2 if n == 1 else W / 2 + (k - (n - 1) / 2) * 820)) for k, c in enumerate(cases)]
+    for k, (c, x) in enumerate(zip(cases, xs)):
+        lamp_y = base_y - 760 - 330
+        out.append(full(-200, f'<div class="cone warm" data-fx="flicker" style="left:{x - 1000:.0f}px;top:{lamp_y - 300:.0f}px;width:2000px;height:{floor_y - lamp_y + 300:.0f}px;'
+                              f'clip-path:polygon(935px 330px,1065px 330px,1500px 100%,500px 100%)"></div>' + LAMP.format(x=x - 100, y=lamp_y - 360)))
+        out.append(case_html(ctx, c, x, base_y))
+    if o.get("motes", True):
+        out.append(motes(26, 7, (min(xs) - 500, 80, max(xs) + 500, base_y)))
+    ctx.focal = (xs[o.get("focus", (n - 1) // 2)] + o.get("sign_dx", 0), base_y - o.get("sign_up", 380))
+    return "".join(out), ""
+
 SETS = {"stage": set_stage, "frame": set_frame, "turntable": set_turntable, "stack": set_stack, "split": set_split,
-        "cards": set_cards, "bars": set_bars, "timeline": set_timeline}
+        "cards": set_cards, "bars": set_bars, "timeline": set_timeline, "map": set_map, "block": set_block, "globe": set_globe, "loop": set_loop, "exhibit": set_exhibit}
 
 # ================================================================ overlays (any set)
 def ov_sign(ctx, o):
     sc = ctx.sc
-    sw, sh = (880, 340) if V else (760, 290)
+    sw, sh = (780, 330) if V else (760, 290)
     cx, cy = ctx.focal
     drop = sc.at(o["at"])
     land = round(drop + 0.24, 3)
-    lines = "".join(text_item(ctx, dict(l, fx=l.get("fx", "drop"), x=0, w=sw, y=0, size=l.get("size", 84), screen=True))[1] for l in o.get("lines", []))
+    lines = "".join(text_item(ctx, dict(l, fx=l.get("fx", "drop"), x=0, w=sw, y=0, size=l.get("size", 84), screen=True, noguard=True))[1] for l in o.get("lines", []))
     slam = ""
     kicks = [[ctx.L(land), 2.4, -6]]
     if o.get("slam"):
@@ -547,17 +960,19 @@ def ov_phone(ctx, o):
     up, down = sc.at(o["at"]), sc.at(o["out"]) if o.get("out") else None
     cx = ctx.focal[0]
     scale = 1 if V else 0.66
-    top = (640 if V else 150)
+    top = (430 if V else 150)
     first = ' style="margin-top:26px"'
     rows = "".join(f'<div class="rowx"{first if k == 0 else ""}><span>{esc(a)}</span><span style="color:{c}">{esc(b)}</span></div>'
                    for k, (a, b, c) in enumerate((r + ["#c9c9cf"])[:3] for r in o.get("rows", [])))
     cnt = o["counter"]
     t0, t1 = sc.at(cnt["at"]), sc.at(cnt["until"])
     mid = cnt.get("mid")
-    data = {"t0": ctx.L(t0), "t1": ctx.L(t1), "to": cnt["to"], "mid": [ctx.L(sc.at(mid[0])), mid[1]] if mid else None}
+    data = {"t0": ctx.L(t0), "t1": ctx.L(t1), "to": cnt["to"], "mid": [ctx.L(sc.at(mid[0])), mid[1]] if mid else None,
+            "from": cnt.get("from", 0), "fmt": cnt.get("fmt", "comma")}
+    bal_c = ' style="color:%s"' % cnt["color"] if cnt.get("color") else ""
     ph = (f'<div class="phone" data-phone="{j(dict(data, up=ctx.L(up), down=ctx.L(down) if down else None))}" style="left:{cx - 320:.0f}px;top:{top}px;transform-origin:50% 0">'
           f'<div class="scr"><div class="isl"></div><div class="sb"><span>3:43</span><span>●●● 5G</span></div><h3>{esc(o.get("title", "Good afternoon"))}</h3>'
-          f'<div class="acct"><div class="k">{esc(o.get("label", "Balance"))}</div><div class="bal">{esc(cnt.get("prefix", "$"))}<span class="pbal">0</span></div>'
+          f'<div class="acct"><div class="k">{esc(o.get("label", "Balance"))}</div><div class="bal"{bal_c}>{esc(cnt.get("prefix", "$"))}<span class="pbal">0</span>{esc(cnt.get("suffix", ""))}</div>'
           f'<div class="k">{esc(o.get("sub", ""))}</div></div><div class="btns"><span>Send</span><span>Pay bills</span><span>Deposit</span></div>{rows}</div></div>')
     if scale != 1:
         ph = f'<div class="p3" style="left:0;top:0;width:{W}px;height:{H}px;transform:scale({scale});transform-origin:{cx:.0f}px 0">{ph}</div>'
@@ -571,7 +986,7 @@ def ov_phone(ctx, o):
 
 def ov_question(ctx, o):
     t = ctx.sc.at(o["at"])
-    x, y, s = o.get("x", W * 0.74 if V else W * 0.83), o.get("y", 520 if V else 160), o.get("size", 240)
+    x, y, s = o.get("x", W * 0.66 if V else W * 0.83), o.get("y", 520 if V else 160), o.get("size", 240)
     EV.append({"t": t, "type": "boing"}); EV.append({"t": t, "type": "pop"})
     out = f' data-out="{ctx.L(ctx.sc.at(o["out"]))}"' if o.get("out") else ""
     return "", f'<div class="qmark gold" data-fx="wobble" data-t="{ctx.L(t)}"{out} style="left:{x:.0f}px;top:{y:.0f}px;font-size:{round(s * TS)}px">?</div>'
@@ -580,10 +995,10 @@ def ov_comments(ctx, o):
     sc = ctx.sc
     t = sc.at(o["at"])
     tt = sc.at(o.get("type_at", o["at"]))
-    bw = 900 if V else 980
-    left = (W - bw) / 2 if V else W * 0.06
-    top = 1580 if V else 860
-    chips = "".join(f'<div class="chip" data-fx="pop" data-t="{ctx.L(sc.at(c["at"]))}" style="left:{left + 30 + k * (180 if V else 220):.0f}px;top:{top - 250 + k * 120 - (0 if V else 40):.0f}px">'
+    bw = 820 if V else 980
+    left = SAFE[0] + 6 if V else W * 0.06
+    top = 1250 if V else 860
+    chips = "".join(f'<div class="chip" data-fx="pop" data-t="{ctx.L(sc.at(c["at"]))}" style="left:{left + 10 + k * (90 if V else 220):.0f}px;top:{top - 250 + k * 120 - (0 if V else 40):.0f}px">'
                     f'<b>{esc(c["user"])}</b>{esc(c["text"])}</div>' for k, c in enumerate(o.get("chips", [])))
     for c in o.get("chips", []): EV.append({"t": sc.at(c["at"]), "type": "pop"})
     msg = o.get("text", "")
@@ -644,6 +1059,9 @@ for f in sections:
 for k, sc in enumerate(all_scenes):
     sc.end = all_scenes[k + 1].t if k + 1 < len(all_scenes) else END
 
+# silent clips (e.g. 3D inserts cut into another edit) have no mix yet: leave the audio tag out
+MIX = (f'<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{END}" data-track-index="0" data-volume="1"></audio>'
+       if (P / "assets/mix.wav").exists() or not CFG.get("silent") else "")
 css = (KIT / "em.css").read_text()
 js = (KIT / "em.js").read_text()
 (P / "compositions").mkdir(exist_ok=True)
@@ -735,7 +1153,7 @@ title = esc(CFG.get("title", P.name))
     <!-- {title}: explainatory-motion (src/hyperframes/kits/explainatory-motion/assemble.py). Edit build/shotlists, not this file. -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="{W}" data-height="{H}" data-motion-blur="on" data-motion-blur-events="on">
 {chr(10).join(hosts)}
-      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{END}" data-track-index="0" data-volume="1"></audio>
+      {MIX}
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};

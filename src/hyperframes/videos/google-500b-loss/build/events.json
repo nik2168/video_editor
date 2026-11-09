@@ -1,0 +1,768 @@
+{
+"end": 46.81,
+"aspect": "v",
+"cuts": [
+0.0,
+2.79,
+5.59,
+8.46,
+13.43,
+16.17,
+19.242,
+22.71,
+30.09,
+34.17,
+39.99
+],
+"sections": [
+[
+"01-short",
+0.0
+]
+],
+"events": [
+{
+"t": 0.0,
+"type": "open"
+},
+{
+"t": 1.04,
+"type": "drop"
+},
+{
+"t": 1.1,
+"type": "drop"
+},
+{
+"t": 1.16,
+"type": "drop"
+},
+{
+"t": 1.22,
+"type": "drop"
+},
+{
+"t": 1.28,
+"type": "drop"
+},
+{
+"t": 1.36,
+"type": "drop"
+},
+{
+"t": 1.443,
+"type": "drop"
+},
+{
+"t": 1.525,
+"type": "drop"
+},
+{
+"t": 2.55,
+"type": "whoosh",
+"dur": 0.39
+},
+{
+"t": 2.79,
+"type": "cut",
+"kind": "rush-in"
+},
+{
+"t": 2.86,
+"type": "drop"
+},
+{
+"t": 2.86,
+"type": "rise"
+},
+{
+"t": 2.959,
+"type": "drop"
+},
+{
+"t": 3.059,
+"type": "drop"
+},
+{
+"t": 3.14,
+"type": "sparkle"
+},
+{
+"t": 3.158,
+"type": "drop"
+},
+{
+"t": 3.258,
+"type": "drop"
+},
+{
+"t": 3.39,
+"type": "rise"
+},
+{
+"t": 3.85,
+"type": "swish"
+},
+{
+"t": 3.97,
+"type": "pop"
+},
+{
+"t": 4.23,
+"type": "whoosh_down"
+},
+{
+"t": 4.28,
+"type": "riffle",
+"dur": 0.75
+},
+{
+"t": 4.32,
+"type": "rain"
+},
+{
+"t": 4.32,
+"type": "slam"
+},
+{
+"t": 4.32,
+"from": 3.39,
+"type": "reveal"
+},
+{
+"t": 4.47,
+"type": "rise"
+},
+{
+"t": 4.52,
+"type": "rise"
+},
+{
+"t": 4.57,
+"type": "rise"
+},
+{
+"t": 4.58,
+"type": "rise"
+},
+{
+"t": 4.62,
+"type": "rise"
+},
+{
+"t": 4.72,
+"type": "rise"
+},
+{
+"t": 4.79,
+"type": "rise"
+},
+{
+"t": 4.86,
+"type": "rise"
+},
+{
+"t": 4.91,
+"type": "rise"
+},
+{
+"t": 5.17,
+"type": "rise"
+},
+{
+"t": 5.32,
+"type": "whoosh",
+"dur": 0.42000000000000004
+},
+{
+"t": 5.59,
+"type": "cut",
+"kind": "whip-in r"
+},
+{
+"t": 5.64,
+"type": "card"
+},
+{
+"t": 5.74,
+"type": "rise"
+},
+{
+"t": 6.73,
+"type": "card"
+},
+{
+"t": 7.25,
+"type": "marker"
+},
+{
+"t": 7.76,
+"type": "marker"
+},
+{
+"t": 7.76,
+"type": "slam"
+},
+{
+"t": 8.190000000000001,
+"type": "whoosh",
+"dur": 0.42000000000000004
+},
+{
+"t": 8.46,
+"type": "cut",
+"kind": "whip-in r"
+},
+{
+"t": 8.73,
+"type": "rise"
+},
+{
+"t": 9.04,
+"type": "rise_tone"
+},
+{
+"t": 9.04,
+"type": "pop"
+},
+{
+"t": 9.04,
+"type": "rise"
+},
+{
+"t": 9.21,
+"type": "rise"
+},
+{
+"t": 11.16,
+"type": "rise"
+},
+{
+"t": 11.52,
+"type": "rise"
+},
+{
+"t": 12.81,
+"type": "rise_tone"
+},
+{
+"t": 12.81,
+"type": "pop"
+},
+{
+"t": 13.19,
+"type": "whoosh",
+"dur": 0.39
+},
+{
+"t": 13.43,
+"type": "cut",
+"kind": "rush-in"
+},
+{
+"t": 13.56,
+"type": "boing"
+},
+{
+"t": 13.56,
+"type": "rise"
+},
+{
+"t": 13.7,
+"type": "rise"
+},
+{
+"t": 13.71,
+"type": "rise"
+},
+{
+"t": 14.65,
+"type": "rise"
+},
+{
+"t": 15.02,
+"type": "rise"
+},
+{
+"t": 15.28,
+"type": "rise"
+},
+{
+"t": 15.65,
+"type": "drop"
+},
+{
+"t": 15.695,
+"type": "drop"
+},
+{
+"t": 15.74,
+"type": "drop"
+},
+{
+"t": 15.785,
+"type": "drop"
+},
+{
+"t": 15.83,
+"type": "drop"
+},
+{
+"t": 15.875,
+"type": "drop"
+},
+{
+"t": 15.9,
+"type": "whoosh",
+"dur": 0.42000000000000004
+},
+{
+"t": 15.95,
+"type": "drop"
+},
+{
+"t": 16.032,
+"type": "drop"
+},
+{
+"t": 16.115,
+"type": "drop"
+},
+{
+"t": 16.17,
+"type": "cut",
+"kind": "whip-in l"
+},
+{
+"t": 16.39,
+"type": "rise_tone"
+},
+{
+"t": 16.8,
+"type": "rise"
+},
+{
+"t": 16.94,
+"type": "rise"
+},
+{
+"t": 17.36,
+"type": "drop"
+},
+{
+"t": 17.396,
+"type": "drop"
+},
+{
+"t": 17.432,
+"type": "drop"
+},
+{
+"t": 17.469,
+"type": "drop"
+},
+{
+"t": 17.505,
+"type": "drop"
+},
+{
+"t": 17.541,
+"type": "drop"
+},
+{
+"t": 17.578,
+"type": "drop"
+},
+{
+"t": 17.65,
+"type": "rise_tone"
+},
+{
+"t": 19.002,
+"type": "whoosh",
+"dur": 0.39
+},
+{
+"t": 19.242,
+"type": "cut",
+"kind": "dolly-in"
+},
+{
+"t": 20.0,
+"type": "card"
+},
+{
+"t": 20.0,
+"type": "rise"
+},
+{
+"t": 20.37,
+"type": "rise"
+},
+{
+"t": 20.76,
+"type": "card"
+},
+{
+"t": 20.76,
+"type": "rise"
+},
+{
+"t": 20.89,
+"type": "card"
+},
+{
+"t": 21.49,
+"type": "rise"
+},
+{
+"t": 21.85,
+"type": "rise"
+},
+{
+"t": 22.12,
+"type": "rise"
+},
+{
+"t": 22.49,
+"type": "whoosh",
+"dur": 0.37
+},
+{
+"t": 22.71,
+"type": "cut",
+"kind": "drop-in"
+},
+{
+"t": 23.28,
+"type": "rise"
+},
+{
+"t": 23.42,
+"type": "rise"
+},
+{
+"t": 23.99,
+"type": "rise"
+},
+{
+"t": 24.17,
+"type": "rise"
+},
+{
+"t": 25.08,
+"type": "rise"
+},
+{
+"t": 27.53,
+"type": "brick",
+"k": 0
+},
+{
+"t": 27.692,
+"type": "brick",
+"k": 1
+},
+{
+"t": 27.855,
+"type": "brick",
+"k": 2
+},
+{
+"t": 28.017,
+"type": "brick",
+"k": 3
+},
+{
+"t": 28.179,
+"type": "brick",
+"k": 4
+},
+{
+"t": 28.341,
+"type": "brick",
+"k": 5
+},
+{
+"t": 28.504,
+"type": "brick",
+"k": 6
+},
+{
+"t": 28.565,
+"type": "rise"
+},
+{
+"t": 28.565,
+"t1": 29.265,
+"type": "count",
+"n": 24
+},
+{
+"t": 28.666,
+"type": "brick",
+"k": 7
+},
+{
+"t": 28.828,
+"type": "brick",
+"k": 8
+},
+{
+"t": 28.99,
+"type": "brick",
+"k": 9
+},
+{
+"t": 29.153,
+"type": "brick",
+"k": 10
+},
+{
+"t": 29.265,
+"type": "land"
+},
+{
+"t": 29.315,
+"type": "brick",
+"k": 11
+},
+{
+"t": 29.6,
+"type": "rise"
+},
+{
+"t": 29.76,
+"type": "rise"
+},
+{
+"t": 29.849999999999998,
+"type": "whoosh",
+"dur": 0.39
+},
+{
+"t": 30.09,
+"type": "cut",
+"kind": "fly"
+},
+{
+"t": 31.36,
+"type": "rise"
+},
+{
+"t": 31.6,
+"type": "rise"
+},
+{
+"t": 31.76,
+"type": "rise"
+},
+{
+"t": 31.92,
+"type": "rise"
+},
+{
+"t": 32.24,
+"type": "rise"
+},
+{
+"t": 32.64,
+"type": "phone_up"
+},
+{
+"t": 32.72,
+"type": "rise"
+},
+{
+"t": 33.09,
+"t1": 33.85,
+"type": "ticks",
+"mid": null
+},
+{
+"t": 33.45,
+"from": 31.92,
+"type": "reveal"
+},
+{
+"t": 33.85,
+"type": "cash"
+},
+{
+"t": 33.9,
+"type": "whoosh",
+"dur": 0.42000000000000004
+},
+{
+"t": 34.17,
+"type": "cut",
+"kind": "whip-in r"
+},
+{
+"t": 34.59,
+"type": "rise_tone"
+},
+{
+"t": 35.65,
+"type": "rise"
+},
+{
+"t": 36.15,
+"type": "pop"
+},
+{
+"t": 36.15,
+"type": "rise"
+},
+{
+"t": 36.57,
+"type": "rise_tone"
+},
+{
+"t": 36.57,
+"type": "drop"
+},
+{
+"t": 36.64,
+"type": "drop"
+},
+{
+"t": 36.71,
+"type": "drop"
+},
+{
+"t": 36.78,
+"type": "drop"
+},
+{
+"t": 36.85,
+"type": "drop"
+},
+{
+"t": 36.92,
+"type": "drop"
+},
+{
+"t": 36.99,
+"type": "drop"
+},
+{
+"t": 38.87,
+"type": "rise"
+},
+{
+"t": 39.24,
+"type": "rise"
+},
+{
+"t": 39.44,
+"type": "slam"
+},
+{
+"t": 39.75,
+"type": "whoosh",
+"dur": 0.39
+},
+{
+"t": 39.86,
+"type": "music",
+"style": "low"
+},
+{
+"t": 39.99,
+"type": "cut",
+"kind": "fly"
+},
+{
+"t": 40.6,
+"type": "drop"
+},
+{
+"t": 40.73,
+"type": "boing"
+},
+{
+"t": 40.73,
+"type": "pop"
+},
+{
+"t": 40.73,
+"type": "drop"
+},
+{
+"t": 40.76,
+"type": "drop"
+},
+{
+"t": 40.776,
+"type": "drop"
+},
+{
+"t": 40.822,
+"type": "drop"
+},
+{
+"t": 40.868,
+"type": "drop"
+},
+{
+"t": 40.914,
+"type": "drop"
+},
+{
+"t": 40.96,
+"type": "drop"
+},
+{
+"t": 41.006,
+"type": "drop"
+},
+{
+"t": 41.052,
+"type": "drop"
+},
+{
+"t": 41.16,
+"type": "boing"
+},
+{
+"t": 41.16,
+"type": "rise"
+},
+{
+"t": 42.06,
+"type": "rise"
+},
+{
+"t": 42.06,
+"type": "rise"
+},
+{
+"t": 42.18,
+"type": "rise"
+},
+{
+"t": 43.74,
+"type": "cta"
+},
+{
+"t": 43.74,
+"type": "music",
+"style": "boost"
+},
+{
+"t": 43.89,
+"type": "pop"
+},
+{
+"t": 43.91,
+"t1": 46.46,
+"type": "typing",
+"n": 34
+},
+{
+"t": 44.37,
+"type": "pop"
+}
+]
+}

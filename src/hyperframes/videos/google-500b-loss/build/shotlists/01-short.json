@@ -1,0 +1,1093 @@
+{
+ "title": "Google lost $500 billion in one day (the whole Short, one section)",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "crimson",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     }
+    ],
+    "bob": [
+     [
+      "worst",
+      7
+     ],
+     [
+      "history",
+      -5
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "worst",
+     "words": "!WORST DAY!",
+     "fx": "drop",
+     "y": 380,
+     "size": 130
+    },
+    {
+     "at": "entire",
+     "words": "IN ITS HISTORY",
+     "fx": "rise",
+     "y": 1270,
+     "size": 84
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "500",
+   "set": "frame",
+   "opts": {
+    "portrait": "assets/img/pichai-portrait.png",
+    "word": {
+     "text": "$500B",
+     "at": "500",
+     "ribbon_at": "dollars",
+     "logo": "assets/img/google-logo.png"
+    },
+    "tunnel": {
+     "at": "gone|-0.04",
+     "pulse": "gone"
+    }
+   },
+   "text": [
+    {
+     "at": "500",
+     "words": "*$500 BILLION*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "times": [
+      "500",
+      "billion"
+     ],
+     "out": "gone|-0.12"
+    },
+    {
+     "at": "gone",
+     "words": "!GONE!",
+     "fx": "slam",
+     "slot": "top",
+     "size": 170
+    },
+    {
+     "at": "single",
+     "words": "IN ONE DAY",
+     "fx": "rise",
+     "slot": "bottom",
+     "size": 100,
+     "times": [
+      "single",
+      "single|+0.12",
+      "day"
+     ]
+    },
+    {
+     "at": "gone|+0.15",
+     "words": "MARKET VALUE, NOT CASH",
+     "fx": "rise",
+     "slot": "bottom2",
+     "size": 40,
+     "times": [
+      "gone|+0.15",
+      "gone|+0.2",
+      "gone|+0.25",
+      "gone|+0.3"
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "rain",
+     "at": "gone"
+    }
+   ],
+   "reveal": {
+    "at": "gone",
+    "from": "billion"
+   },
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "on thursday",
+   "set": "cards",
+   "opts": {
+    "items": [
+     {
+      "img": "assets/img/cap/cnbc-head.png",
+      "at": 0.05,
+      "w": 900,
+      "x": 90,
+      "y": 330,
+      "z": 0,
+      "rot": -2,
+      "hl": [
+       {
+        "x": 49,
+        "y": 24,
+        "w": 23,
+        "h": 25,
+        "at": "fell"
+       }
+      ]
+     },
+     {
+      "img": "assets/img/cap/gfin.png",
+      "at": "stock|-0.15",
+      "w": 860,
+      "x": 110,
+      "y": 760,
+      "z": -160,
+      "rot": 2,
+      "hl": [
+       {
+        "x": 46,
+        "y": 47,
+        "w": 10,
+        "h": 33,
+        "at": "13%"
+       }
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "fly",
+     0.35,
+     {
+      "x": 0,
+      "y": 120,
+      "z": 110,
+      "ry": 0,
+      "dur": 0.8
+     }
+    ],
+    [
+     "fly",
+     "stock|-0.1",
+     {
+      "x": 0,
+      "y": -250,
+      "z": 200,
+      "ry": 0,
+      "dur": 0.7
+     }
+    ],
+    [
+     "punch",
+     "13%",
+     {
+      "z": 80
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "thursday",
+     "words": "THURSDAY",
+     "fx": "rise",
+     "y": 275,
+     "size": 84,
+     "screen": true,
+     "out": "stock|-0.1"
+    },
+    {
+     "at": "13%",
+     "words": "!\u221213%!",
+     "fx": "slam",
+     "y": 275,
+     "size": 150,
+     "screen": true
+    }
+   ],
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "and only one",
+   "set": "bars",
+   "opts": {
+    "floor": 1240,
+    "max_h": 640,
+    "bg": "radial-dark",
+    "items": [
+     {
+      "label": "GOOGLE \u00b7 OCT 29",
+      "v": 500,
+      "value": "$500B",
+      "at": "one",
+      "c": [
+       "#ff6b5a",
+       "#9e2a1e"
+      ]
+     },
+     {
+      "label": "NVIDIA \u00b7 JAN 2025",
+      "v": 589,
+      "value": "$589B",
+      "at": "nvidia",
+      "c": [
+       "#9be34a",
+       "#47780f"
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "push",
+     0.35,
+     {
+      "z": 110,
+      "ry": 2
+     }
+    ],
+    [
+     "orbit",
+     "that",
+     {
+      "x": -20,
+      "y": 10,
+      "z": 140,
+      "ry": -4,
+      "dur": 0.6
+     }
+    ],
+    [
+     "punch",
+     "nvidia",
+     {
+      "z": 70
+     }
+    ]
+   ],
+   "props": [
+    {
+     "img": "assets/img/google-logo.png",
+     "at": "one",
+     "fx": "pop",
+     "x": 254,
+     "y": 1320,
+     "w": 140,
+     "z": 40
+    },
+    {
+     "img": "assets/img/nvidia-logo-white.svg",
+     "at": "nvidia",
+     "fx": "pop",
+     "x": 640,
+     "y": 1320,
+     "w": 232,
+     "z": 40
+    }
+   ],
+   "text": [
+    {
+     "at": "only",
+     "words": "ONLY ONE COMPANY",
+     "fx": "rise",
+     "slot": "top",
+     "size": 80,
+     "screen": true
+    },
+    {
+     "at": "lost",
+     "words": "*LOST MORE*",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 96,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "so what happened",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "violet",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     }
+    ],
+    "bob": [
+     [
+      "happened",
+      7
+     ],
+     [
+      "money",
+      -5
+     ],
+     [
+      "search",
+      6
+     ]
+    ],
+    "tilt": [
+     [
+      "what",
+      "biggest",
+      -10
+     ]
+    ]
+   },
+   "cam": [
+    [
+     "rush-in",
+     0
+    ],
+    [
+     "push",
+     0.7,
+     {
+      "z": 90,
+      "ry": -3
+     }
+    ],
+    [
+     "punch",
+     "search",
+     {
+      "z": 50
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "what",
+     "words": "SO WHAT HAPPENED?",
+     "fx": "rise",
+     "slot": "top",
+     "size": 80,
+     "out": "biggest|-0.1",
+     "screen": true
+    },
+    {
+     "at": "biggest",
+     "words": "THE MONEY MAKER",
+     "fx": "rise",
+     "slot": "top",
+     "size": 84,
+     "times": [
+      "biggest",
+      "money",
+      "maker"
+     ],
+     "screen": true
+    },
+    {
+     "at": "search",
+     "words": "*SEARCH ADS*",
+     "fx": "drop",
+     "size": 120,
+     "screen": true,
+     "slot": "top2"
+    }
+   ],
+   "exit": "whip-out r"
+  },
+  {
+   "cue": "this quarter",
+   "set": "bars",
+   "opts": {
+    "floor": 1240,
+    "max_h": 500,
+    "bg": "radial-blue",
+    "items": [
+     {
+      "label": "LAST QUARTER",
+      "v": 17,
+      "value": "+17%",
+      "at": "this|+0.15",
+      "c": [
+       "#8fa2ff",
+       "#3d4aa8"
+      ]
+     },
+     {
+      "label": "THIS QUARTER",
+      "v": 12,
+      "value": "+12%",
+      "at": "12%",
+      "c": [
+       "#ff6b5a",
+       "#9e2a1e"
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "whip-in l",
+     0
+    ],
+    [
+     "truck",
+     0.35,
+     {
+      "x": 60,
+      "z": 100,
+      "ry": -5
+     }
+    ],
+    [
+     "punch",
+     "12%",
+     {
+      "z": 80
+     }
+    ],
+    [
+     "truck",
+     "down",
+     {
+      "x": -60,
+      "z": 150,
+      "ry": 5
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "search",
+     "words": "SEARCH GROWTH",
+     "fx": "rise",
+     "slot": "top",
+     "size": 92,
+     "screen": true
+    },
+    {
+     "at": "only",
+     "words": "!SLOWING!",
+     "fx": "drop",
+     "slot": "top2",
+     "size": 110,
+     "times": [
+      "only",
+      "12%"
+     ],
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "part of that",
+   "set": "cards",
+   "opts": {
+    "bg": "radial-dark",
+    "items": [
+     {
+      "img": "assets/img/tile-chatgpt.png",
+      "at": "people",
+      "w": 330,
+      "x": 100,
+      "y": 500,
+      "z": 40,
+      "rot": -6,
+      "fx": "cardin"
+     },
+     {
+      "img": "assets/img/tile-claude.png",
+      "at": "ai",
+      "w": 330,
+      "x": 375,
+      "y": 800,
+      "z": 140,
+      "rot": 2,
+      "fx": "cardin"
+     },
+     {
+      "img": "assets/img/tile-gemini.png",
+      "at": "chatbots",
+      "w": 330,
+      "x": 610,
+      "y": 500,
+      "z": 40,
+      "rot": 6,
+      "fx": "cardin"
+     }
+    ]
+   },
+   "cam": [
+    [
+     "dolly-in",
+     0,
+     {
+      "z0": -700,
+      "z": -60
+     }
+    ],
+    [
+     "truck",
+     0.8,
+     {
+      "x": -20,
+      "z": 40,
+      "ry": 3
+     }
+    ],
+    [
+     "punch",
+     "googling",
+     {
+      "z": 70
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "people",
+     "words": "PEOPLE ASK *A.I.*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 88,
+     "times": [
+      "people",
+      "asking",
+      "ai"
+     ],
+     "screen": true
+    },
+    {
+     "at": "instead",
+     "words": "INSTEAD OF !GOOGLING!",
+     "fx": "rise",
+     "y": 1240,
+     "size": 72,
+     "screen": true
+    }
+   ],
+   "exit": "rise-out"
+  },
+  {
+   "cue": "then there's",
+   "set": "stack",
+   "opts": {
+    "bg": "assets/img/dc2.jpg",
+    "left": {
+     "n": 3
+    },
+    "right": {
+     "n": 12,
+     "from": "plans",
+     "to": "200 billion|+0.75"
+    },
+    "bh": 60
+   },
+   "cam": [
+    [
+     "drop-in",
+     0
+    ],
+    [
+     "truck",
+     0.4,
+     {
+      "x": 60,
+      "z": 60,
+      "ry": 4
+     }
+    ],
+    [
+     "crane",
+     "plans",
+     {
+      "y": 200,
+      "rx": -5,
+      "dur": 1.6
+     }
+    ],
+    [
+     "punch",
+     "200",
+     {
+      "z": 60
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "spending",
+     "words": "THE SPENDING",
+     "fx": "rise",
+     "y": 275,
+     "size": 100,
+     "screen": true,
+     "out": "51|-0.1"
+    },
+    {
+     "at": "51",
+     "words": "+$51B+",
+     "fx": "rise",
+     "size": 110,
+     "x": 80,
+     "w": 440,
+     "y": 950
+    },
+    {
+     "at": "months",
+     "words": "3 MONTHS",
+     "fx": "rise",
+     "size": 52,
+     "times": [
+      "3",
+      "months"
+     ],
+     "x": 80,
+     "w": 440,
+     "y": 870
+    },
+    {
+     "at": "200",
+     "fx": "count",
+     "from": 0,
+     "to": 200,
+     "until": "200 billion|+0.7",
+     "prefix": "$",
+     "suffix": "B",
+     "size": 140,
+     "color": "green",
+     "ease": "power1.out",
+     "x": 470,
+     "w": 420,
+     "y": 500,
+     "screen": true
+    },
+    {
+     "at": "this",
+     "words": "THIS YEAR",
+     "fx": "rise",
+     "size": 52,
+     "x": 470,
+     "w": 420,
+     "y": 670,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "that's so much",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "gold",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     }
+    ],
+    "bob": [
+     [
+      "much",
+      6
+     ],
+     [
+      "9",
+      10
+     ],
+     [
+      "dollars",
+      -6
+     ]
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 520,
+       "y": 40,
+       "ry": -3
+      },
+      "z": 240,
+      "y": 20,
+      "ry": 1,
+      "dur": 1.0
+     }
+    ],
+    [
+     "fly",
+     "brought|-0.1",
+     {
+      "z": -30,
+      "y": 10,
+      "ry": 0,
+      "dur": 0.6
+     }
+    ],
+    [
+     "punch",
+     "9",
+     {
+      "z": 90
+     }
+    ],
+    [
+     "push",
+     "dollars",
+     {
+      "z": -60,
+      "ease": "none"
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "phone",
+     "at": "minus|-0.45",
+     "title": "Alphabet \u00b7 Q3 2026",
+     "label": "Free cash flow",
+     "sub": "Q3 2026 \u00b7 per CNBC",
+     "rows": [
+      [
+       "A.I. spending",
+       "$51.4B",
+       "#ff6b5a"
+      ],
+      [
+       "Search ads",
+       "+12%"
+      ],
+      [
+       "Cloud",
+       "+103%",
+       "#8fe23a"
+      ]
+     ],
+     "counter": {
+      "at": "minus",
+      "until": "billion|+0.15",
+      "to": 9.07,
+      "fmt": "d2",
+      "prefix": "\u2212$",
+      "suffix": "B",
+      "color": "#ff4d4d"
+     }
+    }
+   ],
+   "text": [
+    {
+     "at": "spent",
+     "words": "SPENT MORE CASH",
+     "fx": "rise",
+     "y": 330,
+     "size": 88,
+     "screen": true,
+     "times": [
+      "spent",
+      "more",
+      "cash"
+     ],
+     "out": "minus|-0.5"
+    },
+    {
+     "at": "than",
+     "words": "THAN IT MADE",
+     "fx": "rise",
+     "y": 450,
+     "size": 88,
+     "screen": true,
+     "times": [
+      "than",
+      "brought",
+      "in"
+     ],
+     "out": "minus|-0.5"
+    }
+   ],
+   "reveal": {
+    "at": "9",
+    "from": "than"
+   },
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "the weird part",
+   "set": "bars",
+   "opts": {
+    "floor": 1240,
+    "max_h": 470,
+    "bg": "radial-green",
+    "items": [
+     {
+      "label": "A YEAR AGO",
+      "v": 15.1,
+      "value": "$15.1B",
+      "at": "weird",
+      "c": [
+       "#8fa2ff",
+       "#3d4aa8"
+      ]
+     },
+     {
+      "label": "Q3 2026",
+      "v": 30.7,
+      "value": "$30.7B",
+      "at": "doubled",
+      "c": [
+       "#9be34a",
+       "#47780f"
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "push",
+     0.35,
+     {
+      "z": 110,
+      "ry": -3
+     }
+    ],
+    [
+     "punch",
+     "doubled",
+     {
+      "z": 70
+     }
+    ],
+    [
+     "orbit",
+     "stock|-0.1",
+     {
+      "x": 20,
+      "y": 10,
+      "z": 160,
+      "ry": 5,
+      "dur": 0.7
+     }
+    ],
+    [
+     "punch",
+     "crashed",
+     {
+      "z": 90
+     }
+    ]
+   ],
+   "props": [
+    {
+     "img": "assets/img/google-logo.png",
+     "at": "cloud",
+     "fx": "pop",
+     "x": 470,
+     "y": 1310,
+     "w": 140,
+     "z": 40
+    }
+   ],
+   "text": [
+    {
+     "at": "cloud",
+     "words": "GOOGLE CLOUD",
+     "fx": "rise",
+     "slot": "top",
+     "size": 96,
+     "times": [
+      "google",
+      "cloud"
+     ],
+     "out": "stock|-0.15",
+     "screen": true
+    },
+    {
+     "at": "doubled",
+     "words": "+DOUBLED+",
+     "fx": "drop",
+     "slot": "top2",
+     "size": 120,
+     "out": "stock|-0.15",
+     "screen": true
+    },
+    {
+     "at": "stock",
+     "words": "STOCK STILL",
+     "fx": "rise",
+     "slot": "top",
+     "size": 96,
+     "screen": true
+    },
+    {
+     "at": "crashed",
+     "words": "!CRASHED!",
+     "fx": "slam",
+     "slot": "top2",
+     "size": 130,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "so is google",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "teal",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     }
+    ],
+    "bob": [
+     [
+      "trouble",
+      7
+     ],
+     [
+      "bill",
+      -6
+     ]
+    ],
+    "tilt": [
+     [
+      "or",
+      "tell",
+      12
+     ]
+    ],
+    "nod": [
+     "tell",
+     "comments"
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 300
+      },
+      "z": -40,
+      "dur": 0.6
+     }
+    ],
+    [
+     "push",
+     0.6,
+     {
+      "z": -90,
+      "ease": "none"
+     }
+    ],
+    [
+     "punch",
+     "bill",
+     {
+      "z": 60
+     }
+    ],
+    [
+     "fly",
+     "tell|-0.12",
+     {
+      "z": -20,
+      "y": -280,
+      "dur": 0.6
+     }
+    ],
+    [
+     "push",
+     "tell|+0.6",
+     {
+      "z": -50,
+      "ease": "none"
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "question",
+     "at": "trouble",
+     "out": "tell|-0.2"
+    },
+    {
+     "type": "comments",
+     "at": "tell",
+     "type_at": "me",
+     "text": "Just the A.I. bill. Buying the dip",
+     "chips": [
+      {
+       "at": "tell|+0.15",
+       "user": "@searchfan",
+       "text": "ChatGPT got me"
+      },
+      {
+       "at": "comments",
+       "user": "@valueguy",
+       "text": "cloud doubled tho"
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "at": "google",
+     "words": "IN *TROUBLE?*",
+     "fx": "drop",
+     "slot": "top",
+     "size": 120,
+     "times": [
+      "in",
+      "trouble"
+     ],
+     "out": "or|-0.1",
+     "screen": true
+    },
+    {
+     "at": "or",
+     "words": "OR THE +A.I. BILL?+",
+     "fx": "rise",
+     "slot": "top",
+     "size": 80,
+     "times": [
+      "or",
+      "ai",
+      "ai",
+      "bill"
+     ],
+     "out": "tell|-0.2",
+     "screen": true
+    }
+   ],
+   "music": [
+    [
+     "low",
+     "so|-0.2"
+    ],
+    [
+     "boost",
+     "tell"
+    ]
+   ]
+  }
+ ]
+}

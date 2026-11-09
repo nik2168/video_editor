@@ -1,4 +1,4 @@
-# Script: how a Tech Report is written
+# Script: how a story video is written
 
 Everything here is distilled from the 11 transcripts in `refs/transcripts/`. Quotes are real lines,
 shown as *ref* examples. **Our** lines follow decision 4 (calm, explanatory) and the never-copy list
@@ -8,8 +8,8 @@ in `SKILL.md`.
 
 | Part | Time | Words | Job |
 |---|---|---|---|
-| Cold open | 0:00 to the ident | 130–160 (≈ 42–52 s of voice; a quote clip adds its own length, and the whole open stays ≤ 60 s) | the story in one breath, the thesis, the promise |
-| Ident | starts 0:45–1:00, ≈ 5 s | 14 | "Welcome to The Tech Report. Let's slow down and look at what actually happened." |
+| Cold open | 0:00 to the intro | 130–160 (≈ 42–52 s of voice; a quote clip adds its own length, and the whole open stays ≤ 60 s) | the story in one breath, the thesis, the promise |
+| Intro | starts 0:45–1:00, 6.4 s | 0 | `# CLIP code-intro-dark` — the CODE; dark intro, nothing spoken over it |
 | Pivot | right after | 30–50 | the obvious question and the honest short answer |
 | Body | 1:05–5:00 | 650–850 | one spine, 3–5 beats, a twist in the middle |
 | Turn | ≈5:00 | 120–180 | "the good news / what this really means"; the insight that makes it worth watching |
@@ -54,14 +54,26 @@ agenda, a greeting or a definition.
 framework…"
 
 **The promise is ONE sentence, ending on the open question. Our wording only.**
-- Ours: "So let's figure out whether …" / "In this one, we'll look at …, and whether …" /
-  "So let's see what actually got stolen, and what you can check tonight."
+- Ours (user's preferred shape, 2026-11-08): "In this video, we'll look at who's cutting, why they say
+  they're cutting, and where a lot of that salary money is actually going." Three short parts, the last
+  one an **open loop** the video pays off later (with a captioned meme or a reveal).
+- Also fine: "So let's figure out whether …" / "So let's see what actually got stolen, and what you can
+  check tonight."
 - At most 3 clauses, never a numbered agenda, never "In today's video".
 - *ref shape:* "…and find out if this is the final nail in the coffin for software as we know it."
 
-**Then the ident** (decision 4), spoken over the calm title card.
+**Then the intro** (decision 4): `# CLIP code-intro-dark`, no spoken line.
 
-## 3. The pivot (straight after the ident)
+**Retention moves that worked (layoffs-2026 v2, user: "perfect"):**
+- Put the twist early in the reasons section: "Now, you'd probably guess the biggest reason is A.I.
+  It's not. The biggest one is boring. It's money."
+- Open a section with "But here's the part the headlines miss." when the data cuts against the obvious
+  story (companies still hiring while others cut).
+- Cut dense number runs that need a lot of setup (a second set of yearly headcounts) instead of
+  speeding them up.
+- Global framing: the world and named companies, never "let's come home" (SKILL.md decision 8).
+
+## 3. The pivot (straight after the intro)
 Ask the question the viewer is thinking, then give the honest short answer.
 - *ref:* "So, is it really true that one person plus Claude made the entire Adobe suite obsolete
   overnight? Well, on the surface, yes."
@@ -119,8 +131,8 @@ one short line be the wit.
    sure to choose wisely." *ref:* "There's never been a better time to be an idiot with an idea."
 3. **One comment question**, optional. *ref:* "let me know if you're still writing code by leaving a
    comment on this video."
-4. **Our sign-off**, word for word: "So that's what actually happened. Thanks for watching The Tech
-   Report, and I'll see you in the next one."
+4. **Our sign-off**, word for word: "So that's what actually happened. Thanks for watching, and
+   I'll see you in the next one."
 
 No sponsor, no "like and subscribe", nothing after the sign-off but the 5 s end card.
 
@@ -178,23 +190,22 @@ That's an expensive way to find out you're not the only one.
 And the strangest part came that evening, when OpenCode gave the attack a name you don't usually hear in a security incident.
 They called it distillation.
 So let's see what actually got stolen, why anyone wants your API key, and what you can check tonight.
-# ON SCREEN: ident (calm title card)
-Welcome to The Tech Report. Let's slow down and look at what actually happened.
+# CLIP (audio, 6.4 s): code-intro-dark (intro/code-intro-dark.mp4)
 ```
 The tone is calm, every sentence complete, one clean laugh beat in the middle, the promise as one
-sentence, and the ident exactly as decided.
+sentence, and the intro exactly as decided.
 
 **Rewriting Fireship energy into ours:**
 
 | Fireship line (ref) | Our version |
 |---|---|
 | "The software is a nearly unusable pile of vibe-coded horse—" | "And here's the catch. It looks like Premiere, but it doesn't behave like Premiere. Not yet." + a side-by-side glitch clip |
-| "It is September 28th, 2026 and you're watching the Code Report." | "Welcome to The Tech Report. Let's slow down and look at what actually happened." |
+| "It is September 28th, 2026 and you're watching the Code Report." | (nothing spoken: the CODE; intro plays) |
 | "…benchmark I just made up. Trust me, bro." | "…which is a great number, as long as you don't ask who measured it." |
 
 ## 10. `script.txt` format
 ```
-# <Working title>: script v1 (YYYY-MM-DD). The Tech Report story long-form.
+# <Working title>: script v1 (YYYY-MM-DD). Story long-form.
 # 16:9, about 6:30. Own voice (Qwen clone). Facts: only input/<slug>/facts.md.
 # SAY (add to build/voice.py): DHH = "D H H"; 37signals = "thirty seven signals"; HEY = "Hey".
 ## s1-cold-open  (~55 s)
@@ -232,7 +243,7 @@ sentence, and the ident exactly as decided.
 | 0:43 | The jargon pile | one doc per term, about 1 s each, with confused-meme cutouts |
 | 0:58 | **Thesis** (= title) | tweet + raining app logos + a padlock opening |
 | 1:03 | **Promise** as a question | stock footage + word card → glitch → the grave meme with logos (= the thumbnail meme) |
-| 1:10 | Ident | (theirs; ours is the calm card) |
+| 1:10 | Ident | (theirs; ours is the CODE; dark intro) |
 | 1:14 | **Pivot** "is it really true…? on the surface, yes." | article → avatar + mascot "+" → "Adobe" morphs to "AdobOLETE" → the word "yes." |
 | 1:26–2:33 | **Hands-on test** → "one small catch" | product site + hand arrow → price label → cutouts → ≈20 s screen recording → split-screen comparison with app icons |
 | 2:34 | **Turn** to a bigger idea ("what if I reverse-engineer it myself") | parody product box + cycle arrows |
@@ -265,7 +276,7 @@ views on 55K subs)
 
 ## 12. Self-check before showing the script
 - [ ] Line 1 names an actor and gives a detail. The thesis comes within 60 s. The promise is one
-      sentence. The ident is word for word.
+      sentence. The intro clip sits right after the cold open.
 - [ ] One spine, and every beat runs fact → name/number → tag.
 - [ ] A twist and at least one honesty tag. A "you" section with concrete actions.
 - [ ] Laugh beats every 15–25 s, none on the banned list, no Fireship catchphrase.

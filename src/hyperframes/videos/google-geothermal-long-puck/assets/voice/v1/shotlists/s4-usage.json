@@ -1,0 +1,238 @@
+[
+ [
+  0,
+  "graph",
+  {
+   "photo": {
+    "img": "assets/img/real/larderello-1904.jpg",
+    "cap": "Larderello, 1930s",
+    "w": 660,
+    "h": 780
+   },
+   "title": {
+    "text": "1904 · Larderello",
+    "at": "1904"
+   },
+   "notes": [
+    {
+     "text": "Prince Piero Ginori Conti",
+     "x": 900,
+     "y": 300,
+     "at": "prince",
+     "cls": "sm"
+    },
+    {
+     "text": "natural steam → a small generator",
+     "x": 900,
+     "y": 430,
+     "at": "generator",
+     "cls": "xs"
+    },
+    {
+     "text": "→ a handful of light bulbs",
+     "x": 900,
+     "y": 540,
+     "at": "light bulbs",
+     "cls": "xs"
+    },
+    {
+     "text": "1913: a real power plant",
+     "x": 900,
+     "y": 680,
+     "at": "1913",
+     "cls": "lg r"
+    }
+   ]
+  }
+ ],
+ [
+  "that valley is",
+  "paper",
+  {
+   "wins": [
+    {
+     "img": "assets/img/real/larderello-today.jpg",
+     "x": 260,
+     "y": 200,
+     "w": 1400,
+     "h": 640,
+     "at": 0.05
+    }
+   ],
+   "pill": {
+    "text": "Larderello today · still making power",
+    "x": 300,
+    "y": 820
+   }
+  }
+ ],
+ [
+  "Since then",
+  "map",
+  {
+   "hi": [
+    {
+     "iso": "ISL",
+     "at": "Iceland"
+    },
+    {
+     "iso": "KEN",
+     "at": "Kenya"
+    }
+   ],
+   "pins": [
+    {
+     "lon": 10.87,
+     "lat": 43.24,
+     "name": "Larderello",
+     "at": 0.1
+    },
+    {
+     "lon": -19.0,
+     "lat": 64.9,
+     "big": "~30%",
+     "small": "of its power",
+     "name": "Iceland",
+     "at": "Iceland",
+     "dx": 26,
+     "dy": -62
+    },
+    {
+     "lon": 36.3,
+     "lat": -0.9,
+     "big": "~40%",
+     "small": "of its power",
+     "name": "Kenya",
+     "at": "Kenya",
+     "dy": -30,
+     "dx": 26
+    },
+    {
+     "lon": -122.8,
+     "lat": 38.8,
+     "name": "The Geysers · biggest complex",
+     "at": "Geysers",
+     "dx": 26,
+     "dy": -8
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/iceland-plant.jpg",
+     "x": 1330,
+     "y": 640,
+     "w": 520,
+     "h": 330,
+     "cap": "Iceland",
+     "at": "heats",
+     "out": "Kenya|-0.2"
+    },
+    {
+     "img": "assets/img/real/kenya-olkaria.jpg",
+     "x": 1330,
+     "y": 640,
+     "w": 520,
+     "h": 330,
+     "cap": "Olkaria, Kenya",
+     "at": "Kenya|+0.3",
+     "out": "California"
+    },
+    {
+     "img": "assets/img/real/geysers.jpg",
+     "x": 1330,
+     "y": 640,
+     "w": 520,
+     "h": 330,
+     "cap": "The Geysers, California",
+     "at": "Geysers|+0.2"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "lon": 10,
+     "lat": 32,
+     "z": 1.05
+    }
+   ]
+  }
+ ],
+ [
+  "But add it",
+  "cbars",
+  {
+   "title": "Share of the world's electricity",
+   "unit": "%",
+   "labW": 520,
+   "max": 100,
+   "items": [
+    {
+     "lab": "Everything else",
+     "v": 99.7,
+     "dec": 1,
+     "at": 0.2
+    },
+    {
+     "lab": "Geothermal",
+     "v": 0.3,
+     "dec": 1,
+     "hi": true,
+     "at": "0.3"
+    }
+   ],
+   "tags": [
+    {
+     "text": "~16 GW worldwide",
+     "cls": "chip",
+     "x": 1380,
+     "y": 120,
+     "at": "16"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/surprised-pikachu.jpg",
+     "x": 1300,
+     "y": 560,
+     "w": 420,
+     "rot": 3,
+     "at": "half a percent",
+     "cap": "0.3%?!"
+    }
+   ],
+   "src": "REN21 GSR 2025 · IRENA 2026"
+  }
+ ],
+ [
+  "So why is",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 31,
+   "objs": [
+    {
+     "art": "plant",
+     "x": 960,
+     "w": 520
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.05
+    }
+   ],
+   "tags": [
+    {
+     "text": "Why so small?",
+     "cls": "callout",
+     "x": 420,
+     "y": 120,
+     "rot": -3,
+     "at": "still so small|-0.3"
+    }
+   ]
+  }
+ ]
+]

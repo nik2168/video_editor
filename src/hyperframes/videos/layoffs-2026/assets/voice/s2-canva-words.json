@@ -1,0 +1,627 @@
+[
+{
+"text": "Let's",
+"start": 0.08,
+"end": 0.43
+},
+{
+"text": "start",
+"start": 0.43,
+"end": 0.8
+},
+{
+"text": "with",
+"start": 0.86,
+"end": 1.2
+},
+{
+"text": "Canva,",
+"start": 1.2,
+"end": 1.76
+},
+{
+"text": "Melanie",
+"start": 1.76,
+"end": 2.11
+},
+{
+"text": "Perkins,",
+"start": 2.11,
+"end": 2.56
+},
+{
+"text": "the",
+"start": 2.68,
+"end": 2.69
+},
+{
+"text": "founder",
+"start": 2.69,
+"end": 3.0
+},
+{
+"text": "wrote",
+"start": 3.0,
+"end": 3.2
+},
+{
+"text": "that",
+"start": 3.29,
+"end": 3.35
+},
+{
+"text": "Canva's",
+"start": 3.44,
+"end": 3.84
+},
+{
+"text": "growth",
+"start": 3.84,
+"end": 4.05
+},
+{
+"text": "slowed",
+"start": 4.12,
+"end": 4.36
+},
+{
+"text": "this",
+"start": 4.44,
+"end": 4.61
+},
+{
+"text": "year",
+"start": 4.61,
+"end": 4.86
+},
+{
+"text": "for",
+"start": 4.86,
+"end": 4.91
+},
+{
+"text": "the",
+"start": 5.16,
+"end": 5.22
+},
+{
+"text": "first",
+"start": 5.22,
+"end": 5.53
+},
+{
+"text": "time",
+"start": 5.53,
+"end": 5.61
+},
+{
+"text": "in",
+"start": 5.78,
+"end": 5.85
+},
+{
+"text": "a",
+"start": 5.85,
+"end": 6.04
+},
+{
+"text": "decade.",
+"start": 6.04,
+"end": 6.54
+},
+{
+"text": "So",
+"start": 6.64,
+"end": 6.69
+},
+{
+"text": "the",
+"start": 6.69,
+"end": 6.89
+},
+{
+"text": "plan",
+"start": 6.89,
+"end": 7.11
+},
+{
+"text": "is",
+"start": 7.11,
+"end": 7.36
+},
+{
+"text": "fewer",
+"start": 7.36,
+"end": 7.61
+},
+{
+"text": "layers",
+"start": 7.62,
+"end": 7.8
+},
+{
+"text": "and",
+"start": 7.8,
+"end": 8.24
+},
+{
+"text": "fewer",
+"start": 8.24,
+"end": 8.54
+},
+{
+"text": "people",
+"start": 8.59,
+"end": 8.99
+},
+{
+"text": "doing",
+"start": 8.99,
+"end": 9.33
+},
+{
+"text": "the",
+"start": 9.33,
+"end": 9.53
+},
+{
+"text": "same",
+"start": 9.53,
+"end": 9.76
+},
+{
+"text": "job",
+"start": 9.85,
+"end": 9.91
+},
+{
+"text": "twice.",
+"start": 10.0,
+"end": 10.6
+},
+{
+"text": "What",
+"start": 10.68,
+"end": 10.82
+},
+{
+"text": "everyone",
+"start": 10.82,
+"end": 11.15
+},
+{
+"text": "on",
+"start": 11.15,
+"end": 11.4
+},
+{
+"text": "LinkedIn",
+"start": 11.4,
+"end": 11.83
+},
+{
+"text": "is",
+"start": 11.83,
+"end": 11.84
+},
+{
+"text": "talking",
+"start": 12.27,
+"end": 12.33
+},
+{
+"text": "about",
+"start": 12.33,
+"end": 12.58
+},
+{
+"text": "is",
+"start": 12.63,
+"end": 12.72
+},
+{
+"text": "the",
+"start": 12.72,
+"end": 12.88
+},
+{
+"text": "exit",
+"start": 12.88,
+"end": 13.04
+},
+{
+"text": "package,",
+"start": 13.1,
+"end": 13.6
+},
+{
+"text": "at",
+"start": 13.6,
+"end": 13.71
+},
+{
+"text": "least",
+"start": 13.71,
+"end": 13.95
+},
+{
+"text": "six",
+"start": 14.04,
+"end": 14.15
+},
+{
+"text": "months",
+"start": 14.15,
+"end": 14.56
+},
+{
+"text": "of",
+"start": 14.56,
+"end": 14.64
+},
+{
+"text": "salary",
+"start": 14.72,
+"end": 15.0
+},
+{
+"text": "wherever",
+"start": 15.0,
+"end": 15.48
+},
+{
+"text": "you",
+"start": 15.5,
+"end": 15.67
+},
+{
+"text": "live,",
+"start": 15.67,
+"end": 16.03
+},
+{
+"text": "a",
+"start": 16.04,
+"end": 16.09
+},
+{
+"text": "year",
+"start": 16.31,
+"end": 16.33
+},
+{
+"text": "of",
+"start": 16.33,
+"end": 16.45
+},
+{
+"text": "health",
+"start": 16.45,
+"end": 16.81
+},
+{
+"text": "cover,",
+"start": 16.81,
+"end": 17.19
+},
+{
+"text": "one-on-one",
+"start": 17.32,
+"end": 17.83
+},
+{
+"text": "career",
+"start": 17.83,
+"end": 18.19
+},
+{
+"text": "coaching,",
+"start": 18.19,
+"end": 18.8
+},
+{
+"text": "and",
+"start": 18.8,
+"end": 18.98
+},
+{
+"text": "a",
+"start": 18.98,
+"end": 19.12
+},
+{
+"text": "$10,000",
+"start": 19.12,
+"end": 19.92
+},
+{
+"text": "grant",
+"start": 20.0,
+"end": 20.23
+},
+{
+"text": "to",
+"start": 20.23,
+"end": 20.35
+},
+{
+"text": "start",
+"start": 20.35,
+"end": 20.47
+},
+{
+"text": "a",
+"start": 20.71,
+"end": 20.72
+},
+{
+"text": "business",
+"start": 20.72,
+"end": 21.16
+},
+{
+"text": "or",
+"start": 21.16,
+"end": 21.59
+},
+{
+"text": "build",
+"start": 21.59,
+"end": 21.66
+},
+{
+"text": "your",
+"start": 21.66,
+"end": 21.9
+},
+{
+"text": "own",
+"start": 21.95,
+"end": 22.09
+},
+{
+"text": "project.",
+"start": 22.09,
+"end": 22.8
+},
+{
+"text": "People",
+"start": 22.88,
+"end": 23.17
+},
+{
+"text": "are",
+"start": 23.17,
+"end": 23.35
+},
+{
+"text": "calling",
+"start": 23.35,
+"end": 23.78
+},
+{
+"text": "it",
+"start": 23.78,
+"end": 23.9
+},
+{
+"text": "a",
+"start": 23.9,
+"end": 23.96
+},
+{
+"text": "masterclass",
+"start": 23.96,
+"end": 24.64
+},
+{
+"text": "in",
+"start": 24.64,
+"end": 24.76
+},
+{
+"text": "how",
+"start": 24.76,
+"end": 24.94
+},
+{
+"text": "to",
+"start": 24.94,
+"end": 25.06
+},
+{
+"text": "do",
+"start": 25.06,
+"end": 25.18
+},
+{
+"text": "layoffs,",
+"start": 25.18,
+"end": 25.73
+},
+{
+"text": "which",
+"start": 25.73,
+"end": 26.0
+},
+{
+"text": "is",
+"start": 26.09,
+"end": 26.15
+},
+{
+"text": "a",
+"start": 26.15,
+"end": 26.24
+},
+{
+"text": "nice",
+"start": 26.24,
+"end": 26.47
+},
+{
+"text": "compliment",
+"start": 26.47,
+"end": 27.19
+},
+{
+"text": "for",
+"start": 27.28,
+"end": 27.37
+},
+{
+"text": "an",
+"start": 27.41,
+"end": 27.53
+},
+{
+"text": "email",
+"start": 27.53,
+"end": 27.75
+},
+{
+"text": "nobody",
+"start": 28.0,
+"end": 28.24
+},
+{
+"text": "wanted",
+"start": 28.25,
+"end": 28.44
+},
+{
+"text": "to",
+"start": 28.44,
+"end": 28.87
+},
+{
+"text": "get.",
+"start": 28.87,
+"end": 29.18
+},
+{
+"text": "And",
+"start": 29.23,
+"end": 29.38
+},
+{
+"text": "to",
+"start": 29.45,
+"end": 29.52
+},
+{
+"text": "be",
+"start": 29.52,
+"end": 29.64
+},
+{
+"text": "fair,",
+"start": 29.7,
+"end": 30.02
+},
+{
+"text": "not",
+"start": 30.02,
+"end": 30.21
+},
+{
+"text": "all",
+"start": 30.21,
+"end": 30.4
+},
+{
+"text": "of",
+"start": 30.4,
+"end": 30.53
+},
+{
+"text": "those",
+"start": 30.53,
+"end": 30.85
+},
+{
+"text": "people",
+"start": 30.85,
+"end": 31.25
+},
+{
+"text": "are",
+"start": 31.32,
+"end": 31.41
+},
+{
+"text": "leaving.",
+"start": 31.44,
+"end": 32.26
+},
+{
+"text": "Some",
+"start": 32.4,
+"end": 32.49
+},
+{
+"text": "are",
+"start": 32.53,
+"end": 32.67
+},
+{
+"text": "getting",
+"start": 32.67,
+"end": 32.87
+},
+{
+"text": "new",
+"start": 33.12,
+"end": 33.17
+},
+{
+"text": "roles",
+"start": 33.18,
+"end": 33.44
+},
+{
+"text": "and",
+"start": 33.44,
+"end": 33.56
+},
+{
+"text": "some",
+"start": 33.56,
+"end": 33.78
+},
+{
+"text": "are",
+"start": 33.78,
+"end": 34.0
+},
+{
+"text": "being",
+"start": 34.0,
+"end": 34.2
+},
+{
+"text": "asked",
+"start": 34.2,
+"end": 34.46
+},
+{
+"text": "to",
+"start": 34.46,
+"end": 34.5
+},
+{
+"text": "move",
+"start": 34.57,
+"end": 34.76
+},
+{
+"text": "to",
+"start": 34.76,
+"end": 34.86
+},
+{
+"text": "Sydney.",
+"start": 34.86,
+"end": 35.24
+}
+]

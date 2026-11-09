@@ -1,0 +1,914 @@
+[
+  {
+    "id": "w0",
+    "text": "Google",
+    "start": 0,
+    "end": 0.56
+  },
+  {
+    "id": "w1",
+    "text": "just",
+    "start": 0.56,
+    "end": 0.72
+  },
+  {
+    "id": "w2",
+    "text": "had",
+    "start": 0.72,
+    "end": 0.88
+  },
+  {
+    "id": "w3",
+    "text": "the",
+    "start": 0.88,
+    "end": 1.04
+  },
+  {
+    "id": "w4",
+    "text": "worst",
+    "start": 1.04,
+    "end": 1.36
+  },
+  {
+    "id": "w5",
+    "text": "day",
+    "start": 1.36,
+    "end": 1.6
+  },
+  {
+    "id": "w6",
+    "text": "in",
+    "start": 1.6,
+    "end": 1.76
+  },
+  {
+    "id": "w7",
+    "text": "its",
+    "start": 1.76,
+    "end": 2
+  },
+  {
+    "id": "w8",
+    "text": "entire",
+    "start": 2,
+    "end": 2.32
+  },
+  {
+    "id": "w9",
+    "text": "history,",
+    "start": 2.32,
+    "end": 2.88
+  },
+  {
+    "id": "w10",
+    "text": "$500",
+    "start": 2.88,
+    "end": 3.36
+  },
+  {
+    "id": "w11",
+    "text": "billion",
+    "start": 3.36,
+    "end": 3.76
+  },
+  {
+    "id": "w12",
+    "text": "gone",
+    "start": 4.24,
+    "end": 4.64
+  },
+  {
+    "id": "w13",
+    "text": "in",
+    "start": 4.64,
+    "end": 4.8
+  },
+  {
+    "id": "w14",
+    "text": "a",
+    "start": 4.8,
+    "end": 4.88
+  },
+  {
+    "id": "w15",
+    "text": "single",
+    "start": 4.88,
+    "end": 5.2
+  },
+  {
+    "id": "w16",
+    "text": "day.",
+    "start": 5.2,
+    "end": 5.6
+  },
+  {
+    "id": "w17",
+    "text": "On",
+    "start": 5.6,
+    "end": 5.76
+  },
+  {
+    "id": "w18",
+    "text": "Thursday,",
+    "start": 5.76,
+    "end": 6.32
+  },
+  {
+    "id": "w19",
+    "text": "Google",
+    "start": 6.32,
+    "end": 6.64
+  },
+  {
+    "id": "w20",
+    "text": "stock",
+    "start": 6.72,
+    "end": 7.04
+  },
+  {
+    "id": "w21",
+    "text": "fell",
+    "start": 7.04,
+    "end": 7.28
+  },
+  {
+    "id": "w22",
+    "text": "almost",
+    "start": 7.28,
+    "end": 7.6
+  },
+  {
+    "id": "w23",
+    "text": "13%,",
+    "start": 7.6,
+    "end": 8.56
+  },
+  {
+    "id": "w24",
+    "text": "and",
+    "start": 8.56,
+    "end": 8.8
+  },
+  {
+    "id": "w25",
+    "text": "only",
+    "start": 8.8,
+    "end": 9.04
+  },
+  {
+    "id": "w26",
+    "text": "one",
+    "start": 9.04,
+    "end": 9.2
+  },
+  {
+    "id": "w27",
+    "text": "company",
+    "start": 9.2,
+    "end": 9.52
+  },
+  {
+    "id": "w28",
+    "text": "in",
+    "start": 9.52,
+    "end": 9.68
+  },
+  {
+    "id": "w29",
+    "text": "US.",
+    "start": 9.76,
+    "end": 10.32
+  },
+  {
+    "id": "w30",
+    "text": "History",
+    "start": 10.32,
+    "end": 10.8
+  },
+  {
+    "id": "w31",
+    "text": "has",
+    "start": 10.8,
+    "end": 10.96
+  },
+  {
+    "id": "w32",
+    "text": "ever",
+    "start": 10.96,
+    "end": 11.12
+  },
+  {
+    "id": "w33",
+    "text": "lost",
+    "start": 11.12,
+    "end": 11.52
+  },
+  {
+    "id": "w34",
+    "text": "more",
+    "start": 11.52,
+    "end": 11.68
+  },
+  {
+    "id": "w35",
+    "text": "in",
+    "start": 11.68,
+    "end": 11.84
+  },
+  {
+    "id": "w36",
+    "text": "a",
+    "start": 11.84,
+    "end": 11.92
+  },
+  {
+    "id": "w37",
+    "text": "day.",
+    "start": 11.92,
+    "end": 12.32
+  },
+  {
+    "id": "w38",
+    "text": "That",
+    "start": 12.32,
+    "end": 12.48
+  },
+  {
+    "id": "w39",
+    "text": "was",
+    "start": 12.48,
+    "end": 12.72
+  },
+  {
+    "id": "w40",
+    "text": "NVIDIA.",
+    "start": 12.72,
+    "end": 13.52
+  },
+  {
+    "id": "w41",
+    "text": "So",
+    "start": 13.52,
+    "end": 13.68
+  },
+  {
+    "id": "w42",
+    "text": "what",
+    "start": 13.76,
+    "end": 13.92
+  },
+  {
+    "id": "w43",
+    "text": "happened?",
+    "start": 13.92,
+    "end": 14.32
+  },
+  {
+    "id": "w44",
+    "text": "Google's",
+    "start": 14.32,
+    "end": 14.72
+  },
+  {
+    "id": "w45",
+    "text": "biggest",
+    "start": 14.72,
+    "end": 15.04
+  },
+  {
+    "id": "w46",
+    "text": "money",
+    "start": 15.04,
+    "end": 15.28
+  },
+  {
+    "id": "w47",
+    "text": "maker",
+    "start": 15.28,
+    "end": 15.52
+  },
+  {
+    "id": "w48",
+    "text": "is",
+    "start": 15.52,
+    "end": 15.68
+  },
+  {
+    "id": "w49",
+    "text": "search",
+    "start": 15.68,
+    "end": 15.92
+  },
+  {
+    "id": "w50",
+    "text": "ads",
+    "start": 15.92,
+    "end": 16.16
+  },
+  {
+    "id": "w51",
+    "text": "and",
+    "start": 16.24,
+    "end": 16.4
+  },
+  {
+    "id": "w52",
+    "text": "this",
+    "start": 16.4,
+    "end": 16.56
+  },
+  {
+    "id": "w53",
+    "text": "quarter",
+    "start": 16.56,
+    "end": 16.72
+  },
+  {
+    "id": "w54",
+    "text": "search",
+    "start": 16.88,
+    "end": 17.2
+  },
+  {
+    "id": "w55",
+    "text": "grew",
+    "start": 17.28,
+    "end": 17.52
+  },
+  {
+    "id": "w56",
+    "text": "only",
+    "start": 17.52,
+    "end": 17.68
+  },
+  {
+    "id": "w57",
+    "text": "12%",
+    "start": 17.68,
+    "end": 18.08
+  },
+  {
+    "id": "w58",
+    "text": "down",
+    "start": 18.24,
+    "end": 18.48
+  },
+  {
+    "id": "w59",
+    "text": "from",
+    "start": 18.48,
+    "end": 18.72
+  },
+  {
+    "id": "w60",
+    "text": "17%.",
+    "start": 18.72,
+    "end": 19.2
+  },
+  {
+    "id": "w61",
+    "text": "Part",
+    "start": 19.36,
+    "end": 19.52
+  },
+  {
+    "id": "w62",
+    "text": "of",
+    "start": 19.52,
+    "end": 19.6
+  },
+  {
+    "id": "w63",
+    "text": "that",
+    "start": 19.6,
+    "end": 19.84
+  },
+  {
+    "id": "w64",
+    "text": "is",
+    "start": 19.84,
+    "end": 20
+  },
+  {
+    "id": "w65",
+    "text": "people",
+    "start": 20,
+    "end": 20.16
+  },
+  {
+    "id": "w66",
+    "text": "asking",
+    "start": 20.16,
+    "end": 20.56
+  },
+  {
+    "id": "w67",
+    "text": "AI",
+    "start": 20.56,
+    "end": 20.88
+  },
+  {
+    "id": "w68",
+    "text": "chatbots",
+    "start": 20.88,
+    "end": 21.52
+  },
+  {
+    "id": "w69",
+    "text": "instead",
+    "start": 21.6,
+    "end": 21.84
+  },
+  {
+    "id": "w70",
+    "text": "of",
+    "start": 21.84,
+    "end": 22
+  },
+  {
+    "id": "w71",
+    "text": "Googling.",
+    "start": 22,
+    "end": 22.72
+  },
+  {
+    "id": "w72",
+    "text": "Then",
+    "start": 22.72,
+    "end": 22.96
+  },
+  {
+    "id": "w73",
+    "text": "there's",
+    "start": 22.96,
+    "end": 23.2
+  },
+  {
+    "id": "w74",
+    "text": "the",
+    "start": 23.2,
+    "end": 23.36
+  },
+  {
+    "id": "w75",
+    "text": "spending.",
+    "start": 23.36,
+    "end": 23.84
+  },
+  {
+    "id": "w76",
+    "text": "In",
+    "start": 23.84,
+    "end": 24
+  },
+  {
+    "id": "w77",
+    "text": "just",
+    "start": 24,
+    "end": 24.16
+  },
+  {
+    "id": "w78",
+    "text": "three",
+    "start": 24.16,
+    "end": 24.32
+  },
+  {
+    "id": "w79",
+    "text": "months",
+    "start": 24.32,
+    "end": 24.64
+  },
+  {
+    "id": "w80",
+    "text": "Google",
+    "start": 24.64,
+    "end": 24.96
+  },
+  {
+    "id": "w81",
+    "text": "put",
+    "start": 24.96,
+    "end": 25.12
+  },
+  {
+    "id": "w82",
+    "text": "$51",
+    "start": 25.12,
+    "end": 25.52
+  },
+  {
+    "id": "w83",
+    "text": "billion",
+    "start": 25.52,
+    "end": 25.76
+  },
+  {
+    "id": "w84",
+    "text": "into",
+    "start": 26,
+    "end": 26.24
+  },
+  {
+    "id": "w85",
+    "text": "AI",
+    "start": 26.24,
+    "end": 26.56
+  },
+  {
+    "id": "w86",
+    "text": "data",
+    "start": 26.72,
+    "end": 27.04
+  },
+  {
+    "id": "w87",
+    "text": "centers",
+    "start": 27.04,
+    "end": 27.36
+  },
+  {
+    "id": "w88",
+    "text": "and",
+    "start": 27.44,
+    "end": 27.6
+  },
+  {
+    "id": "w89",
+    "text": "it",
+    "start": 27.6,
+    "end": 27.76
+  },
+  {
+    "id": "w90",
+    "text": "plans",
+    "start": 27.76,
+    "end": 28.16
+  },
+  {
+    "id": "w91",
+    "text": "to",
+    "start": 28.16,
+    "end": 28.32
+  },
+  {
+    "id": "w92",
+    "text": "spend",
+    "start": 28.32,
+    "end": 28.56
+  },
+  {
+    "id": "w93",
+    "text": "around",
+    "start": 28.56,
+    "end": 28.8
+  },
+  {
+    "id": "w94",
+    "text": "$200",
+    "start": 28.8,
+    "end": 29.28
+  },
+  {
+    "id": "w95",
+    "text": "billion",
+    "start": 29.28,
+    "end": 29.6
+  },
+  {
+    "id": "w96",
+    "text": "this",
+    "start": 29.6,
+    "end": 29.76
+  },
+  {
+    "id": "w97",
+    "text": "year.",
+    "start": 29.76,
+    "end": 30.16
+  },
+  {
+    "id": "w98",
+    "text": "That's",
+    "start": 30.16,
+    "end": 30.56
+  },
+  {
+    "id": "w99",
+    "text": "so",
+    "start": 30.56,
+    "end": 30.72
+  },
+  {
+    "id": "w100",
+    "text": "much",
+    "start": 30.72,
+    "end": 30.88
+  },
+  {
+    "id": "w101",
+    "text": "that",
+    "start": 30.88,
+    "end": 31.04
+  },
+  {
+    "id": "w102",
+    "text": "Google",
+    "start": 31.04,
+    "end": 31.36
+  },
+  {
+    "id": "w103",
+    "text": "spent",
+    "start": 31.36,
+    "end": 31.6
+  },
+  {
+    "id": "w104",
+    "text": "more",
+    "start": 31.6,
+    "end": 31.76
+  },
+  {
+    "id": "w105",
+    "text": "cash",
+    "start": 31.76,
+    "end": 31.92
+  },
+  {
+    "id": "w106",
+    "text": "than",
+    "start": 31.92,
+    "end": 32.08
+  },
+  {
+    "id": "w107",
+    "text": "it",
+    "start": 32.08,
+    "end": 32.16
+  },
+  {
+    "id": "w108",
+    "text": "brought",
+    "start": 32.24,
+    "end": 32.72
+  },
+  {
+    "id": "w109",
+    "text": "in,",
+    "start": 32.72,
+    "end": 33.12
+  },
+  {
+    "id": "w110",
+    "text": "minus",
+    "start": 33.12,
+    "end": 33.44
+  },
+  {
+    "id": "w111",
+    "text": "9",
+    "start": 33.44,
+    "end": 33.68
+  },
+  {
+    "id": "w112",
+    "text": "billion",
+    "start": 33.68,
+    "end": 34.08
+  },
+  {
+    "id": "w113",
+    "text": "dollars.",
+    "start": 34.08,
+    "end": 34.8
+  },
+  {
+    "id": "w114",
+    "text": "The",
+    "start": 34.8,
+    "end": 35.04
+  },
+  {
+    "id": "w115",
+    "text": "weird",
+    "start": 35.04,
+    "end": 35.36
+  },
+  {
+    "id": "w116",
+    "text": "part",
+    "start": 35.36,
+    "end": 35.52
+  },
+  {
+    "id": "w117",
+    "text": "is",
+    "start": 35.52,
+    "end": 35.68
+  },
+  {
+    "id": "w118",
+    "text": "that",
+    "start": 35.68,
+    "end": 35.92
+  },
+  {
+    "id": "w119",
+    "text": "Google",
+    "start": 35.92,
+    "end": 36.24
+  },
+  {
+    "id": "w120",
+    "text": "Cloud",
+    "start": 36.24,
+    "end": 36.64
+  },
+  {
+    "id": "w121",
+    "text": "doubled",
+    "start": 36.64,
+    "end": 37.28
+  },
+  {
+    "id": "w122",
+    "text": "to",
+    "start": 37.28,
+    "end": 37.44
+  },
+  {
+    "id": "w123",
+    "text": "over",
+    "start": 37.44,
+    "end": 37.68
+  },
+  {
+    "id": "w124",
+    "text": "30",
+    "start": 37.68,
+    "end": 38
+  },
+  {
+    "id": "w125",
+    "text": "billion",
+    "start": 38,
+    "end": 38.32
+  },
+  {
+    "id": "w126",
+    "text": "dollars",
+    "start": 38.32,
+    "end": 38.64
+  },
+  {
+    "id": "w127",
+    "text": "and",
+    "start": 38.72,
+    "end": 38.88
+  },
+  {
+    "id": "w128",
+    "text": "the",
+    "start": 38.88,
+    "end": 38.96
+  },
+  {
+    "id": "w129",
+    "text": "stock",
+    "start": 38.96,
+    "end": 39.28
+  },
+  {
+    "id": "w130",
+    "text": "still",
+    "start": 39.28,
+    "end": 39.52
+  },
+  {
+    "id": "w131",
+    "text": "crashed.",
+    "start": 39.52,
+    "end": 40.08
+  },
+  {
+    "id": "w132",
+    "text": "So",
+    "start": 40.08,
+    "end": 40.16
+  },
+  {
+    "id": "w133",
+    "text": "is",
+    "start": 40.24,
+    "end": 40.4
+  },
+  {
+    "id": "w134",
+    "text": "Google",
+    "start": 40.4,
+    "end": 40.8
+  },
+  {
+    "id": "w135",
+    "text": "in",
+    "start": 40.8,
+    "end": 40.96
+  },
+  {
+    "id": "w136",
+    "text": "trouble",
+    "start": 40.96,
+    "end": 41.2
+  },
+  {
+    "id": "w137",
+    "text": "or",
+    "start": 41.28,
+    "end": 41.44
+  },
+  {
+    "id": "w138",
+    "text": "is",
+    "start": 41.44,
+    "end": 41.6
+  },
+  {
+    "id": "w139",
+    "text": "this",
+    "start": 41.6,
+    "end": 41.76
+  },
+  {
+    "id": "w140",
+    "text": "just",
+    "start": 41.76,
+    "end": 41.92
+  },
+  {
+    "id": "w141",
+    "text": "the",
+    "start": 41.92,
+    "end": 42.08
+  },
+  {
+    "id": "w142",
+    "text": "AI",
+    "start": 42.08,
+    "end": 42.48
+  },
+  {
+    "id": "w143",
+    "text": "bill",
+    "start": 42.48,
+    "end": 42.8
+  },
+  {
+    "id": "w144",
+    "text": "finally",
+    "start": 42.8,
+    "end": 43.12
+  },
+  {
+    "id": "w145",
+    "text": "showing",
+    "start": 43.12,
+    "end": 43.36
+  },
+  {
+    "id": "w146",
+    "text": "up?",
+    "start": 43.36,
+    "end": 43.76
+  },
+  {
+    "id": "w147",
+    "text": "Tell",
+    "start": 43.76,
+    "end": 44
+  },
+  {
+    "id": "w148",
+    "text": "me",
+    "start": 44,
+    "end": 44.16
+  },
+  {
+    "id": "w149",
+    "text": "in",
+    "start": 44.16,
+    "end": 44.32
+  },
+  {
+    "id": "w150",
+    "text": "the",
+    "start": 44.32,
+    "end": 44.4
+  },
+  {
+    "id": "w151",
+    "text": "comments.",
+    "start": 44.4,
+    "end": 44.88
+  }
+]

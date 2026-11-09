@@ -8,8 +8,7 @@ description: >-
   and a synthesized 808 trap bed that drops down before every reveal and booms back up on it, with foley on every
   hit. Built from the jensen-myth-v2 Short (the user's 95% target). Use for "explainatory motion", "the Jensen style",
   "3D motion graphics", "bobblehead explainer", "myth video", "everyone thinks X / that's actually wrong", "make it
-  like the motion ref", or any money/tech explainer that needs this look, Short or long. Not for The Tech Report
-  (story-mode) or system-design episodes.
+  like the motion ref", or any money/tech explainer that needs this look, Short or long. Not for story-mode videos or system-design episodes.
 ---
 
 # explainatory-motion

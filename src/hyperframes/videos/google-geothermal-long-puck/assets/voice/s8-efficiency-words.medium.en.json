@@ -1,0 +1,742 @@
+[
+{
+"text": "Okay,",
+"start": 0.0,
+"end": 0.4
+},
+{
+"text": "so",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "how",
+"start": 0.56,
+"end": 0.72
+},
+{
+"text": "efficient",
+"start": 0.72,
+"end": 1.12
+},
+{
+"text": "is",
+"start": 1.12,
+"end": 1.36
+},
+{
+"text": "it?",
+"start": 1.36,
+"end": 1.76
+},
+{
+"text": "The",
+"start": 1.76,
+"end": 2.0
+},
+{
+"text": "answer",
+"start": 2.0,
+"end": 2.4
+},
+{
+"text": "sounds",
+"start": 2.4,
+"end": 2.72
+},
+{
+"text": "pretty",
+"start": 2.72,
+"end": 2.96
+},
+{
+"text": "bad",
+"start": 2.96,
+"end": 3.28
+},
+{
+"text": "at",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "first.",
+"start": 3.44,
+"end": 4.0
+},
+{
+"text": "A",
+"start": 4.0,
+"end": 4.16
+},
+{
+"text": "plant",
+"start": 4.16,
+"end": 4.48
+},
+{
+"text": "like",
+"start": 4.48,
+"end": 4.72
+},
+{
+"text": "this",
+"start": 4.72,
+"end": 4.96
+},
+{
+"text": "only",
+"start": 4.96,
+"end": 5.28
+},
+{
+"text": "turns",
+"start": 5.28,
+"end": 5.68
+},
+{
+"text": "about",
+"start": 5.68,
+"end": 5.92
+},
+{
+"text": "10",
+"start": 5.92,
+"end": 6.32
+},
+{
+"text": "to",
+"start": 6.32,
+"end": 6.56
+},
+{
+"text": "13%",
+"start": 6.56,
+"end": 7.28
+},
+{
+"text": "of",
+"start": 7.36,
+"end": 7.44
+},
+{
+"text": "the",
+"start": 7.44,
+"end": 7.6
+},
+{
+"text": "heat",
+"start": 7.6,
+"end": 8.0
+},
+{
+"text": "into",
+"start": 8.0,
+"end": 8.24
+},
+{
+"text": "electricity.",
+"start": 8.24,
+"end": 9.52
+},
+{
+"text": "A",
+"start": 9.52,
+"end": 9.68
+},
+{
+"text": "modern",
+"start": 9.68,
+"end": 10.16
+},
+{
+"text": "gas",
+"start": 10.16,
+"end": 10.56
+},
+{
+"text": "plant",
+"start": 10.56,
+"end": 10.96
+},
+{
+"text": "turns",
+"start": 10.96,
+"end": 11.36
+},
+{
+"text": "around",
+"start": 11.36,
+"end": 11.68
+},
+{
+"text": "45%",
+"start": 11.68,
+"end": 12.56
+},
+{
+"text": "of",
+"start": 12.72,
+"end": 12.8
+},
+{
+"text": "its",
+"start": 12.8,
+"end": 13.04
+},
+{
+"text": "fuel",
+"start": 13.04,
+"end": 13.44
+},
+{
+"text": "into",
+"start": 13.44,
+"end": 13.68
+},
+{
+"text": "power,",
+"start": 13.68,
+"end": 14.16
+},
+{
+"text": "and",
+"start": 14.16,
+"end": 14.4
+},
+{
+"text": "the",
+"start": 14.4,
+"end": 14.56
+},
+{
+"text": "best",
+"start": 14.56,
+"end": 14.8
+},
+{
+"text": "ones",
+"start": 14.8,
+"end": 15.12
+},
+{
+"text": "get",
+"start": 15.12,
+"end": 15.36
+},
+{
+"text": "above",
+"start": 15.36,
+"end": 15.68
+},
+{
+"text": "60.",
+"start": 15.68,
+"end": 16.96
+},
+{
+"text": "So",
+"start": 16.96,
+"end": 17.12
+},
+{
+"text": "geothermal",
+"start": 17.2,
+"end": 18.16
+},
+{
+"text": "wastes",
+"start": 18.16,
+"end": 18.64
+},
+{
+"text": "most",
+"start": 18.64,
+"end": 18.8
+},
+{
+"text": "of",
+"start": 18.8,
+"end": 18.88
+},
+{
+"text": "the",
+"start": 18.88,
+"end": 18.96
+},
+{
+"text": "heat",
+"start": 18.96,
+"end": 19.28
+},
+{
+"text": "it",
+"start": 19.28,
+"end": 19.44
+},
+{
+"text": "pulls",
+"start": 19.44,
+"end": 19.84
+},
+{
+"text": "up.",
+"start": 19.84,
+"end": 20.24
+},
+{
+"text": "But",
+"start": 20.24,
+"end": 20.4
+},
+{
+"text": "that",
+"start": 20.4,
+"end": 20.64
+},
+{
+"text": "heat",
+"start": 20.64,
+"end": 20.96
+},
+{
+"text": "is",
+"start": 20.96,
+"end": 21.12
+},
+{
+"text": "free.",
+"start": 21.12,
+"end": 21.68
+},
+{
+"text": "Nobody",
+"start": 21.68,
+"end": 22.16
+},
+{
+"text": "is",
+"start": 22.16,
+"end": 22.32
+},
+{
+"text": "buying",
+"start": 22.32,
+"end": 22.64
+},
+{
+"text": "fuel",
+"start": 22.64,
+"end": 22.96
+},
+{
+"text": "or",
+"start": 22.96,
+"end": 23.12
+},
+{
+"text": "shipping",
+"start": 23.12,
+"end": 23.52
+},
+{
+"text": "it",
+"start": 23.52,
+"end": 23.68
+},
+{
+"text": "in.",
+"start": 23.68,
+"end": 24.16
+},
+{
+"text": "What",
+"start": 24.16,
+"end": 24.4
+},
+{
+"text": "matters",
+"start": 24.4,
+"end": 24.88
+},
+{
+"text": "more",
+"start": 24.88,
+"end": 25.12
+},
+{
+"text": "is",
+"start": 25.12,
+"end": 25.36
+},
+{
+"text": "how",
+"start": 25.36,
+"end": 25.52
+},
+{
+"text": "many",
+"start": 25.52,
+"end": 25.84
+},
+{
+"text": "hours",
+"start": 25.84,
+"end": 26.16
+},
+{
+"text": "a",
+"start": 26.16,
+"end": 26.32
+},
+{
+"text": "plant",
+"start": 26.32,
+"end": 26.64
+},
+{
+"text": "actually",
+"start": 26.64,
+"end": 27.04
+},
+{
+"text": "works.",
+"start": 27.04,
+"end": 27.68
+},
+{
+"text": "Because",
+"start": 27.68,
+"end": 28.08
+},
+{
+"text": "of",
+"start": 28.08,
+"end": 28.24
+},
+{
+"text": "nights",
+"start": 28.24,
+"end": 28.56
+},
+{
+"text": "and",
+"start": 28.64,
+"end": 28.8
+},
+{
+"text": "cloudy",
+"start": 28.8,
+"end": 29.36
+},
+{
+"text": "days,",
+"start": 29.36,
+"end": 29.76
+},
+{
+"text": "a",
+"start": 29.76,
+"end": 29.92
+},
+{
+"text": "solar",
+"start": 29.92,
+"end": 30.4
+},
+{
+"text": "farm",
+"start": 30.4,
+"end": 30.72
+},
+{
+"text": "in",
+"start": 30.72,
+"end": 30.8
+},
+{
+"text": "the",
+"start": 30.8,
+"end": 30.96
+},
+{
+"text": "US",
+"start": 30.96,
+"end": 31.52
+},
+{
+"text": "only",
+"start": 31.52,
+"end": 31.76
+},
+{
+"text": "makes",
+"start": 31.76,
+"end": 32.08
+},
+{
+"text": "about",
+"start": 32.08,
+"end": 32.32
+},
+{
+"text": "a",
+"start": 32.32,
+"end": 32.48
+},
+{
+"text": "quarter",
+"start": 32.48,
+"end": 32.8
+},
+{
+"text": "of",
+"start": 32.8,
+"end": 32.88
+},
+{
+"text": "the",
+"start": 32.88,
+"end": 33.04
+},
+{
+"text": "power",
+"start": 33.04,
+"end": 33.36
+},
+{
+"text": "it",
+"start": 33.36,
+"end": 33.6
+},
+{
+"text": "could.",
+"start": 33.6,
+"end": 34.4
+},
+{
+"text": "Wind",
+"start": 34.4,
+"end": 34.88
+},
+{
+"text": "makes",
+"start": 34.88,
+"end": 35.2
+},
+{
+"text": "about",
+"start": 35.2,
+"end": 35.36
+},
+{
+"text": "a",
+"start": 35.36,
+"end": 35.52
+},
+{
+"text": "third.",
+"start": 35.52,
+"end": 36.32
+},
+{
+"text": "The",
+"start": 36.32,
+"end": 36.56
+},
+{
+"text": "best",
+"start": 36.56,
+"end": 36.8
+},
+{
+"text": "geothermal",
+"start": 36.8,
+"end": 37.68
+},
+{
+"text": "plants",
+"start": 37.68,
+"end": 37.92
+},
+{
+"text": "like",
+"start": 38.0,
+"end": 38.16
+},
+{
+"text": "the",
+"start": 38.16,
+"end": 38.24
+},
+{
+"text": "geysers",
+"start": 38.24,
+"end": 39.04
+},
+{
+"text": "run",
+"start": 39.2,
+"end": 39.44
+},
+{
+"text": "at",
+"start": 39.44,
+"end": 39.6
+},
+{
+"text": "about",
+"start": 39.6,
+"end": 39.84
+},
+{
+"text": "90%",
+"start": 39.84,
+"end": 40.48
+},
+{
+"text": "day",
+"start": 40.64,
+"end": 40.96
+},
+{
+"text": "and",
+"start": 40.96,
+"end": 41.12
+},
+{
+"text": "night",
+"start": 41.12,
+"end": 41.44
+},
+{
+"text": "all",
+"start": 41.52,
+"end": 41.76
+},
+{
+"text": "year",
+"start": 41.76,
+"end": 42.32
+},
+{
+"text": "long.",
+"start": 42.32,
+"end": 43.2
+},
+{
+"text": "So",
+"start": 43.2,
+"end": 43.36
+},
+{
+"text": "it's",
+"start": 43.44,
+"end": 43.76
+},
+{
+"text": "a",
+"start": 43.76,
+"end": 43.84
+},
+{
+"text": "pretty",
+"start": 43.84,
+"end": 44.08
+},
+{
+"text": "bad",
+"start": 44.08,
+"end": 44.32
+},
+{
+"text": "engine,",
+"start": 44.32,
+"end": 44.88
+},
+{
+"text": "but",
+"start": 44.88,
+"end": 45.12
+},
+{
+"text": "a",
+"start": 45.12,
+"end": 45.2
+},
+{
+"text": "really",
+"start": 45.2,
+"end": 45.44
+},
+{
+"text": "good",
+"start": 45.44,
+"end": 45.68
+},
+{
+"text": "power",
+"start": 45.68,
+"end": 46.0
+},
+{
+"text": "plant.",
+"start": 46.0,
+"end": 46.64
+},
+{
+"text": "And",
+"start": 46.64,
+"end": 46.88
+},
+{
+"text": "a",
+"start": 46.88,
+"end": 46.96
+},
+{
+"text": "data",
+"start": 46.96,
+"end": 47.36
+},
+{
+"text": "center",
+"start": 47.36,
+"end": 47.76
+},
+{
+"text": "that",
+"start": 47.76,
+"end": 47.92
+},
+{
+"text": "runs",
+"start": 47.92,
+"end": 48.24
+},
+{
+"text": "all",
+"start": 48.24,
+"end": 48.48
+},
+{
+"text": "night",
+"start": 48.48,
+"end": 48.88
+},
+{
+"text": "needs",
+"start": 48.88,
+"end": 49.2
+},
+{
+"text": "exactly",
+"start": 49.2,
+"end": 49.76
+},
+{
+"text": "that.",
+"start": 49.76,
+"end": 50.16
+}
+]

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\ncatch"
+  }
+ ],
+ [
+  "Of course",
+  "blue",
+  {
+   "meme": [
+    {
+     "img": "assets/memes/panik-catch.png",
+     "lay": "c",
+     "w": 640,
+     "at": 0.05
+    }
+   ]
+  }
+ ],
+ [
+  "The first one",
+  "paper",
+  {
+   "wins": [
+    {
+     "img": "assets/img/real/drill-bit.jpg",
+     "x": 260,
+     "y": 190,
+     "w": 1400,
+     "h": 650,
+     "at": 0.02
+    }
+   ],
+   "pill": {
+    "text": "Drilling into hard, hot rock is expensive",
+    "x": 300,
+    "y": 810
+   },
+   "tags": [
+    {
+     "text": "1. Cost",
+     "cls": "callout",
+     "x": 160,
+     "y": 40,
+     "rot": -3,
+     "at": 0.05
+    }
+   ]
+  }
+ ],
+ [
+  "first plant",
+  "cbars",
+  {
+   "title": "Cost per kilowatt (Cape Station)",
+   "pre": "$",
+   "labW": 560,
+   "items": [
+    {
+     "lab": "Phase I",
+     "v": 7000,
+     "c": "#FF8A1E",
+     "at": 0.1
+    },
+    {
+     "lab": "Phase II",
+     "v": 5500,
+     "c": "#FFC940",
+     "at": "plan"
+    },
+    {
+     "lab": "Goal",
+     "v": 3000,
+     "hi": true,
+     "at": "3000"
+    }
+   ],
+   "src": "Canary Media / Fervo Energy, 2026",
+   "gv": {
+    "src": "pawn-stars",
+    "at": "faster|-0.2",
+    "dur": 2.0,
+    "full": true,
+    "cap": "Fervo's goal per kilowatt:"
+   }
+  }
+ ],
+ [
+  "The second catch",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 101,
+   "pxkm": 760,
+   "bores": [
+    {
+     "id": "a",
+     "x": 600,
+     "to": 2.35,
+     "turn": {
+      "dir": 1,
+      "len": 1.0,
+      "r": 120
+     },
+     "w": 34,
+     "pod": "none"
+    },
+    {
+     "id": "b",
+     "x": 760,
+     "to": 2.05,
+     "turn": {
+      "dir": 1,
+      "len": 0.9,
+      "r": 120
+     },
+     "w": 34,
+     "pod": "none"
+    }
+   ],
+   "cracks": {
+    "a": "a",
+    "b": "b",
+    "n": 7,
+    "at": 0.05,
+    "dur": 0.2
+   },
+   "flow": [
+    {
+     "bore": "a",
+     "dir": "in",
+     "c": "#4FC3FF",
+     "at": 0.05
+    },
+    {
+     "bore": "b",
+     "dir": "out",
+     "at": 0.05
+    }
+   ],
+   "glow": [
+    {
+     "x": 1000,
+     "km": 2.2,
+     "rx": 620,
+     "ry": 180,
+     "to": 0.95
+    },
+    {
+     "x": 1000,
+     "km": 2.2,
+     "rx": 620,
+     "ry": 180,
+     "at": "slowly cools",
+     "to": 0.9,
+     "c": "#BFE8FF",
+     "c2": "#4FA3FF"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.9,
+     "x": 1000,
+     "z": 0.95
+    }
+   ],
+   "tags": [
+    {
+     "text": "2. Wells wear out",
+     "cls": "callout md",
+     "x": 160,
+     "y": 80,
+     "rot": -2,
+     "at": 0.05,
+     "out": "slowly cools"
+    },
+    {
+     "text": "Rock slowly cools",
+     "cls": "callout md w",
+     "x": 160,
+     "y": 80,
+     "rot": -2,
+     "at": "slowly cools"
+    },
+    {
+     "text": "~70% of the water comes back",
+     "cls": "chip",
+     "x": 1180,
+     "y": 880,
+     "at": "underground"
+    }
+   ]
+  }
+ ],
+ [
+  "At Project Red",
+  "cbars",
+  {
+   "title": "Project Red output",
+   "unit": " MW",
+   "labW": 560,
+   "items": [
+    {
+     "lab": "30-day test, 2023",
+     "v": 3.5,
+     "dec": 1,
+     "at": 0.1
+    },
+    {
+     "lab": "614-day average",
+     "v": 1.4,
+     "dec": 1,
+     "hi": true,
+     "at": "1.4"
+    }
+   ],
+   "src": "Fervo Energy · ThinkGeoEnergy"
+  }
+ ],
+ [
+  "so you have",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 103,
+   "objs": [
+    {
+     "art": "rig",
+     "x": 600,
+     "w": 150,
+     "at": 0.05
+    },
+    {
+     "art": "rig",
+     "x": 960,
+     "w": 150,
+     "at": "drilling new"
+    },
+    {
+     "art": "rig",
+     "x": 1320,
+     "w": 150,
+     "at": "wells"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.25,
+     "z": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "Keep drilling",
+     "cls": "callout md",
+     "x": 600,
+     "y": 100,
+     "rot": -2,
+     "at": "keep drilling"
+    }
+   ],
+   "gv": {
+    "src": "here-we-go-again",
+    "at": "keep drilling|+0.2",
+    "dur": 1.8,
+    "full": true,
+    "cap": "Drilling new wells, again:"
+   }
+  }
+ ],
+ [
+  "The third catch",
+  "blue",
+  {
+   "pics": [
+    {
+     "img": "assets/img/real/seismograph.jpg",
+     "x": 360,
+     "y": 230,
+     "w": 1200,
+     "h": 640,
+     "cap": "Earthquakes",
+     "at": 0.02
+    }
+   ],
+   "tags": [
+    {
+     "text": "3. Earthquakes",
+     "cls": "callout",
+     "x": 160,
+     "y": 40,
+     "rot": -3,
+     "at": 0.05
+    },
+    {
+     "text": "Pohang, 2017: M5.4",
+     "cls": "chip",
+     "x": 420,
+     "y": 900,
+     "at": "Pohang"
+    }
+   ]
+  }
+ ],
+ [
+  "Fervo runs",
+  "blue",
+  {
+   "prop": {
+    "art": "traffic",
+    "w": 240
+   },
+   "tags": [
+    {
+     "text": "Early tests: green",
+     "cls": "callout md",
+     "x": 520,
+     "y": 880,
+     "rot": -2,
+     "at": "green"
+    }
+   ],
+   "gv": {
+    "src": "chloe-side-eye",
+    "at": "critics",
+    "dur": 2.4,
+    "x": 1000,
+    "y": 300,
+    "w": 820,
+    "rot": 2,
+    "cap": "Critics, watching closely"
+   },
+   "nums": [
+    {
+     "big": "Green",
+     "small": "keep going",
+     "x": 120,
+     "y": 110,
+     "at": "traffic"
+    },
+    {
+     "big": "Amber",
+     "small": "M2 · slow down",
+     "x": 120,
+     "y": 380,
+     "at": "slows down"
+    },
+    {
+     "big": "Red",
+     "small": "M3 · stop",
+     "x": 120,
+     "y": 650,
+     "at": "stops pumping"
+    }
+   ]
+  }
+ ]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+        /*@CUT_CSS*/
+      </style>
+
+      <div id="s10-catch-root" data-composition-id="s10-catch" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm ca"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        /*@CUT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s10-catch-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s10-catch"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

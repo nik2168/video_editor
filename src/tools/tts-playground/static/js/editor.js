@@ -5,6 +5,7 @@ import { h, api, toast, secs, store as persist } from "./util.js";
 import { icon } from "./icons.js";
 import { currentVoiceId } from "./voices.js";
 import { defaultsFor } from "./settings.js";
+import { openProcessDialog } from "./takeMenu.js";
 
 const SAMPLES = [
   { label: "Short hook", text: "Claude Code just got mods. A mod is a tiny TypeScript file that hooks into Claude Code, a bit like a browser extension. It can rewrite your prompt." },
@@ -14,7 +15,7 @@ const SAMPLES = [
   { label: "Numbers", text: "On October 3rd, 2026, version 4.5.1 shipped with 1,200 fixes, a 37% speed-up, and support for SQL, JSON, and GIFs." },
   { label: "Long read", text: "Streaming matters more than raw speed. When the first sentence starts playing while the rest is still being generated, a slow model can feel instant.\n\nThat is why this playground sends audio in chunks. Each chunk is decoded, queued and played back without gaps, while the waveform grows.\n\nOpen the details panel to watch the speed chart: above the dashed line, the model is producing audio faster than you can listen to it." },
 ];
-const DEFAULT_CPS = { "qwen-clone": 14, "chatterbox-ml": 12, ming: 14 };
+const DEFAULT_CPS = { "qwen-clone": 14, "chatterbox-ml": 12, ming: 14, kokoro: 15 };
 
 // The full parameter set for a model: defaults, the user's settings, and the voice
 export function paramsFor(state, schema, mid) {
@@ -50,11 +51,26 @@ export function mountEditor(host, ctx) {
   });
   const stopBtn = h("button", { class: "btn", type: "button", title: "Stop the running take and clear the queue (Esc)" }, icon("stop"), "Stop");
   const goBtn = h("button", { class: "btn primary big", type: "button" }, h("span", {}, "Generate"), h("kbd", {}, "⌘↵"));
+  // Upload an existing recording and run only the clean-up steps on it (no generation)
+  const fileIn = h("input", { type: "file", accept: "audio/*,video/*", hidden: true });
+  const upBtn = h("button", { class: "btn", type: "button", title: "Upload an audio file and clean it up (denoise, pro voice, trim, loudness)" },
+    icon("upload"), "Clean up audio");
+  upBtn.addEventListener("click", () => fileIn.click());
+  fileIn.addEventListener("change", async () => {
+    const f = fileIn.files[0];
+    fileIn.value = "";
+    if (!f) return;
+    try {
+      toast(`Reading ${f.name}…`);
+      const { take } = await api(`/api/upload-take?name=${encodeURIComponent(f.name)}`, { body: f });
+      openProcessDialog(ctx, [take]);
+    } catch (err) { toast(err.message, "bad"); }
+  });
   stopBtn.addEventListener("click", () => ctx.stop());
   goBtn.addEventListener("click", () => ctx.generate());
 
   const foot = h("footer", { class: "editor-foot" },
-    h("div", { class: "meta" }, count, est, hint), h("span", { class: "sp" }), quick, stopBtn, goBtn);
+    h("div", { class: "meta" }, count, est, hint), h("span", { class: "sp" }), quick, upBtn, fileIn, stopBtn, goBtn);
   // The details drawer sits between the text and the footer, so Generate stays in reach
   host.replaceChildren(h("div", { class: "editor-body" }, ta, starters), document.getElementById("details"), foot);
 

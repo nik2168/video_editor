@@ -1,0 +1,657 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Rate Limiter explained: shared look (inlined into every section by build/assemble.py).
+   Dark stage, one blue accent, dark UI cards, mono labels, white corner brackets. */
+.rl-stage { position: absolute; inset: 0; overflow: hidden; background: #0a0a0a; color: #f2f2f2; font-family: "Inter", sans-serif; }
+.rl-glow { position: absolute; left: 360px; top: 140px; width: 1200px; height: 800px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 132, 255, 0.07), rgba(10, 132, 255, 0)); }
+.rl-mark { position: absolute; left: 0; top: 30px; width: 980px; text-align: center; font: 500 21px "JetBrains Mono", monospace; color: #7d7d7d; letter-spacing: 0.02em; }
+.rl-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.rl-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.rl-dots { fill: none; stroke: #3a3a3a; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0 13; }
+.rl-dots.b { stroke: #0A84FF; }
+.rl-dash { fill: none; stroke: #333; stroke-width: 2; stroke-dasharray: 7 9; }
+
+.rl-card { position: absolute; background: #151515; border: 2px solid #272727; border-radius: 20px; box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6); }
+.rl-card.hl { border-color: rgba(10, 132, 255, 0.6); box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.18), 0 0 46px rgba(10, 132, 255, 0.14), 0 26px 70px rgba(0, 0, 0, 0.6); }
+.rl-row { display: flex; align-items: center; gap: 20px; }
+.rl-ico { flex: none; width: 60px; height: 60px; border-radius: 15px; background: #0A84FF; color: #fff; display: flex; align-items: center; justify-content: center; }
+.rl-ico svg { width: 32px; height: 32px; }
+.rl-ico.dk { background: #1f1f1f; border: 2px solid #313131; color: #cfcfcf; }
+.rl-t { font: 600 34px "Inter", sans-serif; color: #f4f4f4; white-space: nowrap; letter-spacing: -0.01em; }
+.rl-s { font: 400 20px "JetBrains Mono", monospace; color: #8e8e8e; white-space: nowrap; margin-top: 6px; }
+.rl-lbl { font: 500 19px "JetBrains Mono", monospace; color: #939393; white-space: nowrap; }
+.rl-mono { font-family: "JetBrains Mono", monospace; }
+
+.rl-av { position: absolute; width: 140px; margin-left: -70px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.rl-av .sq { width: 84px; height: 84px; border-radius: 20px; background: #1b1b1b; border: 2px solid #2f2f2f; color: #d6d6d6; display: flex; align-items: center; justify-content: center; }
+.rl-av .sq svg { width: 42px; height: 42px; }
+.rl-av.bad .sq { background: #0A84FF; border-color: #4aa3ff; color: #fff; box-shadow: 0 0 40px rgba(10, 132, 255, 0.35); }
+.rl-av span { font: 500 19px "JetBrains Mono", monospace; color: #9a9a9a; white-space: nowrap; }
+.rl-av.bad span { color: #e8e8e8; }
+
+.rl-pill { position: absolute; height: 46px; padding: 0 22px; border-radius: 23px; display: flex; align-items: center; gap: 10px;
+  font: 600 20px "JetBrains Mono", monospace; white-space: nowrap; }
+.rl-pill svg { width: 22px; height: 22px; }
+.rl-pill.w { background: #f2f2f2; color: #0a0a0a; }
+.rl-pill.d { background: #161616; border: 2px solid #2d2d2d; color: #c4c4c4; }
+.rl-pill.b { background: #0a6ed1; color: #fff; }
+.rl-pill.r { background: #2a1210; border: 2px solid #ff453a; color: #ff6b61; }
+
+.rl-x { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: #f2f2f2; color: #0a0a0a;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.rl-x svg { width: 34px; height: 34px; }
+.rl-x.red { background: #ff453a; color: #fff; box-shadow: 0 0 40px rgba(255, 69, 58, 0.45); }
+.rl-x.ok { background: #0A84FF; color: #fff; }
+
+.rl-frame { position: absolute; }
+.rl-frame .in { position: absolute; inset: 0; border: 2px dashed #262626; }
+.rl-frame i { position: absolute; width: 40px; height: 40px; border: 0 solid #d8d8d8; display: block; }
+.rl-frame i:nth-of-type(1) { left: -2px; top: -2px; border-top-width: 3px; border-left-width: 3px; }
+.rl-frame i:nth-of-type(2) { right: -2px; top: -2px; border-top-width: 3px; border-right-width: 3px; }
+.rl-frame i:nth-of-type(3) { left: -2px; bottom: -2px; border-bottom-width: 3px; border-left-width: 3px; }
+.rl-frame i:nth-of-type(4) { right: -2px; bottom: -2px; border-bottom-width: 3px; border-right-width: 3px; }
+.rl-frame .cap { position: absolute; left: 0; top: -40px; font: 500 20px "JetBrains Mono", monospace; color: #8a8a8a; white-space: nowrap; }
+
+.rl-big { font: 700 210px "Inter", sans-serif; letter-spacing: -0.05em; color: #f4f4f4; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rl-bar { position: absolute; height: 10px; border-radius: 5px; background: #262626; overflow: hidden; }
+.rl-bar i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; background: #0A84FF; transform-origin: 0 50%; }
+.rl-bar.w i { background: #f2f2f2; }
+.rl-pk { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #0A84FF; box-shadow: 0 0 14px rgba(10, 132, 255, 0.9); opacity: 0; }
+.rl-pk.r { background: #ff453a; box-shadow: 0 0 14px rgba(255, 69, 58, 0.9); }
+.rl-pk.w { background: #f2f2f2; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6); }
+.rl-cap { position: absolute; left: 0; width: 980px; text-align: center; font: 400 30px "Inter", sans-serif; color: #9a9a9a; white-space: nowrap; }
+.rl-cap b { color: #f2f2f2; font-weight: 600; }
+.rl-cap em { color: #0A84FF; font-style: normal; font-weight: 600; }
+.rl-hide { opacity: 0; }
+.rl-center { position: absolute; left: 0; width: 980px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+.rl-center > .rl-pill, .rl-center > .rl-card { position: relative; }
+.rl-code { font: 500 27px/1.75 "JetBrains Mono", monospace; color: #cfcfcf; white-space: pre; }
+.rl-code .k { color: #0A84FF; }
+.rl-code .r { color: #ff6b61; }
+.rl-code .m { color: #6f6f6f; }
+.rl-world { position: absolute; inset: 0; transform: scale(1.08); transform-origin: 50% 50%; }
+
+        #s1-root { position: absolute; inset: 0; }
+        /* portrait scale, centre x = 490 keeps clear of the Shorts buttons */
+        .rl-glow { left: -110px; top: 420px; width: 1200px; height: 1000px; }
+        .rl-mark { top: 120px; }
+        .rl-t { font-size: 50px; } .rl-s { font-size: 28px; margin-top: 8px; } .rl-row { gap: 28px; }
+
+        /* partition lanes */
+        .lane { position: absolute; top: 950px; width: 240px; height: 460px; padding: 20px 18px; opacity: 0; }
+        .lane .lbl { font: 500 28px "JetBrains Mono", monospace; color: #939393; white-space: nowrap; }
+        .rl-ico { width: 104px; height: 104px; border-radius: 24px; } .rl-ico svg { width: 56px; height: 56px; } .rl-ico img { width: 62px; height: 74px; }
+        .rl-av { width: 240px; margin-left: -120px; } .rl-av .sq { width: 136px; height: 136px; border-radius: 30px; } .rl-av .sq svg { width: 70px; height: 70px; } .rl-av span { font-size: 30px; }
+        .rl-pill { height: 76px; padding: 0 34px; border-radius: 38px; font-size: 32px; gap: 14px; } .rl-pill svg { width: 34px; height: 34px; } .rl-pill img { width: 56px; height: 84px; object-fit: contain; }
+        .rl-x { width: 110px; height: 110px; margin: -55px 0 0 -55px; } .rl-x svg { width: 56px; height: 56px; }
+        .card { left: 150px; width: 680px; height: 170px; padding: 0 34px; display: flex; align-items: center; opacity: 0; }
+        .sc { opacity: 0; }
+        .rl-center { width: 980px; }
+        #tm { position: absolute; left: 150px; top: 214px; width: 680px; }
+        #tm .rl-bar { left: 0; top: 16px; width: 560px; height: 12px; }
+        #tm b { position: absolute; right: 0; top: -8px; font: 600 34px "JetBrains Mono", monospace; color: #f2f2f2; }
+
+        /* partition lanes */
+        .lane { position: absolute; top: 950px; width: 240px; height: 460px; padding: 20px 18px; opacity: 0; }
+        .lane .off { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 600 30px "JetBrains Mono", monospace; color: #4aa3ff; font-variant-numeric: tabular-nums; }
+        .lane.hl { border-color: rgba(10, 132, 255, 0.6); box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.18), 0 0 46px rgba(10, 132, 255, 0.14), 0 26px 70px rgba(0, 0, 0, 0.6); }
+        .blk { position: absolute; left: 18px; right: 18px; height: 56px; border-radius: 10px;
+          background: #17263b; border: 2px solid rgba(10, 132, 255, 0.35); opacity: 0; }
+        .blk.hot { background: #0A84FF; border-color: #4aa3ff; box-shadow: 0 0 26px rgba(10, 132, 255, 0.55); }
+        .blk.bad { background: #3d100c; border-color: #ff453a; box-shadow: 0 0 22px rgba(255, 69, 58, 0.4); }
+        .cur { position: absolute; left: -6px; width: 0; height: 0; opacity: 0; z-index: 3;
+          border: 14px solid transparent; border-left: 20px solid #0A84FF; filter: drop-shadow(0 0 10px rgba(10, 132, 255, 0.7)); }
+        .cur.bad { border-left-color: #ff453a; filter: drop-shadow(0 0 10px rgba(255, 69, 58, 0.7)); }
+        .cmt { position: absolute; left: 16px; width: 190px; height: 5px; border-radius: 3px; background: #f2f2f2; opacity: 0; z-index: 3; }
+        .chip { position: absolute; top: 895px; width: 180px; text-align: center; padding: 10px 0; border-radius: 22px; background: #1b1b1b; border: 2px solid #2f2f2f;
+          font: 600 28px "JetBrains Mono", monospace; color: #d6d6d6; white-space: nowrap; opacity: 0; }
+        .chip.dead { color: #777; border-color: #232323; background: #141414; }
+        #lost { position: absolute; left: 0; top: 1120px; width: 980px; text-align: center;
+          font: 700 92px "Inter", sans-serif; letter-spacing: -0.03em; color: #ff6b61; opacity: 0; }
+      </style>
+
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="58.067">
+        <div class="rl-stage">
+          <div class="rl-glow" data-layout-allow-overflow></div>
+          <canvas id="cv" class="rl-canvas"></canvas>
+
+          <div id="tm"><div class="rl-bar"><i id="tmb"></i></div><b id="tmn">60 s</b></div>
+          <div id="hook" class="rl-center sc" style="top: 1130px"><div class="rl-pill b" data-i="clock">consumer offsets · under 60 s</div></div>
+
+          <div id="prod" class="rl-av sc" style="left: 490px; top: 430px"><div class="sq" data-i="bolt"></div><span>producer</span></div>
+          <div id="topic" class="rl-card card" style="top: 640px"><div class="rl-row"><div class="rl-ico"><img src="assets/img/kafka.svg"></div><div><div class="rl-t">orders topic</div><div class="rl-s">3 partitions · append-only</div></div></div></div>
+
+          <div id="l0" class="rl-card lane" style="left: 90px;"><div class="lbl">partition 0</div><div class="off">off —</div></div>
+          <div id="l1" class="rl-card lane" style="left: 370px;"><div class="lbl">partition 1</div><div class="off">off —</div></div>
+          <div id="l2" class="rl-card lane" style="left: 650px;"><div class="lbl">partition 2</div><div class="off">off —</div></div>
+          <div id="cons" class="chip" style="left: 115px;">consumer 1</div>
+          <div id="c2" class="chip" style="left: 115px;">consumer 2</div>
+
+          <div id="pRead" class="rl-center sc" style="top: 1500px"><div class="rl-pill w" data-i="search">reads the data</div></div>
+          <div id="pCommit" class="rl-center sc" style="top: 1595px"><div class="rl-pill b" data-i="key">commits the offset</div></div>
+
+          <div id="oc" class="rl-card card" style="top: 620px"><div class="rl-row"><div class="rl-ico" data-i="key"></div><div><div class="rl-t">commit the offset</div><div class="rl-s">first · mistake two</div></div></div></div>
+          <div id="wk" class="rl-card card" style="top: 840px; filter: grayscale(1) brightness(.55)"><div class="rl-row"><div class="rl-ico dk" data-i="cpu"></div><div><div class="rl-t">do the work</div><div class="rl-s">interrupted</div></div></div></div>
+          <div id="x2" class="rl-x red sc" data-i="x" data-sw="3" style="left: 490px; top: 1095px"></div>
+          <div id="pDone" class="rl-center sc" style="top: 1420px"><div class="rl-pill d" data-i="check">offset says done</div></div>
+          <div id="pNo" class="rl-center sc" style="top: 1520px"><div class="rl-pill r" data-i="x">nothing was done</div></div>
+          <div id="lost"><span class="rl-big" style="color:#ff6b61">data lost</span></div>
+
+          <div id="f1" class="rl-card card" style="top: 660px"><div class="rl-row"><div class="rl-ico" data-i="cpu"></div><div><div class="rl-t">1 · do the work</div><div class="rl-s">handle the event</div></div></div></div>
+          <div id="f2" class="rl-card card" style="top: 880px"><div class="rl-row"><div class="rl-ico" data-i="key"></div><div><div class="rl-t">2 · commit the offset</div><div class="rl-s">only then</div></div></div></div>
+          <div id="pFix" class="rl-center sc" style="top: 1260px"><div class="rl-pill w" data-i="check">nothing twice · nothing lost</div></div>
+
+          <div id="pKeep" class="rl-center sc" style="top: 1500px"><div class="rl-pill d" data-i="db">events kept for days</div></div>
+          <div id="pRew" class="rl-center sc" style="top: 1595px"><div class="rl-pill w" data-i="replay">replay from any offset</div></div>
+
+          <div id="cta" class="rl-center sc" style="top: 1150px"><div class="rl-pill w" data-i="check">process first, then commit</div></div>
+
+          <div id="pAuto" class="rl-center sc" style="top: 1500px"><div class="rl-pill d" data-i="clock">auto · every 5 s</div></div>
+          <div id="pTwice" class="rl-center sc" style="top: 1595px"><div class="rl-pill r" data-i="alert">processed twice</div></div>
+
+          <div class="rl-mark" data-layout-ignore>@codenik</div>
+        </div>
+        <audio id="s1-vo" src="assets/voice/s1.wav" data-start="0.15" data-duration="57.330" data-track-index="10" data-volume="1" data-audio-group="voiceover"></audio>
+        <audio id="s1-sfx" src="assets/sfx/s1.wav" data-start="0" data-duration="58.067" data-track-index="12" data-volume="1" data-audio-group="sfx"></audio>
+      </div>
+
+      <script>
+        /* Rate Limiter explained: shared runtime helpers (inlined into every section by build/assemble.py).
+   Everything that changes every frame (particle titles, counters, buckets) is a pure function of the
+   section time t, drawn from one proxy "clock" tween, so seeking anywhere renders the same frame. */
+window.RL = window.RL || (function () {
+  const BLUE = "#0A84FF";
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const E = {
+    lin: (p) => p,
+    o2: (p) => 1 - (1 - p) * (1 - p),
+    o3: (p) => 1 - Math.pow(1 - p, 3),
+    o4: (p) => 1 - Math.pow(1 - p, 4),
+    io2: (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2),
+    io3: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+    i2: (p) => p * p,
+  };
+
+  function rng(seed) {
+    let s = (seed * 2654435761) >>> 0 || 1;
+    return () => {
+      s ^= s << 13; s >>>= 0;
+      s ^= s >> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  // keys: [[t, value, ease?], ...] -> value at time t (holds the ends)
+  function keys(ks, t) {
+    if (t <= ks[0][0]) return ks[0][1];
+    for (let i = 1; i < ks.length; i++) {
+      if (t < ks[i][0]) {
+        const [t0, v0] = ks[i - 1];
+        const [t1, v1, ease] = ks[i];
+        return lerp(v0, v1, (E[ease || "io2"])((t - t0) / (t1 - t0)));
+      }
+    }
+    return ks[ks.length - 1][1];
+  }
+
+  // ---- word cues from the section's whisper words -------------------------------------
+  const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9.']/g, "").replace(/\.$/, "");
+  function cues(words, offset) {
+    const toks = words.map((w) => ({ t: w.start + offset, e: w.end + offset, n: norm(w.text) }));
+    function find(phrase, after) {
+      const q = phrase.split(/\s+/).map(norm);
+      for (let i = 0; i < toks.length; i++) {
+        if (toks[i].t < (after || 0) - 0.001) continue;
+        if (q.every((x, k) => toks[i + k] && toks[i + k].n === x)) return [toks[i].t, toks[i + q.length - 1].e];
+      }
+      throw new Error("cue not found: '" + phrase + "' after " + after);
+    }
+    const at = (phrase, after) => find(phrase, after)[0];
+    at.end = (phrase, after) => find(phrase, after)[1];
+    return at;
+  }
+
+  // ---- icons (24x24, stroke) ---------------------------------------------------------
+  const P = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.8"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    server: '<rect x="4" y="4" width="16" height="7" rx="1.8"/><rect x="4" y="13" width="16" height="7" rx="1.8"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+    db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>',
+    x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4.2M12 17.2h.01"/>',
+    bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M15.5 7.5l2.5 2.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.7 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.7-3.8-9S9.4 5.6 12 3z"/>',
+    id: '<rect x="3" y="5" width="18" height="14" rx="2.2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10h4M14.5 13.5h3"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    code: '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/>',
+    ff: '<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>',
+    replay: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
+    drop: '<path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.2 5.5-9.8z"/>',
+    file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/>',
+    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+    question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8M12 17.2h.01"/>',
+    terminal: '<rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M7 9l3 3-3 3M12.5 15H17"/>',
+    queue: '<rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/>',
+  };
+  const svg = (name, sw) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round">${P[name] || ""}</svg>`;
+  function icons(root) {
+    root.querySelectorAll("[data-i]").forEach((el) => {
+      el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-i"), el.getAttribute("data-sw")));
+    });
+  }
+
+  // ---- particle (dot-matrix) titles ----------------------------------------------------
+  // add({ text, x, y, size, weight, step, r, seed, tIn, inDur, tOut, outDur, blue, align })
+  function sample(o) {
+    const c = document.createElement("canvas");
+    const g = c.getContext("2d");
+    const font = `${o.weight || 800} ${o.size}px ${o.font || "Inter"}`;
+    g.font = font;
+    if (o.ls != null) g.letterSpacing = o.ls + "px";
+    const w = Math.ceil(g.measureText(o.text).width) + 24;
+    const h = Math.ceil(o.size * 1.35);
+    c.width = w; c.height = h;
+    g.font = font;
+    if (o.ls != null) g.letterSpacing = o.ls + "px";
+    g.textBaseline = "middle";
+    g.fillStyle = "#fff";
+    g.fillText(o.text, 12, h / 2 + o.size * 0.04);
+    const data = g.getImageData(0, 0, w, h).data;
+    const pts = [];
+    const st = o.step;
+    for (let y = st / 2; y < h; y += st) {
+      for (let x = st / 2; x < w; x += st) {
+        if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 120) pts.push([x - w / 2, y - h / 2]);
+      }
+    }
+    return { pts, w, h };
+  }
+
+  function Particles(canvas) {
+    const ctx = canvas.getContext("2d");
+    canvas.width = 1080; canvas.height = 1920;
+    const titles = [];
+    const extra = [];
+    function add(o) {
+      o = Object.assign({ weight: 800, step: 8, r: 2.7, seed: 7, inDur: 1.1, outDur: 0.8, blue: 0.1, dim: 0.22, spread: 1, drift: 1 }, o);
+      const s = sample(o);
+      const R = rng(o.seed);
+      const ax = o.align === "left" ? o.x + s.w / 2 : o.x;
+      const sx = (s.w * 0.45 + 160) * o.spread, sy = (o.size * 0.9 + 60) * o.spread;
+      o.dots = s.pts.map(([px, py]) => {
+        const k = R();
+        return {
+          x: ax + px, y: o.y + py,
+          ox: (R() - 0.5) * 2 * sx, oy: (R() - 0.5) * 2 * sy,
+          d: R() * 0.55 + ((px + s.w / 2) / s.w) * 0.25,
+          vx: (110 + R() * 300) * o.drift, vy: (R() - 0.5) * 140,
+          od: R(),
+          c: k < o.blue ? BLUE : k < o.blue + o.dim ? "#6e6e6e" : "#dedede",
+          ph: R() * 6.283,
+          rr: o.r * (0.85 + R() * 0.3),
+        };
+      });
+      titles.push(o);
+      return o;
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const f of extra) f(ctx, t);
+      for (const o of titles) {
+        if (t < o.tIn) continue;
+        if (o.tOut != null && t > o.tOut + o.outDur) continue;
+        const ind = o.inDur;
+        for (const d of o.dots) {
+          const p = clamp01((t - o.tIn - d.d * ind * 0.45) / (ind * 0.55));
+          if (p <= 0) continue;
+          const e = E.o4(p);
+          let x = d.x + d.ox * (1 - e), y = d.y + d.oy * (1 - e);
+          let a = Math.min(1, p * 1.6) * (0.8 + 0.2 * Math.sin(t * 3.2 + d.ph));
+          let r = d.rr * (1 + (1 - e) * 0.9);
+          if (o.tOut != null && t > o.tOut) {
+            const q = clamp01((t - o.tOut - d.od * o.outDur * 0.4) / (o.outDur * 0.6));
+            const qe = q * q;
+            x += d.vx * qe; y += d.vy * qe;
+            a *= 1 - q;
+          }
+          if (a <= 0.01) continue;
+          ctx.globalAlpha = a;
+          ctx.fillStyle = d.c;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    return { add, draw, ctx, extra };
+  }
+
+  // ---- scene: one clock drives every per-frame binding ----------------------------------
+  function scene(D) {
+    const binds = [];
+    return {
+      bind(fn) { binds.push(fn); },
+      text(el, ks, fmt) { binds.push((t) => { el.textContent = fmt(keys(ks, t)); }); },
+      attach(tl) {
+        const clock = { t: 0 };
+        const run = () => { for (const f of binds) f(clock.t); };
+        tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: run, immediateRender: false }, 0);
+        run();
+      },
+    };
+  }
+
+  // a request dot travelling a straight hop: fades in at a, out at b
+  function hop(tl, el, a, b, t, dur, ease) {
+    tl.fromTo(el, { x: a[0], y: a[1], opacity: 0 }, { x: b[0], y: b[1], duration: dur, ease: ease || "power1.inOut", immediateRender: false }, t);
+    tl.to(el, { opacity: 1, duration: Math.min(0.08, dur / 4) }, t);
+    tl.to(el, { opacity: 0, duration: Math.min(0.1, dur / 4) }, t + dur - Math.min(0.1, dur / 4));
+  }
+
+  // tokens bucket on a canvas: outline + up to `cap` balls (fraction = pie)
+  function bucket(ctx, o, tokens, alpha) {
+    const { cx, top, wTop, wBot, h } = o;
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = "#e8e8e8";
+    ctx.lineWidth = 4;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - wTop / 2 - 10, top); ctx.lineTo(cx + wTop / 2 + 10, top);
+    ctx.stroke();
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - wTop / 2, top);
+    ctx.lineTo(cx - wBot / 2, top + h - 14);
+    ctx.quadraticCurveTo(cx - wBot / 2 + 1, top + h, cx - wBot / 2 + 16, top + h);
+    ctx.lineTo(cx + wBot / 2 - 16, top + h);
+    ctx.quadraticCurveTo(cx + wBot / 2 - 1, top + h, cx + wBot / 2, top + h - 14);
+    ctx.lineTo(cx + wTop / 2, top);
+    ctx.stroke();
+    if (o.handle !== false) {
+      ctx.setLineDash([2, 10]);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#5a5a5a";
+      ctx.beginPath();
+      ctx.ellipse(cx, top, wTop / 2 - 8, h * 0.33, 0, Math.PI, 2 * Math.PI);
+      ctx.stroke();
+    }
+    if (o.maxLine) {
+      ctx.setLineDash([7, 8]);
+      ctx.strokeStyle = "#8a8a8a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - wTop / 2 + 8, top + 22); ctx.lineTo(cx + wTop / 2 - 8, top + 22);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // balls, bottom-up rows
+    const br = o.ball || 12, pitch = br * 2 + 5;
+    const n = Math.max(0, tokens);
+    let left = n;
+    let row = 0;
+    ctx.fillStyle = o.ballColor || "#f2f2f2";
+    while (left > 0 && row < 40) {
+      const y = top + h - 12 - br - row * pitch;
+      const fr = (top + h - y) / h;
+      const wAt = wBot + (wTop - wBot) * fr - 30;
+      const per = Math.max(1, Math.floor(wAt / pitch));
+      const cnt = Math.min(per, Math.ceil(left));
+      const x0 = cx - ((per - 1) * pitch) / 2;
+      for (let i = 0; i < cnt; i++) {
+        const v = Math.min(1, left - i);
+        const x = x0 + i * pitch;
+        ctx.beginPath();
+        if (v >= 0.999) ctx.arc(x, y, br, 0, 6.2832);
+        else { ctx.moveTo(x, y); ctx.arc(x, y, br, -Math.PI / 2, -Math.PI / 2 + v * 6.2832); ctx.closePath(); }
+        ctx.fill();
+      }
+      left -= cnt;
+      row++;
+    }
+    ctx.restore();
+  }
+
+  // point on a parabola-like arc from a to b peaking `lift` px above the higher end
+  function arc(a, b, p, lift) {
+    const x = lerp(a[0], b[0], p);
+    const y = lerp(a[1], b[1], p) - Math.sin(Math.PI * p) * lift;
+    return [x, y];
+  }
+
+  // request dots flying straight hops on the canvas: [{ a:[x,y], b:[x,y], t, d, c? }]
+  function flights(list) {
+    return (ctx, t) => {
+      for (const f of list) {
+        const p = (t - f.t) / f.d;
+        if (p < 0 || p > 1) continue;
+        const e = f.ease ? E[f.ease](p) : p;
+        const x = lerp(f.a[0], f.b[0], e), y = lerp(f.a[1], f.b[1], e);
+        ctx.globalAlpha = Math.min(1, p * 8, (1 - p) * (f.hold ? 1e9 : 8));
+        ctx.fillStyle = f.c || BLUE;
+        ctx.shadowColor = f.c || BLUE;
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.arc(x, y, f.r || 8, 0, 6.2832);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      ctx.globalAlpha = 1;
+    };
+  }
+  // dotted connector on the canvas
+  function dotline(ctx, a, b, alpha, color, gap) {
+    if (alpha <= 0) return;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = Math.max(1, Math.floor(L / (gap || 13)));
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color || "#3c3c3c";
+    for (let i = 0; i <= n; i++) {
+      ctx.beginPath();
+      ctx.arc(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n), 1.9, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  // 0..1 visibility window with fades
+  const win = (t, a, b, fi, fo) => Math.min(clamp01((t - a) / (fi || 0.3)), clamp01((b - t) / (fo || 0.3)));
+
+  return { BLUE, E, rng, keys, cues, icons, svg, Particles, scene, hop, bucket, arc, clamp01, lerp, flights, dotline, win };
+})();
+
+        (function () {
+          const D = 58.067, VO = 0.15;
+          const WORDS = [{"text":"Kafka","start":0.0,"end":0.48},{"text":"never","start":0.56,"end":0.72},{"text":"loses","start":0.72,"end":1.04},{"text":"your","start":1.04,"end":1.2},{"text":"messages.","start":1.2,"end":1.92},{"text":"Your","start":1.92,"end":2.16},{"text":"consumer","start":2.16,"end":2.72},{"text":"does.","start":2.72,"end":3.12},{"text":"Here","start":3.12,"end":3.44},{"text":"are","start":3.44,"end":3.6},{"text":"the","start":3.6,"end":3.68},{"text":"two","start":3.68,"end":3.92},{"text":"mistakes","start":3.92,"end":4.32},{"text":"everyone","start":4.4,"end":4.8},{"text":"makes.","start":4.8,"end":5.6},{"text":"A","start":5.6,"end":5.76},{"text":"producer","start":5.76,"end":6.32},{"text":"appends","start":6.32,"end":6.88},{"text":"events","start":6.88,"end":7.2},{"text":"to","start":7.2,"end":7.36},{"text":"a","start":7.36,"end":7.44},{"text":"topic","start":7.44,"end":7.76},{"text":"and","start":7.84,"end":8.08},{"text":"append","start":8.08,"end":8.48},{"text":"only","start":8.64,"end":8.88},{"text":"logs","start":8.88,"end":9.28},{"text":"split","start":9.28,"end":9.6},{"text":"into","start":9.6,"end":9.84},{"text":"partitions.","start":9.84,"end":10.8},{"text":"Every","start":10.8,"end":11.12},{"text":"event","start":11.12,"end":11.44},{"text":"lands","start":11.44,"end":11.76},{"text":"at","start":11.76,"end":11.84},{"text":"an","start":11.84,"end":12.0},{"text":"offset,","start":12.0,"end":12.56},{"text":"its","start":12.56,"end":12.64},{"text":"position","start":12.8,"end":13.12},{"text":"in","start":13.2,"end":13.36},{"text":"that","start":13.36,"end":13.52},{"text":"partition,","start":13.52,"end":14.24},{"text":"012.","start":14.24,"end":15.76},{"text":"A","start":15.76,"end":15.92},{"text":"consumer","start":15.92,"end":16.48},{"text":"reads","start":16.48,"end":16.88},{"text":"a","start":16.88,"end":16.96},{"text":"partition","start":16.96,"end":17.44},{"text":"and","start":17.44,"end":17.6},{"text":"commits","start":17.6,"end":18.0},{"text":"its","start":18.0,"end":18.16},{"text":"offset,","start":18.16,"end":18.72},{"text":"so","start":18.72,"end":18.96},{"text":"the","start":18.96,"end":19.04},{"text":"group","start":19.04,"end":19.36},{"text":"knows","start":19.36,"end":19.6},{"text":"where","start":19.6,"end":19.84},{"text":"it","start":19.84,"end":20.08},{"text":"is.","start":20.08,"end":20.56},{"text":"Reading","start":20.56,"end":21.04},{"text":"an","start":21.04,"end":21.2},{"text":"event","start":21.2,"end":21.52},{"text":"and","start":21.52,"end":21.68},{"text":"committing","start":21.68,"end":22.16},{"text":"it","start":22.16,"end":22.4},{"text":"are","start":22.4,"end":22.56},{"text":"two","start":22.56,"end":22.8},{"text":"different","start":22.8,"end":23.12},{"text":"things.","start":23.12,"end":23.76},{"text":"Mistake","start":23.76,"end":24.32},{"text":"1,","start":24.32,"end":24.64},{"text":"auto-commit.","start":24.64,"end":25.6},{"text":"It","start":25.6,"end":25.76},{"text":"runs","start":25.76,"end":26.0},{"text":"on","start":26.0,"end":26.16},{"text":"a","start":26.16,"end":26.24},{"text":"timer","start":26.24,"end":26.72},{"text":"every","start":26.72,"end":26.96},{"text":"five","start":26.96,"end":27.28},{"text":"seconds.","start":27.28,"end":27.92},{"text":"If","start":27.92,"end":28.16},{"text":"the","start":28.16,"end":28.24},{"text":"consumer","start":28.24,"end":28.8},{"text":"crashes","start":28.8,"end":29.28},{"text":"before","start":29.28,"end":29.52},{"text":"the","start":29.52,"end":29.6},{"text":"next","start":29.6,"end":29.92},{"text":"tick,","start":29.92,"end":30.4},{"text":"the","start":30.4,"end":30.48},{"text":"partition","start":30.48,"end":31.04},{"text":"moves","start":31.04,"end":31.44},{"text":"to","start":31.44,"end":31.6},{"text":"another","start":31.6,"end":31.92},{"text":"consumer,","start":31.92,"end":32.56},{"text":"and","start":32.56,"end":32.72},{"text":"it","start":32.72,"end":32.88},{"text":"resumes","start":32.88,"end":33.6},{"text":"the","start":33.6,"end":33.76},{"text":"last","start":33.76,"end":34.0},{"text":"committed","start":34.0,"end":34.64},{"text":"offset.","start":34.64,"end":35.2},{"text":"Those","start":35.2,"end":35.44},{"text":"events","start":35.44,"end":35.84},{"text":"get","start":35.84,"end":36.0},{"text":"processed","start":36.0,"end":36.48},{"text":"twice.","start":36.48,"end":36.96},{"text":"Mistake","start":36.96,"end":37.44},{"text":"2,","start":37.44,"end":37.84},{"text":"commit","start":37.84,"end":38.16},{"text":"before","start":38.16,"end":38.32},{"text":"you","start":38.32,"end":38.48},{"text":"process.","start":38.48,"end":39.2},{"text":"Crash","start":39.2,"end":39.6},{"text":"before","start":39.6,"end":39.92},{"text":"the","start":39.92,"end":40.0},{"text":"work","start":40.0,"end":40.24},{"text":"happens,","start":40.24,"end":40.72},{"text":"the","start":40.72,"end":40.88},{"text":"offset","start":40.88,"end":41.36},{"text":"says","start":41.36,"end":41.68},{"text":"done,","start":41.68,"end":42.0},{"text":"but","start":42.0,"end":42.16},{"text":"nothing","start":42.16,"end":42.48},{"text":"was","start":42.48,"end":42.64},{"text":"done.","start":42.64,"end":43.28},{"text":"Data","start":43.28,"end":43.68},{"text":"lost.","start":43.68,"end":44.24},{"text":"The","start":44.24,"end":44.4},{"text":"fix","start":44.4,"end":44.8},{"text":"is","start":44.8,"end":45.04},{"text":"simple,","start":45.04,"end":45.52},{"text":"process","start":45.52,"end":45.92},{"text":"the","start":45.92,"end":46.0},{"text":"work","start":46.0,"end":46.24},{"text":"first,","start":46.24,"end":46.56},{"text":"then","start":46.56,"end":46.8},{"text":"commit","start":46.8,"end":47.12},{"text":"the","start":47.12,"end":47.28},{"text":"offset.","start":47.28,"end":48.24},{"text":"And","start":48.24,"end":48.48},{"text":"because","start":48.48,"end":48.8},{"text":"the","start":48.8,"end":49.04},{"text":"log","start":49.04,"end":49.36},{"text":"keeps","start":49.36,"end":49.68},{"text":"events","start":49.68,"end":50.0},{"text":"for","start":50.0,"end":50.16},{"text":"days,","start":50.16,"end":50.64},{"text":"you","start":50.64,"end":50.8},{"text":"can","start":50.8,"end":50.96},{"text":"always","start":50.96,"end":51.2},{"text":"rewind","start":51.2,"end":51.84},{"text":"an","start":51.84,"end":52.0},{"text":"offset","start":52.0,"end":52.48},{"text":"and","start":52.48,"end":52.64},{"text":"replay","start":52.64,"end":53.12},{"text":"history.","start":53.12,"end":53.84},{"text":"Kafka","start":53.84,"end":54.56},{"text":"keeps","start":54.56,"end":54.8},{"text":"the","start":54.8,"end":54.88},{"text":"messages.","start":54.88,"end":55.6},{"text":"You","start":55.6,"end":55.84},{"text":"just","start":55.84,"end":56.0},{"text":"have","start":56.0,"end":56.08},{"text":"to","start":56.08,"end":56.24},{"text":"tell","start":56.24,"end":56.4},{"text":"it","start":56.4,"end":56.56},{"text":"where","start":56.56,"end":56.72},{"text":"you","start":56.72,"end":56.96},{"text":"are.","start":56.96,"end":57.2}];
+          const root = document.getElementById("s1-root");
+          RL.icons(root);
+          const at = RL.cues(WORDS, VO);
+          const tl = gsap.timeline({ paused: true });
+          const S = RL.scene(D);
+          const $ = (s) => root.querySelector(s);
+          const X = 490;
+
+          // scene boundaries from the voice
+          const tA = at("Here are") - 0.2;
+          const tB = at("producer") - 0.1, tOff = at("Every event") - 0.1;
+          const tZero = at("its position") + 0.2, zEnd = at.end("012.");
+          const tC = at("a consumer") - 0.1, tRead = at("Reading") - 0.1;
+          const tCom1 = at("commits its offset") + 0.15, tCom2 = at("committing") + 0.2, tDiff = at("two different things") - 0.1;
+          const tD = at("mistake 1") - 0.1, tAuto = at("auto-commit"), tCrash1 = at("crashes") + 0.15;
+          const tMoves = at("moves") - 0.1, tResume = at("resumes") - 0.1, tTwice = at("processed twice");
+          const tE = at("mistake 2", tD + 3) - 0.1, tCrash2 = at("crash before", tE) + 0.1;
+          const tDone = at("says done"), tNothing = at("nothing was done"), tLost = at("Data lost");
+          const tF = at("The fix") - 0.1, tFirst = at("work first"), tThen = at("commit the offset", tF);
+          const tG = at("And because") - 0.1, tRew = at("rewind"), tReplay = at("replay");
+          const tPunch = at("kafka keeps"), END = at.end("are", tPunch - 2) + 0.05;
+
+          // visibility as a pure function of t
+          const vis = (id, wins, rise) => { const el = $(id); S.bind((t) => { let p = 0; for (const [a, b] of wins) p = Math.max(p, RL.win(t, a, b, 0.28, 0.2)); el.style.opacity = p; el.style.transform = "translateY(" + (1 - RL.E.o3(p)) * (rise == null ? 18 : rise) + "px)"; }); };
+          const hl = (id, a, b) => { const el = $(id); S.bind((t) => el.classList.toggle("hl", t >= a && t < b)); };
+
+          vis("#hook", [[-1, tA]], 0);
+          vis("#prod", [[tB, tOff + 0.7]]);
+          vis("#topic", [[tB, tE - 0.4]]);
+
+          // partition lanes: online through the offset story and the replay, away for the two mistakes
+          const laneWins = (r) => r === 0 ? [[tOff, tE - 0.35], [tG - 0.2, tPunch - 0.2]] : [[tOff, tE - 0.35], [tG - 0.2, tPunch - 0.2]];
+          const lanes = [];
+          for (let r = 0; r < 3; r++) {
+            const el = $("#l" + r);
+            S.bind((t) => { let p = 0; for (const [a, b] of laneWins(r)) p = Math.max(p, RL.win(t, a, b, 0.35, 0.25)); el.style.opacity = p; el.style.transform = "translateY(" + (1 - RL.E.o3(p)) * 26 + "px)"; });
+            const off = el.querySelector(".off");
+            lanes.push({ el, off, r, blocks: [], land: [] });
+          }
+          // appends: lane0 numbers land on the words "0, 1, 2"; lanes 1,2 trail behind
+          const span = zEnd - tZero;
+          for (let r = 0; r < 3; r++) {
+            const L = lanes[r], n = r === 0 ? 5 : 4, base = tOff + 0.55 + r * 0.18;
+            L.land = r === 0 ? [tZero + span * 0.3, tZero + span * 0.55, tZero + span * 0.8, zEnd + 0.55, zEnd + 1.2]
+                             : [base, base + 0.8, base + 1.6, base + 2.4];
+            const lane = $("#l" + r);
+            for (let i = 0; i < n; i++) {
+              const b = document.createElement("div");
+              b.className = "blk"; b.id = "b" + r + i;
+              b.style.bottom = (14 + 52 + i * 70) + "px";
+              lane.appendChild(b);
+              L.blocks.push(b);
+            }
+          }
+          // block states: land scale+glow, dead dim lane0 during the crash, red re-read glow, replay hot flashes
+          const L0 = lanes[0];
+          const blkTop = (i) => 950 + 460 - (14 + 52 + i * 70) - 56;
+          lanes.forEach((L) => L.blocks.forEach((b, i) => {
+            const tLand = L.land[i];
+            S.bind((t) => {
+              const p = RL.E.o3(RL.clamp01((t - tLand) / 0.3));
+              let dim = 1;
+              if (L.r === 0 && t >= tCrash1 + 0.4 && t < tMoves) dim = 0.3;      // consumer 1 died, lane frozen
+              let cls = "";
+              if (t - tLand < 0.5) cls = "hot";                                   // fresh append flash
+              if (L.r === 0 && i === 2 && t >= tResume + 0.45 && t < tE - 0.3 && p >= 1) cls = "bad"; // read twice
+              if (t >= tReplay && t < END && p >= 1) cls = "hot";                 // replay walk
+              b.style.opacity = (t >= tLand ? 0.92 * (L.r === 0 ? dim : 1) : 0) * (0.75 + 0.25 * p);
+              b.style.transform = "scaleY(" + p + ")"; b.style.transformOrigin = "50% 100%";
+              b.classList.remove("hot", "bad"); if (cls) b.classList.add(cls);
+            });
+          }));
+          // lane footers: the offset the reader is on
+          const nLanded = (L, t) => { let n = 0; for (const lt of L.land) if (t >= lt) n++; return n; };
+          lanes.forEach((L) => S.bind((t) => { const n = nLanded(L, t); L.off.textContent = n ? "off " + (n - 1) : "off —"; }));
+          const laneHL = (r, a, b) => S.bind((t) => $("#l" + r).classList.toggle("hl", t >= a && t < b));
+          laneHL(0, tZero, tC + 2.5); laneHL(1, tOff + 0.5, tZero); laneHL(2, tOff + 1.2, tZero);
+          laneHL(0, tResume, tE - 0.3); laneHL(0, tReplay, END);
+          // consumer chips over lane 0: consumer 1 up to the crash, consumer 2 from the handover
+          const consEl = $("#cons"), c2 = $("#c2");
+          S.bind((t) => {
+            const a = RL.win(t, tC - 0.1, tMoves + 0.2, 0.3, 0.2), b = RL.win(t, tMoves, tE - 0.35, 0.3, 0.2);
+            consEl.style.opacity = Math.max(a * (t < tCrash1 ? 1 : 0.45), 0);
+            consEl.classList.toggle("dead", t >= tCrash1 + 0.3);
+            c2.style.opacity = b; c2.style.transform = "translateY(" + (1 - RL.E.o3(b)) * 16 + "px)";
+          });
+
+          // reading pills
+          vis("#pRead", [[tRead, tDiff + 0.6]]);
+          vis("#pCommit", [[tCom1, tD - 0.2], [tThen, tG - 0.2]]);
+          vis("#pAuto", [[tAuto, tE - 0.2]]);
+          vis("#pTwice", [[tTwice - 0.1, tE + 0.55]]);
+
+          // mistake two: commit first, work interrupted never happened
+          vis("#oc", [[tE, tF - 0.2]]); vis("#wk", [[tCrash2 + 0.35, tF - 0.2]]); vis("#x2", [[tCrash2, tCrash2 + 1.1]], 0);
+          vis("#pDone", [[tDone - 0.1, tF - 0.2]]); vis("#pNo", [[tNothing - 0.05, tF - 0.2]]); vis("#lost", [[tLost, tF - 0.2]]);
+          hl("#oc", tE, tCrash2 + 0.8);
+
+          // the fix: work first, then commit
+          vis("#f1", [[tF, tG]]); vis("#f2", [[tF + 0.15, tG]]); vis("#pFix", [[tFirst - 0.05, tG + 0.2]]);
+          hl("#f1", tFirst, tThen + 0.3); hl("#f2", tThen, tG);
+
+          // replay pills
+          vis("#pKeep", [[tRew, tPunch - 0.2]]);
+          vis("#pRew", [[tRew - 0.05, tPunch - 0.2]]);
+
+          // outro punch: clean stage, the takeaway stays for the last 4 s
+          vis("#cta", [[tPunch - 0.1, D + 1]]);
+
+          // countdown: the promise on screen
+          S.bind((t) => { $("#tmn").textContent = Math.max(0, Math.ceil(60 - t)) + " s"; $("#tmb").style.transform = "scaleX(" + (1 - t / 60) + ")"; });
+
+          // dot-matrix titles
+          const P = RL.Particles($("#cv"));
+          const T = (text, a, b, o) => P.add(Object.assign({ text, x: X, y: 330, size: 124, weight: 800, step: 7, r: 2.5, seed: 11 + text.length, tIn: a - 0.2, inDur: 1.0, tOut: b - 0.45, outDur: 0.5 }, o));
+          P.add({ text: "kafka", x: X, y: 420, size: 150, weight: 800, step: 7, r: 2.7, seed: 3, tIn: -3, inDur: 1, tOut: tA - 0.3, outDur: 0.4 });
+          P.add({ text: "offsets", x: X, y: 800, size: 250, weight: 800, step: 9, r: 3.9, seed: 4, tIn: -3, inDur: 1, tOut: tA - 0.3, outDur: 0.4, blue: 0.4, dim: 0.14 });
+          T("producer", tB, tOff); T("append-only", tOff, tC); T("read + commit", tC, tD);
+          T("mistake one", tD, tE); T("mistake two", tE, tF); T("the fix", tF, tG);
+          T("replay", tG, END + 0.3);
+          P.add({ text: "kafka", x: X, y: 420, size: 150, weight: 800, step: 7, r: 2.7, seed: 3, tIn: END, inDur: 0.42 });
+          P.add({ text: "offsets", x: X, y: 800, size: 250, weight: 800, step: 9, r: 3.9, seed: 4, tIn: END, inDur: 0.42, blue: 0.4, dim: 0.14 });
+
+          // canvas extras: connectors, read cursor, committed marker, event dots, rewind
+          const LXC = [210, 490, 770], LT = 950, LB = 1410;
+          const blkY = (i) => blkTop(i) + 28;
+          const curY = (R) => R === 0 ? blkY(0) + 62 : blkY(R - 1) + 36;
+          const line = (a, b, f) => (ctx, t) => RL.dotline(ctx, a, b, f(t), "#4a4a4a", 15);
+          const W = (a, b) => (t) => RL.win(t, a, b, 0.3, 0.2);
+          P.extra.push(line([X, 618], [X, 646], W(tB, tOff + 0.6)));
+          LXC.forEach((x, r) => P.extra.push(line([X, 842], [x, LT - 8], W(tOff - 0.1 + r * 0.06, tE - 0.4))));
+          LXC.forEach((x) => P.extra.push(line([X, 680], [x, LT - 8], W(tG - 0.2, tPunch - 0.4))));
+
+          // read cursor (next block to read, front-runs) + committed marker (lags behind): the core idea
+          const Rkeys = [[tC, 0], [tC + 0.8, 1, "o2"], [tRead + 0.1, 2, "o2"], [tCrash1 - 0.35, 3, "o2"], [tMoves, 3],
+                         [tResume + 0.55, 2, "o2"], [tResume + 1.35, 3, "o2"], [tE - 0.6, 3]];
+          const Ckeys = [[tC, 0], [tCom1, 1, "o2"], [tCom2, 2, "o2"]];
+          // DOM markers inside lane 0 (the lane card paints over the canvas)
+          const cur = document.createElement("div"); cur.className = "cur"; $("#l0").appendChild(cur);
+          const cmt = document.createElement("div"); cmt.className = "cmt"; $("#l0").appendChild(cmt);
+          S.bind((t) => {
+            const on = RL.win(t, tC - 0.2, tE - 0.35, 0.3, 0.2);
+            if (!on) { cur.style.opacity = 0; cmt.style.opacity = 0; return; }
+            const R = Math.round(RL.keys(Rkeys, t)), C = Math.round(RL.keys(Ckeys, t));
+            const bad = t >= tResume + 0.5 && t < tE - 0.35;
+            cur.style.opacity = on; cur.style.top = (curY(R) - 950 - 14) + "px"; cur.classList.toggle("bad", bad);
+            cmt.style.opacity = C > 0 ? on : 0; cmt.style.top = (curY(Math.max(1, C)) - 950 - 3) + "px";
+          });
+
+          // event dots: producer -> topic, then topic -> the lane that is landing a block
+          const fl = [
+            { a: [X, 578], b: [X, 634], t: tB + 0.25, d: 0.5, r: 10 },
+            { a: [X, 578], b: [X, 634], t: tZero - 0.1, d: 0.5, r: 10 },
+          ];
+          lanes.forEach((L) => L.land.forEach((lt, i) => {
+            fl.push({ a: [X, 838], b: [LXC[L.r], LT + 26], t: lt - 0.24, d: 0.36, r: 8 });
+            fl.push({ a: [LXC[L.r], blkY(i) + 90], b: [LXC[L.r], blkY(i)], t: lt, d: 0.3, r: 9, c: "#f2f2f2" });
+          }));
+          // the handover: lane 0 flies to consumer 2
+          fl.push({ a: [210, 940], b: [210, 940 + 120], t: tMoves, d: 0.45, r: 11, c: "#f2f2f2" });
+          fl.push({ a: [210, 940], b: [210, 940 + 120], t: tMoves + 0.28, d: 0.45, r: 11, c: "#f2f2f2" });
+          // processing dots: consumer -> out (read bursts), and the doubled re-walk
+          const rTimes = [tRead + 0.15, tRead + 0.9, tCom2 + 0.1, tResume + 0.55, tResume + 1.35];
+          rTimes.forEach((t, i) => fl.push({ a: [210, 1000], b: [150, 900], t, d: 0.5, r: 8, c: i >= 3 ? "#ff453a" : undefined }));
+          // rewind: dots run upwards, right to left, through the replay
+          for (let i = 0; i < 4; i++) {
+            lanes.forEach((L) => { const y0 = blkY(0), y1 = blkY(Math.min(3, L.blocks.length - 1));
+              fl.push({ a: [LXC[L.r], y0], b: [LXC[L.r], y1 - 40], t: tReplay + i * 0.22, d: 0.6, r: 8, c: "#f2f2f2" }); });
+          }
+          P.extra.push(RL.flights(fl));
+
+          S.bind((t) => P.draw(t));
+          S.attach(tl);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

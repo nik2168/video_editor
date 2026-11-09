@@ -1,0 +1,867 @@
+[
+{
+"text": "But",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "while",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "geothermal",
+"start": 0.32,
+"end": 1.04
+},
+{
+"text": "was",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "stuck,",
+"start": 1.2,
+"end": 1.6
+},
+{
+"text": "the",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "oil",
+"start": 1.76,
+"end": 2.08
+},
+{
+"text": "industry",
+"start": 2.08,
+"end": 2.4
+},
+{
+"text": "was",
+"start": 2.4,
+"end": 2.56
+},
+{
+"text": "getting",
+"start": 2.56,
+"end": 2.88
+},
+{
+"text": "very",
+"start": 2.88,
+"end": 3.12
+},
+{
+"text": "good",
+"start": 3.12,
+"end": 3.28
+},
+{
+"text": "at",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "drilling.",
+"start": 3.44,
+"end": 4.16
+},
+{
+"text": "During",
+"start": 4.16,
+"end": 4.32
+},
+{
+"text": "the",
+"start": 4.32,
+"end": 4.48
+},
+{
+"text": "shale",
+"start": 4.48,
+"end": 4.8
+},
+{
+"text": "boom,",
+"start": 4.96,
+"end": 5.36
+},
+{
+"text": "oil",
+"start": 5.36,
+"end": 5.6
+},
+{
+"text": "companies",
+"start": 5.6,
+"end": 6.0
+},
+{
+"text": "learned",
+"start": 6.0,
+"end": 6.32
+},
+{
+"text": "to",
+"start": 6.32,
+"end": 6.4
+},
+{
+"text": "drill",
+"start": 6.4,
+"end": 6.8
+},
+{
+"text": "down,",
+"start": 6.8,
+"end": 7.2
+},
+{
+"text": "turn",
+"start": 7.2,
+"end": 7.6
+},
+{
+"text": "sideways,",
+"start": 7.6,
+"end": 8.16
+},
+{
+"text": "and",
+"start": 8.16,
+"end": 8.32
+},
+{
+"text": "keep",
+"start": 8.32,
+"end": 8.56
+},
+{
+"text": "going",
+"start": 8.56,
+"end": 8.8
+},
+{
+"text": "for",
+"start": 8.8,
+"end": 8.96
+},
+{
+"text": "kilometers,",
+"start": 8.96,
+"end": 9.68
+},
+{
+"text": "then",
+"start": 9.68,
+"end": 9.92
+},
+{
+"text": "crack",
+"start": 9.92,
+"end": 10.16
+},
+{
+"text": "the",
+"start": 10.24,
+"end": 10.32
+},
+{
+"text": "rock",
+"start": 10.32,
+"end": 10.56
+},
+{
+"text": "open",
+"start": 10.56,
+"end": 10.8
+},
+{
+"text": "in",
+"start": 10.8,
+"end": 10.96
+},
+{
+"text": "stages",
+"start": 10.96,
+"end": 11.44
+},
+{
+"text": "so",
+"start": 11.44,
+"end": 11.6
+},
+{
+"text": "the",
+"start": 11.6,
+"end": 11.68
+},
+{
+"text": "oil",
+"start": 11.68,
+"end": 11.92
+},
+{
+"text": "could",
+"start": 11.92,
+"end": 12.08
+},
+{
+"text": "flow",
+"start": 12.08,
+"end": 12.4
+},
+{
+"text": "out.",
+"start": 12.4,
+"end": 12.88
+},
+{
+"text": "The",
+"start": 12.88,
+"end": 13.12
+},
+{
+"text": "person",
+"start": 13.12,
+"end": 13.44
+},
+{
+"text": "who",
+"start": 13.44,
+"end": 13.6
+},
+{
+"text": "noticed",
+"start": 13.6,
+"end": 14.08
+},
+{
+"text": "was",
+"start": 14.08,
+"end": 14.24
+},
+{
+"text": "Tim",
+"start": 14.24,
+"end": 14.48
+},
+{
+"text": "Latimer.",
+"start": 14.48,
+"end": 15.36
+},
+{
+"text": "He",
+"start": 15.36,
+"end": 15.52
+},
+{
+"text": "had",
+"start": 15.52,
+"end": 15.68
+},
+{
+"text": "spent",
+"start": 15.68,
+"end": 16.0
+},
+{
+"text": "his",
+"start": 16.0,
+"end": 16.16
+},
+{
+"text": "career",
+"start": 16.16,
+"end": 16.56
+},
+{
+"text": "drilling",
+"start": 16.56,
+"end": 17.2
+},
+{
+"text": "for",
+"start": 17.2,
+"end": 17.36
+},
+{
+"text": "oil,",
+"start": 17.36,
+"end": 17.92
+},
+{
+"text": "and",
+"start": 17.92,
+"end": 18.16
+},
+{
+"text": "he",
+"start": 18.16,
+"end": 18.32
+},
+{
+"text": "wondered",
+"start": 18.32,
+"end": 18.64
+},
+{
+"text": "what",
+"start": 18.64,
+"end": 18.88
+},
+{
+"text": "would",
+"start": 18.88,
+"end": 19.04
+},
+{
+"text": "happen",
+"start": 19.04,
+"end": 19.28
+},
+{
+"text": "if",
+"start": 19.28,
+"end": 19.44
+},
+{
+"text": "you",
+"start": 19.44,
+"end": 19.6
+},
+{
+"text": "pointed",
+"start": 19.6,
+"end": 20.0
+},
+{
+"text": "all",
+"start": 20.0,
+"end": 20.16
+},
+{
+"text": "of",
+"start": 20.16,
+"end": 20.32
+},
+{
+"text": "that",
+"start": 20.32,
+"end": 20.48
+},
+{
+"text": "at",
+"start": 20.48,
+"end": 20.64
+},
+{
+"text": "heat",
+"start": 20.64,
+"end": 21.04
+},
+{
+"text": "instead.",
+"start": 21.04,
+"end": 21.84
+},
+{
+"text": "A",
+"start": 21.84,
+"end": 22.0
+},
+{
+"text": "sideways",
+"start": 22.0,
+"end": 22.56
+},
+{
+"text": "well",
+"start": 22.56,
+"end": 22.8
+},
+{
+"text": "touches",
+"start": 22.96,
+"end": 23.36
+},
+{
+"text": "far",
+"start": 23.36,
+"end": 23.6
+},
+{
+"text": "more",
+"start": 23.6,
+"end": 23.76
+},
+{
+"text": "hot",
+"start": 23.76,
+"end": 24.08
+},
+{
+"text": "rock",
+"start": 24.08,
+"end": 24.4
+},
+{
+"text": "than",
+"start": 24.4,
+"end": 24.56
+},
+{
+"text": "a",
+"start": 24.56,
+"end": 24.64
+},
+{
+"text": "straight",
+"start": 24.64,
+"end": 24.96
+},
+{
+"text": "one",
+"start": 24.96,
+"end": 25.28
+},
+{
+"text": "ever",
+"start": 25.28,
+"end": 25.52
+},
+{
+"text": "could.",
+"start": 25.52,
+"end": 26.08
+},
+{
+"text": "So",
+"start": 26.08,
+"end": 26.32
+},
+{
+"text": "at",
+"start": 26.4,
+"end": 26.56
+},
+{
+"text": "its",
+"start": 26.56,
+"end": 26.8
+},
+{
+"text": "first",
+"start": 26.8,
+"end": 27.04
+},
+{
+"text": "project,",
+"start": 27.04,
+"end": 27.52
+},
+{
+"text": "Fervo",
+"start": 27.52,
+"end": 28.08
+},
+{
+"text": "drilled",
+"start": 28.32,
+"end": 28.72
+},
+{
+"text": "one,",
+"start": 28.72,
+"end": 29.04
+},
+{
+"text": "then",
+"start": 29.04,
+"end": 29.36
+},
+{
+"text": "drilled",
+"start": 29.36,
+"end": 29.84
+},
+{
+"text": "a",
+"start": 29.84,
+"end": 29.92
+},
+{
+"text": "second",
+"start": 29.92,
+"end": 30.32
+},
+{
+"text": "right",
+"start": 30.32,
+"end": 30.56
+},
+{
+"text": "beside",
+"start": 30.56,
+"end": 30.96
+},
+{
+"text": "it,",
+"start": 30.96,
+"end": 31.2
+},
+{
+"text": "and",
+"start": 31.2,
+"end": 31.36
+},
+{
+"text": "cracked",
+"start": 31.36,
+"end": 31.92
+},
+{
+"text": "the",
+"start": 31.92,
+"end": 32.0
+},
+{
+"text": "rock",
+"start": 32.0,
+"end": 32.32
+},
+{
+"text": "between",
+"start": 32.32,
+"end": 32.64
+},
+{
+"text": "them.",
+"start": 32.64,
+"end": 32.96
+},
+{
+"text": "Cold",
+"start": 32.96,
+"end": 33.36
+},
+{
+"text": "water",
+"start": 33.36,
+"end": 33.76
+},
+{
+"text": "goes",
+"start": 33.76,
+"end": 34.0
+},
+{
+"text": "down",
+"start": 34.0,
+"end": 34.16
+},
+{
+"text": "the",
+"start": 34.16,
+"end": 34.32
+},
+{
+"text": "first",
+"start": 34.32,
+"end": 34.56
+},
+{
+"text": "well,",
+"start": 34.56,
+"end": 35.04
+},
+{
+"text": "squeezes",
+"start": 35.04,
+"end": 35.68
+},
+{
+"text": "through",
+"start": 35.68,
+"end": 35.84
+},
+{
+"text": "those",
+"start": 35.84,
+"end": 36.0
+},
+{
+"text": "cracks,",
+"start": 36.0,
+"end": 36.56
+},
+{
+"text": "picks",
+"start": 36.56,
+"end": 36.88
+},
+{
+"text": "up",
+"start": 36.88,
+"end": 37.04
+},
+{
+"text": "the",
+"start": 37.04,
+"end": 37.12
+},
+{
+"text": "heat,",
+"start": 37.12,
+"end": 37.52
+},
+{
+"text": "and",
+"start": 37.52,
+"end": 37.68
+},
+{
+"text": "comes",
+"start": 37.68,
+"end": 38.0
+},
+{
+"text": "back",
+"start": 38.0,
+"end": 38.16
+},
+{
+"text": "up",
+"start": 38.16,
+"end": 38.32
+},
+{
+"text": "the",
+"start": 38.32,
+"end": 38.48
+},
+{
+"text": "second",
+"start": 38.48,
+"end": 38.8
+},
+{
+"text": "well",
+"start": 38.8,
+"end": 39.04
+},
+{
+"text": "much",
+"start": 39.2,
+"end": 39.44
+},
+{
+"text": "hotter.",
+"start": 39.44,
+"end": 40.16
+},
+{
+"text": "In",
+"start": 40.16,
+"end": 40.4
+},
+{
+"text": "a",
+"start": 40.4,
+"end": 40.56
+},
+{
+"text": "30-day",
+"start": 40.56,
+"end": 41.2
+},
+{
+"text": "test",
+"start": 41.2,
+"end": 41.44
+},
+{
+"text": "in",
+"start": 41.52,
+"end": 41.68
+},
+{
+"text": "2023,",
+"start": 41.68,
+"end": 42.56
+},
+{
+"text": "it",
+"start": 42.56,
+"end": 42.72
+},
+{
+"text": "produced",
+"start": 42.72,
+"end": 43.12
+},
+{
+"text": "3.5",
+"start": 43.12,
+"end": 43.76
+},
+{
+"text": "megawatts,",
+"start": 44.0,
+"end": 45.04
+},
+{
+"text": "and",
+"start": 45.04,
+"end": 45.2
+},
+{
+"text": "they",
+"start": 45.2,
+"end": 45.44
+},
+{
+"text": "got",
+"start": 45.44,
+"end": 45.68
+},
+{
+"text": "fast.",
+"start": 45.68,
+"end": 46.24
+},
+{
+"text": "The",
+"start": 46.24,
+"end": 46.4
+},
+{
+"text": "first",
+"start": 46.4,
+"end": 46.64
+},
+{
+"text": "horizontal",
+"start": 46.64,
+"end": 47.28
+},
+{
+"text": "well",
+"start": 47.28,
+"end": 47.44
+},
+{
+"text": "took",
+"start": 47.6,
+"end": 47.84
+},
+{
+"text": "about",
+"start": 47.84,
+"end": 48.0
+},
+{
+"text": "72",
+"start": 48.0,
+"end": 48.56
+},
+{
+"text": "days",
+"start": 48.56,
+"end": 48.8
+},
+{
+"text": "to",
+"start": 48.8,
+"end": 48.96
+},
+{
+"text": "drill.",
+"start": 48.96,
+"end": 49.52
+},
+{
+"text": "By",
+"start": 49.52,
+"end": 49.76
+},
+{
+"text": "2024,",
+"start": 49.76,
+"end": 50.48
+},
+{
+"text": "one",
+"start": 50.56,
+"end": 50.72
+},
+{
+"text": "took",
+"start": 50.72,
+"end": 50.96
+},
+{
+"text": "twenty",
+"start": 50.96,
+"end": 51.2
+},
+{
+"text": "one,",
+"start": 51.2,
+"end": 51.44
+},
+{
+"text": "and",
+"start": 51.44,
+"end": 51.6
+},
+{
+"text": "the",
+"start": 51.6,
+"end": 51.68
+},
+{
+"text": "cost",
+"start": 51.68,
+"end": 52.0
+},
+{
+"text": "per",
+"start": 52.0,
+"end": 52.16
+},
+{
+"text": "well",
+"start": 52.16,
+"end": 52.32
+},
+{
+"text": "was",
+"start": 52.48,
+"end": 52.56
+},
+{
+"text": "nearly",
+"start": 52.56,
+"end": 52.88
+},
+{
+"text": "cut",
+"start": 52.88,
+"end": 53.04
+},
+{
+"text": "in",
+"start": 53.04,
+"end": 53.2
+},
+{
+"text": "half.",
+"start": 53.2,
+"end": 53.44
+}
+]

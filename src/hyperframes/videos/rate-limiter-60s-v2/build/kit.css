@@ -1,0 +1,71 @@
+/* Rate Limiter explained: shared look (inlined into every section by build/assemble.py).
+   Dark stage, one blue accent, dark UI cards, mono labels, white corner brackets. */
+.rl-stage { position: absolute; inset: 0; overflow: hidden; background: #0a0a0a; color: #f2f2f2; font-family: "Inter", sans-serif; }
+.rl-glow { position: absolute; left: 360px; top: 140px; width: 1200px; height: 800px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 132, 255, 0.07), rgba(10, 132, 255, 0)); }
+.rl-mark { position: absolute; left: 0; top: 30px; width: 980px; text-align: center; font: 500 21px "JetBrains Mono", monospace; color: #7d7d7d; letter-spacing: 0.02em; }
+.rl-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.rl-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.rl-dots { fill: none; stroke: #3a3a3a; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0 13; }
+.rl-dots.b { stroke: #0A84FF; }
+.rl-dash { fill: none; stroke: #333; stroke-width: 2; stroke-dasharray: 7 9; }
+
+.rl-card { position: absolute; background: #151515; border: 2px solid #272727; border-radius: 20px; box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6); }
+.rl-card.hl { border-color: rgba(10, 132, 255, 0.6); box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.18), 0 0 46px rgba(10, 132, 255, 0.14), 0 26px 70px rgba(0, 0, 0, 0.6); }
+.rl-row { display: flex; align-items: center; gap: 20px; }
+.rl-ico { flex: none; width: 60px; height: 60px; border-radius: 15px; background: #0A84FF; color: #fff; display: flex; align-items: center; justify-content: center; }
+.rl-ico svg { width: 32px; height: 32px; }
+.rl-ico.dk { background: #1f1f1f; border: 2px solid #313131; color: #cfcfcf; }
+.rl-t { font: 600 34px "Inter", sans-serif; color: #f4f4f4; white-space: nowrap; letter-spacing: -0.01em; }
+.rl-s { font: 400 20px "JetBrains Mono", monospace; color: #8e8e8e; white-space: nowrap; margin-top: 6px; }
+.rl-lbl { font: 500 19px "JetBrains Mono", monospace; color: #939393; white-space: nowrap; }
+.rl-mono { font-family: "JetBrains Mono", monospace; }
+
+.rl-av { position: absolute; width: 140px; margin-left: -70px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.rl-av .sq { width: 84px; height: 84px; border-radius: 20px; background: #1b1b1b; border: 2px solid #2f2f2f; color: #d6d6d6; display: flex; align-items: center; justify-content: center; }
+.rl-av .sq svg { width: 42px; height: 42px; }
+.rl-av.bad .sq { background: #0A84FF; border-color: #4aa3ff; color: #fff; box-shadow: 0 0 40px rgba(10, 132, 255, 0.35); }
+.rl-av span { font: 500 19px "JetBrains Mono", monospace; color: #9a9a9a; white-space: nowrap; }
+.rl-av.bad span { color: #e8e8e8; }
+
+.rl-pill { position: absolute; height: 46px; padding: 0 22px; border-radius: 23px; display: flex; align-items: center; gap: 10px;
+  font: 600 20px "JetBrains Mono", monospace; white-space: nowrap; }
+.rl-pill svg { width: 22px; height: 22px; }
+.rl-pill.w { background: #f2f2f2; color: #0a0a0a; }
+.rl-pill.d { background: #161616; border: 2px solid #2d2d2d; color: #c4c4c4; }
+.rl-pill.b { background: #0a6ed1; color: #fff; }
+.rl-pill.r { background: #2a1210; border: 2px solid #ff453a; color: #ff6b61; }
+
+.rl-x { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: #f2f2f2; color: #0a0a0a;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.rl-x svg { width: 34px; height: 34px; }
+.rl-x.red { background: #ff453a; color: #fff; box-shadow: 0 0 40px rgba(255, 69, 58, 0.45); }
+.rl-x.ok { background: #0A84FF; color: #fff; }
+
+.rl-frame { position: absolute; }
+.rl-frame .in { position: absolute; inset: 0; border: 2px dashed #262626; }
+.rl-frame i { position: absolute; width: 40px; height: 40px; border: 0 solid #d8d8d8; display: block; }
+.rl-frame i:nth-of-type(1) { left: -2px; top: -2px; border-top-width: 3px; border-left-width: 3px; }
+.rl-frame i:nth-of-type(2) { right: -2px; top: -2px; border-top-width: 3px; border-right-width: 3px; }
+.rl-frame i:nth-of-type(3) { left: -2px; bottom: -2px; border-bottom-width: 3px; border-left-width: 3px; }
+.rl-frame i:nth-of-type(4) { right: -2px; bottom: -2px; border-bottom-width: 3px; border-right-width: 3px; }
+.rl-frame .cap { position: absolute; left: 0; top: -40px; font: 500 20px "JetBrains Mono", monospace; color: #8a8a8a; white-space: nowrap; }
+
+.rl-big { font: 700 210px "Inter", sans-serif; letter-spacing: -0.05em; color: #f4f4f4; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rl-bar { position: absolute; height: 10px; border-radius: 5px; background: #262626; overflow: hidden; }
+.rl-bar i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; background: #0A84FF; transform-origin: 0 50%; }
+.rl-bar.w i { background: #f2f2f2; }
+.rl-pk { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #0A84FF; box-shadow: 0 0 14px rgba(10, 132, 255, 0.9); opacity: 0; }
+.rl-pk.r { background: #ff453a; box-shadow: 0 0 14px rgba(255, 69, 58, 0.9); }
+.rl-pk.w { background: #f2f2f2; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6); }
+.rl-cap { position: absolute; left: 0; width: 980px; text-align: center; font: 400 30px "Inter", sans-serif; color: #9a9a9a; white-space: nowrap; }
+.rl-cap b { color: #f2f2f2; font-weight: 600; }
+.rl-cap em { color: #0A84FF; font-style: normal; font-weight: 600; }
+.rl-hide { opacity: 0; }
+.rl-center { position: absolute; left: 0; width: 980px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+.rl-center > .rl-pill, .rl-center > .rl-card { position: relative; }
+.rl-code { font: 500 27px/1.75 "JetBrains Mono", monospace; color: #cfcfcf; white-space: pre; }
+.rl-code .k { color: #0A84FF; }
+.rl-code .r { color: #ff6b61; }
+.rl-code .m { color: #6f6f6f; }
+.rl-world { position: absolute; inset: 0; transform: scale(1.08); transform-origin: 50% 50%; }

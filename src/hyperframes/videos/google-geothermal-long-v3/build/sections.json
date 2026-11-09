@@ -1,0 +1,11 @@
+[
+ {"id": "s1-cold-open", "pre": 0.3, "tail": 0.5},
+ {"id": "s2-power", "pre": 1.6, "tail": 0.5},
+ {"id": "s3-heat", "pre": 1.6, "tail": 0.5},
+ {"id": "s4-why-not-everywhere", "pre": 1.6, "tail": 0.5},
+ {"id": "s5-oil", "pre": 1.6, "tail": 0.5},
+ {"id": "s6-loop", "pre": 0.5, "tail": 0.5},
+ {"id": "s7-efficiency", "pre": 1.6, "tail": 0.5},
+ {"id": "s8-bet", "pre": 1.6, "tail": 0.5},
+ {"id": "s9-catch-close", "pre": 1.6, "tail": 5.0}
+]

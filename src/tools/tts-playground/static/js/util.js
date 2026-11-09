@@ -115,7 +115,7 @@ export function processingOf(pf) {
 }
 
 // kokoro/qwen/chatterbox are retired; kept so their old takes still render in history
-export const MODEL_COLORS = { kokoro: "#38bdf8", qwen: "#a78bfa", "qwen-clone": "#34d399", chatterbox: "#f5a524", "chatterbox-ml": "#fb7185", ming: "#60a5fa" };
+export const MODEL_COLORS = { kokoro: "#38bdf8", qwen: "#a78bfa", "qwen-clone": "#34d399", chatterbox: "#f5a524", "chatterbox-ml": "#fb7185", ming: "#60a5fa", upload: "#94a3b8" };
 
 export function store(key, value) {
   try {

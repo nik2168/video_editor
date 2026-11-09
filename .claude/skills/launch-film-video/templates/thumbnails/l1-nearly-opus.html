@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Launch-film theme (sonnet-5-5-launch), thumbnail 1: the dark orb stage from 3.9–5.2 s.
+         Sonnet ≈ Opus linked through the glass square, scores under each orb, glowing white pill. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0e0d0c; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Inter, sans-serif;
+        background: radial-gradient(70% 45% at 50% 50%, #2a1c16 0%, #0e0d0c 72%); }
+      #tunnel { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #tunnel path { fill: none; stroke: rgba(255, 236, 226, 0.12); stroke-width: 2; }
+
+      #brand { position: absolute; left: 78px; top: 104px; display: flex; align-items: center; gap: 20px; }
+      #brand img { width: 74px; height: 74px; filter: brightness(0) invert(1); }
+      #brand span { font-size: 72px; font-weight: 700; letter-spacing: -0.03em; color: #ffffff; }
+      #title { position: absolute; left: 70px; top: 196px; display: flex; align-items: center; font-size: 176px; font-weight: 700;
+        letter-spacing: -0.05em; line-height: 1; color: #ffffff; white-space: pre; }
+      #title .v { font-weight: 400; color: #f2b79a; }
+      #title .cur { width: 9px; height: 150px; margin-left: 14px; background: #d97757; }
+
+      #ring { position: absolute; left: 190px; top: 580px; width: 700px; height: 700px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(217, 119, 87, 0.2) 0%, rgba(217, 119, 87, 0.06) 70%, rgba(217, 119, 87, 0.02) 100%);
+        box-shadow: inset 0 0 0 2px rgba(255, 236, 226, 0.14); }
+      #links { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #links path { fill: none; stroke: rgba(255, 236, 226, 0.38); stroke-width: 2.5; }
+      #links circle { fill: #fff3ec; }
+      #sq { position: absolute; left: 460px; top: 850px; width: 160px; height: 160px; border-radius: 16px;
+        background: linear-gradient(160deg, #e39676 0%, #9c4a2e 100%); box-shadow: 0 0 70px rgba(217, 119, 87, 0.5);
+        display: flex; align-items: center; justify-content: center; color: #fff6f0; font-size: 96px; transform: rotate(4deg); }
+
+      .orb { position: absolute; border-radius: 50%; overflow: hidden; }
+      .orb .in { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; }
+      .orb .in i { position: absolute; display: block; border-radius: 50%; filter: blur(34px); }
+      .orb .sh { position: absolute; inset: 0; border-radius: 50%;
+        background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 36%),
+                    radial-gradient(circle at 50% 52%, rgba(0, 0, 0, 0) 56%, rgba(40, 14, 6, 0.4) 100%);
+        box-shadow: inset 0 0 0 2px rgba(255, 240, 230, 0.18); }
+      #orb-s { left: 20px; top: 740px; width: 380px; height: 380px; background: #efd9c4; box-shadow: 0 0 90px rgba(242, 183, 154, 0.25); }
+      #orb-o { left: 680px; top: 740px; width: 380px; height: 380px; background: #e0825b; box-shadow: 0 0 90px rgba(217, 119, 87, 0.3); }
+
+      .lbl { position: absolute; width: 400px; text-align: center; font-size: 46px; color: rgba(255, 244, 238, 0.78); white-space: nowrap; }
+      .sc { position: absolute; width: 400px; text-align: center; font-size: 190px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+      #l-s { left: 10px; top: 1150px; }
+      #l-o { left: 670px; top: 1150px; }
+      #s-s { left: 10px; top: 1210px; color: #ffffff; }
+      #s-o { left: 670px; top: 1210px; color: rgba(255, 244, 238, 0.72); }
+      #approx { position: absolute; left: 440px; top: 1238px; width: 200px; text-align: center; font-size: 120px; color: #f2b79a; }
+
+      #pill { position: absolute; left: 540px; top: 1462px; height: 130px; padding: 0 56px; border-radius: 65px; background: #fff6f0;
+        display: flex; align-items: center; font-size: 60px; letter-spacing: -0.02em; color: #141413; white-space: nowrap;
+        box-shadow: 0 0 110px 26px rgba(255, 206, 184, 0.34); transform: translateX(-50%); }
+      #pill b { font-weight: 700; margin-right: 16px; }
+      #src { position: absolute; left: 0; right: 0; top: 1660px; text-align: center; font-size: 28px; color: #9c928b; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <svg id="tunnel" viewBox="0 0 1080 1920">
+        <path d="M460 850 L0 520" /><path d="M620 850 L1080 520" /><path d="M460 1010 L0 1400" /><path d="M620 1010 L1080 1400" />
+      </svg>
+      <div id="brand"><img src="assets/claude-orange.svg" alt="Claude" /><span>Claude</span></div>
+      <div id="title"><span>Sonnet</span><span class="v"> 5.5</span><span class="cur"></span></div>
+
+      <div id="ring"></div>
+      <svg id="links" viewBox="0 0 1080 1920">
+        <path d="M210 742 L460 852" /><path d="M210 1118 L460 1008" /><path d="M870 742 L620 852" /><path d="M870 1118 L620 1008" />
+        <circle cx="335" cy="797" r="6" /><circle cx="335" cy="1063" r="6" /><circle cx="745" cy="797" r="6" /><circle cx="745" cy="1063" r="6" />
+      </svg>
+      <div id="sq">≈</div>
+      <div class="orb" id="orb-s"><div class="in">
+        <i style="left:11%;top:9%;width:55%;height:55%;background:#fbf2e8"></i>
+        <i style="left:47%;top:30%;width:46%;height:46%;background:#f2b79a"></i>
+        <i style="left:20%;top:55%;width:43%;height:43%;background:#d97757"></i>
+        <i style="left:57%;top:63%;width:30%;height:30%;background:#e9c9a8"></i>
+      </div><div class="sh"></div></div>
+      <div class="orb" id="orb-o"><div class="in">
+        <i style="left:12%;top:10%;width:53%;height:53%;background:#f6ab80"></i>
+        <i style="left:43%;top:38%;width:47%;height:47%;background:#c9532e"></i>
+        <i style="left:18%;top:53%;width:42%;height:42%;background:#f3c28f"></i>
+        <i style="left:57%;top:12%;width:36%;height:36%;background:#e8703f"></i>
+      </div><div class="sh"></div></div>
+
+      <div class="lbl" id="l-s">Sonnet 5.5</div>
+      <div class="lbl" id="l-o">Opus 5.5</div>
+      <div class="sc" id="s-s">56</div>
+      <div class="sc" id="s-o">58</div>
+      <div id="approx">≈</div>
+
+      <div id="pill"><b>Nearly Opus.</b>Half the price.</div>
+      <div id="src">Artificial Analysis Intelligence Index · Anthropic pricing</div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

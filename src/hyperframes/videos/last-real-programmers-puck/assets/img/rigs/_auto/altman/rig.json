@@ -1,0 +1,25 @@
+{
+ "body": [
+  1319,
+  1728
+ ],
+ "head": [
+  817,
+  936
+ ],
+ "head_at": [
+  197.0,
+  29.0
+ ],
+ "pivot_in_head": [
+  585.0,
+  894.0
+ ],
+ "face": [
+  432,
+  295,
+  700,
+  700
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/altman.png"
+}

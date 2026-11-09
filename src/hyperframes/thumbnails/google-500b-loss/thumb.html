@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a0304; font-family: "Montserrat", sans-serif; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(70% 40% at 50% 70%, rgba(230,20,40,.6), rgba(160,0,20,.2) 50%, transparent 75%); }
+  .face { position: absolute; left: -400px; top: 640px; width: 1600px; filter: contrast(1.1) saturate(1.05); }
+  .top { position: absolute; top: 230px; left: 0; right: 0; text-align: center; text-shadow: 0 6px 0 #000, 0 10px 30px rgba(0,0,0,.9); }
+  .l0 { display: flex; align-items: center; justify-content: center; gap: 22px; font-weight: 900; font-size: 92px; line-height: 1; color: #fff; }
+  .l0 img { height: 92px; filter: drop-shadow(0 6px 0 #000); }
+  .l1 { margin-top: 18px; font-weight: 900; font-size: 176px; line-height: .95; color: #ff2238; }
+  .money { position: absolute; left: 50%; top: 780px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap;
+    background: linear-gradient(#ffe066, #ffb300); color: #1a1000; font-weight: 900; font-size: 96px; line-height: 1;
+    padding: 20px 40px 24px; border-radius: 16px; box-shadow: 0 12px 0 #8a5a00, 0 24px 50px rgba(0,0,0,.6); }
+</style></head><body>
+  <div class="glow"></div>
+  <img class="face" src="pichai.png" alt="">
+  <div class="top"><div class="l0"><img src="google-logo.png" alt="">LOST</div><div class="l1">$500<br>BILLION</div></div>
+  <div class="money" id="tag">IN ONE DAY</div>
+  <script>const t = new URLSearchParams(location.search).get("tag"); if (t) { const g = document.getElementById("tag"); g.textContent = t; if (t.length > 14) g.style.fontSize = "78px"; }</script>
+</body></html>

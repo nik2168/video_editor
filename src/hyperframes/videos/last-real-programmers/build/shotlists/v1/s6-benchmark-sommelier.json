@@ -1,0 +1,161 @@
+[
+ [
+  0,
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "This developer tries",
+  "lgs",
+  {
+   "items": [
+    {
+     "img": "assets/logos/openai-dark.svg",
+     "lab": "NEW!",
+     "at": "every"
+    },
+    {
+     "img": "assets/logos/claude-dark.svg",
+     "lab": "NEW!",
+     "at": "launch day"
+    },
+    {
+     "img": "assets/logos/googlegemini-dark.svg",
+     "lab": "NEW!",
+     "at": "leaderboards"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LAUNCH DAY, EVERY WEEK",
+     "cls": "lab",
+     "x": 560,
+     "y": 120,
+     "rot": -2,
+     "at": "launch"
+    }
+   ]
+  }
+ ],
+ [
+  "and switches tools",
+  "mm",
+  {
+   "img": "assets/img/memes/distracted-boyfriend.jpg",
+   "ar": 1.5,
+   "w": 900,
+   "cap": false,
+   "tags": [
+    {
+     "text": "ME WHEN A NEW MODEL TAKES #1",
+     "cls": "lab",
+     "x": 440,
+     "y": 900,
+     "rot": -2,
+     "at": "top spot"
+    }
+   ]
+  }
+ ],
+ [
+  "Keeping up",
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "The problem is",
+  "blank",
+  {
+   "gv": {
+    "src": "travolta-confused",
+    "full": true,
+    "dur": 2.4,
+    "cap": "WHICH LEADERBOARD DO I TRUST?"
+   }
+  }
+ ],
+ [
+  "In April",
+  "ev",
+  {
+   "img": "ev-illusion",
+   "w": 1300,
+   "rot": -1,
+   "hl": [
+    {
+     "p": "27 private LLM variants",
+     "at": "Illusion"
+    }
+   ],
+   "src": "arXiv 2504.20879 · <b>29 Apr 2025</b>"
+  }
+ ],
+ [
+  "They found that Meta",
+  "stat",
+  {
+   "v": "27",
+   "cls": "r",
+   "y": 200,
+   "lab": "PRIVATE VERSIONS TESTED BEFORE LLAMA 4",
+   "labAt": "private",
+   "src": "The Leaderboard Illusion (Singh et al., 2025)",
+   "co": [
+    {
+     "img": "assets/img/memes/zuck-1.png",
+     "x": 1520,
+     "y": 560,
+     "w": 400,
+     "at": "Meta",
+     "from": "r"
+    }
+   ]
+  }
+ ],
+ [
+  "and only the best",
+  "ev",
+  {
+   "img": "ev-illusion",
+   "w": 1300,
+   "rot": 1,
+   "hl": [
+    {
+     "p": "27 private LLM variants",
+     "at": "best"
+    }
+   ],
+   "src": "arXiv 2504.20879 · <b>29 Apr 2025</b>"
+  }
+ ],
+ [
+  "So a top score",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "TEST IT ON YOUR OWN CODE",
+     "cls": "lab xl",
+     "x": 200,
+     "y": 420,
+     "rot": -2,
+     "at": "own project"
+    }
+   ],
+   "co": [
+    {
+     "img": "assets/img/memes/rollsafe.png",
+     "x": 1380,
+     "y": 520,
+     "w": 480,
+     "at": "best test",
+     "from": "r"
+    }
+   ]
+  }
+ ]
+]

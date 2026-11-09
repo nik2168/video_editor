@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=block" rel="stylesheet"><link rel="stylesheet" href="tr.css">
+<style>
+  .block { position: absolute; left: 0; width: 720px; top: 14px; text-align: center; }
+  .block .t { position: static; display: block; line-height: 1.0; }
+  .loop { display: block; margin: 0 auto 0; filter: drop-shadow(5px 6px 0 #0d0b0b); }
+  .badge { font-size: 34px; top: 628px; }
+</style></head><body>
+<!-- t8 (pair A, title "Nvidia Is Paying Its Customers to Buy Its Chips"): the circular-financing loop Nvidia -> $ -> GPU -> back to Nvidia, GAME / OVER (user edits: was SAME / MONEY?, then AI GAME / OVER), Sam Altman with CNBC mic (user-supplied photo, images-2.jpeg) -->
+  <img class="face" src="altman-cnbc.png" style="right:-70px;bottom:0;height:670px" alt="">
+  <div class="block">
+    <svg class="loop" width="600" height="250" viewBox="0 0 600 250" aria-hidden="true">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F7F1D7"/></marker>
+        <marker id="ahr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#EC213F"/></marker></defs>
+      <!-- return arc GPU -> Nvidia (red: the money comes back) -->
+      <path d="M505 92 C 470 -6, 130 -6, 95 86" fill="none" stroke="#EC213F" stroke-width="13" stroke-linecap="round" marker-end="url(#ahr)"/>
+      <!-- Nvidia -->
+      <rect x="20" y="105" width="150" height="130" rx="22" fill="#76B900" stroke="#0d0b0b" stroke-width="7"/>
+      <svg x="35" y="112" width="120" height="116" viewBox="0 0 24 24"><path fill="#0d0b0b" d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/></svg>
+      <!-- arrow -->
+      <path d="M180 170 L222 170" stroke="#F7F1D7" stroke-width="13" stroke-linecap="round" marker-end="url(#ah)"/>
+      <!-- GPU chip -->
+      <g stroke="#0d0b0b" stroke-width="7">
+        <g stroke="#F7F1D7" stroke-width="9" stroke-linecap="round">
+          <path d="M270 108v-10M300 108v-10M330 108v-10M270 232v10M300 232v10M330 232v10M238 140h-10M238 170h-10M238 200h-10M362 140h10M362 170h10M362 200h10"/></g>
+        <rect x="238" y="108" width="124" height="124" rx="16" fill="#F7F1D7"/>
+        <rect x="262" y="132" width="76" height="76" rx="8" fill="#242021"/>
+      </g>
+      <text x="300" y="186" text-anchor="middle" font-family="Pixelify Sans" font-weight="700" font-size="34" fill="#76B900">GPU</text>
+      <!-- arrow -->
+      <path d="M376 170 L418 170" stroke="#F7F1D7" stroke-width="13" stroke-linecap="round" marker-end="url(#ah)"/>
+      <!-- AI box -->
+      <rect x="430" y="105" width="150" height="130" rx="22" fill="#F7F1D7" stroke="#0d0b0b" stroke-width="7"/>
+      <text x="505" y="203" text-anchor="middle" font-family="Pixelify Sans" font-weight="700" font-size="92" fill="#0d0b0b">AI</text>
+    </svg>
+    <div class="t" style="font-size:178px">Game</div>
+    <div class="t r" style="font-size:178px">Over</div>
+  </div>
+  <div class="badge">The Tech Report</div>
+</body></html>

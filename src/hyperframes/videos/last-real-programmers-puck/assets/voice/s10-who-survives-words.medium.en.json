@@ -1,0 +1,667 @@
+[
+{
+"text": "So",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "are",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "the",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "last",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "real",
+"start": 0.8,
+"end": 0.88
+},
+{
+"text": "programmers",
+"start": 1.04,
+"end": 1.52
+},
+{
+"text": "dying",
+"start": 1.52,
+"end": 1.92
+},
+{
+"text": "out?",
+"start": 1.92,
+"end": 2.32
+},
+{
+"text": "I",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "don't",
+"start": 2.4,
+"end": 2.64
+},
+{
+"text": "think",
+"start": 2.64,
+"end": 2.8
+},
+{
+"text": "so.",
+"start": 2.8,
+"end": 3.28
+},
+{
+"text": "In",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "the",
+"start": 3.44,
+"end": 3.6
+},
+{
+"text": "same",
+"start": 3.6,
+"end": 3.92
+},
+{
+"text": "2026",
+"start": 3.92,
+"end": 4.88
+},
+{
+"text": "survey,",
+"start": 4.88,
+"end": 5.44
+},
+{
+"text": "48%",
+"start": 5.44,
+"end": 6.24
+},
+{
+"text": "of",
+"start": 6.24,
+"end": 6.4
+},
+{
+"text": "developers",
+"start": 6.4,
+"end": 7.04
+},
+{
+"text": "said",
+"start": 7.04,
+"end": 7.28
+},
+{
+"text": "they",
+"start": 7.28,
+"end": 7.44
+},
+{
+"text": "trust",
+"start": 7.44,
+"end": 7.84
+},
+{
+"text": "AI,",
+"start": 7.84,
+"end": 8.48
+},
+{
+"text": "but",
+"start": 8.48,
+"end": 8.64
+},
+{
+"text": "only",
+"start": 8.64,
+"end": 8.88
+},
+{
+"text": "when",
+"start": 8.88,
+"end": 9.12
+},
+{
+"text": "they",
+"start": 9.12,
+"end": 9.28
+},
+{
+"text": "can",
+"start": 9.28,
+"end": 9.52
+},
+{
+"text": "easily",
+"start": 9.52,
+"end": 9.92
+},
+{
+"text": "check",
+"start": 9.92,
+"end": 10.24
+},
+{
+"text": "the",
+"start": 10.24,
+"end": 10.4
+},
+{
+"text": "answer",
+"start": 10.4,
+"end": 10.8
+},
+{
+"text": "themselves.",
+"start": 10.8,
+"end": 11.68
+},
+{
+"text": "And",
+"start": 11.68,
+"end": 11.92
+},
+{
+"text": "that's",
+"start": 11.92,
+"end": 12.16
+},
+{
+"text": "the",
+"start": 12.16,
+"end": 12.32
+},
+{
+"text": "skill",
+"start": 12.32,
+"end": 12.64
+},
+{
+"text": "that",
+"start": 12.64,
+"end": 12.8
+},
+{
+"text": "matters.",
+"start": 12.8,
+"end": 13.52
+},
+{
+"text": "It",
+"start": 13.52,
+"end": 13.68
+},
+{
+"text": "doesn't",
+"start": 13.68,
+"end": 14.0
+},
+{
+"text": "really",
+"start": 14.0,
+"end": 14.24
+},
+{
+"text": "matter",
+"start": 14.24,
+"end": 14.48
+},
+{
+"text": "whether",
+"start": 14.48,
+"end": 14.72
+},
+{
+"text": "you",
+"start": 14.72,
+"end": 14.88
+},
+{
+"text": "press",
+"start": 14.88,
+"end": 15.2
+},
+{
+"text": "tab,",
+"start": 15.2,
+"end": 15.68
+},
+{
+"text": "use",
+"start": 15.68,
+"end": 15.92
+},
+{
+"text": "an",
+"start": 15.92,
+"end": 16.16
+},
+{
+"text": "agent,",
+"start": 16.16,
+"end": 16.56
+},
+{
+"text": "or",
+"start": 16.56,
+"end": 16.8
+},
+{
+"text": "write",
+"start": 16.8,
+"end": 17.04
+},
+{
+"text": "everything",
+"start": 17.04,
+"end": 17.52
+},
+{
+"text": "by",
+"start": 17.52,
+"end": 17.76
+},
+{
+"text": "hand.",
+"start": 17.76,
+"end": 18.4
+},
+{
+"text": "What",
+"start": 18.4,
+"end": 18.64
+},
+{
+"text": "matters",
+"start": 18.64,
+"end": 19.04
+},
+{
+"text": "is",
+"start": 19.04,
+"end": 19.2
+},
+{
+"text": "whether",
+"start": 19.2,
+"end": 19.52
+},
+{
+"text": "you",
+"start": 19.52,
+"end": 19.68
+},
+{
+"text": "can",
+"start": 19.68,
+"end": 19.84
+},
+{
+"text": "read",
+"start": 19.84,
+"end": 20.08
+},
+{
+"text": "the",
+"start": 20.08,
+"end": 20.16
+},
+{
+"text": "code,",
+"start": 20.16,
+"end": 20.48
+},
+{
+"text": "review",
+"start": 20.48,
+"end": 20.8
+},
+{
+"text": "it,",
+"start": 20.8,
+"end": 21.04
+},
+{
+"text": "and",
+"start": 21.04,
+"end": 21.12
+},
+{
+"text": "fix",
+"start": 21.12,
+"end": 21.36
+},
+{
+"text": "it",
+"start": 21.36,
+"end": 21.52
+},
+{
+"text": "when",
+"start": 21.52,
+"end": 21.68
+},
+{
+"text": "it",
+"start": 21.68,
+"end": 21.84
+},
+{
+"text": "breaks.",
+"start": 21.84,
+"end": 22.48
+},
+{
+"text": "Even",
+"start": 22.48,
+"end": 22.72
+},
+{
+"text": "Google's",
+"start": 22.72,
+"end": 23.36
+},
+{
+"text": "75%",
+"start": 23.36,
+"end": 24.24
+},
+{
+"text": "comes",
+"start": 24.4,
+"end": 24.72
+},
+{
+"text": "with",
+"start": 24.72,
+"end": 24.88
+},
+{
+"text": "three",
+"start": 24.88,
+"end": 25.2
+},
+{
+"text": "words",
+"start": 25.2,
+"end": 25.52
+},
+{
+"text": "at",
+"start": 25.52,
+"end": 25.68
+},
+{
+"text": "the",
+"start": 25.68,
+"end": 25.84
+},
+{
+"text": "end,",
+"start": 25.84,
+"end": 26.16
+},
+{
+"text": "approved",
+"start": 26.16,
+"end": 26.72
+},
+{
+"text": "by",
+"start": 26.72,
+"end": 26.88
+},
+{
+"text": "engineers.",
+"start": 26.88,
+"end": 27.84
+},
+{
+"text": "So",
+"start": 27.84,
+"end": 28.08
+},
+{
+"text": "the",
+"start": 28.08,
+"end": 28.24
+},
+{
+"text": "last",
+"start": 28.24,
+"end": 28.48
+},
+{
+"text": "real",
+"start": 28.48,
+"end": 28.64
+},
+{
+"text": "programmer",
+"start": 28.88,
+"end": 29.44
+},
+{
+"text": "isn't",
+"start": 29.44,
+"end": 29.76
+},
+{
+"text": "the",
+"start": 29.76,
+"end": 29.84
+},
+{
+"text": "one",
+"start": 29.84,
+"end": 30.08
+},
+{
+"text": "who",
+"start": 30.08,
+"end": 30.24
+},
+{
+"text": "refuses",
+"start": 30.24,
+"end": 30.72
+},
+{
+"text": "the",
+"start": 30.72,
+"end": 30.88
+},
+{
+"text": "tools.",
+"start": 30.88,
+"end": 31.44
+},
+{
+"text": "It's",
+"start": 31.44,
+"end": 31.76
+},
+{
+"text": "the",
+"start": 31.76,
+"end": 31.84
+},
+{
+"text": "one",
+"start": 31.84,
+"end": 32.0
+},
+{
+"text": "who",
+"start": 32.0,
+"end": 32.24
+},
+{
+"text": "still",
+"start": 32.24,
+"end": 32.48
+},
+{
+"text": "understands",
+"start": 32.48,
+"end": 32.88
+},
+{
+"text": "the",
+"start": 32.88,
+"end": 32.96
+},
+{
+"text": "code",
+"start": 32.96,
+"end": 33.2
+},
+{
+"text": "the",
+"start": 33.28,
+"end": 33.44
+},
+{
+"text": "tools",
+"start": 33.44,
+"end": 33.84
+},
+{
+"text": "write.",
+"start": 33.84,
+"end": 34.32
+},
+{
+"text": "Tell",
+"start": 34.32,
+"end": 34.56
+},
+{
+"text": "me",
+"start": 34.56,
+"end": 34.72
+},
+{
+"text": "in",
+"start": 34.72,
+"end": 34.88
+},
+{
+"text": "the",
+"start": 34.88,
+"end": 34.96
+},
+{
+"text": "comments",
+"start": 34.96,
+"end": 35.36
+},
+{
+"text": "which",
+"start": 35.36,
+"end": 35.6
+},
+{
+"text": "number",
+"start": 35.6,
+"end": 35.92
+},
+{
+"text": "you",
+"start": 35.92,
+"end": 36.08
+},
+{
+"text": "are",
+"start": 36.08,
+"end": 36.24
+},
+{
+"text": "from",
+"start": 36.32,
+"end": 36.56
+},
+{
+"text": "1",
+"start": 36.56,
+"end": 36.88
+},
+{
+"text": "to",
+"start": 36.88,
+"end": 37.04
+},
+{
+"text": "7.",
+"start": 37.04,
+"end": 37.52
+},
+{
+"text": "Thanks",
+"start": 37.52,
+"end": 37.92
+},
+{
+"text": "for",
+"start": 37.92,
+"end": 38.08
+},
+{
+"text": "watching,",
+"start": 38.08,
+"end": 38.48
+},
+{
+"text": "and",
+"start": 38.48,
+"end": 38.64
+},
+{
+"text": "I'll",
+"start": 38.64,
+"end": 38.96
+},
+{
+"text": "see",
+"start": 38.96,
+"end": 39.12
+},
+{
+"text": "you",
+"start": 39.12,
+"end": 39.28
+},
+{
+"text": "in",
+"start": 39.28,
+"end": 39.44
+},
+{
+"text": "the",
+"start": 39.44,
+"end": 39.52
+},
+{
+"text": "next",
+"start": 39.52,
+"end": 39.68
+},
+{
+"text": "one.",
+"start": 39.68,
+"end": 40.0
+}
+]

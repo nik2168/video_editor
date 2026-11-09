@@ -1,0 +1,25 @@
+{
+ "body": [
+  1200,
+  1593
+ ],
+ "head": [
+  384,
+  483
+ ],
+ "head_at": [
+  428.0,
+  32.0
+ ],
+ "pivot_in_head": [
+  165.1,
+  454.6
+ ],
+ "face": [
+  458,
+  332,
+  326,
+  384
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/amodei.png"
+}

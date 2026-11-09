@@ -1,0 +1,577 @@
+[
+{
+"text": "Exhibit",
+"start": 0.0,
+"end": 0.48
+},
+{
+"text": "number",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "one",
+"start": 0.64,
+"end": 0.72
+},
+{
+"text": "is",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "the",
+"start": 0.96,
+"end": 1.04
+},
+{
+"text": "tab",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "presser.",
+"start": 1.36,
+"end": 1.84
+},
+{
+"text": "This",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "is",
+"start": 2.08,
+"end": 2.16
+},
+{
+"text": "the",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "oldest",
+"start": 2.24,
+"end": 2.64
+},
+{
+"text": "species",
+"start": 2.64,
+"end": 3.04
+},
+{
+"text": "in",
+"start": 3.04,
+"end": 3.12
+},
+{
+"text": "the",
+"start": 3.12,
+"end": 3.2
+},
+{
+"text": "AI",
+"start": 3.2,
+"end": 3.68
+},
+{
+"text": "era",
+"start": 3.68,
+"end": 3.92
+},
+{
+"text": "and",
+"start": 4.0,
+"end": 4.24
+},
+{
+"text": "it",
+"start": 4.24,
+"end": 4.4
+},
+{
+"text": "evolved",
+"start": 4.4,
+"end": 4.88
+},
+{
+"text": "straight",
+"start": 4.88,
+"end": 5.12
+},
+{
+"text": "out",
+"start": 5.12,
+"end": 5.28
+},
+{
+"text": "of",
+"start": 5.28,
+"end": 5.36
+},
+{
+"text": "that",
+"start": 5.36,
+"end": 5.52
+},
+{
+"text": "co-pilot",
+"start": 5.52,
+"end": 6.16
+},
+{
+"text": "preview.",
+"start": 6.16,
+"end": 6.56
+},
+{
+"text": "The",
+"start": 6.56,
+"end": 6.64
+},
+{
+"text": "tab",
+"start": 6.64,
+"end": 6.8
+},
+{
+"text": "presser",
+"start": 6.96,
+"end": 7.28
+},
+{
+"text": "types",
+"start": 7.28,
+"end": 7.68
+},
+{
+"text": "the",
+"start": 7.68,
+"end": 7.76
+},
+{
+"text": "first",
+"start": 7.76,
+"end": 7.92
+},
+{
+"text": "three",
+"start": 7.92,
+"end": 8.16
+},
+{
+"text": "letters",
+"start": 8.16,
+"end": 8.48
+},
+{
+"text": "of",
+"start": 8.48,
+"end": 8.64
+},
+{
+"text": "a",
+"start": 8.64,
+"end": 8.72
+},
+{
+"text": "function,",
+"start": 8.72,
+"end": 9.36
+},
+{
+"text": "waits",
+"start": 9.36,
+"end": 9.76
+},
+{
+"text": "half",
+"start": 9.76,
+"end": 10.08
+},
+{
+"text": "a",
+"start": 10.08,
+"end": 10.16
+},
+{
+"text": "second,",
+"start": 10.16,
+"end": 10.48
+},
+{
+"text": "and",
+"start": 10.48,
+"end": 10.64
+},
+{
+"text": "lets",
+"start": 10.64,
+"end": 10.88
+},
+{
+"text": "the",
+"start": 10.88,
+"end": 10.96
+},
+{
+"text": "cray",
+"start": 10.96,
+"end": 11.36
+},
+{
+"text": "text",
+"start": 11.36,
+"end": 11.68
+},
+{
+"text": "finish",
+"start": 11.68,
+"end": 11.92
+},
+{
+"text": "the",
+"start": 11.92,
+"end": 12.08
+},
+{
+"text": "thought.",
+"start": 12.08,
+"end": 12.64
+},
+{
+"text": "Scientists",
+"start": 12.64,
+"end": 13.12
+},
+{
+"text": "believe",
+"start": 13.12,
+"end": 13.44
+},
+{
+"text": "it",
+"start": 13.44,
+"end": 13.52
+},
+{
+"text": "hasn't",
+"start": 13.52,
+"end": 13.84
+},
+{
+"text": "typed",
+"start": 13.84,
+"end": 14.16
+},
+{
+"text": "a",
+"start": 14.16,
+"end": 14.24
+},
+{
+"text": "closing",
+"start": 14.24,
+"end": 14.48
+},
+{
+"text": "bracket",
+"start": 14.48,
+"end": 14.8
+},
+{
+"text": "since",
+"start": 14.88,
+"end": 15.12
+},
+{
+"text": "2021.",
+"start": 15.12,
+"end": 15.92
+},
+{
+"text": "And",
+"start": 15.92,
+"end": 16.08
+},
+{
+"text": "it's",
+"start": 16.08,
+"end": 16.32
+},
+{
+"text": "not",
+"start": 16.32,
+"end": 16.4
+},
+{
+"text": "a",
+"start": 16.4,
+"end": 16.48
+},
+{
+"text": "rare",
+"start": 16.48,
+"end": 16.8
+},
+{
+"text": "animal.",
+"start": 16.8,
+"end": 17.2
+},
+{
+"text": "In",
+"start": 17.2,
+"end": 17.36
+},
+{
+"text": "the",
+"start": 17.36,
+"end": 17.44
+},
+{
+"text": "2026",
+"start": 17.44,
+"end": 18.08
+},
+{
+"text": "Stack",
+"start": 18.08,
+"end": 18.4
+},
+{
+"text": "Overflow",
+"start": 18.56,
+"end": 19.04
+},
+{
+"text": "survey,",
+"start": 19.04,
+"end": 19.6
+},
+{
+"text": "73%",
+"start": 19.6,
+"end": 20.48
+},
+{
+"text": "of",
+"start": 20.48,
+"end": 20.64
+},
+{
+"text": "people",
+"start": 20.64,
+"end": 20.88
+},
+{
+"text": "who",
+"start": 20.88,
+"end": 21.04
+},
+{
+"text": "use",
+"start": 21.04,
+"end": 21.2
+},
+{
+"text": "a",
+"start": 21.2,
+"end": 21.36
+},
+{
+"text": "coding",
+"start": 21.36,
+"end": 21.76
+},
+{
+"text": "assistant",
+"start": 21.76,
+"end": 22.32
+},
+{
+"text": "use",
+"start": 22.32,
+"end": 22.64
+},
+{
+"text": "it",
+"start": 22.64,
+"end": 22.88
+},
+{
+"text": "every",
+"start": 22.88,
+"end": 23.2
+},
+{
+"text": "single",
+"start": 23.2,
+"end": 23.6
+},
+{
+"text": "day,",
+"start": 23.6,
+"end": 24.08
+},
+{
+"text": "and",
+"start": 24.08,
+"end": 24.32
+},
+{
+"text": "almost",
+"start": 24.32,
+"end": 24.64
+},
+{
+"text": "a",
+"start": 24.64,
+"end": 24.8
+},
+{
+"text": "third",
+"start": 24.8,
+"end": 25.12
+},
+{
+"text": "of",
+"start": 25.12,
+"end": 25.2
+},
+{
+"text": "those",
+"start": 25.2,
+"end": 25.44
+},
+{
+"text": "daily",
+"start": 25.44,
+"end": 25.76
+},
+{
+"text": "users",
+"start": 25.76,
+"end": 26.08
+},
+{
+"text": "spend",
+"start": 26.08,
+"end": 26.4
+},
+{
+"text": "four",
+"start": 26.4,
+"end": 26.64
+},
+{
+"text": "or",
+"start": 26.64,
+"end": 26.72
+},
+{
+"text": "more",
+"start": 26.72,
+"end": 26.88
+},
+{
+"text": "hours",
+"start": 26.88,
+"end": 27.12
+},
+{
+"text": "a",
+"start": 27.12,
+"end": 27.28
+},
+{
+"text": "day",
+"start": 27.28,
+"end": 27.44
+},
+{
+"text": "with",
+"start": 27.44,
+"end": 27.52
+},
+{
+"text": "it.",
+"start": 27.52,
+"end": 27.84
+},
+{
+"text": "Its",
+"start": 27.84,
+"end": 28.08
+},
+{
+"text": "natural",
+"start": 28.08,
+"end": 28.4
+},
+{
+"text": "habitat",
+"start": 28.4,
+"end": 28.88
+},
+{
+"text": "is",
+"start": 28.88,
+"end": 29.04
+},
+{
+"text": "the",
+"start": 29.04,
+"end": 29.12
+},
+{
+"text": "editor,",
+"start": 29.12,
+"end": 29.68
+},
+{
+"text": "and",
+"start": 29.68,
+"end": 29.84
+},
+{
+"text": "its",
+"start": 29.84,
+"end": 30.0
+},
+{
+"text": "natural",
+"start": 30.0,
+"end": 30.24
+},
+{
+"text": "predator",
+"start": 30.24,
+"end": 30.72
+},
+{
+"text": "is",
+"start": 30.72,
+"end": 30.88
+},
+{
+"text": "a",
+"start": 30.88,
+"end": 30.96
+},
+{
+"text": "slow",
+"start": 30.96,
+"end": 31.28
+},
+{
+"text": "internet",
+"start": 31.28,
+"end": 31.44
+},
+{
+"text": "connection.",
+"start": 31.6,
+"end": 32.16
+}
+]

@@ -1,0 +1,1229 @@
+{
+ "title": "Google's unlimited energy loophole (the whole Short, one section)",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "logo": "assets/img/google-logo.png",
+    "wall": "teal",
+    "bob": [
+     [
+      "unlimited",
+      7
+     ],
+     [
+      "loophole",
+      -5
+     ],
+     [
+      "sitting",
+      5
+     ],
+     [
+      "feet",
+      -6
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "google",
+     "words": "GOOGLE FOUND",
+     "fx": "rise",
+     "slot": "top",
+     "y": 170,
+     "size": 92,
+     "z": 90
+    },
+    {
+     "at": "unlimited",
+     "words": "*UNLIMITED*",
+     "fx": "drop",
+     "slot": "top",
+     "size": 160,
+     "y": 290,
+     "z": 90
+    },
+    {
+     "at": "energy",
+     "words": "ENERGY LOOPHOLE",
+     "fx": "rise",
+     "slot": "bottom",
+     "y": 1560,
+     "size": 96,
+     "out": "sitting|-0.1"
+    },
+    {
+     "at": "under",
+     "words": "UNDER OUR *FEET*",
+     "fx": "rise",
+     "slot": "bottom",
+     "y": 1560,
+     "size": 104
+    }
+   ],
+   "exit": "rise-out"
+  },
+  {
+   "cue": "see the earth",
+   "set": "earth",
+   "opts": {
+    "mode": "planet",
+    "open_at": "ball",
+    "labels": [
+     [
+      "CRUST",
+      "core|-0.3"
+     ],
+     [
+      "MANTLE",
+      "core|-0.05"
+     ],
+     [
+      "CORE",
+      "core|+0.2"
+     ]
+    ],
+    "tag": {
+     "text": "≈ 5,200°C · LIKE THE SUN",
+     "at": "sun"
+    }
+   },
+   "cam": [
+    [
+     "drop-in",
+     0
+    ],
+    [
+     "push",
+     0.4,
+     {
+      "z": 120,
+      "ry": -6
+     }
+    ],
+    [
+     "orbit",
+     "core|-0.4",
+     {
+      "x": -120,
+      "y": 160,
+      "z": 220,
+      "ry": -14,
+      "dur": 0.9
+     }
+    ],
+    [
+     "drift",
+     "sun",
+     {
+      "z": 60,
+      "ry": 4
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "giant",
+     "words": "GIANT BALL OF *HEAT*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 96,
+     "out": "core|-0.4",
+     "screen": true
+    },
+    {
+     "at": "billions",
+     "words": "*BILLIONS* OF YEARS",
+     "fx": "rise",
+     "slot": "top",
+     "size": 96,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "the deeper you go",
+   "set": "earth",
+   "opts": {
+    "mode": "dive",
+    "at": "deeper",
+    "until": "degrees",
+    "stove_at": "stovetop"
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 300,
+       "y": 300,
+       "rx": 6
+      },
+      "z": 120,
+      "y": 120,
+      "dur": 0.7
+     }
+    ],
+    [
+     "crane",
+     "couple",
+     {
+      "y": -260,
+      "rx": -4,
+      "dur": 2.6
+     }
+    ],
+    [
+     "punch",
+     "200",
+     {
+      "z": 90
+     }
+    ],
+    [
+     "drift",
+     "stovetop",
+     {
+      "z": 60,
+      "ry": 5
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "deeper",
+     "words": "DEEPER = *HOTTER*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "screen": true,
+     "out": "nevada|-0.1"
+    },
+    {
+     "at": "nevada",
+     "words": "NEVADA DESERT",
+     "fx": "rise",
+     "slot": "top",
+     "size": 96,
+     "screen": true,
+     "out": "200|-0.1"
+    },
+    {
+     "at": "200",
+     "fx": "count",
+     "from": 0,
+     "to": 200,
+     "until": "celsius",
+     "suffix": "°C",
+     "slot": "top",
+     "size": 210,
+     "color": "red",
+     "screen": true
+    },
+    {
+     "at": "stovetop",
+     "words": "HOTTER THAN YOUR *STOVE*",
+     "fx": "rise",
+     "slot": "low",
+     "y": 1700,
+     "size": 68,
+     "screen": true
+    }
+   ],
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "old geothermal",
+   "set": "earth",
+   "opts": {
+    "mode": "compare",
+    "left_at": "iceland",
+    "x_at": "nowhere"
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "truck",
+     "iceland|-0.2",
+     {
+      "x": 200,
+      "z": 120,
+      "ry": 6
+     }
+    ],
+    [
+     "truck",
+     "everywhere",
+     {
+      "x": -200,
+      "z": 120,
+      "ry": -6,
+      "dur": 0.9
+     }
+    ],
+    [
+     "punch",
+     "nowhere",
+     {
+      "z": 70
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "old",
+     "words": "OLD GEOTHERMAL",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "out": "everywhere|-0.1",
+     "screen": true
+    },
+    {
+     "at": "rare",
+     "words": "ONLY *RARE* PLACES",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 80,
+     "out": "everywhere|-0.1",
+     "screen": true
+    },
+    {
+     "at": "solid",
+     "words": "SOLID ROCK",
+     "fx": "rise",
+     "slot": "top",
+     "size": 110,
+     "screen": true
+    },
+    {
+     "at": "nowhere",
+     "words": "!NOWHERE TO GO!",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 84,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "so here is the idea",
+   "set": "earth",
+   "opts": {
+    "mode": "idea",
+    "drop_at": "take"
+   },
+   "cam": [
+    [
+     "rush-in",
+     0
+    ],
+    [
+     "push",
+     0.7,
+     {
+      "z": 90
+     }
+    ],
+    [
+     "crane",
+     "take",
+     {
+      "y": -320,
+      "rx": -5,
+      "dur": 0.9
+     }
+    ],
+    [
+     "punch",
+     "water to the heat|+0.5",
+     {
+      "z": 80
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "idea",
+     "words": "THE *IDEA*",
+     "fx": "drop",
+     "slot": "top",
+     "size": 150,
+     "screen": true,
+     "out": "take|-0.1"
+    },
+    {
+     "at": "take",
+     "words": "TAKE THE +WATER+",
+     "fx": "rise",
+     "slot": "top",
+     "size": 110,
+     "screen": true
+    },
+    {
+     "at": "water to the heat|+0.5",
+     "words": "TO THE HEAT",
+     "fx": "slam",
+     "slot": "top2",
+     "y": 300,
+     "size": 120,
+     "screen": true
+    }
+   ],
+   "reveal": {
+    "at": "take",
+    "from": "if"
+   },
+   "exit": "whip-out r"
+  },
+  {
+   "cue": "google teamed up",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "logo": "assets/img/google-logo.png",
+    "wall": "teal",
+    "bob": [
+     [
+      "teamed",
+      6
+     ],
+     [
+      "fervo",
+      -6
+     ],
+     [
+      "oil",
+      5
+     ]
+    ],
+    "nod": [
+     "borrowed"
+    ]
+   },
+   "cam": [
+    [
+     "whip-in l",
+     0
+    ],
+    [
+     "push",
+     0.34,
+     {
+      "z": 140
+     }
+    ]
+   ],
+   "props": [
+    {
+     "img": "assets/img/fervo-cape.jpg",
+     "at": "fervo",
+     "fx": "fly-r",
+     "x": 40,
+     "y": 1380,
+     "w": 420,
+     "z": 160,
+     "rot": -4
+    }
+   ],
+   "text": [
+    {
+     "at": "google",
+     "words": "GOOGLE × *FERVO*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 120,
+     "times": [
+      "google",
+      "called",
+      "fervo"
+     ],
+     "y": 190,
+     "screen": true
+    },
+    {
+     "at": "oil",
+     "words": "AN *OIL DRILLER* TRICK",
+     "fx": "rise",
+     "slot": "top",
+     "y": 330,
+     "size": 76,
+     "screen": true
+    }
+   ],
+   "exit": "rise-out"
+  },
+  {
+   "cue": "they drilled",
+   "set": "drill",
+   "opts": {
+    "a": {
+     "at": "drilled",
+     "turn": "straight",
+     "until": "then"
+    },
+    "b": {
+     "at": "two",
+     "turn": "down",
+     "until": "connected|+0.6"
+    },
+    "crack_at": "cracked",
+    "cold_at": "cold",
+    "hot_at": "super",
+    "glow_at": 0.2
+   },
+   "cam": [
+    [
+     "drop-in",
+     0
+    ],
+    [
+     "push",
+     0.36,
+     {
+      "z": 60
+     }
+    ],
+    [
+     "crane",
+     "mile",
+     {
+      "y": -380,
+      "z": 140,
+      "rx": -5,
+      "dur": 2.0
+     }
+    ],
+    [
+     "orbit",
+     "cracked",
+     {
+      "x": 0,
+      "y": -420,
+      "z": 330,
+      "ry": -12,
+      "dur": 1.0
+     }
+    ],
+    [
+     "fly",
+     "cold",
+     {
+      "x": 0,
+      "y": -60,
+      "z": -40,
+      "ry": 6,
+      "dur": 1.1
+     }
+    ],
+    [
+     "drift",
+     "super",
+     {
+      "z": 40,
+      "ry": -4
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "ushape",
+     "words": "*U-SHAPE*",
+     "fx": "drop",
+     "slot": "top",
+     "size": 140,
+     "screen": true,
+     "out": "mile|-0.1"
+    },
+    {
+     "at": "mile",
+     "fx": "count",
+     "from": 0,
+     "to": 1.5,
+     "fmt": "d1",
+     "until": "half",
+     "suffix": " MILES DOWN",
+     "slot": "top",
+     "size": 110,
+     "screen": true,
+     "out": "cracked|-0.1"
+    },
+    {
+     "at": "cracked",
+     "words": "CRACK THE *ROCK*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 110,
+     "screen": true,
+     "out": "cold|-0.1"
+    },
+    {
+     "at": "cold",
+     "words": "+COLD+ IN · !HOT! OUT",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "screen": true,
+     "times": [
+      "cold",
+      "cold",
+      "super",
+      "super",
+      "comes"
+     ]
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "up top",
+   "set": "loop",
+   "opts": {
+    "boil_at": "boils",
+    "spin_at": "spins",
+    "boom_at": "boom",
+    "loop_at": "loops"
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 400,
+       "y": 300,
+       "rx": 8
+      },
+      "z": 0,
+      "y": 0,
+      "dur": 0.8
+     }
+    ],
+    [
+     "truck",
+     "second",
+     {
+      "x": -120,
+      "y": 120,
+      "z": 160,
+      "ry": -6
+     }
+    ],
+    [
+     "fly",
+     "vapor",
+     {
+      "x": -100,
+      "y": 220,
+      "z": 160,
+      "ry": 8,
+      "dur": 0.8
+     }
+    ],
+    [
+     "punch",
+     "boom",
+     {
+      "z": 100
+     }
+    ],
+    [
+     "pull-back",
+     "electricity|+0.3",
+     {
+      "z": -120
+     }
+    ],
+    [
+     "drift",
+     "loops",
+     {
+      "z": 0,
+      "ry": -5
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "second",
+     "words": "A 2ND LIQUID",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "screen": true,
+     "out": "vapor|-0.1"
+    },
+    {
+     "at": "boils",
+     "words": "BOILS *EASY*",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 86,
+     "screen": true,
+     "out": "vapor|-0.1"
+    },
+    {
+     "at": "vapor",
+     "words": "VAPOR → TURBINE",
+     "fx": "rise",
+     "slot": "top",
+     "size": 100,
+     "screen": true,
+     "out": "boom|-0.05"
+    },
+    {
+     "at": "boom",
+     "words": "*BOOM*",
+     "fx": "slam",
+     "slot": "top",
+     "size": 170,
+     "color": "gold",
+     "screen": true,
+     "out": "loops|-0.1"
+    },
+    {
+     "at": "loops",
+     "words": "AND IT *LOOPS*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 110,
+     "screen": true
+    }
+   ],
+   "shake": [
+    [
+     "boom",
+     22,
+     0.45
+    ]
+   ],
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "so how much power",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "logo": "assets/img/google-logo.png",
+    "wall": "teal",
+    "bob": [
+     [
+      "power",
+      6
+     ]
+    ],
+    "tilt": [
+     [
+      "talking",
+      "first|-0.2",
+      12
+     ]
+    ]
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "push",
+     0.34,
+     {
+      "z": 90
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "question",
+     "at": "talking",
+     "out": "end|-0.1"
+    }
+   ],
+   "text": [
+    {
+     "at": "how",
+     "words": "HOW MUCH *POWER?*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 92,
+     "y": 200,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "the first test",
+   "set": "bars",
+   "opts": {
+    "items": [
+     {
+      "label": "2023 TEST",
+      "v": 3.5,
+      "value": "3.5 MW",
+      "at": "three"
+     },
+     {
+      "label": "NEXT PLANT",
+      "v": 115,
+      "value": "115 MW",
+      "at": "25",
+      "c": [
+       "#ffb35a",
+       "#b8431c"
+      ]
+     },
+     {
+      "label": "2026 DEAL",
+      "v": 396,
+      "value": "396 MW",
+      "at": "396",
+      "c": [
+       "#8fe23a",
+       "#3b7009"
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "x": 260,
+       "z": 300,
+       "ry": -10
+      },
+      "x": 220,
+      "z": 120,
+      "ry": -6,
+      "dur": 0.9
+     }
+    ],
+    [
+     "truck",
+     "25",
+     {
+      "x": 0,
+      "z": 60,
+      "ry": 0
+     }
+    ],
+    [
+     "pull-back",
+     "biggest",
+     {
+      "z": -260
+     }
+    ],
+    [
+     "punch",
+     "396",
+     {
+      "z": 120
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "first",
+     "words": "FIRST TEST",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "screen": true,
+     "out": "25|-0.1"
+    },
+    {
+     "at": "25",
+     "words": "*25×* BIGGER",
+     "fx": "rise",
+     "slot": "top",
+     "size": 120,
+     "screen": true,
+     "out": "biggest|-0.1"
+    },
+    {
+     "at": "biggest",
+     "words": "BIGGEST DEAL *EVER*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 96,
+     "screen": true,
+     "out": "396|-0.1"
+    },
+    {
+     "at": "396",
+     "fx": "count",
+     "from": 0,
+     "to": 396,
+     "until": "megawatts|+0.3",
+     "suffix": " MW",
+     "slot": "top",
+     "size": 200,
+     "color": "green",
+     "screen": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "rain",
+     "at": "396|+0.3"
+    }
+   ],
+   "reveal": {
+    "at": "396",
+    "from": "and this year"
+   },
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "but drilling",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "logo": "assets/img/google-logo.png",
+    "wall": "crimson",
+    "bob": [
+     [
+      "drilling",
+      -5
+     ],
+     [
+      "fortune",
+      7
+     ]
+    ]
+   },
+   "cam": [
+    [
+     "drop-in",
+     0
+    ],
+    [
+     "push",
+     0.36,
+     {
+      "z": 110
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "sign",
+     "at": "but|-0.15",
+     "lines": [
+      {
+       "at": "drilling",
+       "words": "THE CATCH",
+       "fx": "drop"
+      }
+     ],
+     "slam": {
+      "at": "fortune",
+      "word": "$$$"
+     }
+    }
+   ],
+   "text": [
+    {
+     "at": "mile",
+     "words": "A MILE OF ROCK",
+     "fx": "rise",
+     "slot": "low",
+     "y": 1700,
+     "size": 72,
+     "screen": true
+    }
+   ],
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "and every well",
+   "set": "earth",
+   "opts": {
+    "mode": "dive",
+    "at": 0.1,
+    "until": "drilling|-0.2",
+    "cool": {
+     "at": "cools",
+     "until": "time"
+    }
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "crane",
+     "cools",
+     {
+      "y": -200,
+      "rx": -3,
+      "dur": 1.4
+     }
+    ],
+    [
+     "drift",
+     "keep",
+     {
+      "z": 80,
+      "ry": -5
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "every",
+     "words": "EVERY WELL",
+     "fx": "rise",
+     "slot": "top",
+     "size": 110,
+     "screen": true
+    },
+    {
+     "at": "cools",
+     "words": "+COOLS DOWN+",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 110,
+     "screen": true,
+     "out": "keep|-0.1"
+    },
+    {
+     "at": "keep",
+     "words": "DRILL *NEW ONES*",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 100,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "the heat is unlimited",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "logo": "assets/img/google-logo.png",
+    "wall": "teal",
+    "bob": [
+     [
+      "unlimited",
+      6
+     ]
+    ],
+    "tilt": [
+     [
+      "cheap",
+      "now|-0.1",
+      -12
+     ]
+    ],
+    "nod": [
+     "not"
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 500,
+       "y": 40
+      },
+      "z": 200,
+      "y": 20,
+      "dur": 0.8
+     }
+    ],
+    [
+     "push",
+     0.8,
+     {
+      "z": 260
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "heat",
+     "words": "HEAT: *UNLIMITED*",
+     "fx": "rise",
+     "slot": "top",
+     "y": 200,
+     "size": 96,
+     "screen": true
+    },
+    {
+     "at": "cheap",
+     "words": "CHEAP POWER:",
+     "fx": "rise",
+     "slot": "top",
+     "y": 320,
+     "size": 96,
+     "screen": true
+    },
+    {
+     "at": "not",
+     "words": "NOT YET",
+     "fx": "slam",
+     "slot": "top",
+     "y": 440,
+     "size": 130,
+     "screen": true
+    }
+   ],
+   "exit": "rise-out"
+  },
+  {
+   "cue": "now you just need",
+   "set": "earth",
+   "opts": {
+    "mode": "house",
+    "at": "build",
+    "until": "house|+0.3"
+   },
+   "cam": [
+    [
+     "drop-in",
+     0
+    ],
+    [
+     "push",
+     0.36,
+     {
+      "z": 120,
+      "ry": 5
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "figure",
+     "words": "ONE UNDER",
+     "fx": "rise",
+     "slot": "top",
+     "size": 100,
+     "screen": true
+    },
+    {
+     "at": "house",
+     "words": "*YOUR HOUSE?*",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 110,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "would you",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "logo": "assets/img/google-logo.png",
+    "wall": "teal",
+    "bob": [
+     [
+      "would",
+      6
+     ]
+    ],
+    "tilt": [
+     [
+      "you",
+      "tell",
+      12
+     ]
+    ],
+    "nod": [
+     "tell",
+     "comments"
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 400
+      },
+      "z": 120,
+      "dur": 0.6
+     }
+    ],
+    [
+     "push",
+     0.6,
+     {
+      "z": 40,
+      "ease": "none"
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "question",
+     "at": "would",
+     "out": "tell|-0.2"
+    },
+    {
+     "type": "comments",
+     "at": "tell",
+     "type_at": "me",
+     "text": "I'd drill one tomorrow",
+     "chips": [
+      {
+       "at": "tell|+0.15",
+       "user": "@geo_nerd",
+       "text": "earthquakes tho?"
+      },
+      {
+       "at": "comments",
+       "user": "@aiops",
+       "text": "data centers need this"
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "at": "would",
+     "words": "WOULD *YOU?*",
+     "fx": "drop",
+     "slot": "top",
+     "size": 150,
+     "y": 200,
+     "screen": true
+    }
+   ],
+   "music": [
+    [
+     "low",
+     "would|-0.2"
+    ],
+    [
+     "boost",
+     "tell"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 /* Shared story kit (src/hyperframes/kits/story), inlined into every section as @STORY_CSS by build/assemble.py.
    Base = story look C "charcoal" (captions, evidence crops, photo cards, stat slams), recovered from the php2shell backup 2026-10-27.
-   Stage class "sm" = The Tech Report story mode (.claude/skills/story-mode/edit.md): black canvas, no captions, Lilita labels,
-   cutouts, ident, quote clips with audio. The renderer is story.js. */
+   Stage class "sm" = story mode (.claude/skills/story-mode/edit.md): black canvas, no captions, Lilita labels,
+   cutouts, quote clips with audio (the CODE; intro is a qc clip). The renderer is story.js. */
 .st { position: absolute; inset: 0; overflow: hidden; --bg: #1f1f1f; --ink: #f4f4f2; --sub: #a7a7a2; --hl: #ffd23f; --red: #ff4d3d; --grn: #3ddc84; --blu: #4da3ff;
   font-family: "Inter", "Helvetica Neue", sans-serif; color: var(--ink); }
 .st .bg { position: absolute; inset: 0; background: var(--bg); }
@@ -60,6 +60,7 @@
 /* two bars */
 .st .bars { position: absolute; left: 0; right: 0; bottom: 190px; display: flex; justify-content: center; gap: 220px; align-items: flex-end; }
 .st .bar { width: 300px; position: relative; }
+.st .bars:has(> .bar:nth-child(4)) { gap: 140px; } .st .bars:has(> .bar:nth-child(4)) .bar b { font-size: 86px; }  /* 4 bars: values like −6,716 stay inside the frame */
 .st .bar i { display: block; width: 100%; border-radius: 18px 18px 0 0; transform-origin: 50% 100%; transform: scaleY(0); }
 .st .bar b { position: absolute; left: 0; right: 0; text-align: center; font: 900 110px "Inter"; color: var(--ink); opacity: 0; }
 .st .bar em { position: absolute; left: -60px; right: -60px; top: 100%; margin-top: 22px; text-align: center; font: 700 44px "Inter"; font-style: normal; color: var(--sub); }
@@ -80,7 +81,7 @@
 .st video.gv { box-sizing: border-box; object-fit: contain; }
 
 
-/* ================= story mode: .st.sm (The Tech Report, edit.md §1/§4/§6) ================= */
+/* ================= story mode: .st.sm (edit.md §1/§4/§6) ================= */
 @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-latin.woff2") format("woff2"); }
 @font-face { font-family: "Pixelify Sans"; font-weight: 700; src: url("assets/fonts/PixelifySans-700-latin.woff2") format("woff2"); }
 .st.sm { --bg: #0F0D0E; --ink: #F7F1D7; --red: #EC213F; --yel: #F7C12D; --hl: #FFA552; --grn: #22C55E; --sub: #8f897c; --stroke: #0d0b0b; }
@@ -123,12 +124,6 @@
 .st.sm .stat { font: 400 290px/1 "Lilita One", sans-serif; letter-spacing: 0; color: var(--ink); -webkit-text-stroke: 16px var(--stroke); paint-order: stroke fill; text-shadow: 12px 12px 0 var(--stroke); }
 .st.sm .stat.r { color: var(--red); } .st.sm .stat.y { color: var(--yel); } .st.sm .stat.g { color: var(--grn); }
 .st.sm .slab { font: 400 70px/1.1 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; -webkit-text-stroke: 9px var(--stroke); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--stroke); }
-/* ident (decision 4, refs/ident-spec.png) */
-.st .idt { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 46%, #1d1b1c, #0F0D0E 70%); opacity: 0; }
-.st .idt .t { position: absolute; left: 0; right: 0; top: 390px; text-align: center; font: 700 156px/1 "Inter", sans-serif; letter-spacing: -0.02em; color: var(--ink); white-space: pre; }
-.st .idt .t span { opacity: 0; }
-.st .idt .u { position: absolute; left: 590px; width: 740px; top: 590px; height: 8px; border-radius: 4px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
-.st .idt .d { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font: 700 46px "JetBrains Mono", monospace; letter-spacing: .22em; color: #8a857b; opacity: 0; }
 /* quote clip (the subject's own words, with audio): full-frame video under the shot, name tag + source pill + their verbatim line */
 .st video.qc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .st .qq { position: absolute; left: 260px; right: 260px; top: 46px; text-align: center; font: 400 64px/1.12 "Lilita One", sans-serif; color: var(--ink); opacity: 0;
@@ -202,3 +197,9 @@
 .st .glx { position: absolute; inset: 0; z-index: 60; pointer-events: none; mix-blend-mode: screen; }
 .st .glx i { position: absolute; left: -10%; width: 120%; display: block; background: linear-gradient(90deg, rgba(236,33,63,.75), rgba(34,211,238,.75) 50%, rgba(247,241,215,.6)); }
 .st .glx i:nth-child(odd) { background: linear-gradient(90deg, rgba(34,211,238,.7), rgba(236,33,63,.7)); }
+/* bh: bobblehead (explainatory-motion rig) on the story canvas, added 2026-11-01 (last-real-programmers) */
+.st .bh { position: absolute; z-index: 26; opacity: 0; filter: drop-shadow(0 22px 34px rgba(0,0,0,.6)); }
+.st .bh .body, .st .bh .collar { position: absolute; left: 0; top: 0; width: 100%; }
+.st .bh .hroot { position: absolute; }
+.st .bh .hbob { position: absolute; inset: 0; }
+.st .bh .hbob img { width: 100%; height: 100%; display: block; }

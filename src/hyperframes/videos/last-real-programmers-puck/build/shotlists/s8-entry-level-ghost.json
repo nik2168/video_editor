@@ -1,0 +1,12 @@
+[
+ [0, "blank", {"em": true}],
+ ["They did everything", "blank", {"bh": [{"rig": "m-pablo", "x": 1200, "y": 260, "w": 600, "at": 0.05, "from": "r", "nod": [{"at": "degree", "a": 6}, {"at": "projects", "a": 6}]}], "tags": [{"text": "DEGREE ✓", "cls": "lab g", "x": 200, "y": 260, "rot": -2, "at": "degree"}, {"text": "LEETCODE ✓", "cls": "lab g", "x": 200, "y": 440, "rot": -2, "at": "leak code"}, {"text": "PROJECTS ✓", "cls": "lab g", "x": 200, "y": 620, "rot": -2, "at": "projects"}]}],
+ ["^projects", "mm", {"img": "assets/img/memes/lrp-success-kid.png", "ar": 1.0, "cap": false}],
+ ["found it had", "blank", {"gv": {"src": "surprised-pikachu", "full": true, "dur": 1.75, "cap": "THE JOB MARKET IN 2026:"}}],
+ ["Signal", "ev", {"img": "ev-signalfire", "w": 1500, "rot": -1, "hl": [{"p": "7% of hires", "at": "7%"}], "point": [{"p": "7% of hires", "at": "7%|-0.3"}], "push": [1.0, 1.06], "src": "SignalFire State of Talent · <b>20 May 2025</b>"}],
+ ["down more than half", "stat", {"v": "−50%+", "cls": "r", "y": 200, "lab": "NEW-GRAD HIRING AT BIG TECH VS 2019", "labAt": "2019", "src": "SignalFire State of Talent 2025"}],
+ ["In the New York", "blank", {"bv": "grad-caps", "push": [1.0, 1.08], "tags": [{"text": "COMPUTER ENGINEERING: #2", "cls": "lab", "x": 160, "y": 300, "rot": -2, "at": "engineering"}, {"text": "COMPUTER SCIENCE: #4", "cls": "lab", "x": 160, "y": 460, "rot": -2, "at": "science"}, {"text": "(highest unemployment of 74 majors)", "cls": "px", "x": 180, "y": 600, "rot": 0, "at": "unemployment"}, {"text": "CS GRADS: ≈7% UNEMPLOYED", "cls": "lab r", "x": 160, "y": 760, "rot": -2, "at": "rates"}], "bh": [{"rig": "m-pablo", "x": 1460, "y": 380, "w": 420, "at": "unemployment", "from": "r", "nod": [{"at": "major", "a": 6}]}], "src": "New York Fed · labor market for recent college grads (Feb 2026 data)"}],
+ ["Part of the reason", "mm", {"img": "assets/img/memes/lrp-batman-slapping-robin.png", "ar": 1.034, "cap": false}],
+ ["AI tools", "blank", {"bv": "empty-office", "push": [1.0, 1.08], "tags": [{"text": "THE FIRST RUNG IS GONE", "cls": "lab", "x": 140, "y": 780, "rot": -2, "at": "handle"}]}],
+ ["So the first step", "blank", {"tags": [{"text": "\"ENTRY LEVEL: 5 YEARS EXP.\"", "cls": "lab", "x": 120, "y": 140, "rot": -2, "at": 0.15}], "gv": {"src": "facepalm", "x": 560, "y": 330, "w": 800, "at": 0.4, "dur": 3.5, "rot": -2}}]
+]

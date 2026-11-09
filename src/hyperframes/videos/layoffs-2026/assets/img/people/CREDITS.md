@@ -1,0 +1,22 @@
+# People photos (Wikimedia Commons; cut out with src/tools/cutout.swift)
+- elon-1: "Elon Musk 2015.jpg" by Steve Jurvetson, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Elon_Musk_2015.jpg
+- elon-2: "Elon Musk Royal Society (crop2).jpg" by Debbie Rowe, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society_(crop2).jpg
+- elon-3: "Elon Musk Colorado 2022 (cropped2).jpg" by U.S. Air Force / Trevor Cokley, Public domain, https://commons.wikimedia.org/wiki/File:Elon_Musk_Colorado_2022_(cropped2).jpg
+- jensen-1: "Jensen huang stanford 2026-04-30 008.jpg" by Anderseidesvik, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_008.jpg
+- jensen-2: "Jensen huang stanford 2026-04-30 010.jpg" by Anderseidesvik, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_010.jpg
+- jensen-3: "Jensen huang stanford 2026-04-30 007.jpg" by Anderseidesvik, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_007.jpg
+- jensen-4: "Jensen Huang (cropped).jpg" by Prime Minister's Office, GODL-India, https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg
+- zuck-1: "Mark Zuckerberg F8 2019 Keynote (32830578717) (cropped).jpg" by Anthony Quintano from Westminster, United States, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_F8_2019_Keynote_(32830578717)_(cropped).jpg
+- zuck-2: "Mark Zuckerberg (2025).jpg" by Jeff Sainlar; Social Producer and Editor, Meta, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025).jpg
+- satya-1: "MS-Exec-Nadella-Satya-2017-08-31-22 (cropped).jpg" by Brian Smale and Microsoft, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg
+- dario-1: "Dario Amodei in 2023.jpg" by UK Prime Minister, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023.jpg
+- dario-2: "Dario Amodei at TechCrunch Disrupt 2023 02.jpg" by TechCrunch, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_02.jpg
+- altman-1: "“Sam Altman” by Village Global (Cropped).jpg" by Village Global, CC BY 2.0, https://commons.wikimedia.org/wiki/File:%E2%80%9CSam_Altman%E2%80%9D_by_Village_Global_(Cropped).jpg
+- altman-2: "Sam Altman TechCrunch SF 2019 Day 2 Oct 3 (cropped) (cropped).jpg" by TechCrunch, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_(cropped)_(cropped).jpg
+
+- perkins-1.png: "M Perkins.jpg", Wikimedia Commons, CC BY-SA 2.0 (https://commons.wikimedia.org/wiki/File:M_Perkins.jpg), cut out with src/tools/cutout.swift
+- bezos-laugh.png: "Jeff Bezos' iconic laugh crop.jpg", Wikimedia Commons, CC BY 2.0, cut out with src/tools/cutout.swift
+- jassy-1.png: "Andy Jassy.jpg", Wikimedia Commons, CC BY-SA 4.0
+- jassy-2.png: "Andy Jassy in 2016.jpg", Wikimedia Commons, CC BY 2.0
+- ellison-1.png: "Larry Ellison on stage (3).jpg", Wikimedia Commons, CC BY 2.0
+- ellison-2.png: "Larry Ellison picture.png", Wikimedia Commons, CC BY 2.0

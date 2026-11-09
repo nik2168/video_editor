@@ -1,0 +1,183 @@
+[
+ [
+  0,
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "They did everything",
+  "blank",
+  {
+   "bh": [
+    {
+     "rig": "ghost",
+     "x": 1200,
+     "y": 260,
+     "w": 600,
+     "at": 0.05,
+     "from": "r",
+     "nod": [
+      {
+       "at": "degree",
+       "a": 6
+      },
+      {
+       "at": "project",
+       "a": 6
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "DEGREE ✓",
+     "cls": "lab g",
+     "x": 200,
+     "y": 260,
+     "rot": -2,
+     "at": "degree"
+    },
+    {
+     "text": "LEETCODE ✓",
+     "cls": "lab g",
+     "x": 200,
+     "y": 440,
+     "rot": -2,
+     "at": "lead code"
+    },
+    {
+     "text": "PROJECTS ✓",
+     "cls": "lab g",
+     "x": 200,
+     "y": 620,
+     "rot": -2,
+     "at": "project"
+    }
+   ]
+  }
+ ],
+ [
+  "Then they reached",
+  "blank",
+  {
+   "gv": {
+    "src": "mr-bean-waiting",
+    "full": true,
+    "dur": 2.6,
+    "cap": "WAITING FOR A RECRUITER TO REPLY:"
+   }
+  }
+ ],
+ [
+  "SignalFire found",
+  "ev",
+  {
+   "img": "ev-signalfire",
+   "w": 1300,
+   "rot": -1,
+   "hl": [
+    {
+     "p": "7% of hires",
+     "at": "seven percent"
+    }
+   ],
+   "src": "SignalFire State of Talent · <b>20 May 2025</b>"
+  }
+ ],
+ [
+  "down more than half",
+  "stat",
+  {
+   "v": "−50%+",
+   "cls": "r",
+   "y": 200,
+   "lab": "NEW-GRAD HIRING AT BIG TECH VS 2019",
+   "labAt": "nineteen",
+   "src": "SignalFire State of Talent 2025"
+  }
+ ],
+ [
+  "In the New York",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "COMPUTER ENGINEERING: #2",
+     "cls": "lab",
+     "x": 160,
+     "y": 320,
+     "rot": -2,
+     "at": "engineering"
+    },
+    {
+     "text": "COMPUTER SCIENCE: #4",
+     "cls": "lab",
+     "x": 160,
+     "y": 480,
+     "rot": -2,
+     "at": "science"
+    },
+    {
+     "text": "(highest unemployment of 74 majors)",
+     "cls": "px",
+     "x": 180,
+     "y": 620,
+     "rot": 0,
+     "at": "unemployment"
+    }
+   ],
+   "bv": "dev-night"
+  }
+ ],
+ [
+  "close to seven",
+  "stat",
+  {
+   "v": "≈ 7%",
+   "cls": "r",
+   "y": 200,
+   "lab": "COMPUTER SCIENCE GRAD UNEMPLOYMENT",
+   "labAt": "close to seven",
+   "src": "New York Fed · labor market for recent college grads (Feb 2026 data)",
+   "co": [
+    {
+     "img": "assets/img/memes/co-sad-pablo-escobar.png",
+     "x": 1420,
+     "y": 520,
+     "w": 460,
+     "at": "for computer science",
+     "from": "r"
+    }
+   ]
+  }
+ ],
+ [
+  "Part of the reason",
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "So the first step",
+  "mm",
+  {
+   "img": "assets/img/memes/hide-the-pain-harold.jpg",
+   "ar": 1.33,
+   "w": 820,
+   "cap": false,
+   "tags": [
+    {
+     "text": "\"ENTRY LEVEL: 5 YEARS EXP.\"",
+     "cls": "lab",
+     "x": 230,
+     "y": 880,
+     "rot": -2,
+     "at": "first step"
+    }
+   ]
+  }
+ ]
+]

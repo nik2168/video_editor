@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- #5, Patrick Boyle layout ("Elon Musk's Power Plant on Wheels"): the person large on the left, the subject on a warm dusk sky,
+     one giant flat-yellow phrase across the top. Ours: Pichai + a Fervo-style drilling rig + FREE ENERGY, a red arrow down to a small
+     white "AI DATA CENTERS". Pairs with: "Google's New Power Source Is 2 km Under the Desert". Screenshot: node shot.cjs out.png t5-boyle.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #2a1a10; }
+.bg { position: absolute; inset: 0; background: url(fervo-blanford-rig.jpg) 100% 62% / 1500px auto no-repeat;
+  filter: grayscale(.85) brightness(1.18) contrast(1.12); }
+.sky { position: absolute; inset: 0; background: linear-gradient(180deg, #F27A2E 0%, #F79A4C 30%, #FBB46C 55%, #C9783E 70%, #6E3A1E 100%); mix-blend-mode: multiply; }
+.haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 55%, rgba(255,214,150,.30), rgba(0,0,0,0) 60%); }
+.word { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font: 400 208px/1 Anton, Impact, sans-serif; color: #FFEF3A; letter-spacing: 2px;
+  text-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.face { position: absolute; left: -250px; top: 122px; height: 780px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.45)); }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+.small { position: absolute; left: 780px; top: 600px; width: 340px; text-align: center; font: 400 34px/1 Anton, Impact, sans-serif; color: #fff; letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.85); }
+</style></head><body>
+<div class="bg"></div><div class="sky"></div><div class="haze"></div>
+<div class="word">FREE ENERGY</div>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".5"/></filter></defs>
+  <g filter="url(#sh)" fill="none" stroke="#E8241F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M880 236 C 850 340, 900 470, 950 568"/>
+    <path d="M900 534 L 952 580 L 976 516"/>
+  </g>
+</svg>
+<div class="small">AI DATA CENTERS</div>
+<img class="face" src="pichai-serious.png" alt="">
+</body></html>

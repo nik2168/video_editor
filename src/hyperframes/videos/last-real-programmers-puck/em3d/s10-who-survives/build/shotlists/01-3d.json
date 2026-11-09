@@ -1,0 +1,154 @@
+{
+ "title": "s10-who-survives",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "tab",
+      "plaque": "Accepts every suggestion",
+      "bob": [
+       [
+        "think",
+        7
+       ]
+      ]
+     },
+     {
+      "subject": "vibe",
+      "plaque": "Ships from a chat window",
+      "bob": [
+       [
+        "think",
+        7
+       ]
+      ]
+     },
+     {
+      "subject": "herder",
+      "plaque": "Runs six agents at once",
+      "bob": [
+       [
+        "think",
+        7
+       ]
+      ]
+     },
+     {
+      "subject": "sommelier",
+      "plaque": "Switches models every week",
+      "bob": [
+       [
+        "think",
+        7
+       ]
+      ]
+     },
+     {
+      "subject": "janitor",
+      "plaque": "Checks everyone's AI code",
+      "bob": [
+       [
+        "think",
+        7
+       ]
+      ]
+     },
+     {
+      "subject": "ghost",
+      "plaque": "Class of 2025",
+      "bob": [
+       [
+        "think",
+        7
+       ]
+      ]
+     },
+     {
+      "subject": "purist",
+      "plaque": "Writes every line",
+      "bob": [
+       [
+        "think",
+        7
+       ]
+      ]
+     }
+    ],
+    "focus": 3,
+    "sign_up": 720
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "x": 0,
+       "z": -400
+      },
+      "x": 0,
+      "z": -3300,
+      "dur": 2.2
+     }
+    ],
+    [
+     "drift",
+     2.3,
+     {
+      "z": -3200
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "sign",
+     "at": "dying",
+     "lines": [
+      {
+       "words": "DYING OUT?",
+       "size": 104
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cue": "So the last real",
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "purist",
+      "plaque": "Writes every line",
+      "bob": [
+       [
+        "understands",
+        8
+       ]
+      ],
+      "stamp": {
+       "text": "STILL NEEDED",
+       "at": "understands"
+      }
+     }
+    ]
+   },
+   "cam": [
+    [
+     "rush-in",
+     0
+    ],
+    [
+     "push",
+     0.72,
+     {
+      "z": 220
+     }
+    ]
+   ]
+  }
+ ]
+}

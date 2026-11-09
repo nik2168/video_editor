@@ -1,0 +1,25 @@
+{
+ "body": [
+  716,
+  885
+ ],
+ "head": [
+  286,
+  374
+ ],
+ "head_at": [
+  88.0,
+  33.0
+ ],
+ "pivot_in_head": [
+  128.5,
+  354.0
+ ],
+ "face": [
+  82,
+  119,
+  269,
+  269
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/lemkin.png"
+}

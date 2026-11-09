@@ -41,9 +41,9 @@ def media_path(rel: str) -> Path | None:
     return p if p.suffix.lower() in MEDIA_TYPES and p.is_file() else None
 
 
-def _connect() -> None:
+def _connect(add: bool = False) -> None:
     try:
-        yt.credentials(interactive=True)
+        yt.credentials(interactive=True, add=add)
         _emit({"kind": "auth", "ok": True, "status": yt.status()})
     except Exception as e:
         _emit({"kind": "auth", "ok": False, "error": str(e)})
@@ -271,14 +271,21 @@ def handle_post(path: str, body: dict):
                 _start(slug, platform, lambda progress: PUBLISHERS[platform](slug, fields, progress, force=force))
             return 202, {"started": True}
         if path == "/api/yt/connect":
-            if yt.credentials():
+            add = bool(body.get("add"))
+            if not add and yt.credentials():
                 return 200, yt.status()
             if not yt.client_secret():
                 return 409, {"error": "No GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET in .env (see the README)."}
             if not _auth["running"]:
                 _auth["running"] = True
-                threading.Thread(target=_connect, daemon=True).start()
+                threading.Thread(target=_connect, args=(add,), daemon=True).start()
             return 202, {"connecting": True}
+        if path == "/api/yt/switch":
+            with _lock:
+                if any(":" not in k and j.get("state") == "running" for k, j in _jobs.items()):
+                    return 409, {"error": "Wait for the YouTube upload to finish before switching channels."}
+            yt.switch(str(body.get("id") or ""))
+            return 200, yt.status()
         if path == "/api/yt/disconnect":
             yt.disconnect()
             return 200, yt.status()

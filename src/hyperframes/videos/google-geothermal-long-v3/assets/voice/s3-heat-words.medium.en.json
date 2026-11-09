@@ -1,0 +1,762 @@
+[
+{
+"text": "So",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "let's",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "dig.",
+"start": 0.4,
+"end": 0.8
+},
+{
+"text": "The",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "deeper",
+"start": 0.96,
+"end": 1.28
+},
+{
+"text": "you",
+"start": 1.28,
+"end": 1.36
+},
+{
+"text": "go,",
+"start": 1.36,
+"end": 1.6
+},
+{
+"text": "the",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "warmer",
+"start": 1.76,
+"end": 2.16
+},
+{
+"text": "the",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "rock",
+"start": 2.24,
+"end": 2.48
+},
+{
+"text": "gets,",
+"start": 2.48,
+"end": 2.88
+},
+{
+"text": "about",
+"start": 2.88,
+"end": 3.12
+},
+{
+"text": "25",
+"start": 3.12,
+"end": 3.44
+},
+{
+"text": "to",
+"start": 3.6,
+"end": 3.76
+},
+{
+"text": "30",
+"start": 3.76,
+"end": 4.0
+},
+{
+"text": "degrees",
+"start": 4.0,
+"end": 4.4
+},
+{
+"text": "hotter",
+"start": 4.4,
+"end": 4.8
+},
+{
+"text": "every",
+"start": 4.8,
+"end": 5.04
+},
+{
+"text": "kilometer.",
+"start": 5.04,
+"end": 5.76
+},
+{
+"text": "Keep",
+"start": 5.76,
+"end": 6.08
+},
+{
+"text": "going",
+"start": 6.08,
+"end": 6.32
+},
+{
+"text": "for",
+"start": 6.32,
+"end": 6.48
+},
+{
+"text": "thousands",
+"start": 6.48,
+"end": 6.96
+},
+{
+"text": "of",
+"start": 6.96,
+"end": 7.04
+},
+{
+"text": "kilometers",
+"start": 7.04,
+"end": 7.52
+},
+{
+"text": "and",
+"start": 7.6,
+"end": 7.84
+},
+{
+"text": "you",
+"start": 7.84,
+"end": 8.0
+},
+{
+"text": "reach",
+"start": 8.0,
+"end": 8.24
+},
+{
+"text": "the",
+"start": 8.24,
+"end": 8.32
+},
+{
+"text": "core",
+"start": 8.32,
+"end": 8.64
+},
+{
+"text": "at",
+"start": 8.64,
+"end": 8.8
+},
+{
+"text": "around",
+"start": 8.8,
+"end": 9.12
+},
+{
+"text": "5,400",
+"start": 9.12,
+"end": 10.32
+},
+{
+"text": "degrees,",
+"start": 10.32,
+"end": 11.04
+},
+{
+"text": "roughly",
+"start": 11.04,
+"end": 11.44
+},
+{
+"text": "as",
+"start": 11.44,
+"end": 11.68
+},
+{
+"text": "hot",
+"start": 11.68,
+"end": 11.92
+},
+{
+"text": "as",
+"start": 11.92,
+"end": 12.16
+},
+{
+"text": "the",
+"start": 12.16,
+"end": 12.24
+},
+{
+"text": "surface",
+"start": 12.24,
+"end": 12.72
+},
+{
+"text": "of",
+"start": 12.72,
+"end": 12.8
+},
+{
+"text": "the",
+"start": 12.8,
+"end": 12.96
+},
+{
+"text": "sun.",
+"start": 12.96,
+"end": 13.68
+},
+{
+"text": "Half",
+"start": 13.68,
+"end": 14.0
+},
+{
+"text": "of",
+"start": 14.0,
+"end": 14.16
+},
+{
+"text": "that",
+"start": 14.16,
+"end": 14.32
+},
+{
+"text": "heat",
+"start": 14.32,
+"end": 14.64
+},
+{
+"text": "is",
+"start": 14.64,
+"end": 14.8
+},
+{
+"text": "left",
+"start": 14.8,
+"end": 15.12
+},
+{
+"text": "over",
+"start": 15.12,
+"end": 15.36
+},
+{
+"text": "from",
+"start": 15.36,
+"end": 15.52
+},
+{
+"text": "the",
+"start": 15.52,
+"end": 15.68
+},
+{
+"text": "day",
+"start": 15.68,
+"end": 16.0
+},
+{
+"text": "the",
+"start": 16.0,
+"end": 16.16
+},
+{
+"text": "Earth",
+"start": 16.16,
+"end": 16.48
+},
+{
+"text": "formed.",
+"start": 16.48,
+"end": 17.04
+},
+{
+"text": "The",
+"start": 17.04,
+"end": 17.2
+},
+{
+"text": "other",
+"start": 17.2,
+"end": 17.36
+},
+{
+"text": "half",
+"start": 17.36,
+"end": 17.68
+},
+{
+"text": "comes",
+"start": 17.68,
+"end": 17.84
+},
+{
+"text": "from",
+"start": 17.84,
+"end": 18.08
+},
+{
+"text": "uranium",
+"start": 18.08,
+"end": 18.72
+},
+{
+"text": "and",
+"start": 18.72,
+"end": 18.88
+},
+{
+"text": "thorium",
+"start": 18.88,
+"end": 19.52
+},
+{
+"text": "quietly",
+"start": 19.52,
+"end": 20.0
+},
+{
+"text": "decaying",
+"start": 20.0,
+"end": 20.56
+},
+{
+"text": "inside",
+"start": 20.56,
+"end": 20.88
+},
+{
+"text": "the",
+"start": 20.88,
+"end": 20.96
+},
+{
+"text": "rock,",
+"start": 20.96,
+"end": 21.44
+},
+{
+"text": "and",
+"start": 21.44,
+"end": 21.68
+},
+{
+"text": "all",
+"start": 21.68,
+"end": 21.84
+},
+{
+"text": "of",
+"start": 21.84,
+"end": 21.92
+},
+{
+"text": "it",
+"start": 21.92,
+"end": 22.08
+},
+{
+"text": "is",
+"start": 22.08,
+"end": 22.24
+},
+{
+"text": "leaking",
+"start": 22.24,
+"end": 22.72
+},
+{
+"text": "out",
+"start": 22.72,
+"end": 22.88
+},
+{
+"text": "through",
+"start": 22.88,
+"end": 23.12
+},
+{
+"text": "the",
+"start": 23.12,
+"end": 23.2
+},
+{
+"text": "ground",
+"start": 23.2,
+"end": 23.44
+},
+{
+"text": "under",
+"start": 23.52,
+"end": 23.76
+},
+{
+"text": "your",
+"start": 23.76,
+"end": 23.92
+},
+{
+"text": "feet",
+"start": 23.92,
+"end": 24.16
+},
+{
+"text": "right",
+"start": 24.16,
+"end": 24.32
+},
+{
+"text": "now.",
+"start": 24.32,
+"end": 24.8
+},
+{
+"text": "About",
+"start": 24.8,
+"end": 25.04
+},
+{
+"text": "47",
+"start": 25.04,
+"end": 25.44
+},
+{
+"text": "terawatts",
+"start": 25.6,
+"end": 26.24
+},
+{
+"text": "of",
+"start": 26.24,
+"end": 26.4
+},
+{
+"text": "it.",
+"start": 26.4,
+"end": 26.72
+},
+{
+"text": "Everything",
+"start": 26.72,
+"end": 27.2
+},
+{
+"text": "we",
+"start": 27.2,
+"end": 27.36
+},
+{
+"text": "do,",
+"start": 27.36,
+"end": 27.76
+},
+{
+"text": "every",
+"start": 27.76,
+"end": 28.0
+},
+{
+"text": "car,",
+"start": 28.0,
+"end": 28.4
+},
+{
+"text": "every",
+"start": 28.4,
+"end": 28.72
+},
+{
+"text": "factory,",
+"start": 28.72,
+"end": 29.28
+},
+{
+"text": "every",
+"start": 29.28,
+"end": 29.52
+},
+{
+"text": "phone,",
+"start": 29.52,
+"end": 30.0
+},
+{
+"text": "adds",
+"start": 30.0,
+"end": 30.32
+},
+{
+"text": "up",
+"start": 30.32,
+"end": 30.48
+},
+{
+"text": "to",
+"start": 30.48,
+"end": 30.64
+},
+{
+"text": "about",
+"start": 30.64,
+"end": 30.88
+},
+{
+"text": "19",
+"start": 30.88,
+"end": 31.28
+},
+{
+"text": "terawatts.",
+"start": 31.28,
+"end": 32.16
+},
+{
+"text": "So",
+"start": 32.16,
+"end": 32.4
+},
+{
+"text": "the",
+"start": 32.4,
+"end": 32.48
+},
+{
+"text": "planet",
+"start": 32.48,
+"end": 32.8
+},
+{
+"text": "leaks",
+"start": 32.8,
+"end": 33.12
+},
+{
+"text": "two",
+"start": 33.2,
+"end": 33.28
+},
+{
+"text": "and",
+"start": 33.36,
+"end": 33.44
+},
+{
+"text": "a",
+"start": 33.44,
+"end": 33.52
+},
+{
+"text": "half",
+"start": 33.52,
+"end": 33.76
+},
+{
+"text": "times",
+"start": 33.76,
+"end": 34.0
+},
+{
+"text": "more",
+"start": 34.0,
+"end": 34.24
+},
+{
+"text": "energy",
+"start": 34.24,
+"end": 34.56
+},
+{
+"text": "than",
+"start": 34.56,
+"end": 34.72
+},
+{
+"text": "our",
+"start": 34.72,
+"end": 34.88
+},
+{
+"text": "whole",
+"start": 34.88,
+"end": 35.12
+},
+{
+"text": "civilization",
+"start": 35.12,
+"end": 35.76
+},
+{
+"text": "uses.",
+"start": 35.76,
+"end": 36.32
+},
+{
+"text": "The",
+"start": 36.32,
+"end": 36.48
+},
+{
+"text": "catches",
+"start": 36.48,
+"end": 36.88
+},
+{
+"text": "that",
+"start": 37.04,
+"end": 37.12
+},
+{
+"text": "it's",
+"start": 37.12,
+"end": 37.36
+},
+{
+"text": "spread",
+"start": 37.36,
+"end": 37.68
+},
+{
+"text": "incredibly",
+"start": 37.68,
+"end": 38.08
+},
+{
+"text": "thin,",
+"start": 38.08,
+"end": 38.4
+},
+{
+"text": "like",
+"start": 38.48,
+"end": 38.72
+},
+{
+"text": "butter",
+"start": 38.72,
+"end": 39.12
+},
+{
+"text": "scraped",
+"start": 39.12,
+"end": 39.6
+},
+{
+"text": "over",
+"start": 39.6,
+"end": 39.84
+},
+{
+"text": "far",
+"start": 39.84,
+"end": 40.08
+},
+{
+"text": "too",
+"start": 40.08,
+"end": 40.32
+},
+{
+"text": "much",
+"start": 40.32,
+"end": 40.48
+},
+{
+"text": "bread.",
+"start": 40.48,
+"end": 41.04
+},
+{
+"text": "To",
+"start": 41.04,
+"end": 41.2
+},
+{
+"text": "use",
+"start": 41.2,
+"end": 41.36
+},
+{
+"text": "it,",
+"start": 41.36,
+"end": 41.6
+},
+{
+"text": "you",
+"start": 41.6,
+"end": 41.76
+},
+{
+"text": "need",
+"start": 41.76,
+"end": 41.92
+},
+{
+"text": "a",
+"start": 41.92,
+"end": 42.0
+},
+{
+"text": "place",
+"start": 42.0,
+"end": 42.24
+},
+{
+"text": "where",
+"start": 42.24,
+"end": 42.4
+},
+{
+"text": "the",
+"start": 42.4,
+"end": 42.48
+},
+{
+"text": "heat",
+"start": 42.48,
+"end": 42.72
+},
+{
+"text": "is",
+"start": 42.72,
+"end": 42.88
+},
+{
+"text": "packed",
+"start": 42.88,
+"end": 43.28
+},
+{
+"text": "close",
+"start": 43.28,
+"end": 43.52
+},
+{
+"text": "to",
+"start": 43.52,
+"end": 43.68
+},
+{
+"text": "the",
+"start": 43.68,
+"end": 43.76
+},
+{
+"text": "surface.",
+"start": 43.76,
+"end": 44.24
+}
+]

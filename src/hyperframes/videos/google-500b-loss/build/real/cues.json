@@ -1,0 +1,423 @@
+{
+ "video": "/Users/nikhilkoshal/Documents/video_editor/output/google-500b-loss/google-500b-loss-synth.mp4",
+ "keep_audio": "auto",
+ "cues": [
+  {
+   "t": 2.55,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/cf4637ab.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 3.85,
+   "label": "whoosh x0.60",
+   "_g": 0.6,
+   "gain_db": -6.4,
+   "pitch": -2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/c13b364e.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 3.97,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "gain_db": -1.9,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/pop/86a83b0f.mp3",
+   "role": "pop"
+  },
+  {
+   "t": 4.23,
+   "label": "whoosh x0.80",
+   "_g": 0.8,
+   "gain_db": -3.9,
+   "pitch": 2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/7941e04f.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 5.32,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": -3,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/7843f159.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 5.47,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": 1,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/7150994d.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 8.19,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": -1,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/b7ae7822.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 8.34,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/1fbddd97.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 9.04,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "gain_db": -1.9,
+   "pitch": -2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/pop/57fc1a1b.mp3",
+   "role": "pop"
+  },
+  {
+   "t": 12.81,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "gain_db": -1.9,
+   "pitch": 2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/pop/7b1f829e.mp3",
+   "role": "pop"
+  },
+  {
+   "t": 13.19,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": -2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/2068f6d9.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 15.9,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": 2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/f1dc6045.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 16.05,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": -3,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/d81d654b.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 19.002,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": 1,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/cc675aa2.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 22.49,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": -1,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/ffe271d9.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 27.53,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/b9bc72e9.mp3"
+  },
+  {
+   "t": 27.692,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/c73fcf52.mp3"
+  },
+  {
+   "t": 27.855,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/7f3dc6f7.mp3"
+  },
+  {
+   "t": 28.017,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/47aa1d50.mp3"
+  },
+  {
+   "t": 28.179,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/d7cb42d3.mp3"
+  },
+  {
+   "t": 28.341,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/ac6f066e.mp3"
+  },
+  {
+   "t": 28.504,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/bd05aa9c.mp3"
+  },
+  {
+   "t": 28.666,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/cf6310c4.mp3"
+  },
+  {
+   "t": 28.828,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/4f353076.mp3"
+  },
+  {
+   "t": 28.99,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/a8a78383.mp3"
+  },
+  {
+   "t": 29.153,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/b9bc72e9.mp3"
+  },
+  {
+   "t": 29.265,
+   "label": "thump x0.90",
+   "_g": 0.9,
+   "role": "hit",
+   "gain_db": -0.9,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/c73fcf52.mp3"
+  },
+  {
+   "t": 29.315,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "gain_db": -8.4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/thump/7f3dc6f7.mp3"
+  },
+  {
+   "t": 29.85,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/416a411f.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 33.85,
+   "label": "coins",
+   "_g": 1.0,
+   "role": "hit",
+   "gain_db": 2.0,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/coin/4999927c.mp3"
+  },
+  {
+   "t": 33.9,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": -2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/edf585a5.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 34.05,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": 2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/99eb6767.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 36.15,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "gain_db": -1.9,
+   "pitch": -3,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/pop/6648e388.mp3",
+   "role": "pop"
+  },
+  {
+   "t": 39.75,
+   "label": "whoosh",
+   "_g": 1.0,
+   "gain_db": -2.0,
+   "pitch": -3,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/whoosh/a8e87f60.mp3",
+   "role": "whoosh"
+  },
+  {
+   "t": 40.73,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "gain_db": -1.9,
+   "pitch": 1,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/pop/130a70f2.mp3",
+   "role": "pop"
+  },
+  {
+   "t": 43.89,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "gain_db": -1.9,
+   "pitch": -1,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/pop/9cd6c9fc.mp3",
+   "role": "pop"
+  },
+  {
+   "t": 44.37,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "gain_db": -1.9,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/assets/sfx-library/pop/8a497b13.mp3",
+   "role": "pop"
+  }
+ ],
+ "_draft": {
+  "source": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/google-500b-loss/build/real/events.json",
+  "events": 37,
+  "thinned": 0,
+  "thinned_by_kind": {},
+  "fused": 0,
+  "routed": {
+   "whoosh": 16,
+   "pop": 7,
+   "thump": 13,
+   "coins": 1
+  },
+  "unmapped": {},
+  "sync": {
+   "verdict": "mismatch",
+   "total": 13,
+   "matched": 10,
+   "median_offset_s": 0.135,
+   "within_tol": 0.23,
+   "within_after_shift": 0.31,
+   "quarters": [
+    {
+     "from": 28.0,
+     "to": 28.2,
+     "median_offset_s": 0.583,
+     "n": 2
+    },
+    {
+     "from": 28.3,
+     "to": 28.5,
+     "median_offset_s": 0.259,
+     "n": 2
+    },
+    {
+     "from": 28.7,
+     "to": 28.8,
+     "median_offset_s": -0.066,
+     "n": 2
+    },
+    {
+     "from": 29.0,
+     "to": 29.2,
+     "median_offset_s": 0.247,
+     "n": 2
+    },
+    {
+     "from": 29.3,
+     "to": 29.3,
+     "median_offset_s": 0.135,
+     "n": 2
+    }
+   ],
+   "drift": true
+  },
+  "stems": null,
+  "voice": null,
+  "retimed": null,
+  "baked": {
+   "share": 0.08,
+   "chance": 0.08,
+   "at_db": 3.17,
+   "shifted_db": 3.18,
+   "quiet": 0.0
+  },
+  "baked_strong": false,
+  "keep_audio_decision": null,
+  "declared": 37,
+  "voiced": 37,
+  "clamped_quiet": 0,
+  "layer_lufs": null,
+  "base_kind": null,
+  "screen_rec": false,
+  "music_ref": [],
+  "reference_layer": [],
+  "typing_runs": [],
+  "first_event_t": 2.55,
+  "time_map": null,
+  "unlisted_synth_onsets": [],
+  "kinds_user": {
+   "thump": {
+    "ids": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "role": "hit"
+   },
+   "coins": {
+    "ids": [
+     34,
+     35
+    ],
+    "role": "hit"
+   }
+  }
+ }
+}

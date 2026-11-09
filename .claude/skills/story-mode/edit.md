@@ -1,4 +1,4 @@
-# Edit: how a Tech Report looks and sounds
+# Edit: how a story video looks and sounds
 
 Measured from the reference videos (1 frame per second, every sheet of the three 2026 Fireship videos).
 To see any move here, open the matching `refs/sheets/*.jpg`. The file names give the video and the
@@ -9,14 +9,13 @@ start time.
 | Token | Value | Use |
 |---|---|---|
 | canvas | `#0F0D0E` (warm near-black, sampled) | the whole video; never charcoal grey, never a grid |
-| cream | `#F7F1D7` | display labels, word cards, ident title |
-| red | `#EC213F` | second label line, stamps, marker arrows, circles, boxes, ident underline |
+| cream | `#F7F1D7` | display labels, word cards |
+| red | `#EC213F` | second label line, stamps, marker arrows, circles, boxes |
 | name-tag yellow | `#F7C12D` | person lower-thirds (black text) |
 | highlight on light pages | orange ≈ `#FFA552` / salmon ≈ `#F4A492`, multiply at about 0.6 | the spoken phrase in an article, doc or post |
 | sticker green | `#22C55E` | positive stickers ("FREE") |
 | display font | **Lilita One** (Google Fonts; a woff2 is in `src/assets/fonts/`), caps, dark stroke 8–12 px + hard shadow 6–8 px | word cards, labels, thumbnails (font match 2026-10-24) |
 | aside font | **Pixelify Sans 700** | small asides: "HOW IS THIS REAL", "(again)", "👇 Link below" |
-| ident font | Inter 700 (title) + JetBrains Mono (date) | our ident and badge only |
 
 ## 2. Pacing (measure with `study.py`)
 
@@ -53,8 +52,9 @@ start time.
     500–750 px wide, bleeding off the right or bottom edge, entering on the person's name.
   - **The collage:** 3–5 cutouts of the same person at different sizes and tilts (one upside down)
     land one per phrase for a "this guy keeps saying it" beat (Jensen before his own clip).
-  - Reaction-meme cutouts (Fry, Roll Safe, Harold, Gigachad, Pablo…) sit in a corner over numbers and
-    stats. User rule (2026-10-29): use cutouts "as much as possible", in every section.
+  - Reaction-meme cutouts (Fry, Roll Safe, Harold, Gigachad, Pablo…) ride big beside numbers and
+    stats, bleeding off an edge (500–750 px), never as small corner stickers. User rule (2026-10-29): use
+    cutouts "as much as possible", in every section, but each one at most 2× per video.
 - **Split screen:** evidence on the left and a reaction (stock or meme) on the right, or A vs B with
   app-icon badges along the bottom.
 
@@ -95,10 +95,19 @@ start time.
    minute, with a big Lilita word overlay ("THREE WEEKS AGO…", "SO… IS IT / POPPING?" with the
    second line red) or logos stamped onto it (`lg`: Microsoft/Google/Amazon/Meta logos landing on a
    farmland aerial = "future data center"). Sourcing in §8.
-   Earlier examples: the frustrated man smashing a PC, the angry
-   phone call, the excited guy at a laptop, a data centre from the air, a house being demolished.
-   Often a logo is composited onto it.
-8. **Memes**, 3–5 per minute including reaction cutouts:
+   **Real filmed footage only** (decision 6 in SKILL.md): no AI-generated, CGI, 3D or cartoon clips.
+   Good literal picks (layoffs-2026): a man clearing his desk into a box, an empty office floor, a
+   call centre for "chatbots → support", a programmer's hands for "tools → code", a real server hall
+   for "data centers", a street crossing for "new jobs, other cities". Often a logo is composited onto it.
+8. **Memes**, 3–5 per minute including reaction cutouts, each at most 2× per video, never Pikachu or
+   the skeptical kid:
+   - **Captioned stills** made for this video by `build/memes.py` (Impact, white with black stroke;
+     black text without stroke on white panels) and shown with `mm` (a big centred card). Best when
+     the caption pays off a line: distracted boyfriend = COMPANIES / A.I. DATA CENTERS / THE SALARY
+     BUDGET; Oprah = "CANVA: YOU GET 6 MONTHS' PAY!"; Pawn Stars = "BEST I CAN DO IS A 'THANK YOU'
+     EMAIL"; panik-kalm-panik; always-has-been; is-this-a-pigeon. Clean templates are in
+     `src/assets/memes/` and `videos/last-real-programmers-puck/assets/img/memes/` (skip `lrp-*`, which
+     have old captions baked in).
    - **Relabelled templates:** Spider-Man pointing labelled with the two product names, the grave
      meme with logos on the tombstone, the bell curve, wojak/soyjak wearing logos, the beach meme with
      OS logos on faces.
@@ -134,31 +143,25 @@ start time.
     - **Numbered list cards:** a red square with the number, plus a cream title ("1 · KEYBOARD
       SKILLS").
     - **Day cards:** a cream box with black caps, plus the date in brackets ("TUESDAY (SEP 1ST)").
-    - **Our calm ident card** (decision 4, `refs/ident-spec.png`).
+    - **Our CODE; dark intro** (decision 4): a `qc` shot of `code-intro-dark`, no name tag.
 12. **Transitions:**
     - A **hard cut on the word** is the default.
-    - A **glitch** cut (`glitch: true` on the shot: RGB bands + jitter, ~0.3 s, `glitch.mp3`) at a
-      section change or a turn ("Then…", a new filing). 1–2 per section.
+    - A **glitch** cut (`glitch: true` on the shot: RGB bands + jitter, ~0.3 s, silent) at most once or
+      twice per video, at a real turn.
     - A page-curl, ripple or iris only rarely, for one special reveal.
     - Cards slide in tilted, labels pop (scale 0.4→1, back-out), stamps slam.
-    - Around the ident: a soft fade in and out (our calm moment, the one non-hard cut).
-13. **End card** (5 s): the series wordmark + "👇" pixel aside ("Watch next" / "Sources below") on a
+    - Around the intro: a hard cut in and out (the clip has its own fades).
+13. **End card** (5 s): the CODE; wordmark + "👇" pixel aside ("Watch next" / "Sources below") on a
     soft blurred gradient. It doubles as the YouTube end-screen area.
 
 ## 5. Sound
-- **Music bed** under the whole voiceover at a low level, with a **swell or sting at chapter
-  changes** (Code Bear's `[music]` marks sit exactly on section breaks). It dips for the ident chime
-  and ducks about −12 dB under quote clips. Our tracks are in `src/assets/music`, wired by
-  `build/music.py`.
-- **SFX** (`src/assets/sfx`, mixed by `build/sfx.py` from `<!--@SFX -->` cues):
-  - **Hard cuts are silent.** A whoosh plays only on `date`/`chap` cards or on a shot marked `"sw"`
-    (the story-mode rule in the kimi-k3-1-pro `build/sfx.py`).
-  - pop-hi / pop-lo on labels and stickers
-  - `glitch` on glitch cuts, `pop-lo` on logo stamps, `swish-soft` on cutout slide-ins and diagram
-    arrows, `pop-soft` on diagram boxes, `error` on a snapping edge (all added by `build/sfx.py`)
-  - a tick on counters
-  - `chime.mp3` for the ident only
-- **Quote clips** keep their own audio. Fade 80 ms in and out.
+- **No music bed** in story videos (user, 2026-10-24 Kimi notes).
+- **SFX: very little** (user, 2026-11-08). `build/sfx.py` (layoffs-2026) writes one stem per section from
+  the shot list: a `pop-soft` when a meme (`gv`/`mm`) or the first label/logo of a shot appears, a
+  `swish-soft` when a cutout slides in; volume 0.10–0.12, at most 2 per shot, **≥ 3 s apart** (about
+  one every 6 s, peak ≈ −23 dBFS). Nothing on stats, stamps, highlights, word cards, glitches or cuts.
+  No bass hits, glitch, tick or error sounds.
+- **Quote clips and the CODE; intro** keep their own audio. Fade 80 ms in and out.
 - **Master −14 LUFS.** Fireship's files sit at −21 to −25 LUFS, but YouTube normalises playback, so
   our standard holds.
 
@@ -183,7 +186,8 @@ below); `build/assemble.py` inlines both. The header comment of story.js lists e
 **Story mode on:** the stage gets class **`sm`** (black `#0F0D0E`, no running captions, `cap` is
 skipped inside `mm`/`pv`/`flow`, hard cuts, plain cutouts by default). Copy
 `src/assets/fonts/{LilitaOne-latin,PixelifySans-700-latin}.woff2` to the project's `assets/fonts/`.
-These pieces were built by the kimi-k3-1-pro session on 2026-10-24.
+**Asset rules:** `src/hyperframes/kits/story/rules.py` `check(S, ROOT, extra_banned=())` — ≤ 2 uses per
+b-roll/meme/cutout, no banned memes, every `bv` logged in `assets/broll/CREDITS.md` without an AI/CGI tag.
 
 | Move | Kit piece (story mode) |
 |---|---|
@@ -200,7 +204,7 @@ These pieces were built by the kimi-k3-1-pro session on 2026-10-24.
 | Day card | `date` (cream box + date line in `sm`) |
 | Numbered card | `chap` (red number + cream title in `sm`) |
 | Big number | `stat` (Lilita One; `r` red, `y` yellow) |
-| Ident | type **`ident`** `{date, title}`: typed title, red underline, date, soft fade. In the kimi-k3-1-pro project, `sfx.py` adds `chime.mp3` and `music.py` dips the bed to 25% |
+| Intro | **`qc`** `{clip: "code-intro-dark"}` (no name) over a `# CLIP code-intro-dark` hole; the old `ident` card type is removed from the kit |
 | Icon diagram | `flow` |
 | Red circle / ✕ | `ring` / `xx` extras |
 | Camera push | `push` |
@@ -217,9 +221,23 @@ These pieces were built by the kimi-k3-1-pro session on 2026-10-24.
 
 `cap` (word captions) is **retired** in story mode.
 
-**Never built** (add them to the rebuilt renderer when a video first needs one, then update this table):
-- **logo rain** (a logo cloud is `lgs`; logo stamps are `lg`; the glitch cut is built, 2026-10-28)
-- (built 2026-10-27: the quote clip with audio is `qc`; story videos have no music bed, so no duck cue)
+**Never built:** logo rain (a logo cloud is `lgs`; logo stamps are `lg`). Build it into the kit when a
+video first needs it.
+
+**Representations that worked (layoffs-2026, all existing kit pieces):**
+- **Inbox card:** a white `bub` tag "From: HR / Subject: An update on your role" on laptop b-roll; the
+  same card returns in the close as a callback.
+- **"1 in 5":** five `box` tags with a 120 px 👤, the fifth `box rd`, popping one by one, then the big
+  label. Reuse the motif later in another colour (`box yw`) as a visual rhyme.
+- **Offer / list stack:** 3–4 `box` / `box gr` cards landing on the words as they're read.
+- **Running tally:** `px` rows ("UPS* 30,000") with non-breaking spaces for alignment, a red total
+  box, and the caveat in the `src` pill.
+- **Org chart:** `dia` CEO → managers → teams; the manager layer `dim`s on "removing layers", dashed
+  edges re-link the CEO to teams on "merging", closed teams dim on "closing".
+- **Spreadsheet row:** a `box` tag holding a Pixelify table, one row red ("#4,182 DEVELOPER AFFECTED")
+  for "a line in a spreadsheet".
+- **Open loop:** promise a payoff in the "In this video" line ("where the salary money is going") and
+  land it with a captioned meme later.
 
 ## 7. Build notes (carried over from earlier story builds)
 - **Evidence captures** (`build/capture.cjs`, driven by `build/captures.sh`):
@@ -256,32 +274,44 @@ These pieces were built by the kimi-k3-1-pro session on 2026-10-24.
 - **Green-screen faces and cutouts:**
   - `uvx yt-dlp "ytsearch:<face> meme green screen"`, then ffmpeg
     `chromakey=0x00ff00:0.16:0.06,despill=green`, then a PIL bbox trim.
-  - For a still: macOS Vision subject lift (the old `cutout.swift` was deleted 2026-10-25; rewrite it,
-    ~20 lines with `VNGenerateForegroundInstanceMaskRequest`). Crop to the subject first, or Vision keeps background blobs.
+  - For a still: `swift src/tools/cutout.swift in.jpg out.png [x y w h]` (macOS Vision subject lift).
+    Crop to the subject first, or Vision keeps background blobs.
 - **Quote clips:** `uvx yt-dlp --download-sections "*MM:SS-MM:SS" -f "bv*[height<=1080]+ba" <url>`.
   Keep the source URL and timestamp in facts.md and the channel name on the source pill.
 - **The renderer only decodes compile-time videos.** `assemble.py` must emit every `<video>`
   (`bv`, `gv`, `pv`, quote clips) with `data-shot`.
-- **Voice:**
-  - `build/pro.py` runs ONE `voice-clean --pro` pass over all sections joined, then splits them
-    back at −16 LUFS.
-  - `build/words.py` uses whisper small.en. A medium.en second pass catches mishears to re-roll
-    (vibe/wipe, "GPT four for").
+- **Voice:** `build/words.py` uses whisper small.en. A medium.en second pass catches mishears to
+  re-roll (vibe/wipe, "GPT four for"). Diff the script against the words json: Qwen sometimes drops a
+  sentence ending.
 - **Cut counting:** ffmpeg's scene score undercounts dark-on-dark cuts. `study.py` also counts
   motion changes, and the shot list is the ground truth.
-- **Credits:** log every photo, meme and clip in `assets/img/CREDITS.md`.
+- **Credits:** log every photo, meme and clip in `assets/img/CREDITS.md`, and every b-roll clip in
+  `assets/broll/CREDITS.md` (`rules.py` refuses a `bv` without its line).
+- **Evidence crops** must not show text the script avoids (layoffs-2026: the Innodata line was cropped
+  before "in India"; update the `<img>.json` box width and phrase key to match).
 
 ## 8. Stock footage and people cutouts (added 2026-10-28, ai-bubble-pop)
-- **Stock video: Pixabay**, `src/tools/stock.py` (key `PIXABAY_API_KEY_VIDEO` in `.env`; Pexels had
-  no key). `find "<query>"` prints hits and saves a numbered thumbnail sheet to look at; `get <id>
-  <out.mp4>` downloads ≤ 1920 wide and logs the credit (Pixabay Content License, no attribution
-  required). Then trim to 8 s, 1080p, `-g 15` so seeks are cheap, into `assets/broll/<name>.mp4`
-  (`bv` reads that folder). Pixabay answers 403 to the default Python user agent.
-  - Queries that worked: "party celebration champagne", "farmland aerial", "graphics card"/"computer
-    hardware fan", "jenga" (one is on fire), "crypto mining", "businessman worried", "data center
-    server", "woman stress desk", "programmer night laptop", "money printing", "soap bubble burst",
-    "rocket launch", "man bench lunch". Abstract words ("crash", "bubble pop") return junk.
-  - Mixkit is the fallback (`https://assets.mixkit.co/videos/<id>/<id>-720.mp4`).
+- **Hard rules (user, 2026-11-08):** real stock only, never AI-generated / CGI / 3D / cartoon clips
+  (`stock.py find` filters those tags, but untagged fakes exist: look at a frame first). Every meme,
+  stock clip and cutout at most **2×** per video. **Never** the surprised-Pikachu or the
+  third-world-skeptical-kid meme.
+- **Stock video, Mixkit first** (real filmed footage, Mixkit Free License, no key):
+  - Search: `curl -sL -A "Mozilla/5.0" https://mixkit.co/free-stock-video/<topic-words>/ | grep -oE
+    'href="/free-stock-video/[a-z0-9-]+-[0-9]+/"'` (slugs read like titles: "failed-man-cleans-out-desk-
+    after-losing-job-5486").
+  - Look first: `https://assets.mixkit.co/videos/<id>/<id>-thumb-360-0.jpg` into a contact sheet.
+  - Get: `https://assets.mixkit.co/videos/<id>/<id>-1080.mp4` (or `-720`), then trim to 8 s, 1080p
+    30 fps, `-an -g 15` into `assets/broll/<name>.mp4`, and add
+    `- <name>.mp4: Mixkit <id> (Mixkit Free License, real footage) <url>` to `assets/broll/CREDITS.md`.
+  - Topics that worked: laptop-night, office-worker, sad-office, empty-office, fired, unemployed,
+    call-center, programmer, data-center, factory-robot, warehouse, delivery-boxes, crowd, street-crowd,
+    stock-exchange, email.
+  - Skip Mixkit's "emoji reaction" office series (composited).
+- **Pixabay second**, `src/tools/stock.py` (key `PIXABAY_API_KEY_VIDEO` in `.env`). `find "<query>"`
+  hides hits tagged ai generated / 3d / animation / cartoon / render / cgi and saves a numbered
+  thumbnail sheet; `get <id> <out.mp4>` downloads ≤ 1920 wide and logs the credit with its tags.
+  Pixabay relevance is weak and many "office at night" clips are AI-generated even when untagged
+  (doktorkleinmusic's tired-man set, G3Remote's office laptop): check a frame of every clip.
 - **People cutouts: Wikimedia Commons**, CC BY / CC BY-SA / public-domain portraits found with the
   Commons API (`generator=search`, `File:` namespace, `prop=imageinfo&iiurlwidth=1400`), then
   `swift src/tools/cutout.swift in.jpg out.png [x y w h]`. Commons rate-limits (429) after ~4 quick
@@ -289,7 +319,7 @@ These pieces were built by the kimi-k3-1-pro session on 2026-10-24.
   `assets/img/people/CREDITS.md`. Drop any cutout with a second person or a stray arm in it.
   Downscale to ≤ 1,100 px tall.
 - **Meme cutouts:** imgflip stills from `src/assets/memes/` run through the same `cutout.swift` (crop
-  first when the template has a second figure, e.g. the skeptical kid).
+  first when the template has a second figure).
 - **Logos:** Simple Icons SVGs are black paths, so recolour them (`fill`) for the dark canvas, and keep
   a `-dark` copy for the white `lgs` tiles. Brands missing from Simple Icons come from
   `hyperframes media-use resolve --type logo` (theSVG) or Wikimedia Commons; never redraw a logo.

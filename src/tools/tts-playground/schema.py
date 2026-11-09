@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+from engines import kokoro_engine
+
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[2]
 REFS = REPO / "src" / "assets" / "voices"  # shared voice library: <name>.wav (+ .txt transcript, .json defaults)
@@ -93,7 +95,9 @@ def _sampling(temp: float, top_k: int, top_k_max: int, top_p: float, rep: float,
         {"key": "top_k", "type": "slider", "label": "Top-k", "min": 1, "max": top_k_max, "step": 1, "default": top_k,
          "help": "Only the k most likely tokens are considered at each step."},
         {"key": "repetition_penalty", "type": "slider", "label": "Repetition penalty", "min": 1.0, "max": 2.0, "step": 0.01,
-         "default": rep, "help": "Discourages repeating the same audio tokens. Raise it if a take loops or stutters."},
+         "default": rep, "help": "Discourages repeating the same audio tokens. Raise it if a take loops or stutters. "
+                               "Qwen cloning ignores anything under 1.5: mlx-audio floors it at 1.5 for reference "
+                               "prefills (max(repetition_penalty, 1.5) in qwen3_tts.py)."},
         {"key": "max_tokens", "type": "slider", "label": "Max tokens / segment", "min": 50, "max": max_tok_max, "step": 10,
          "default": max_tok, "help": "Hard cap on audio tokens per text segment. Stops runaway takes."},
     ]
@@ -104,18 +108,21 @@ BASIC_FIELDS = {
     "qwen-clone": ["size", "lang", "temperature"],
     "chatterbox-ml": ["lang", "exaggeration", "temperature"],
     "ming": ["lang", "style", "cfg"],
+    "kokoro": ["speed"],
 }
 # The field the voice picker drives (it is not shown as a form control)
-VOICE_FIELD = {"qwen-clone": "ref", "chatterbox-ml": "ref", "ming": "ref"}
+VOICE_FIELD = {"qwen-clone": "ref", "chatterbox-ml": "ref", "ming": "ref", "kokoro": "ref"}
 TAGLINES = {
     "qwen-clone": "Clones a voice from a short clip and its transcript.",
     "chatterbox-ml": "Voice cloning in 23 languages, including Hindi.",
     "ming": "Clones a voice, or uses a built-in or described one. No Hindi.",
+    "kokoro": "54 preset voices in 9 languages. Fast, clean, no cloning.",
 }
 BADGES = {
     "qwen-clone": ["Voice cloning", "10 languages"],
     "chatterbox-ml": ["Voice cloning", "Hindi", "23 languages"],
     "ming": ["Voice cloning", "Voice design", "7 languages"],
+    "kokoro": ["54 preset voices", "Hindi", "Fast"],
 }
 
 
@@ -209,6 +216,31 @@ def _build_models() -> dict:
                     {"key": "segment_gap", "type": "slider", "label": "Gap between segments", "min": 0, "max": 1000,
                      "step": 10, "default": 150, "unit": "ms"},
                     _stream_interval(1.0),
+                ]},
+            ],
+        },
+        "kokoro": {
+            "id": "kokoro",
+            "name": "Kokoro",
+            "full_name": "Kokoro v1.0 (ONNX, 82M)",
+            "engine": "onnx",
+            "repos": ["kokoro-onnx"],
+            "blurb": "Small, fast preset-voice model (no cloning). One sentence per call, so word drops are rare. Needs `make models` once.",
+            "sample_rate": 24000,
+            "token_rate": 25.0,
+            "progress_exact": False,
+            "groups": [
+                {"id": "voice", "label": "Voice", "fields": [
+                    {"key": "ref", "type": "ref", "label": "Voice", "default": "am_puck", "builtins": kokoro_engine.voice_ids(),
+                     "help": "One of Kokoro's preset voices. The voice's prefix sets the language (a=US, b=UK, h=Hindi...)."},
+                    {"key": "speed", "type": "slider", "label": "Speed", "min": 0.5, "max": 1.5, "step": 0.01, "default": 1.0,
+                     "help": "1.0 is natural. Use about 0.94 for dense passages, 1.1 for a brisker read."},
+                ]},
+                {"id": "advanced", "label": "Advanced", "collapsed": True, "fields": [
+                    {"key": "split", "type": "segmented", "label": "Split text by", "default": "sentence", "options": SPLIT_OPTIONS,
+                     "help": "Sentences are generated one at a time (Kokoro drops words on long inputs)."},
+                    {"key": "segment_gap", "type": "slider", "label": "Gap between segments", "min": 0, "max": 1000,
+                     "step": 10, "default": 250, "unit": "ms"},
                 ]},
             ],
         },
@@ -370,6 +402,13 @@ def voice_catalog(models: dict) -> dict:
             voices += [{"id": "", "name": "Designed voice", "desc": "Made from the description under Voice",
                         "group": "Built-in", "kind": "builtin", "tags": ["Design"]}] + refs
             default = next((r["id"] for r in refs if r["lang"] != "hi"), "ip:US_Emma")  # Ming has no Hindi
+        elif mid == "kokoro":
+            voices = []
+            for vid in kokoro_engine.voice_ids():
+                name, group, desc = kokoro_engine.describe(vid)
+                voices.append({"id": vid, "name": name, "desc": desc, "group": group, "kind": "builtin", "tags": ["Preset"]})
+            voices.sort(key=lambda v: (v["group"] != "Kokoro · American", v["group"], v["name"]))
+            default = "am_puck"
         else:
             voices = list(refs)
             default = default or (refs[0]["id"] if refs else "")

@@ -1,0 +1,73 @@
+{
+"end": 36.02,
+"aspect": "h",
+"cuts": [
+0.0,
+24.41
+],
+"sections": [
+[
+"01-3d",
+0.0
+]
+],
+"events": [
+{
+"t": 0.0,
+"type": "open"
+},
+{
+"t": 0.0,
+"type": "drop"
+},
+{
+"t": 0.045,
+"type": "drop"
+},
+{
+"t": 0.09,
+"type": "drop"
+},
+{
+"t": 0.135,
+"type": "drop"
+},
+{
+"t": 0.14,
+"type": "drop"
+},
+{
+"t": 0.18,
+"type": "drop"
+},
+{
+"t": 0.22,
+"type": "drop"
+},
+{
+"t": 0.3,
+"type": "drop"
+},
+{
+"t": 0.38,
+"type": "drop"
+},
+{
+"t": 1.84,
+"type": "sign"
+},
+{
+"t": 2.08,
+"type": "sign_land"
+},
+{
+"t": 24.41,
+"type": "cut",
+"kind": "rush-in"
+},
+{
+"t": 28.4,
+"type": "slam"
+}
+]
+}

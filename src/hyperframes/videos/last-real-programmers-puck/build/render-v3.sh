@@ -1,0 +1,17 @@
+#!/bin/zsh
+# v3 (2026-11-03 retention pass): sections -> assemble -> sfx -> assemble -> render -> master. The 3D clips are rendered separately
+# (render-v2.sh's em loop, or build/em-render-v3.log). One job at a time, -w 2.
+set -e
+cd "$(dirname "$0")/.."
+REPO=$(cd ../../../.. && pwd)
+OUT=$REPO/output/last-real-programmers-puck
+$REPO/.venv/bin/python build/shotlists_v3.py >/dev/null
+for S in $(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('build/sections.json'))))"); do python3 build/section.py $S build/shotlists/$S.json >/dev/null; done
+python3 build/assemble.py >/dev/null
+(cd $REPO && .venv/bin/python src/hyperframes/videos/last-real-programmers-puck/build/sfx.py >/dev/null)
+python3 build/assemble.py | head -1
+npx --yes hyperframes@0.8.212 render -w 2 -o $OUT/last-real-programmers-puck-raw.mp4 --quiet 2>&1 | grep -iE "error" | head -3 || true
+cd $OUT && $REPO/src/tools/master-loudness.sh last-real-programmers-puck-raw.mp4 last-real-programmers-puck.mp4 2>&1 | tail -1
+rm -f last-real-programmers-puck-raw.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 last-real-programmers-puck.mp4
+echo DONE

@@ -1,0 +1,324 @@
+[
+ [
+  0,
+  "ev",
+  {
+   "img": "ev-google75",
+   "x": 70,
+   "w": 1120,
+   "rot": -1.2,
+   "hl": [
+    {
+     "p": "75% of all new code at Google is now AI-generated",
+     "at": "75%"
+    }
+   ],
+   "src": "Google · Cloud Next '26 · <b>22 Apr 2026</b>",
+   "lg": [
+    {
+     "img": "assets/logos/google.svg",
+     "x": 90,
+     "y": 70,
+     "w": 150,
+     "rot": -6,
+     "at": "Google's"
+    }
+   ],
+   "bh": [
+    {
+     "rig": "pichai",
+     "x": 1260,
+     "y": 300,
+     "w": 540,
+     "at": 0.1,
+     "bob": [
+      {
+       "at": "Sundar",
+       "a": 5
+      },
+      {
+       "at": "75%",
+       "a": 9
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "SUNDAR PICHAI",
+     "cls": "ntag",
+     "x": 110,
+     "y": 640,
+     "rot": 0,
+     "at": "Sundar"
+    },
+    {
+     "text": "75% WRITTEN BY AI",
+     "cls": "stamp",
+     "x": 470,
+     "y": 740,
+     "rot": -7,
+     "at": "75%|+0.2"
+    }
+   ],
+   "push": [
+    1.0,
+    1.07
+   ]
+  }
+ ],
+ [
+  "Just last fall",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "LAST FALL: 50%",
+     "cls": "lab",
+     "x": 180,
+     "y": 300,
+     "rot": -2,
+     "at": "50%"
+    },
+    {
+     "text": "NOW: 75%",
+     "cls": "lab r xl",
+     "x": 180,
+     "y": 470,
+     "rot": -2,
+     "at": "50%|+0.4"
+    }
+   ],
+   "push": [
+    1.0,
+    1.06
+   ],
+   "glitch": true,
+   "gv": {
+    "src": "thanos-inevitable",
+    "x": 1080,
+    "y": 300,
+    "w": 720,
+    "at": 0.05,
+    "dur": 2.3,
+    "rot": 3,
+    "cap": "AI CODE AT GOOGLE:"
+   }
+  }
+ ],
+ [
+  "And Google isn't",
+  "blank",
+  {
+   "gv": {
+    "src": "pointing-spiderman",
+    "full": true,
+    "dur": 2.48,
+    "cap": "EVERY BIG TECH COMPANY RIGHT NOW:"
+   }
+  }
+ ],
+ [
+  "In this year's",
+  "ev",
+  {
+   "img": "ev-so66",
+   "x": 80,
+   "w": 1180,
+   "rot": 1,
+   "hl": [
+    {
+     "p": "(66%)",
+     "at": "two out of three"
+    }
+   ],
+   "src": "Stack Overflow Developer Survey · <b>Oct 2026</b>",
+   "bh": [
+    {
+     "rig": "ballmer",
+     "x": 1320,
+     "y": 330,
+     "w": 520,
+     "at": "developers",
+     "boing": 12,
+     "bob": [
+      {
+       "at": "coding",
+       "a": 10
+      },
+      {
+       "at": "agent",
+       "a": 10
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "DEVELOPERS! DEVELOPERS!",
+     "cls": "lab r",
+     "x": 1060,
+     "y": 190,
+     "rot": -4,
+     "at": "developers"
+    }
+   ]
+  }
+ ],
+ [
+  "and Google's own",
+  "blank",
+  {
+   "em": true,
+   "bh": [
+    {
+     "rig": "pichai",
+     "x": 40,
+     "y": 360,
+     "w": 480,
+     "at": 0.1,
+     "from": "l",
+     "flip": true,
+     "bob": [
+      {
+       "at": "90%",
+       "a": 8
+      }
+     ]
+    }
+   ],
+   "src": "DORA 2025 (Google) · Stack Overflow 2026"
+  }
+ ],
+ [
+  "So the way we",
+  "blank",
+  {
+   "bv": "asteroid-hit",
+   "push": [
+    1.0,
+    1.12
+   ],
+   "tags": [
+    {
+     "text": "IN JUST 5 YEARS",
+     "cls": "lab xl",
+     "x": 140,
+     "y": 780,
+     "rot": -2,
+     "at": "short time"
+    }
+   ]
+  }
+ ],
+ [
+  "And that leaves",
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "Some people call",
+  "blank",
+  {
+   "bh": [
+    {
+     "rig": "torvalds",
+     "x": 40,
+     "y": 360,
+     "w": 520,
+     "at": 0.05,
+     "from": "l",
+     "bob": [
+      {
+       "at": "last",
+       "a": 8
+      }
+     ]
+    },
+    {
+     "rig": "carmack",
+     "x": 700,
+     "y": 400,
+     "w": 520,
+     "at": "people",
+     "from": "b",
+     "bob": [
+      {
+       "at": "real",
+       "a": 8
+      }
+     ]
+    },
+    {
+     "rig": "stallman",
+     "x": 1360,
+     "y": 360,
+     "w": 520,
+     "at": "call",
+     "from": "r",
+     "bob": [
+      {
+       "at": "programmers",
+       "a": 10
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "THE LAST REAL PROGRAMMERS",
+     "cls": "lab xl",
+     "x": 330,
+     "y": 110,
+     "rot": -2,
+     "at": "last real"
+    },
+    {
+     "text": "TORVALDS",
+     "cls": "ntag",
+     "x": 150,
+     "y": 960,
+     "rot": 0,
+     "at": 0.2
+    },
+    {
+     "text": "CARMACK",
+     "cls": "ntag",
+     "x": 830,
+     "y": 960,
+     "rot": 0,
+     "at": "people"
+    },
+    {
+     "text": "STALLMAN",
+     "cls": "ntag",
+     "x": 1480,
+     "y": 960,
+     "rot": 0,
+     "at": "call"
+    }
+   ]
+  }
+ ],
+ [
+  "So let's look",
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "really disappearing",
+  "blank",
+  {
+   "gv": {
+    "src": "coffin-dance",
+    "full": true,
+    "dur": 2.15,
+    "cap": "WRITING CODE BY HAND?"
+   }
+  }
+ ]
+]

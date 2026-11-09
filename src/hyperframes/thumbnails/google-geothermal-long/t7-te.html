@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- #7, Tomorrow Engineered layout ("Why AI Data Centers Are Becoming Impossible to Build", 9.6x its channel median):
+     a serious face bleeding off the left, the data center site behind, two condensed words in white + yellow along the top,
+     one red arrow onto the site. Ours: Pichai + Google's data center + PROBLEM SOLVED? + a small white AI DATA CENTERS at the arrow tip, with a FUEL: $0 chip under it
+     Pairs with: "Google May Have Fixed the AI Data Center Power Problem". Screenshot: node shot.cjs out.png t7-te.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #111; }
+.bg { position: absolute; inset: 0; background: url(google-dc-4k.jpg) 34% 70% / 1700px auto no-repeat; filter: saturate(1.1) contrast(1.1) brightness(.98); }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 32%), linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 38%); }
+.txt { position: absolute; left: 380px; right: 24px; top: 42px; text-align: center; font: 400 122px/1 Anton, Impact, sans-serif; color: #fff; white-space: nowrap;
+  -webkit-text-stroke: 6px #000; paint-order: stroke fill; text-shadow: 0 6px 0 #000, 0 10px 24px rgba(0,0,0,.5); }
+.txt b { font-weight: 400; color: #FFE11A; }
+.face { position: absolute; left: -285px; top: -6px; height: 980px; filter: drop-shadow(10px 0 30px rgba(0,0,0,.55)); }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+.small { position: absolute; left: 892px; top: 384px; font: 400 34px/1 Anton, Impact, sans-serif; color: #fff; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.8); }
+.stat { position: absolute; display: flex; align-items: baseline; gap: 10px; padding: 6px 12px 5px; background: rgba(12,12,12,.82);
+  border: 1.5px solid rgba(255,255,255,.18); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.5); font-family: Anton, Impact, sans-serif; }
+.stat .k { color: #e6e6e6; font-size: 28px; line-height: 1; letter-spacing: 1px; }
+.stat .v { color: #3BE37A; font-size: 38px; line-height: 1; }
+</style></head><body>
+<div class="bg"></div>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="ash" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".55"/></filter>
+  </defs>
+  <!-- the red arrow -->
+  <g filter="url(#ash)" fill="none" stroke="#E8241F" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M776 190 C 818 246, 842 312, 830 390" stroke-width="17"/>
+    <path d="M798 364 L 830 402 L 866 366" stroke-width="17"/>
+  </g>
+</svg>
+<div class="txt">PROBLEM <b>SOLVED?</b></div>
+<div class="small" id="lab">AI DATA CENTERS</div>
+<div class="stat" id="stat"><span class="k">FUEL:</span><span class="v">$0</span></div>
+<img class="face" src="pichai-serious.png" alt="">
+<script>
+// the fuel-bill widget sits right under the label, on the same left edge, sized to its text
+const lab = document.getElementById("lab").getBoundingClientRect(), st = document.getElementById("stat");
+st.style.left = lab.left + "px"; st.style.top = (lab.bottom + 8) + "px";
+</script>
+</body></html>

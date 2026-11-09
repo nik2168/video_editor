@@ -1,0 +1,15 @@
+[
+ [0, "blank", {"em": true}],
+ ["^reviewer|+1.6", "blank", {"bv": "tired-man", "push": [1.0, 1.1], "tags": [{"text": "REVIEWING EVERYONE'S A.I. CODE", "cls": "lab", "x": 140, "y": 780, "rot": -2, "at": 0.2}]}],
+ ["according to", "stat", {"v": "60%", "cls": "r", "y": 200, "lab": "OF MAINTAINERS AREN'T PAID FOR IT", "labAt": "maintainers", "src": "Tidelift maintainer impact report 2024"}],
+ ["aren't paid", "mm", {"img": "assets/img/memes/lrp-pawn-stars-best-i-can-do.png", "ar": 1.773, "cap": false}],
+ ["A well-known", "blank", {"bh": [{"rig": "stenberg", "x": 680, "y": 240, "w": 620, "at": 0.05, "from": "b", "bob": [{"at": "curl", "a": 8}]}], "tags": [{"text": "DANIEL STENBERG · CURL", "cls": "ntag", "x": 660, "y": 980, "rot": 0, "at": "Stenberg"}]}],
+ ["It's a small tool", "code", {"x": 300, "y": 360, "html": "<span class=c>$</span> curl https://example.com\n<span class=s>&lt;!doctype html&gt;…</span>", "bh": [{"rig": "stenberg", "x": 1400, "y": 380, "w": 460, "at": 0.1, "nod": [{"at": "internet", "a": 8}]}]}],
+ ["and it's probably", "mm", {"img": "assets/img/memes/lrp-always-has-been.png", "ar": 1.778, "cap": false}],
+ ["In 2025, about", "ev", {"img": "ev-slop", "x": 100, "w": 1150, "rot": -1, "hl": [{"p": "20% of all submissions", "at": "five"}], "src": "daniel.haxx.se · <b>14 Jul 2025</b>", "push": [1.0, 1.08], "bh": [{"rig": "stenberg", "x": 1400, "y": 380, "w": 460, "at": 0.0, "tilt": [{"at": "received", "d": -12}]}]}],
+ ["and only about", "stat", {"v": "1 in 20", "cls": "y", "y": 200, "lab": "REPORTS WERE REAL PROBLEMS", "labAt": "reports", "src": "Daniel Stenberg · curl · 2025"}],
+ ["turned out", "mm", {"img": "assets/img/memes/lrp-is-this-a-pigeon.png", "ar": 1.114, "cap": false}],
+ ["So at the end", "ev", {"img": "ev-bounty", "w": 1250, "rot": 1, "hl": [{"p": "It officially stops on January 31, 2026", "at": "January"}], "src": "daniel.haxx.se · <b>26 Jan 2026</b>", "tags": [{"text": "BUG BOUNTY: ENDED", "cls": "stamp", "x": 1180, "y": 760, "rot": -8, "at": "shut down"}]}],
+ ["after paying out", "stat", {"v": "$100K+", "cls": "y", "y": 200, "lab": "PAID FOR 87 REAL BUGS", "labAt": "more than", "src": "Daniel Stenberg · 26 Jan 2026"}],
+ ["for real", "mm", {"img": "assets/img/memes/lrp-grant-gustin-over-grave.png", "ar": 1.053, "cap": false}]
+]

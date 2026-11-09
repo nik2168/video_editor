@@ -1,0 +1,25 @@
+{
+ "body": [
+  745,
+  1279
+ ],
+ "head": [
+  226,
+  277
+ ],
+ "head_at": [
+  238.0,
+  33.0
+ ],
+ "pivot_in_head": [
+  107.0,
+  260.0
+ ],
+ "face": [
+  306,
+  92,
+  202,
+  202
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/herder.png"
+}

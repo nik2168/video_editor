@@ -1,0 +1,109 @@
+{
+"end": 35.94,
+"aspect": "h",
+"cuts": [
+0.0,
+17.45
+],
+"sections": [
+[
+"01-3d",
+0.0
+]
+],
+"events": [
+{
+"t": 0.0,
+"type": "open"
+},
+{
+"t": 0.0,
+"type": "drop"
+},
+{
+"t": 0.053,
+"type": "drop"
+},
+{
+"t": 0.107,
+"type": "drop"
+},
+{
+"t": 0.14,
+"type": "drop"
+},
+{
+"t": 0.16,
+"type": "drop"
+},
+{
+"t": 0.4,
+"type": "sign"
+},
+{
+"t": 0.64,
+"type": "sign_land"
+},
+{
+"t": 0.96,
+"type": "boing"
+},
+{
+"t": 2.16,
+"type": "drop"
+},
+{
+"t": 2.24,
+"type": "drop"
+},
+{
+"t": 2.3,
+"type": "drop"
+},
+{
+"t": 2.32,
+"type": "drop"
+},
+{
+"t": 2.42,
+"type": "drop"
+},
+{
+"t": 2.44,
+"type": "drop"
+},
+{
+"t": 2.48,
+"type": "drop"
+},
+{
+"t": 2.52,
+"type": "drop"
+},
+{
+"t": 2.54,
+"type": "drop"
+},
+{
+"t": 2.56,
+"type": "drop"
+},
+{
+"t": 2.6,
+"type": "drop"
+},
+{
+"t": 2.64,
+"type": "drop"
+},
+{
+"t": 2.68,
+"type": "drop"
+},
+{
+"t": 17.45,
+"type": "cut",
+"kind": "rush-in"
+}
+]
+}

@@ -254,8 +254,14 @@ CK, CREAK, SONIC, IMP = load("cash-register.wav"), load("creaky-wooden-casket.wa
 FALL, SPARK, KEY, POP = load("fall.wav"), load("sparkle.mp3"), load("key-press.mp3"), load("pop-hi.wav")
 FX_DB = SND.get("fx_db", 0)
 def F(t, x, db): place(fx, t, x, db + FX_DB)
+# real recorded foley (real-sfx skill over src/assets/sfx-library): its dry SFX track joins the fx stem, and the synth
+# versions of the event types it voiced are muted so nothing doubles. sound.json: {"real_fx": "build/real/sfx.wav",
+# "real_types": ["whoosh", "thump", ...], "real_db": 0}
+REAL_TYPES = set(SND.get("real_types", [])) if SND.get("real_fx") else set()
 for ev in EV:
     t, k = ev["t"], ev["type"]
+    # realcues.py replaces only whip cuts; rush/dolly/drop/fly cuts keep their synth sound
+    if (k in REAL_TYPES and k != "cut") or (k == "cut" and "cut" in REAL_TYPES and ev.get("kind", "").startswith("whip")): continue
     if k == "open": F(0.0, boom(2.2, 64, 28), -4); F(0.02, whoosh(0.55, rise=False), -16)
     elif k == "cut":
         kind = ev.get("kind", "")
@@ -308,26 +314,68 @@ for ev in EV:
     elif k == "card": F(t - 0.05, whoosh(0.35), -11); F(t + 0.25, thump(120, 0.2), -14)
     elif k == "marker": F(t, laser(1200, 1800, 0.25), -18)
     elif k == "rise_tone": F(t, laser(300, 900, 0.6), -14)
+    # ---- diagram sets (drill / loop / earth)
+    elif k == "drill":
+        d = max(0.3, ev.get("t1", t + 1.5) - t); tm = tt(d)
+        grind = sat(saw(55 + 6 * np.sin(2 * np.pi * 7 * tm), tm) * 0.5 + lp(noise(d), 260) * 1.4, 2.2) * np.sin(np.pi * np.clip(tm / d, 0, 1)) ** 0.3
+        F(t, lp(grind, 900), -15); F(t, st(riffle(d, 40), 0.2), -20)
+    elif k == "crack":
+        for n in range(5): F(t + n * 0.06, st(bp(noise(0.05), 600, 4000) * np.exp(-tt(0.05) / 0.012), rng.uniform(-0.5, 0.5)), -8)
+        F(t, thump(70, 0.3), -9)
+    elif k == "flow":
+        d = 1.6; tm = tt(d); F(t, st(bp(noise(d), 300, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 3.3 * tm)) * np.sin(np.pi * tm / d), -0.2), -19)
+    elif k in ("hiss", "geyser"):
+        d = 1.4 if k == "hiss" else 2.0; tm = tt(d); F(t, st(hp(noise(d), 3000) * np.exp(-tm / (d * 0.45)) * np.minimum(1, tm / 0.05), 0.15), -17 if k == "hiss" else -12)
+        if k == "geyser": F(t, whoosh(0.8, rise=True), -10)
+    elif k == "spinup":
+        d = min(3.0, max(0.5, ev.get("t1", t + 2) - t)); tm = tt(d); f = 180 + 900 * (tm / d) ** 1.6
+        F(t, st(np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.35 * np.minimum(1, tm / 0.4) * (1 - 0.6 * tm / d), 0.25), -18)
+    elif k == "zap": F(t, boom(1.6, 90, 34), -6); F(t, st(hp(noise(0.25), 2500) * np.exp(-tt(0.25) / 0.05), 0), -10); F(t, trim(SPARK, 1.0), -14)
+    elif k == "rise_long": d = min(3.0, max(0.4, ev.get("t1", t + 1) - t)); F(t, laser(220, 880, d), -20)
+    elif k == "cool": d = min(3.0, max(0.4, ev.get("t1", t + 1) - t)); F(t, laser(900, 200, d), -20); F(t, st(bp(noise(d), 2000, 6000) * np.hanning(int(d * SR)) * 0.4, -0.3), -22)
     elif k == "reveal":
         a = ev["from"]
         d = max(0.6, min(1.6, t - a))
         F(t - d, riser(d), -12); F(t - min(0.85, d), rev_cymbal(min(0.85, d)), -10)
         F(t, boom(3.0, 72, 26), -1); F(t, trim(SONIC, 2.2, 0.8), -14)
 
+if SND.get("real_fx"):
+    rf = sf.read(str(P / SND["real_fx"]), dtype="float32", always_2d=True)
+    if rf[1] != SR: raise SystemExit(f"real_fx must be {SR} Hz")
+    place(fx, 0.0, rf[0][:, :2] if rf[0].shape[1] > 1 else np.repeat(rf[0], 2, 1), SND.get("real_db", 0.0))
 # ------------------------------------------------------------------ mix + master
 music_d = music_f * duck[:, None]
 speech = voice[:, 0] != 0
 g = (rms_db(voice[speech]) + SND.get("music_db", -9.0)) - rms_db(music_d[int(min(1.5, END / 4) * SR):int(END * 0.8 * SR)])
 music_d *= 10 ** (g / 20)
-for name, x in (("music", music_d), ("fx", fx), ("voice", voice)):
+# The voice is never compressed or limited together with the bed: one master compressor made every boom pull the
+# voice down 3-6 dB (google-geothermal v1). The bed (music + fx) is ducked, low-cut under speech and compressed on
+# its own, then given only the headroom the voice leaves under the limiter ceiling.
+sp = np.clip(sm, 0, 1)[:, None]
+fxd = fx * 0.9 * (1 - 0.37 * sp)                     # fx -4 dB under speech (the music already ducks)
+bed = music_d + fxd
+bed = bed - lp(bed, 150) * 0.6 * sp                  # ~-8 dB below 150 Hz while he talks: 808 and booms stop masking him
+bed = Pedalboard([Compressor(threshold_db=-18, ratio=3, attack_ms=5, release_ms=120)])(bed.T.astype(np.float32).copy(), SR).T
+for name, x in (("music", music_d), ("fx", fxd), ("voice", voice), ("bed", bed)):
     sf.write(str(P / f"build/stems/{name}.wav"), x.astype(np.float32), SR)
-mix = voice + music_d + fx * 0.9
-mix = Pedalboard([Compressor(threshold_db=-16, ratio=2.5, attack_ms=8, release_ms=140)])(mix.T.astype(np.float32).copy(), SR).T
-tmp = P / "build/stems/premaster.wav"; sf.write(str(tmp), mix.astype(np.float32), SR)
 def lufs_of(path):
     err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     summ = err.rsplit("Summary:", 1)[1]
     return float(summ.split("I:")[1].split("LUFS")[0]), float(summ.split("Peak:")[1].split("dBFS")[0])
+tmp = P / "build/stems/premaster.wav"
+sf.write(str(tmp), (voice + bed).astype(np.float32), SR)
+gain = -14.0 - lufs_of(tmp)[0]
+ceil = 0.8 / 10 ** (gain / 20)                       # the limiter ceiling, in premaster units
+HOP = int(0.005 * SR); k = N // HOP
+pk = lambda x: np.abs(x[:k * HOP]).max(1).reshape(k, HOP).max(1)
+room = np.maximum(ceil - pk(voice), 0.08 * ceil)
+gb = np.minimum(1.0, room / (pk(bed) + 1e-9))
+for i in range(1, k): gb[i] = min(gb[i], gb[i - 1] + 0.004)   # instant attack, ~1 s release
+for i in range(k - 2, -1, -1): gb[i] = min(gb[i], gb[i + 1] + 0.02)   # look-ahead: duck slightly before the hit
+gbs = np.ones(N); gbs[:k * HOP] = np.repeat(gb, HOP)
+bed *= gbs[:, None]
+mix = voice + bed
+sf.write(str(tmp), mix.astype(np.float32), SR)
 lufs, _ = lufs_of(tmp)
 gain = -14.0 - lufs
 out = P / "assets/mix.wav"

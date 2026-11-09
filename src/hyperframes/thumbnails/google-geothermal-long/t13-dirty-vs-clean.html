@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- #13 = #12 with opposite moods: left graded dark, smoggy and dirty (coal), right graded bright, green and clean (geothermal).
+     #12, from the user's AI reference (bright before/after split, face centre, red $ tag vs green $0 tag) rebuilt with real photos:
+     left = Bełchatów coal plant (real smokestacks), right = Fervo's drilling rig in the Utah desert, Pichai cut out of the reference.
+     Left tag "$$$" (they buy fuel) vs right "$0" (the script: "Nobody is buying fuel"). Screenshot: node shot.cjs out.png t12-split-bright.html -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Rubik; font-weight: 900; src: url(rubik-900.woff2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #7fb6ff; font-family: Rubik, sans-serif; }
+.half { position: absolute; inset: 0; }
+.L { background: url(belchatow.jpg) -700px -10px / 1700px auto no-repeat; filter: grayscale(.55) sepia(.35) brightness(.62) contrast(1.25);
+  clip-path: polygon(0 0, 800px 0, 650px 720px, 0 720px); }
+.R { background: url(fervo-blanford-rig.jpg) -95px -200px / 1500px auto no-repeat; filter: saturate(1.35) brightness(1.08) contrast(1.1);
+  clip-path: polygon(800px 0, 1280px 0, 1280px 720px, 650px 720px); }
+.R::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,110,255,.42) 0%, rgba(30,110,255,0) 48%); mix-blend-mode: multiply; }
+.R::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0) 75%, rgba(60,200,80,.5) 84%, rgba(50,190,70,.6) 100%); mix-blend-mode: color; }
+.smog { position: absolute; inset: 0; clip-path: polygon(0 0, 800px 0, 650px 720px, 0 720px);
+  background: radial-gradient(ellipse 120px 70px at 200px 205px, rgba(12,11,10,.95), rgba(25,22,20,0) 75%),
+              radial-gradient(ellipse 260px 120px at 110px 120px, rgba(30,27,24,.8), rgba(30,27,24,0) 75%),
+              radial-gradient(ellipse 110px 70px at 448px 205px, rgba(12,11,10,.95), rgba(12,11,10,0) 75%),
+              radial-gradient(ellipse 200px 90px at 400px 150px, rgba(14,12,11,.9), rgba(25,22,20,0) 75%),
+              radial-gradient(ellipse 280px 120px at 380px 110px, rgba(35,30,26,.75), rgba(35,30,26,0) 75%),
+              radial-gradient(ellipse 520px 220px at 260px 150px, rgba(70,60,50,.75), rgba(70,60,50,0) 70%),
+              radial-gradient(ellipse 420px 180px at 120px 320px, rgba(55,48,40,.6), rgba(55,48,40,0) 70%),
+              linear-gradient(180deg, rgba(40,32,24,.55) 0%, rgba(30,24,18,.15) 55%, rgba(20,15,10,.5) 100%); }
+.sun { position: absolute; inset: 0; clip-path: polygon(800px 0, 1280px 0, 1280px 720px, 650px 720px);
+  background: radial-gradient(circle at 1240px 20px, rgba(255,250,210,.75), rgba(255,240,180,.25) 22%, rgba(255,240,180,0) 45%); }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+.face { position: absolute; left: 218px; bottom: -20px; height: 720px; filter: drop-shadow(0 10px 30px rgba(0,0,0,.45)); }
+.tag { position: absolute; top: 44px; height: 150px; padding: 0 34px; display: flex; align-items: center; border-radius: 22px; color: #fff;
+  font: 900 118px/1 Rubik, sans-serif; letter-spacing: -2px; text-shadow: 0 5px 0 rgba(0,0,0,.28), 0 0 2px rgba(0,0,0,.4);
+  box-shadow: inset 0 4px 0 rgba(255,255,255,.35), inset 0 -6px 0 rgba(0,0,0,.18), 0 10px 24px rgba(0,0,0,.35); border: 4px solid rgba(255,255,255,.85); }
+.red { left: 40px; background: linear-gradient(180deg, #FF3B30, #D50F12); }
+.grn { right: 40px; background: linear-gradient(180deg, #3EE05A, #14A830); }
+.g { position: absolute; height: 58px; padding: 0 20px; border-radius: 29px; background: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+.g img { height: 30px; margin-top: 4px; }
+.facts { position: absolute; left: 30px; top: 392px; display: flex; flex-direction: column; gap: 8px; }
+.fact { align-self: flex-start; background: rgba(14,12,10,.86); border-left: 6px solid #FF2A1F; border-radius: 6px; padding: 7px 14px 5px 12px;
+  color: #fff; font: 900 26px/1 Rubik, sans-serif; letter-spacing: .3px; box-shadow: 0 6px 16px rgba(0,0,0,.5); white-space: nowrap; }
+.fact b { color: #FF4A3D; font-size: 34px; }
+</style></head><body>
+<div class="half L"></div>
+<div class="half R"></div>
+<div class="smog"></div><div class="sun"></div>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".45"/></filter></defs>
+  <line x1="800" y1="0" x2="650" y2="720" stroke="#fff" stroke-width="7"/>
+  <g id="arrows" filter="url(#sh)" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></g>
+</svg>
+<img class="face" src="pichai-bright.png" alt="">
+<div class="tag red" id="tr">$$$</div>
+<div class="tag grn" id="tg">$0</div>
+<!-- Bełchatów: ~42-45 Mt lignite/yr (≈1.3 t/s; airqualitynews "one tonne of coal every second"), 30.1-38 Mt CO2/yr, EU's #1 emitter (EU ETS via notesfrompoland/wbj.pl) -->
+<div class="facts"><div class="fact"><b>1 TON</b> COAL / SEC</div><div class="fact"><b>30M TONS</b> CO₂ / YR</div></div>
+<div class="g" id="g"><img src="google-logo.png" alt=""></div>
+<script>
+// curved arrow from under a tag to a target, head built on the curve's end direction (as t10)
+function arrow(tag, fx, x1, y1, color) {
+  const r = document.getElementById(tag).getBoundingClientRect();
+  const x0 = r.left + r.width * fx, y0 = r.bottom + 14, cx = x0 - (x1 - x0) * 0.15, cy = y1;
+  const a = Math.atan2(y1 - cy, x1 - cx), L = 30, w = 0.6;
+  const hx = (t) => x1 - L * Math.cos(a + t), hy = (t) => y1 - L * Math.sin(a + t);
+  return `<path stroke="${color}" d="M${x0} ${y0} Q ${cx} ${cy}, ${x1} ${y1}"/>` +
+         `<path stroke="${color}" d="M${hx(w)} ${hy(w)} L ${x1} ${y1} L ${hx(-w)} ${hy(-w)}"/>`;
+}
+document.getElementById("arrows").innerHTML =
+  arrow("tr", 0.78, 418, 300, "#FF2A1F") + arrow("tg", 0.14, 1112, 345, "#2BD94A");
+const g = document.getElementById("g").style; g.left = "1000px"; g.top = "596px";
+</script>
+</body></html>

@@ -1,0 +1,12 @@
+[
+ {"id": "s1-cold-open", "pre": 0.3, "tail": 0.6},
+ {"id": "s2-the-asteroid", "pre": 0.5, "tail": 0.5},
+ {"id": "s3-tab-presser", "pre": 0.5, "tail": 0.5, "chip": [1, 7, 2.6]},
+ {"id": "s4-vibe-founder", "pre": 0.5, "tail": 0.5, "chip": [2, 7, 2.6]},
+ {"id": "s5-agent-herder", "pre": 0.5, "tail": 0.5, "chip": [3, 7, 2.6]},
+ {"id": "s6-benchmark-sommelier", "pre": 0.5, "tail": 0.5, "chip": [4, 7, 2.6]},
+ {"id": "s7-ai-janitor", "pre": 0.5, "tail": 0.5, "chip": [5, 7, 2.6]},
+ {"id": "s8-entry-level-ghost", "pre": 0.5, "tail": 0.5, "chip": [6, 7, 2.6]},
+ {"id": "s9-last-real-programmer", "pre": 0.5, "tail": 0.5, "chip": [7, 7, 2.6]},
+ {"id": "s10-who-survives", "pre": 0.6, "tail": 5.6}
+]

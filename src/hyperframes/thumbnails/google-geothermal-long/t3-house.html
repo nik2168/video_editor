@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- T3 house style (the channel's live grid, t4 layout from thumbnails/refresh-2026-10-30): topic words left, real person right.
+     Pattern: CNBC "The AI Energy Crisis" (topic words only, 6.6x its channel median) + The Limiting Factor "Next Gen Geothermal" (2.6x).
+     Screenshot: node shot.cjs out.png t3-house.html -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Lilita One"; src: url("LilitaOne-latin.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #242021; position: relative; }
+.glow { position: absolute; right: -200px; bottom: -260px; width: 900px; height: 700px; background: radial-gradient(closest-side, rgba(255,110,26,.55), rgba(255,60,20,.18) 60%, rgba(0,0,0,0)); }
+.face { position: absolute; right: -150px; bottom: -330px; height: 1040px; }
+.block { position: absolute; left: 10px; top: 52px; width: 720px; text-align: center; }
+.t { display: block; font: 400 142px/1.02 "Lilita One", sans-serif; text-transform: uppercase; color: #F7F1D7; white-space: nowrap;
+  -webkit-text-stroke: 12px #0d0b0b; paint-order: stroke fill; text-shadow: 8px 8px 0 #0d0b0b; }
+.t.r { color: #EC213F; font-size: 122px; }
+.t.s { font-size: 92px; }
+.icon { display: block; margin: 0 auto 10px; width: 140px; height: 140px; }
+</style></head><body>
+<div class="glow"></div>
+<img class="face" src="pichai.png" alt="">
+<div class="block">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c4 10 14 16 14 30a14 14 0 0 1-28 0c0-7 3-11 6-14 0 6 3 9 6 9-2-9 0-17 2-25z" fill="none" stroke="#FF7A1A" stroke-width="5.5" stroke-linejoin="round"/></svg>
+  <div class="t s">Google's</div><div class="t">Geothermal</div><div class="t r">Data Centers</div>
+</div>
+</body></html>

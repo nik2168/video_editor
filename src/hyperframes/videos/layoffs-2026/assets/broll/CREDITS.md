@@ -1,0 +1,27 @@
+# Stock video (Pixabay Content License, free to use, no attribution required)
+- woman-stress.mp4: Pixabay 44637 by Engin_Akyurt (stress, woman, face, depression, trouble, sadness, will be bored, quarantine, hair, portrait, coronavirus, sad, expression, young, adult, anxiety, people, worried, concern, migraine, girl, despair, person, emotion, loneliness) https://pixabay.com/videos/id-44637/
+- keyboard.mp4: Pixabay 10822 by Coverr-Free-Footage (keyboard, typing, writing, notebook, computer, technology, laptop, business, internet, work, office, person, hand, communication, working, using, connection, pc, information, desktop, web, workplace) https://pixabay.com/videos/id-10822/
+- counting-money.mp4: Pixabay 59139 by Hassas_Arts (money, budget, count, cash, counting, calculator, finance, mortgage, economy, payment, business) https://pixabay.com/videos/id-59139/
+- suit-walking.mp4: Pixabay 199623 by MujtabaAhemad (man, walking, suit, business, office) https://pixabay.com/videos/id-199623/
+- office-laptop2.mp4: Pixabay 268230 by isuruzampa (business, office, computer, man, laptop, company, corporate, meeting, work, marketing, team, technology, people, internet, planning, professional, working, project, web, startup, building, young, students, plan) https://pixabay.com/videos/id-268230/
+- office-meeting.mp4: Pixabay 8252 by Coverr-Free-Footage (discussion, desk, people, office, team, meeting, business, businessman, brainstorming, group, table, workplace, worker, corporate, creative, discussing, communication, teamwork, talking) https://pixabay.com/videos/id-8252/
+- skyscrapers.mp4: Pixabay 214888 by Tbabai (buildings, sky, skyscraper, barcelona, business, office building, architecture, city, modern, spain) https://pixabay.com/videos/id-214888/
+- phone-scroll.mp4: Pixabay 202987 by Natures_Embrace (phone, smartphone, mobile, portable, screen, digital, communication, texting, business, work) https://pixabay.com/videos/id-202987/
+- night-office.mp4: Mixkit 24344 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/24344/
+- email-laptop.mp4: Mixkit 41171 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/41171/
+- desk-box.mp4: Mixkit 5486 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/5486/
+- empty-office.mp4: Mixkit 15478 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/15478/
+- call-center.mp4: Mixkit 22987 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/22987/
+- programmer.mp4: Mixkit 41643 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/41643/
+- data-center.mp4: Mixkit 23282 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/23282/
+- bored-office.mp4: Mixkit 4607 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/4607/
+- discouraged.mp4: Mixkit 36673 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/36673/
+- overtime.mp4: Mixkit 39843 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/39843/
+- walk-away.mp4: Mixkit 6675 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/6675/
+- stock-screen.mp4: Mixkit 47793 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/47793/
+- dark-office.mp4: Mixkit 39838 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/39838/
+- courier-boxes.mp4: Mixkit 31346 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/31346/
+- factory-robot.mp4: Mixkit 20970 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/20970/
+- robot-line.mp4: Mixkit 47257 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/47257/
+- commuters.mp4: Mixkit 4180 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/4180/
+- crowd-junction.mp4: Mixkit 4401 (Mixkit Free License, real footage) https://mixkit.co/free-stock-video/4401/

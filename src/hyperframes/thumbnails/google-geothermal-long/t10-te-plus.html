@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- #10 = #7 (Tomorrow Engineered layout) plus: Google / AWS / Meta logo chips under "AI DATA CENTERS", the row matched to the label's
+     exact width, and #4's "FUEL BILL: $0" torn label, small, bottom right, reached by a green arrow.
+     Pairs with: "Google found 24/7 power for its AI Data Centers...". Screenshot: node shot.cjs out.png t10-te-plus.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #111; }
+.bg { position: absolute; inset: 0; background: url(google-dc-4k.jpg) 34% 70% / 1700px auto no-repeat; filter: saturate(1.1) contrast(1.1) brightness(.98); }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 32%), linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 38%); }
+.txt { position: absolute; left: 380px; right: 24px; top: 42px; text-align: center; font: 400 122px/1 Anton, Impact, sans-serif; color: #fff; white-space: nowrap;
+  -webkit-text-stroke: 6px #000; paint-order: stroke fill; text-shadow: 0 6px 0 #000, 0 10px 24px rgba(0,0,0,.5); }
+.txt b { font-weight: 400; color: #FFE11A; }
+.face { position: absolute; left: -285px; top: -6px; height: 980px; filter: drop-shadow(10px 0 30px rgba(0,0,0,.55)); }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+.small { position: absolute; left: 892px; top: 384px; font: 400 34px/1 Anton, Impact, sans-serif; color: #fff; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.8); }
+.logos { position: absolute; display: flex; justify-content: space-between; align-items: center; }
+.chip { height: 36px; padding: 0 9px; background: #fff; border-radius: 8px; display: flex; align-items: center; box-shadow: 0 3px 10px rgba(0,0,0,.45); }
+.chip img { display: block; }
+.fuel { position: absolute; right: 26px; bottom: 26px; font-family: Anton, Impact, sans-serif; text-align: center; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); }
+.fuel .tag { display: inline-block; background: #F6D32D; color: #161616; font-size: 30px; line-height: 1; padding: 7px 12px 5px; letter-spacing: 1px; }
+.fuel .val { background: #121212; color: #F6D32D; font-size: 76px; line-height: 1; padding: 12px 30px 14px; margin-top: -3px; }
+</style></head><body>
+<div class="bg"></div>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ash" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".55"/></filter>
+    <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BF08A"/><stop offset="1" stop-color="#14B85A"/></linearGradient>
+  </defs>
+  <!-- the red arrow (as in #7) -->
+  <g filter="url(#ash)" fill="none" stroke="#E8241F" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M776 190 C 818 246, 842 312, 830 390" stroke-width="17"/>
+    <path d="M798 364 L 830 402 L 866 366" stroke-width="17"/>
+  </g>
+  <!-- the green arrow: from the logos down to the fuel bill -->
+  <g id="garrow" filter="url(#ash)" fill="none" stroke="url(#gr)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></g>
+</svg>
+<div class="txt">PROBLEM <b>SOLVED?</b></div>
+<div class="small" id="lab">AI DATA CENTERS</div>
+<div class="logos" id="logos">
+  <div class="chip"><img src="google-logo.png" alt="" style="height:20px"></div>
+  <div class="chip"><img src="aws.svg" alt="" style="height:24px;margin-top:3px"></div>
+  <div class="chip"><img src="meta.svg" alt="" style="height:24px"></div>
+</div>
+<div class="fuel" id="fuel"><div class="tag">FUEL BILL:</div><div class="val torn">$0</div></div>
+<img class="face" src="pichai-serious.png" alt="">
+<script>
+// logo row: exactly under the label, same left edge and same width
+const lab = document.getElementById("lab").getBoundingClientRect(), row = document.getElementById("logos");
+row.style.left = lab.left + "px"; row.style.width = lab.width + "px"; row.style.top = (lab.bottom + 12) + "px";
+// green arrow: from under the logo row's right half down to the top of the fuel label
+const r = row.getBoundingClientRect(), f = document.getElementById("fuel").getBoundingClientRect();
+const x0 = r.left + r.width * 0.62, y0 = r.bottom + 12, x1 = f.left + f.width * 0.5, y1 = f.top - 12;
+const cx = x1 - 6, cy = y1 - 46;  // last control point: the arrow arrives almost straight down
+const a = Math.atan2(y1 - cy, x1 - cx), L = 24, w = 0.62;  // arrowhead built on the curve's end direction
+const hx = (t) => x1 - L * Math.cos(a + t), hy = (t) => y1 - L * Math.sin(a + t);
+document.getElementById("garrow").innerHTML =
+  `<path d="M${x0} ${y0} C ${x0 + 30} ${y0 + 30}, ${cx} ${cy}, ${x1} ${y1}"/>` +
+  `<path d="M${hx(w)} ${hy(w)} L ${x1} ${y1} L ${hx(-w)} ${hy(-w)}"/>`;
+// torn-paper edges (seeded, same as t4-ee.html)
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+document.querySelectorAll(".torn").forEach((el) => {
+  const pts = [], n = 18, j = 8;
+  for (let i = 0; i <= n; i++) pts.push(`${(i / n) * 100}% ${(rnd() * j).toFixed(1)}px`);
+  for (let i = n; i >= 0; i--) pts.push(`${(i / n) * 100}% calc(100% - ${(rnd() * j).toFixed(1)}px)`);
+  el.style.clipPath = `polygon(${pts.join(",")})`;
+});
+</script>
+</body></html>

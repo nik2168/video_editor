@@ -1,0 +1,79 @@
+[
+ {
+  "id": "s1-cold-open",
+  "start": 0.0,
+  "duration": 74.4,
+  "voice": 74.109,
+  "built": true
+ },
+ {
+  "id": "s2-power",
+  "start": 80.8,
+  "duration": 52.733,
+  "voice": 50.626,
+  "built": true
+ },
+ {
+  "id": "s3-heat",
+  "start": 133.533,
+  "duration": 60.833,
+  "voice": 58.728,
+  "built": true
+ },
+ {
+  "id": "s4-usage",
+  "start": 194.366,
+  "duration": 61.467,
+  "voice": 60.457,
+  "built": true
+ },
+ {
+  "id": "s5-anywhere",
+  "start": 255.833,
+  "duration": 61.467,
+  "voice": 59.369,
+  "built": true
+ },
+ {
+  "id": "s6-oil",
+  "start": 317.3,
+  "duration": 74.633,
+  "voice": 72.548,
+  "built": true
+ },
+ {
+  "id": "s7-loop",
+  "start": 391.933,
+  "duration": 44.367,
+  "voice": 43.358,
+  "built": true
+ },
+ {
+  "id": "s8-efficiency",
+  "start": 436.3,
+  "duration": 61.967,
+  "voice": 59.877,
+  "built": true
+ },
+ {
+  "id": "s9-bet",
+  "start": 498.267,
+  "duration": 64.233,
+  "voice": 62.13,
+  "built": true
+ },
+ {
+  "id": "s10-catch",
+  "start": 562.5,
+  "duration": 63.7,
+  "voice": 61.589,
+  "built": true
+ },
+ {
+  "id": "s11-deeper",
+  "start": 626.2,
+  "duration": 79.7,
+  "voice": 73.111,
+  "built": true
+ }
+]

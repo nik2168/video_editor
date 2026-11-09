@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- #2 follows the shape of the best-performing comparable, The Impossible Build's "Why Google Is Spending
+     Billions..." (10.7x its channel median): a why-question about the bet, plus a face. Screenshot: node shot.cjs out.png t2-why-drilling.html -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Lilita; src: url(LilitaOne-latin.woff2) format("woff2"); }
+@font-face { font-family: Rubik9; src: url(rubik-900.woff2) format("woff2"); font-weight: 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #05080e; }
+.bg { position: absolute; inset: 0; background: url(fervo-blanford-rig.jpg) 62% 46% / cover; filter: saturate(.8) contrast(1.12) brightness(.5); }
+.warm { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 108%, rgba(255,110,15,.62) 0%, rgba(255,90,10,.2) 38%, rgba(0,0,0,0) 66%); }
+.vig { position: absolute; inset: 0; background: linear-gradient(92deg, rgba(3,6,11,.95) 0%, rgba(3,6,11,.78) 44%, rgba(3,6,11,.12) 76%); }
+.face { position: absolute; right: -96px; bottom: -34px; height: 712px; filter: drop-shadow(-14px 10px 30px rgba(0,0,0,.8)); }
+.t { position: absolute; left: 58px; top: 128px; font: 400 128px/.9 Lilita, sans-serif; color: #fff;
+     letter-spacing: -1px; -webkit-text-stroke: 10px #03060b; paint-order: stroke fill; text-shadow: 0 13px 0 rgba(0,0,0,.4); }
+.t em { font-style: normal; color: #1FD1FF; }
+.sub { position: absolute; left: 62px; top: 470px; font: 900 42px/1.2 Rubik9, sans-serif; color: #fff; opacity: .96;
+       text-shadow: 0 4px 12px rgba(0,0,0,.95); letter-spacing: .3px; }
+.chip { position: absolute; left: 62px; bottom: 56px; font: 900 40px/1 Rubik9, sans-serif; color: #03060b;
+        background: #1FD1FF; border: 6px solid #03060b; border-radius: 13px; padding: 11px 24px; }
+.g { position: absolute; left: 500px; bottom: 60px; height: 54px; filter: brightness(0) invert(1) opacity(.92); }
+</style></head><body>
+<div class="bg"></div><div class="warm"></div><div class="vig"></div>
+<img class="face" src="pichai-serious-clean.png">
+<div class="t">WHY IS<br>GOOGLE<br><em>DRILLING?</em></div>
+<div class="chip">2 KM DOWN · 191°C</div>
+<img class="g" src="google-logo.png">
+</body></html>

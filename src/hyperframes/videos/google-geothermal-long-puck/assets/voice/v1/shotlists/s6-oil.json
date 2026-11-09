@@ -1,0 +1,435 @@
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\ntrick"
+  }
+ ],
+ [
+  "But while",
+  "paper",
+  {
+   "wins": [
+    {
+     "img": "assets/img/real/shale-rig.jpg",
+     "x": 260,
+     "y": 190,
+     "w": 1400,
+     "h": 650,
+     "at": 0.05
+    }
+   ],
+   "pill": {
+    "text": "A shale drilling rig",
+    "x": 300,
+    "y": 810
+   }
+  }
+ ],
+ [
+  "During the shale",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 51,
+   "objs": [
+    {
+     "art": "rig",
+     "x": 520,
+     "w": 150
+    }
+   ],
+   "bores": [
+    {
+     "id": "o",
+     "x": 520,
+     "to": 2.2,
+     "turn": {
+      "dir": 1,
+      "len": 1.4,
+      "r": 140
+     },
+     "w": 36,
+     "at": "drill down",
+     "dur": 3.0,
+     "pod": "bit"
+    }
+   ],
+   "flow": [
+    {
+     "bore": "o",
+     "dir": "out",
+     "c": "#2A1C10",
+     "at": "flow out|-0.6",
+     "n": 18
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 0.6,
+     "x": 900,
+     "z": 0.62
+    }
+   ],
+   "labs": [
+    {
+     "x": 900,
+     "km": 1.95,
+     "big": "Sideways",
+     "name": "kilometers through the rock",
+     "at": "horizontally"
+    }
+   ]
+  }
+ ],
+ [
+  "Furvo's founder",
+  "graph",
+  {
+   "title": {
+    "text": "Tim Latimer · Fervo founder",
+    "at": 0.2,
+    "x": 300,
+    "y": 120
+   },
+   "notes": [
+    {
+     "text": "drilling engineer, Texas oil fields",
+     "x": 360,
+     "y": 330,
+     "at": "drilling engineer",
+     "cls": "sm"
+    },
+    {
+     "text": "same tricks...",
+     "x": 360,
+     "y": 500,
+     "at": "same tricks",
+     "cls": "lg"
+    },
+    {
+     "text": "→ for HEAT, not oil",
+     "x": 360,
+     "y": 660,
+     "at": "heat instead",
+     "cls": "lg r"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/img/fervo-logo.png",
+     "logo": true,
+     "x": 1300,
+     "y": 420,
+     "w": 420,
+     "at": "Latimer",
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ [
+  "At Project Red",
+  "blank",
+  {
+   "bv": "broll-02",
+   "src": "Footage: <b>Fervo Energy</b>",
+   "tags": [
+    {
+     "text": "Project Red · Nevada",
+     "cls": "chip",
+     "x": 120,
+     "y": 120,
+     "at": "Red"
+    }
+   ]
+  }
+ ],
+ [
+  "Furvo drilled",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 53,
+   "pxkm": 760,
+   "objs": [
+    {
+     "art": "rig",
+     "x": 600,
+     "w": 150
+    },
+    {
+     "art": "rig",
+     "x": 760,
+     "w": 150,
+     "at": "second well"
+    }
+   ],
+   "bores": [
+    {
+     "id": "a",
+     "x": 600,
+     "to": 2.35,
+     "turn": {
+      "dir": 1,
+      "len": 1.0,
+      "r": 120
+     },
+     "w": 34,
+     "at": "drilled",
+     "dur": 4.0,
+     "pod": "pill",
+     "until": "second well"
+    },
+    {
+     "id": "b",
+     "x": 760,
+     "to": 2.05,
+     "turn": {
+      "dir": 1,
+      "len": 0.9,
+      "r": 120
+     },
+     "w": 34,
+     "at": "second well",
+     "dur": 3.0,
+     "pod": "pill",
+     "until": "cracked"
+    }
+   ],
+   "cracks": {
+    "a": "a",
+    "b": "b",
+    "n": 7,
+    "at": "cracked"
+   },
+   "flow": [
+    {
+     "bore": "a",
+     "dir": "in",
+     "c": "#4FC3FF",
+     "at": "cold water"
+    },
+    {
+     "bore": "b",
+     "dir": "out",
+     "at": "comes back"
+    }
+   ],
+   "xflow": {
+    "a": "a",
+    "b": "b",
+    "at": "squeezes"
+   },
+   "glow": [
+    {
+     "x": 1000,
+     "km": 2.2,
+     "rx": 620,
+     "ry": 180,
+     "at": "cracked",
+     "to": 0.85
+    }
+   ],
+   "gauge": {
+    "max": 3,
+    "temp": true,
+    "at": "drilled",
+    "keys": [
+     {
+      "at": 0,
+      "d": 0,
+      "temp": 15
+     },
+     {
+      "at": "drilled",
+      "d": 2.35,
+      "temp": 191,
+      "dur": 3.4
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.05,
+     "x": 800,
+     "z": 0.9
+    },
+    {
+     "at": "drilled|+0.4",
+     "km": 1.3,
+     "x": 900,
+     "z": 0.8,
+     "dur": 2.2
+    },
+    {
+     "at": "sideways",
+     "km": 2.1,
+     "x": 1050,
+     "z": 0.95,
+     "dur": 1.8
+    }
+   ],
+   "labs": [
+    {
+     "x": 1180,
+     "km": 1.65,
+     "big": "Cold in",
+     "at": "cold water",
+     "out": "comes back"
+    },
+    {
+     "x": 1180,
+     "km": 1.65,
+     "big": "Hot out",
+     "at": "comes back",
+     "dot": false
+    }
+   ]
+  }
+ ],
+ [
+  "A sideways well",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 55,
+   "pxkm": 700,
+   "bores": [
+    {
+     "id": "s",
+     "x": 520,
+     "to": 2.3,
+     "w": 34,
+     "pod": "none"
+    },
+    {
+     "id": "h",
+     "x": 900,
+     "to": 2.3,
+     "turn": {
+      "dir": 1,
+      "len": 1.15,
+      "r": 110
+     },
+     "w": 34,
+     "pod": "none"
+    }
+   ],
+   "glow": [
+    {
+     "x": 520,
+     "km": 2.3,
+     "rx": 120,
+     "ry": 90,
+     "at": 0.3,
+     "to": 1
+    },
+    {
+     "x": 1300,
+     "km": 2.3,
+     "rx": 520,
+     "ry": 110,
+     "at": "far more",
+     "to": 1
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.6,
+     "x": 950,
+     "z": 0.8
+    }
+   ],
+   "labs": [
+    {
+     "x": 380,
+     "km": 1.85,
+     "big": "Straight",
+     "name": "a little hot rock",
+     "at": "straight one",
+     "dot": false
+    },
+    {
+     "x": 1120,
+     "km": 1.85,
+     "big": "Sideways",
+     "name": "far more hot rock",
+     "at": "far more",
+     "dot": false
+    }
+   ]
+  }
+ ],
+ [
+  "In a 30day",
+  "blue",
+  {
+   "prop": {
+    "art": "plant",
+    "w": 560
+   },
+   "nums": [
+    {
+     "big": "3.5 MW",
+     "small": "30-day test · 2023",
+     "x": 120,
+     "y": 150,
+     "at": "produced",
+     "count": [
+      0,
+      3.5,
+      1.0,
+      1,
+      " MW"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  "Their first",
+  "cbars",
+  {
+   "title": "Days to drill one well",
+   "unit": " days",
+   "labW": 560,
+   "items": [
+    {
+     "lab": "First well · 2022",
+     "v": 72,
+     "at": "seventy"
+    },
+    {
+     "lab": "Cape well · 2024",
+     "v": 21,
+     "hi": true,
+     "at": "twenty"
+    }
+   ],
+   "tags": [
+    {
+     "text": "$9.4M → $4.8M per well",
+     "cls": "chip",
+     "x": 1180,
+     "y": 820,
+     "at": "cost of each"
+    }
+   ],
+   "gv": {
+    "src": "deal-with-it",
+    "x": 1280,
+    "y": 150,
+    "w": 520,
+    "at": "twenty|+0.3",
+    "dur": 2.0,
+    "rot": 3
+   },
+   "src": "Fervo Energy, 2024"
+  }
+ ]
+]

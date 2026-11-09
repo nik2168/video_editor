@@ -33,8 +33,12 @@ def best(v):
     return max(files, key=lambda f: f["width"])
 
 
+# real footage only: AI-generated / CGI clips never show up (user rule 2026-11-08; still eyeball the sheet)
+FAKE = ("ai generated", "3d", "animation", "cartoon", "render", "cgi", "animated")
+
+
 def find(query, n=8):
-    hits = api(q=query, per_page=max(3, n))["hits"][:n]
+    hits = [v for v in api(q=query, per_page=50)["hits"] if not any(w in v["tags"].lower() for w in FAKE)][:n]
     for i, v in enumerate(hits):
         f = best(v)
         print(f"{i}  id={v['id']}  {v['duration']:>3}s  {f['width']}x{f['height']}  {v['tags']}")
@@ -62,7 +66,9 @@ def get(vid, out):
     v = api(id=vid)["hits"][0]
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    urllib.request.urlretrieve(best(v)["url"], out)
+    # the CDN answers 400 to urllib now and then (2026-11-01); curl with a browser UA is reliable
+    import subprocess
+    subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-o", str(out), best(v)["url"]], check=True)
     cred = out.parent / "CREDITS.md"
     if not cred.exists():
         cred.write_text("# Stock video (Pixabay Content License, free to use, no attribution required)\n")

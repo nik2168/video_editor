@@ -1,0 +1,852 @@
+[
+{
+"text": "The",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "second",
+"start": 0.16,
+"end": 0.48
+},
+{
+"text": "type",
+"start": 0.48,
+"end": 0.72
+},
+{
+"text": "is",
+"start": 0.72,
+"end": 0.8
+},
+{
+"text": "the",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "vibe",
+"start": 0.96,
+"end": 1.36
+},
+{
+"text": "coder.",
+"start": 1.36,
+"end": 2.0
+},
+{
+"text": "The",
+"start": 2.0,
+"end": 2.16
+},
+{
+"text": "name",
+"start": 2.16,
+"end": 2.4
+},
+{
+"text": "comes",
+"start": 2.4,
+"end": 2.64
+},
+{
+"text": "from",
+"start": 2.64,
+"end": 2.8
+},
+{
+"text": "a",
+"start": 2.8,
+"end": 2.96
+},
+{
+"text": "post",
+"start": 2.96,
+"end": 3.2
+},
+{
+"text": "by",
+"start": 3.2,
+"end": 3.36
+},
+{
+"text": "Andrei",
+"start": 3.36,
+"end": 3.6
+},
+{
+"text": "Karpathi",
+"start": 3.76,
+"end": 4.72
+},
+{
+"text": "in",
+"start": 4.72,
+"end": 4.88
+},
+{
+"text": "February",
+"start": 4.88,
+"end": 5.28
+},
+{
+"text": "2025.",
+"start": 5.28,
+"end": 6.16
+},
+{
+"text": "He",
+"start": 6.16,
+"end": 6.32
+},
+{
+"text": "described",
+"start": 6.32,
+"end": 6.8
+},
+{
+"text": "a",
+"start": 6.8,
+"end": 6.88
+},
+{
+"text": "new",
+"start": 6.88,
+"end": 7.04
+},
+{
+"text": "kind",
+"start": 7.04,
+"end": 7.2
+},
+{
+"text": "of",
+"start": 7.2,
+"end": 7.28
+},
+{
+"text": "coding",
+"start": 7.28,
+"end": 7.68
+},
+{
+"text": "where",
+"start": 7.68,
+"end": 7.84
+},
+{
+"text": "you",
+"start": 7.84,
+"end": 8.08
+},
+{
+"text": "fully",
+"start": 8.08,
+"end": 8.32
+},
+{
+"text": "give",
+"start": 8.32,
+"end": 8.48
+},
+{
+"text": "in",
+"start": 8.48,
+"end": 8.64
+},
+{
+"text": "to",
+"start": 8.64,
+"end": 8.72
+},
+{
+"text": "the",
+"start": 8.72,
+"end": 8.8
+},
+{
+"text": "vibes",
+"start": 8.8,
+"end": 9.2
+},
+{
+"text": "and",
+"start": 9.2,
+"end": 9.36
+},
+{
+"text": "forget",
+"start": 9.36,
+"end": 9.68
+},
+{
+"text": "that",
+"start": 9.68,
+"end": 9.84
+},
+{
+"text": "the",
+"start": 9.84,
+"end": 9.92
+},
+{
+"text": "code",
+"start": 9.92,
+"end": 10.16
+},
+{
+"text": "even",
+"start": 10.16,
+"end": 10.4
+},
+{
+"text": "exists.",
+"start": 10.4,
+"end": 10.88
+},
+{
+"text": "He",
+"start": 11.04,
+"end": 11.28
+},
+{
+"text": "also",
+"start": 11.28,
+"end": 11.44
+},
+{
+"text": "said",
+"start": 11.44,
+"end": 11.68
+},
+{
+"text": "he",
+"start": 11.68,
+"end": 11.84
+},
+{
+"text": "accepts",
+"start": 11.84,
+"end": 12.24
+},
+{
+"text": "all",
+"start": 12.24,
+"end": 12.32
+},
+{
+"text": "the",
+"start": 12.32,
+"end": 12.48
+},
+{
+"text": "changes",
+"start": 12.48,
+"end": 12.8
+},
+{
+"text": "and",
+"start": 12.8,
+"end": 12.96
+},
+{
+"text": "doesn't",
+"start": 12.96,
+"end": 13.2
+},
+{
+"text": "read",
+"start": 13.2,
+"end": 13.36
+},
+{
+"text": "the",
+"start": 13.36,
+"end": 13.52
+},
+{
+"text": "diffs",
+"start": 13.52,
+"end": 13.92
+},
+{
+"text": "anymore.",
+"start": 14.0,
+"end": 14.48
+},
+{
+"text": "But",
+"start": 14.48,
+"end": 14.64
+},
+{
+"text": "he",
+"start": 14.64,
+"end": 14.8
+},
+{
+"text": "was",
+"start": 14.8,
+"end": 14.96
+},
+{
+"text": "clear",
+"start": 14.96,
+"end": 15.28
+},
+{
+"text": "that",
+"start": 15.28,
+"end": 15.44
+},
+{
+"text": "this",
+"start": 15.44,
+"end": 15.6
+},
+{
+"text": "was",
+"start": 15.6,
+"end": 15.76
+},
+{
+"text": "for",
+"start": 15.76,
+"end": 15.92
+},
+{
+"text": "throwaway",
+"start": 15.92,
+"end": 16.48
+},
+{
+"text": "weekend",
+"start": 16.48,
+"end": 16.88
+},
+{
+"text": "projects.",
+"start": 16.88,
+"end": 17.28
+},
+{
+"text": "The",
+"start": 17.28,
+"end": 17.44
+},
+{
+"text": "vibe",
+"start": 17.44,
+"end": 17.76
+},
+{
+"text": "coder",
+"start": 17.76,
+"end": 18.16
+},
+{
+"text": "takes",
+"start": 18.16,
+"end": 18.4
+},
+{
+"text": "that",
+"start": 18.4,
+"end": 18.56
+},
+{
+"text": "idea",
+"start": 18.56,
+"end": 18.88
+},
+{
+"text": "and",
+"start": 18.88,
+"end": 19.04
+},
+{
+"text": "uses",
+"start": 19.04,
+"end": 19.36
+},
+{
+"text": "it",
+"start": 19.36,
+"end": 19.52
+},
+{
+"text": "to",
+"start": 19.52,
+"end": 19.68
+},
+{
+"text": "build",
+"start": 19.68,
+"end": 19.92
+},
+{
+"text": "real",
+"start": 19.92,
+"end": 20.08
+},
+{
+"text": "products.",
+"start": 20.24,
+"end": 20.88
+},
+{
+"text": "They",
+"start": 20.88,
+"end": 21.12
+},
+{
+"text": "often",
+"start": 21.12,
+"end": 21.44
+},
+{
+"text": "don't",
+"start": 21.44,
+"end": 21.68
+},
+{
+"text": "write",
+"start": 21.68,
+"end": 21.92
+},
+{
+"text": "the",
+"start": 21.92,
+"end": 22.08
+},
+{
+"text": "code",
+"start": 22.08,
+"end": 22.32
+},
+{
+"text": "themselves.",
+"start": 22.32,
+"end": 22.96
+},
+{
+"text": "They",
+"start": 22.96,
+"end": 23.12
+},
+{
+"text": "describe",
+"start": 23.12,
+"end": 23.6
+},
+{
+"text": "what",
+"start": 23.6,
+"end": 23.76
+},
+{
+"text": "they",
+"start": 23.76,
+"end": 23.92
+},
+{
+"text": "want",
+"start": 23.92,
+"end": 24.08
+},
+{
+"text": "in",
+"start": 24.08,
+"end": 24.24
+},
+{
+"text": "a",
+"start": 24.24,
+"end": 24.32
+},
+{
+"text": "chat",
+"start": 24.32,
+"end": 24.64
+},
+{
+"text": "window",
+"start": 24.64,
+"end": 24.96
+},
+{
+"text": "until",
+"start": 24.96,
+"end": 25.28
+},
+{
+"text": "the",
+"start": 25.28,
+"end": 25.36
+},
+{
+"text": "app",
+"start": 25.36,
+"end": 25.6
+},
+{
+"text": "works",
+"start": 25.6,
+"end": 25.84
+},
+{
+"text": "that",
+"start": 25.92,
+"end": 26.16
+},
+{
+"text": "can",
+"start": 26.16,
+"end": 26.32
+},
+{
+"text": "get",
+"start": 26.32,
+"end": 26.48
+},
+{
+"text": "a",
+"start": 26.48,
+"end": 26.56
+},
+{
+"text": "product",
+"start": 26.56,
+"end": 26.88
+},
+{
+"text": "out",
+"start": 26.88,
+"end": 27.12
+},
+{
+"text": "quickly.",
+"start": 27.12,
+"end": 27.76
+},
+{
+"text": "The",
+"start": 27.76,
+"end": 27.92
+},
+{
+"text": "problem",
+"start": 27.92,
+"end": 28.24
+},
+{
+"text": "is",
+"start": 28.24,
+"end": 28.4
+},
+{
+"text": "the",
+"start": 28.4,
+"end": 28.56
+},
+{
+"text": "parts",
+"start": 28.56,
+"end": 28.88
+},
+{
+"text": "nobody",
+"start": 28.88,
+"end": 29.12
+},
+{
+"text": "looked",
+"start": 29.12,
+"end": 29.28
+},
+{
+"text": "at.",
+"start": 29.28,
+"end": 29.52
+},
+{
+"text": "In",
+"start": 29.6,
+"end": 29.76
+},
+{
+"text": "March",
+"start": 29.76,
+"end": 30.08
+},
+{
+"text": "2025,",
+"start": 30.08,
+"end": 30.96
+},
+{
+"text": "a",
+"start": 30.96,
+"end": 31.12
+},
+{
+"text": "security",
+"start": 31.12,
+"end": 31.52
+},
+{
+"text": "researcher",
+"start": 31.52,
+"end": 32.08
+},
+{
+"text": "scanned",
+"start": 32.08,
+"end": 32.48
+},
+{
+"text": "apps",
+"start": 32.48,
+"end": 32.8
+},
+{
+"text": "built",
+"start": 32.8,
+"end": 32.96
+},
+{
+"text": "on",
+"start": 32.96,
+"end": 33.12
+},
+{
+"text": "the",
+"start": 33.12,
+"end": 33.2
+},
+{
+"text": "vibe",
+"start": 33.2,
+"end": 33.6
+},
+{
+"text": "coding",
+"start": 33.6,
+"end": 33.92
+},
+{
+"text": "platform",
+"start": 33.92,
+"end": 34.16
+},
+{
+"text": "Lowable",
+"start": 34.32,
+"end": 34.96
+},
+{
+"text": "and",
+"start": 35.2,
+"end": 35.44
+},
+{
+"text": "found",
+"start": 35.44,
+"end": 35.68
+},
+{
+"text": "that",
+"start": 35.68,
+"end": 35.92
+},
+{
+"text": "170",
+"start": 35.92,
+"end": 36.56
+},
+{
+"text": "out",
+"start": 36.72,
+"end": 36.88
+},
+{
+"text": "of",
+"start": 36.88,
+"end": 37.04
+},
+{
+"text": "1645",
+"start": 37.04,
+"end": 38.4
+},
+{
+"text": "had",
+"start": 38.72,
+"end": 38.96
+},
+{
+"text": "their",
+"start": 38.96,
+"end": 39.12
+},
+{
+"text": "databases",
+"start": 39.12,
+"end": 39.84
+},
+{
+"text": "open",
+"start": 39.84,
+"end": 40.16
+},
+{
+"text": "to",
+"start": 40.16,
+"end": 40.4
+},
+{
+"text": "anyone",
+"start": 40.4,
+"end": 40.8
+},
+{
+"text": "who",
+"start": 40.8,
+"end": 40.96
+},
+{
+"text": "knew",
+"start": 40.96,
+"end": 41.2
+},
+{
+"text": "where",
+"start": 41.2,
+"end": 41.44
+},
+{
+"text": "to",
+"start": 41.44,
+"end": 41.52
+},
+{
+"text": "look.",
+"start": 41.52,
+"end": 41.92
+},
+{
+"text": "Lovable",
+"start": 41.92,
+"end": 42.4
+},
+{
+"text": "disputes",
+"start": 42.56,
+"end": 42.96
+},
+{
+"text": "the",
+"start": 42.96,
+"end": 43.04
+},
+{
+"text": "report,",
+"start": 43.04,
+"end": 43.44
+},
+{
+"text": "so",
+"start": 43.44,
+"end": 43.6
+},
+{
+"text": "keep",
+"start": 43.6,
+"end": 43.84
+},
+{
+"text": "that",
+"start": 43.84,
+"end": 44.0
+},
+{
+"text": "in",
+"start": 44.0,
+"end": 44.08
+},
+{
+"text": "mind.",
+"start": 44.08,
+"end": 44.4
+},
+{
+"text": "Still,",
+"start": 44.4,
+"end": 44.8
+},
+{
+"text": "it",
+"start": 44.8,
+"end": 44.96
+},
+{
+"text": "shows",
+"start": 44.96,
+"end": 45.2
+},
+{
+"text": "that",
+"start": 45.2,
+"end": 45.44
+},
+{
+"text": "working",
+"start": 45.44,
+"end": 45.76
+},
+{
+"text": "code",
+"start": 45.92,
+"end": 46.16
+},
+{
+"text": "and",
+"start": 46.16,
+"end": 46.24
+},
+{
+"text": "safe",
+"start": 46.24,
+"end": 46.56
+},
+{
+"text": "code",
+"start": 46.56,
+"end": 46.8
+},
+{
+"text": "are",
+"start": 46.8,
+"end": 46.96
+},
+{
+"text": "not",
+"start": 46.96,
+"end": 47.04
+},
+{
+"text": "the",
+"start": 47.04,
+"end": 47.12
+},
+{
+"text": "same",
+"start": 47.12,
+"end": 47.36
+},
+{
+"text": "thing.",
+"start": 47.36,
+"end": 47.6
+}
+]

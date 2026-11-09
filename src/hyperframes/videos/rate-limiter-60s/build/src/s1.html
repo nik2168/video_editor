@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [
+  0,
+  "sys",
+  {
+   "nodes": [
+    {
+     "id": "client",
+     "img": "assets/logos/client.svg",
+     "label": "Client",
+     "x": 260,
+     "y": 470
+    },
+    {
+     "id": "backend",
+     "img": "assets/logos/AmazonEC2.svg",
+     "label": "Backend",
+     "sub": "your service",
+     "x": 720,
+     "y": 470
+    },
+    {
+     "id": "gateway",
+     "img": "assets/logos/AmazonAPIGateway.svg",
+     "label": "API Gateway",
+     "x": 260,
+     "y": 760
+    },
+    {
+     "id": "redis",
+     "img": "assets/logos/redis.svg",
+     "label": "Redis",
+     "sub": "token buckets",
+     "x": 720,
+     "y": 760
+    },
+    {
+     "id": "workers",
+     "img": "assets/logos/AWSLambda.svg",
+     "label": "Workers",
+     "x": 260,
+     "y": 1050
+    },
+    {
+     "id": "queue",
+     "img": "assets/logos/AmazonSimpleQueueService.svg",
+     "label": "Queue",
+     "x": 720,
+     "y": 1050
+    },
+    {
+     "id": "admin",
+     "img": "assets/logos/admin.svg",
+     "label": "Admin",
+     "x": 720,
+     "y": 1340
+    }
+   ],
+   "edges": [
+    {
+     "a": "client",
+     "b": "gateway",
+     "at": "reaches"
+    },
+    {
+     "a": "gateway",
+     "b": "redis",
+     "at": "asks"
+    },
+    {
+     "a": "gateway",
+     "b": "backend",
+     "at": "goes through"
+    },
+    {
+     "a": "admin",
+     "b": "queue",
+     "at": "publishes"
+    },
+    {
+     "a": "queue",
+     "b": "workers",
+     "at": "Workers"
+    },
+    {
+     "a": "workers",
+     "b": "gateway",
+     "at": "update"
+    }
+   ],
+   "dim": {
+    "at": "A client|-0.2"
+   },
+   "all": {
+    "at": "The full"
+   },
+   "lit": [
+    {
+     "id": "client",
+     "at": "client"
+    },
+    {
+     "id": "gateway",
+     "at": "API"
+    },
+    {
+     "id": "redis",
+     "at": "Redis"
+    },
+    {
+     "id": "backend",
+     "at": "backend"
+    },
+    {
+     "id": "admin",
+     "at": "admin"
+    },
+    {
+     "id": "queue",
+     "at": "queue"
+    },
+    {
+     "id": "workers",
+     "at": "Workers|+0.2"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 490,
+     "y": 800,
+     "z": 1
+    },
+    {
+     "at": "A client|-0.2",
+     "x": 260,
+     "y": 560,
+     "z": 1.5
+    },
+    {
+     "at": "Before anything",
+     "x": 490,
+     "y": 760,
+     "z": 1.15
+    },
+    {
+     "at": "Every user",
+     "x": 720,
+     "y": 760,
+     "z": 1.7
+    },
+    {
+     "at": "If there's",
+     "x": 490,
+     "y": 615,
+     "z": 1.15
+    },
+    {
+     "at": "The gateway sends",
+     "x": 260,
+     "y": 615,
+     "z": 1.4
+    },
+    {
+     "at": "Now say",
+     "x": 490,
+     "y": 1120,
+     "z": 1.1
+    },
+    {
+     "at": "An admin",
+     "x": 720,
+     "y": 1240,
+     "z": 1.45
+    },
+    {
+     "at": "Workers",
+     "x": 490,
+     "y": 1120,
+     "z": 1.15
+    },
+    {
+     "at": "update",
+     "x": 260,
+     "y": 905,
+     "z": 1.3
+    },
+    {
+     "at": "Nothing",
+     "x": 490,
+     "y": 800,
+     "z": 1
+    }
+   ],
+   "pk": [
+    {
+     "e": "client>gateway",
+     "at": "sends",
+     "dur": 1.0
+    },
+    {
+     "e": "gateway>redis",
+     "at": "asks",
+     "dur": 0.7
+    },
+    {
+     "e": "gateway>redis",
+     "at": "If there's",
+     "dur": 0.3
+    },
+    {
+     "e": "gateway>redis",
+     "at": "If there's|+0.32",
+     "dur": 0.3,
+     "rev": true
+    },
+    {
+     "e": "gateway>backend",
+     "at": "goes through",
+     "dur": 0.7
+    },
+    {
+     "e": "gateway>backend",
+     "at": "never",
+     "dur": 0.4,
+     "c": "red",
+     "stop": 0.55
+    },
+    {
+     "e": "client>gateway",
+     "at": "sends#2",
+     "dur": 0.6,
+     "rev": true,
+     "c": "red"
+    },
+    {
+     "e": "admin>queue",
+     "at": "publishes",
+     "dur": 0.8,
+     "c": "blue"
+    },
+    {
+     "e": "queue>workers",
+     "at": "Workers",
+     "dur": 0.8,
+     "c": "blue"
+    },
+    {
+     "e": "workers>gateway",
+     "at": "update",
+     "dur": 0.8,
+     "c": "blue"
+    }
+   ],
+   "wl": [
+    {
+     "text": "token left?",
+     "x": 490,
+     "y": 655,
+     "at": "does this",
+     "out": "Every user",
+     "cls": "grn"
+    },
+    {
+     "text": "in memory",
+     "x": 720,
+     "y": 625,
+     "at": "memory",
+     "out": "If there's"
+    },
+    {
+     "text": "✓",
+     "x": 720,
+     "y": 330,
+     "at": "service",
+     "out": "If the bucket",
+     "cls": "sym ok"
+    },
+    {
+     "text": "✕",
+     "x": 490,
+     "y": 615,
+     "at": "never",
+     "out": "The gateway sends",
+     "cls": "sym"
+    },
+    {
+     "text": "429",
+     "x": 260,
+     "y": 590,
+     "at": "429",
+     "out": "Now say",
+     "cls": "stamp xl",
+     "rot": -5
+    },
+    {
+     "text": "limit: 100",
+     "x": 260,
+     "y": 625,
+     "at": "the limits",
+     "out": "memory config",
+     "cls": "mono"
+    },
+    {
+     "text": "limit: 50",
+     "x": 260,
+     "y": 625,
+     "at": "memory config",
+     "out": "The full",
+     "cls": "mono"
+    },
+    {
+     "text": "limit: 50",
+     "x": 480,
+     "y": 1340,
+     "at": "new config",
+     "out": "The full",
+     "cls": "mono"
+    },
+    {
+     "text": "<img src=\"assets/logos/aws.svg\"> APIs / SDKs",
+     "x": 260,
+     "y": 905,
+     "at": "AWS",
+     "out": "Nothing",
+     "cls": "aws"
+    }
+   ],
+   "bucket": {
+    "x": 490,
+    "y": 830,
+    "w": 560,
+    "label": "user_42's bucket",
+    "tokens": 7,
+    "wins": [
+     {
+      "at": "own",
+      "out": "We use"
+     },
+     {
+      "at": "If the bucket",
+      "out": "the request never"
+     }
+    ],
+    "take": [
+     {
+      "at": "takes"
+     }
+    ],
+    "refill": [
+     {
+      "at": "refills"
+     }
+    ],
+    "empty": {
+     "at": "bucket is",
+     "dur": 0.5
+    }
+   },
+   "clock": {
+    "x": 840,
+    "y": 262,
+    "r": 56,
+    "from": 60
+   },
+   "veil": [
+    {
+     "at": 0,
+     "out": "A client|-0.2"
+    },
+    {
+     "at": "The full"
+    }
+   ],
+   "title": {
+    "text": "Rate<br>Limiter<em>429</em>",
+    "wins": [
+     {
+      "at": 0,
+      "out": "A client|-0.2"
+     },
+     {
+      "at": "^comments|+0.15"
+     }
+    ]
+   },
+   "clips": [
+    {
+     "src": "oprah-you-get-a",
+     "at": "Every user",
+     "dur": 2.3,
+     "y": 276,
+     "w": 540,
+     "cap": "You get a bucket!"
+    },
+    {
+     "src": "sonic-fast",
+     "at": "so the check",
+     "dur": 2.0,
+     "y": 1000,
+     "w": 760
+    },
+    {
+     "src": "michael-scott-no",
+     "at": "too many",
+     "dur": 1.3,
+     "y": 1040,
+     "w": 680,
+     "cap": "Too many requests"
+    },
+    {
+     "src": "roll-safe",
+     "at": "Nothing",
+     "dur": 2.4,
+     "y": 560,
+     "w": 860,
+     "cap": "No restart needed"
+    }
+   ],
+   "tags": [
+    {
+     "text": "-1 token",
+     "cls": "callout md",
+     "x": 240,
+     "y": 380,
+     "at": "takes",
+     "out": "refills",
+     "rot": -3
+    },
+    {
+     "text": "+1 refill",
+     "cls": "callout md",
+     "x": 240,
+     "y": 380,
+     "at": "refills",
+     "out": "We use",
+     "rot": 3
+    },
+    {
+     "text": "~1 ms",
+     "cls": "callout",
+     "x": 240,
+     "y": 340,
+     "at": "millisecond",
+     "out": "If there's",
+     "rot": -3
+    },
+    {
+     "text": "Full video<br>in comments",
+     "cls": "callout md w",
+     "x": 190,
+     "y": 400,
+     "at": "The full",
+     "out": "^comments|+0.15",
+     "rot": -2
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/long-thumb.png",
+     "x": 70,
+     "y": 680,
+     "w": 840,
+     "h": 472,
+     "at": "The full",
+     "out": "^comments|+0.15",
+     "rot": -2
+    }
+   ]
+  }
+ ]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+        /*@CUT_CSS*/
+        .st.ca .mark { top: auto; bottom: 470px; left: 72px; }
+      </style>
+
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="@D@">
+        <div class="st sm ca"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        /*@CUT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s1-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

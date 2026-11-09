@@ -1,0 +1,852 @@
+[
+{
+"text": "And",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "people",
+"start": 0.24,
+"end": 0.48
+},
+{
+"text": "have",
+"start": 0.48,
+"end": 0.72
+},
+{
+"text": "been",
+"start": 0.72,
+"end": 0.88
+},
+{
+"text": "finding",
+"start": 0.88,
+"end": 1.28
+},
+{
+"text": "those",
+"start": 1.28,
+"end": 1.52
+},
+{
+"text": "spots",
+"start": 1.52,
+"end": 1.92
+},
+{
+"text": "for",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "over",
+"start": 2.08,
+"end": 2.32
+},
+{
+"text": "a",
+"start": 2.32,
+"end": 2.48
+},
+{
+"text": "hundred",
+"start": 2.48,
+"end": 2.8
+},
+{
+"text": "years.",
+"start": 2.8,
+"end": 3.52
+},
+{
+"text": "In",
+"start": 3.52,
+"end": 3.68
+},
+{
+"text": "1904,",
+"start": 3.68,
+"end": 4.48
+},
+{
+"text": "in",
+"start": 4.48,
+"end": 4.64
+},
+{
+"text": "Lar",
+"start": 4.64,
+"end": 5.12
+},
+{
+"text": "de",
+"start": 5.12,
+"end": 5.28
+},
+{
+"text": "Relo,",
+"start": 5.44,
+"end": 6.0
+},
+{
+"text": "Italy,",
+"start": 6.0,
+"end": 6.48
+},
+{
+"text": "a",
+"start": 6.48,
+"end": 6.64
+},
+{
+"text": "prince",
+"start": 6.64,
+"end": 6.8
+},
+{
+"text": "named",
+"start": 6.8,
+"end": 7.12
+},
+{
+"text": "Piero",
+"start": 7.12,
+"end": 7.6
+},
+{
+"text": "Ginori",
+"start": 7.6,
+"end": 8.24
+},
+{
+"text": "Conti",
+"start": 8.32,
+"end": 8.72
+},
+{
+"text": "hooked",
+"start": 8.88,
+"end": 9.2
+},
+{
+"text": "a",
+"start": 9.2,
+"end": 9.28
+},
+{
+"text": "small",
+"start": 9.28,
+"end": 9.6
+},
+{
+"text": "generator",
+"start": 9.6,
+"end": 10.16
+},
+{
+"text": "to",
+"start": 10.16,
+"end": 10.32
+},
+{
+"text": "a",
+"start": 10.32,
+"end": 10.4
+},
+{
+"text": "jet",
+"start": 10.4,
+"end": 10.72
+},
+{
+"text": "of",
+"start": 10.72,
+"end": 10.88
+},
+{
+"text": "natural",
+"start": 10.88,
+"end": 11.28
+},
+{
+"text": "steam",
+"start": 11.28,
+"end": 11.76
+},
+{
+"text": "and",
+"start": 11.76,
+"end": 11.92
+},
+{
+"text": "lit",
+"start": 11.92,
+"end": 12.24
+},
+{
+"text": "up",
+"start": 12.24,
+"end": 12.4
+},
+{
+"text": "a",
+"start": 12.4,
+"end": 12.48
+},
+{
+"text": "handful",
+"start": 12.48,
+"end": 12.88
+},
+{
+"text": "of",
+"start": 12.88,
+"end": 13.04
+},
+{
+"text": "light",
+"start": 13.04,
+"end": 13.36
+},
+{
+"text": "bulbs.",
+"start": 13.36,
+"end": 14.48
+},
+{
+"text": "By",
+"start": 14.48,
+"end": 14.72
+},
+{
+"text": "1913,",
+"start": 14.72,
+"end": 15.84
+},
+{
+"text": "there",
+"start": 15.84,
+"end": 16.0
+},
+{
+"text": "was",
+"start": 16.0,
+"end": 16.16
+},
+{
+"text": "a",
+"start": 16.16,
+"end": 16.32
+},
+{
+"text": "real",
+"start": 16.32,
+"end": 16.56
+},
+{
+"text": "power",
+"start": 16.56,
+"end": 16.88
+},
+{
+"text": "plant",
+"start": 16.88,
+"end": 17.28
+},
+{
+"text": "there,",
+"start": 17.28,
+"end": 17.52
+},
+{
+"text": "and",
+"start": 17.52,
+"end": 17.68
+},
+{
+"text": "that",
+"start": 17.68,
+"end": 17.84
+},
+{
+"text": "valley",
+"start": 17.84,
+"end": 18.32
+},
+{
+"text": "is",
+"start": 18.32,
+"end": 18.56
+},
+{
+"text": "still",
+"start": 18.56,
+"end": 18.8
+},
+{
+"text": "making",
+"start": 18.8,
+"end": 19.12
+},
+{
+"text": "electricity",
+"start": 19.12,
+"end": 19.84
+},
+{
+"text": "today.",
+"start": 19.84,
+"end": 20.48
+},
+{
+"text": "Since",
+"start": 20.48,
+"end": 20.8
+},
+{
+"text": "then,",
+"start": 20.8,
+"end": 21.2
+},
+{
+"text": "geothermal",
+"start": 21.2,
+"end": 22.16
+},
+{
+"text": "has",
+"start": 22.16,
+"end": 22.32
+},
+{
+"text": "spread",
+"start": 22.32,
+"end": 22.72
+},
+{
+"text": "to",
+"start": 22.72,
+"end": 22.88
+},
+{
+"text": "about",
+"start": 22.88,
+"end": 23.2
+},
+{
+"text": "35",
+"start": 23.2,
+"end": 23.92
+},
+{
+"text": "countries.",
+"start": 23.92,
+"end": 25.2
+},
+{
+"text": "In",
+"start": 25.2,
+"end": 25.44
+},
+{
+"text": "Iceland,",
+"start": 25.44,
+"end": 26.16
+},
+{
+"text": "it",
+"start": 26.16,
+"end": 26.32
+},
+{
+"text": "makes",
+"start": 26.32,
+"end": 26.64
+},
+{
+"text": "almost",
+"start": 26.64,
+"end": 26.96
+},
+{
+"text": "a",
+"start": 26.96,
+"end": 27.12
+},
+{
+"text": "third",
+"start": 27.12,
+"end": 27.44
+},
+{
+"text": "of",
+"start": 27.44,
+"end": 27.52
+},
+{
+"text": "the",
+"start": 27.52,
+"end": 27.68
+},
+{
+"text": "electricity,",
+"start": 27.68,
+"end": 28.4
+},
+{
+"text": "and",
+"start": 28.4,
+"end": 28.56
+},
+{
+"text": "it",
+"start": 28.56,
+"end": 28.72
+},
+{
+"text": "heats",
+"start": 28.72,
+"end": 29.2
+},
+{
+"text": "about",
+"start": 29.2,
+"end": 29.44
+},
+{
+"text": "9",
+"start": 29.44,
+"end": 29.84
+},
+{
+"text": "out",
+"start": 29.84,
+"end": 30.0
+},
+{
+"text": "of",
+"start": 30.0,
+"end": 30.16
+},
+{
+"text": "10",
+"start": 30.16,
+"end": 30.56
+},
+{
+"text": "homes.",
+"start": 30.56,
+"end": 31.2
+},
+{
+"text": "In",
+"start": 31.2,
+"end": 31.44
+},
+{
+"text": "Kenya,",
+"start": 31.44,
+"end": 32.0
+},
+{
+"text": "it's",
+"start": 32.0,
+"end": 32.24
+},
+{
+"text": "around",
+"start": 32.24,
+"end": 32.56
+},
+{
+"text": "40%",
+"start": 32.56,
+"end": 33.2
+},
+{
+"text": "of",
+"start": 33.28,
+"end": 33.44
+},
+{
+"text": "all",
+"start": 33.44,
+"end": 33.6
+},
+{
+"text": "the",
+"start": 33.6,
+"end": 33.76
+},
+{
+"text": "power",
+"start": 33.76,
+"end": 34.16
+},
+{
+"text": "in",
+"start": 34.16,
+"end": 34.32
+},
+{
+"text": "the",
+"start": 34.32,
+"end": 34.48
+},
+{
+"text": "country.",
+"start": 34.48,
+"end": 35.6
+},
+{
+"text": "And",
+"start": 35.6,
+"end": 35.84
+},
+{
+"text": "in",
+"start": 35.84,
+"end": 36.08
+},
+{
+"text": "California,",
+"start": 36.08,
+"end": 36.8
+},
+{
+"text": "a",
+"start": 36.8,
+"end": 36.96
+},
+{
+"text": "field",
+"start": 36.96,
+"end": 37.2
+},
+{
+"text": "called",
+"start": 37.2,
+"end": 37.44
+},
+{
+"text": "the",
+"start": 37.44,
+"end": 37.6
+},
+{
+"text": "Geysers",
+"start": 37.6,
+"end": 38.4
+},
+{
+"text": "is",
+"start": 38.48,
+"end": 38.64
+},
+{
+"text": "the",
+"start": 38.64,
+"end": 38.72
+},
+{
+"text": "biggest",
+"start": 38.72,
+"end": 39.12
+},
+{
+"text": "geothermal",
+"start": 39.12,
+"end": 39.84
+},
+{
+"text": "complex",
+"start": 40.0,
+"end": 40.48
+},
+{
+"text": "in",
+"start": 40.48,
+"end": 40.64
+},
+{
+"text": "the",
+"start": 40.64,
+"end": 40.8
+},
+{
+"text": "world.",
+"start": 40.8,
+"end": 41.28
+},
+{
+"text": "But",
+"start": 41.28,
+"end": 41.52
+},
+{
+"text": "add",
+"start": 41.52,
+"end": 41.76
+},
+{
+"text": "it",
+"start": 41.76,
+"end": 41.92
+},
+{
+"text": "all",
+"start": 41.92,
+"end": 42.08
+},
+{
+"text": "up,",
+"start": 42.08,
+"end": 42.32
+},
+{
+"text": "and",
+"start": 42.32,
+"end": 42.56
+},
+{
+"text": "the",
+"start": 42.56,
+"end": 42.64
+},
+{
+"text": "whole",
+"start": 42.64,
+"end": 42.88
+},
+{
+"text": "planet",
+"start": 42.88,
+"end": 43.28
+},
+{
+"text": "has",
+"start": 43.28,
+"end": 43.52
+},
+{
+"text": "only",
+"start": 43.52,
+"end": 43.76
+},
+{
+"text": "about",
+"start": 43.76,
+"end": 44.0
+},
+{
+"text": "16",
+"start": 44.0,
+"end": 44.48
+},
+{
+"text": "gigawatts",
+"start": 44.56,
+"end": 45.2
+},
+{
+"text": "of",
+"start": 45.28,
+"end": 45.44
+},
+{
+"text": "geothermal",
+"start": 45.44,
+"end": 46.16
+},
+{
+"text": "power.",
+"start": 46.32,
+"end": 46.96
+},
+{
+"text": "That's",
+"start": 47.2,
+"end": 47.68
+},
+{
+"text": "around",
+"start": 47.68,
+"end": 48.16
+},
+{
+"text": "0.3%",
+"start": 48.16,
+"end": 49.44
+},
+{
+"text": "of",
+"start": 49.6,
+"end": 49.76
+},
+{
+"text": "the",
+"start": 49.76,
+"end": 49.92
+},
+{
+"text": "world's",
+"start": 49.92,
+"end": 50.4
+},
+{
+"text": "electricity.",
+"start": 50.4,
+"end": 51.44
+},
+{
+"text": "Even",
+"start": 51.44,
+"end": 51.68
+},
+{
+"text": "in",
+"start": 51.68,
+"end": 51.84
+},
+{
+"text": "the",
+"start": 51.84,
+"end": 52.0
+},
+{
+"text": "United",
+"start": 52.0,
+"end": 52.4
+},
+{
+"text": "States,",
+"start": 52.4,
+"end": 52.96
+},
+{
+"text": "the",
+"start": 52.96,
+"end": 53.12
+},
+{
+"text": "country",
+"start": 53.12,
+"end": 53.52
+},
+{
+"text": "with",
+"start": 53.52,
+"end": 53.68
+},
+{
+"text": "the",
+"start": 53.68,
+"end": 53.84
+},
+{
+"text": "most",
+"start": 53.84,
+"end": 54.0
+},
+{
+"text": "of",
+"start": 54.0,
+"end": 54.16
+},
+{
+"text": "it,",
+"start": 54.16,
+"end": 54.4
+},
+{
+"text": "it's",
+"start": 54.4,
+"end": 54.72
+},
+{
+"text": "less",
+"start": 54.72,
+"end": 54.88
+},
+{
+"text": "than",
+"start": 54.88,
+"end": 55.04
+},
+{
+"text": "half",
+"start": 55.04,
+"end": 55.36
+},
+{
+"text": "a",
+"start": 55.36,
+"end": 55.52
+},
+{
+"text": "percent.",
+"start": 55.52,
+"end": 56.08
+},
+{
+"text": "So",
+"start": 56.08,
+"end": 56.24
+},
+{
+"text": "why",
+"start": 56.32,
+"end": 56.56
+},
+{
+"text": "is",
+"start": 56.56,
+"end": 56.8
+},
+{
+"text": "something",
+"start": 56.8,
+"end": 57.12
+},
+{
+"text": "this",
+"start": 57.12,
+"end": 57.36
+},
+{
+"text": "old",
+"start": 57.36,
+"end": 57.68
+},
+{
+"text": "and",
+"start": 57.68,
+"end": 57.84
+},
+{
+"text": "this",
+"start": 57.84,
+"end": 58.08
+},
+{
+"text": "reliable",
+"start": 58.08,
+"end": 58.56
+},
+{
+"text": "still",
+"start": 58.72,
+"end": 59.04
+},
+{
+"text": "so",
+"start": 59.04,
+"end": 59.2
+},
+{
+"text": "small?",
+"start": 59.2,
+"end": 59.68
+}
+]

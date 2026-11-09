@@ -1,0 +1,992 @@
+[
+{
+"text": "What",
+"start": 0.0,
+"end": 0.32
+},
+{
+"text": "happens",
+"start": 0.32,
+"end": 0.72
+},
+{
+"text": "next?",
+"start": 0.72,
+"end": 1.28
+},
+{
+"text": "Remember",
+"start": 1.28,
+"end": 1.68
+},
+{
+"text": "how",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "the",
+"start": 1.84,
+"end": 2.0
+},
+{
+"text": "rock",
+"start": 2.0,
+"end": 2.4
+},
+{
+"text": "keeps",
+"start": 2.4,
+"end": 2.56
+},
+{
+"text": "getting",
+"start": 2.56,
+"end": 2.8
+},
+{
+"text": "hotter",
+"start": 2.8,
+"end": 3.2
+},
+{
+"text": "the",
+"start": 3.2,
+"end": 3.36
+},
+{
+"text": "deeper",
+"start": 3.36,
+"end": 3.68
+},
+{
+"text": "you",
+"start": 3.68,
+"end": 3.76
+},
+{
+"text": "go?",
+"start": 3.76,
+"end": 4.08
+},
+{
+"text": "Above",
+"start": 6.959,
+"end": 7.439
+},
+{
+"text": "374",
+"start": 7.439,
+"end": 8.559
+},
+{
+"text": "degrees,",
+"start": 8.639,
+"end": 9.279
+},
+{
+"text": "water",
+"start": 9.279,
+"end": 9.679
+},
+{
+"text": "turns",
+"start": 9.679,
+"end": 9.999
+},
+{
+"text": "into",
+"start": 9.999,
+"end": 10.159
+},
+{
+"text": "something",
+"start": 10.159,
+"end": 10.479
+},
+{
+"text": "strange,",
+"start": 10.479,
+"end": 11.039
+},
+{
+"text": "called",
+"start": 11.039,
+"end": 11.279
+},
+{
+"text": "a",
+"start": 11.279,
+"end": 11.439
+},
+{
+"text": "supercritical",
+"start": 11.439,
+"end": 12.239
+},
+{
+"text": "fluid.",
+"start": 12.239,
+"end": 13.039
+},
+{
+"text": "It's",
+"start": 13.039,
+"end": 13.279
+},
+{
+"text": "not",
+"start": 13.279,
+"end": 13.439
+},
+{
+"text": "quite",
+"start": 13.439,
+"end": 13.679
+},
+{
+"text": "a",
+"start": 13.679,
+"end": 13.839
+},
+{
+"text": "liquid",
+"start": 13.839,
+"end": 14.319
+},
+{
+"text": "and",
+"start": 14.319,
+"end": 14.479
+},
+{
+"text": "not",
+"start": 14.479,
+"end": 14.639
+},
+{
+"text": "quite",
+"start": 14.639,
+"end": 14.879
+},
+{
+"text": "a",
+"start": 14.879,
+"end": 14.959
+},
+{
+"text": "gas,",
+"start": 14.959,
+"end": 15.439
+},
+{
+"text": "and",
+"start": 15.439,
+"end": 15.599
+},
+{
+"text": "it",
+"start": 15.599,
+"end": 15.759
+},
+{
+"text": "carries",
+"start": 15.759,
+"end": 16.159
+},
+{
+"text": "a",
+"start": 16.159,
+"end": 16.319
+},
+{
+"text": "lot",
+"start": 16.319,
+"end": 16.479
+},
+{
+"text": "more",
+"start": 16.479,
+"end": 16.639
+},
+{
+"text": "energy.",
+"start": 16.639,
+"end": 17.119
+},
+{
+"text": "Some",
+"start": 17.119,
+"end": 17.359
+},
+{
+"text": "researchers",
+"start": 17.359,
+"end": 17.839
+},
+{
+"text": "think",
+"start": 17.839,
+"end": 18.079
+},
+{
+"text": "a",
+"start": 18.079,
+"end": 18.159
+},
+{
+"text": "well",
+"start": 18.159,
+"end": 18.399
+},
+{
+"text": "that",
+"start": 18.399,
+"end": 18.559
+},
+{
+"text": "hot",
+"start": 18.559,
+"end": 18.799
+},
+{
+"text": "could",
+"start": 18.959,
+"end": 19.119
+},
+{
+"text": "produce",
+"start": 19.119,
+"end": 19.359
+},
+{
+"text": "five",
+"start": 19.359,
+"end": 19.599
+},
+{
+"text": "to",
+"start": 19.599,
+"end": 19.759
+},
+{
+"text": "ten",
+"start": 19.759,
+"end": 19.839
+},
+{
+"text": "times",
+"start": 19.999,
+"end": 20.319
+},
+{
+"text": "more",
+"start": 20.319,
+"end": 20.559
+},
+{
+"text": "power.",
+"start": 20.559,
+"end": 21.279
+},
+{
+"text": "In",
+"start": 21.279,
+"end": 21.599
+},
+{
+"text": "2009,",
+"start": 21.599,
+"end": 22.719
+},
+{
+"text": "a",
+"start": 22.719,
+"end": 22.879
+},
+{
+"text": "drilling",
+"start": 22.879,
+"end": 23.359
+},
+{
+"text": "team",
+"start": 23.359,
+"end": 23.599
+},
+{
+"text": "in",
+"start": 23.599,
+"end": 23.679
+},
+{
+"text": "Iceland",
+"start": 23.679,
+"end": 24.239
+},
+{
+"text": "actually",
+"start": 24.239,
+"end": 24.479
+},
+{
+"text": "hit",
+"start": 24.479,
+"end": 24.719
+},
+{
+"text": "magma",
+"start": 24.719,
+"end": 25.279
+},
+{
+"text": "by",
+"start": 25.279,
+"end": 25.359
+},
+{
+"text": "accident,",
+"start": 25.359,
+"end": 25.919
+},
+{
+"text": "just",
+"start": 25.919,
+"end": 26.159
+},
+{
+"text": "two",
+"start": 26.159,
+"end": 26.239
+},
+{
+"text": "kilometers",
+"start": 26.399,
+"end": 26.959
+},
+{
+"text": "down.",
+"start": 26.959,
+"end": 27.359
+},
+{
+"text": "That",
+"start": 27.359,
+"end": 27.599
+},
+{
+"text": "well",
+"start": 27.599,
+"end": 27.919
+},
+{
+"text": "blasted",
+"start": 27.919,
+"end": 28.319
+},
+{
+"text": "out",
+"start": 28.319,
+"end": 28.479
+},
+{
+"text": "steam",
+"start": 28.479,
+"end": 28.799
+},
+{
+"text": "hotter",
+"start": 28.799,
+"end": 29.199
+},
+{
+"text": "than",
+"start": 29.199,
+"end": 29.359
+},
+{
+"text": "450",
+"start": 29.359,
+"end": 30.399
+},
+{
+"text": "degrees,",
+"start": 30.399,
+"end": 30.959
+},
+{
+"text": "and",
+"start": 30.959,
+"end": 31.119
+},
+{
+"text": "it",
+"start": 31.119,
+"end": 31.279
+},
+{
+"text": "may",
+"start": 31.279,
+"end": 31.439
+},
+{
+"text": "have",
+"start": 31.439,
+"end": 31.599
+},
+{
+"text": "been",
+"start": 31.599,
+"end": 31.759
+},
+{
+"text": "the",
+"start": 31.759,
+"end": 31.919
+},
+{
+"text": "most",
+"start": 31.919,
+"end": 32.079
+},
+{
+"text": "powerful",
+"start": 32.079,
+"end": 32.399
+},
+{
+"text": "geothermal",
+"start": 32.399,
+"end": 33.119
+},
+{
+"text": "well",
+"start": 33.119,
+"end": 33.359
+},
+{
+"text": "ever",
+"start": 33.359,
+"end": 33.599
+},
+{
+"text": "drilled.",
+"start": 33.599,
+"end": 34.159
+},
+{
+"text": "Now,",
+"start": 34.159,
+"end": 34.479
+},
+{
+"text": "startups",
+"start": 34.479,
+"end": 35.039
+},
+{
+"text": "like",
+"start": 35.039,
+"end": 35.199
+},
+{
+"text": "Quays",
+"start": 35.199,
+"end": 35.839
+},
+{
+"text": "are",
+"start": 35.839,
+"end": 35.919
+},
+{
+"text": "testing",
+"start": 35.919,
+"end": 36.159
+},
+{
+"text": "drill",
+"start": 36.159,
+"end": 36.559
+},
+{
+"text": "that",
+"start": 36.559,
+"end": 36.639
+},
+{
+"text": "use",
+"start": 36.639,
+"end": 36.799
+},
+{
+"text": "beams",
+"start": 36.799,
+"end": 37.119
+},
+{
+"text": "of",
+"start": 37.119,
+"end": 37.279
+},
+{
+"text": "millimeter",
+"start": 37.279,
+"end": 37.919
+},
+{
+"text": "waves,",
+"start": 37.919,
+"end": 38.399
+},
+{
+"text": "like",
+"start": 38.399,
+"end": 38.559
+},
+{
+"text": "a",
+"start": 38.559,
+"end": 38.719
+},
+{
+"text": "superpower",
+"start": 38.719,
+"end": 39.359
+},
+{
+"text": "microwave,",
+"start": 39.359,
+"end": 40.159
+},
+{
+"text": "to",
+"start": 40.159,
+"end": 40.319
+},
+{
+"text": "melt",
+"start": 40.319,
+"end": 40.559
+},
+{
+"text": "through",
+"start": 40.559,
+"end": 40.799
+},
+{
+"text": "rock",
+"start": 40.799,
+"end": 41.119
+},
+{
+"text": "instead",
+"start": 41.119,
+"end": 41.359
+},
+{
+"text": "of",
+"start": 41.359,
+"end": 41.519
+},
+{
+"text": "grinding",
+"start": 41.519,
+"end": 41.999
+},
+{
+"text": "it.",
+"start": 41.999,
+"end": 42.559
+},
+{
+"text": "None",
+"start": 42.559,
+"end": 42.879
+},
+{
+"text": "of",
+"start": 42.879,
+"end": 42.959
+},
+{
+"text": "this",
+"start": 42.959,
+"end": 43.199
+},
+{
+"text": "is",
+"start": 43.199,
+"end": 43.359
+},
+{
+"text": "making",
+"start": 43.359,
+"end": 43.679
+},
+{
+"text": "power",
+"start": 43.679,
+"end": 43.999
+},
+{
+"text": "yet.",
+"start": 43.999,
+"end": 44.319
+},
+{
+"text": "For",
+"start": 44.319,
+"end": 44.559
+},
+{
+"text": "more",
+"start": 44.559,
+"end": 44.719
+},
+{
+"text": "than",
+"start": 44.719,
+"end": 44.879
+},
+{
+"text": "a",
+"start": 44.879,
+"end": 44.959
+},
+{
+"text": "century,",
+"start": 44.959,
+"end": 45.519
+},
+{
+"text": "we've",
+"start": 45.519,
+"end": 45.759
+},
+{
+"text": "been",
+"start": 45.759,
+"end": 45.919
+},
+{
+"text": "digging",
+"start": 45.919,
+"end": 46.239
+},
+{
+"text": "up",
+"start": 46.239,
+"end": 46.399
+},
+{
+"text": "ancient",
+"start": 46.399,
+"end": 46.799
+},
+{
+"text": "sunlight",
+"start": 46.799,
+"end": 47.359
+},
+{
+"text": "in",
+"start": 47.439,
+"end": 47.599
+},
+{
+"text": "the",
+"start": 47.599,
+"end": 47.679
+},
+{
+"text": "form",
+"start": 47.679,
+"end": 47.839
+},
+{
+"text": "of",
+"start": 47.839,
+"end": 47.999
+},
+{
+"text": "coal",
+"start": 47.999,
+"end": 48.319
+},
+{
+"text": "and",
+"start": 48.319,
+"end": 48.479
+},
+{
+"text": "oil",
+"start": 48.479,
+"end": 48.799
+},
+{
+"text": "and",
+"start": 48.879,
+"end": 49.039
+},
+{
+"text": "burning",
+"start": 49.039,
+"end": 49.359
+},
+{
+"text": "it.",
+"start": 49.359,
+"end": 49.679
+},
+{
+"text": "All",
+"start": 49.679,
+"end": 49.919
+},
+{
+"text": "that",
+"start": 49.919,
+"end": 50.159
+},
+{
+"text": "time,",
+"start": 50.159,
+"end": 50.559
+},
+{
+"text": "the",
+"start": 50.559,
+"end": 50.719
+},
+{
+"text": "ground",
+"start": 50.719,
+"end": 51.039
+},
+{
+"text": "under",
+"start": 51.039,
+"end": 51.279
+},
+{
+"text": "us",
+"start": 51.279,
+"end": 51.439
+},
+{
+"text": "has",
+"start": 51.439,
+"end": 51.599
+},
+{
+"text": "been",
+"start": 51.599,
+"end": 51.679
+},
+{
+"text": "leaking",
+"start": 51.679,
+"end": 52.159
+},
+{
+"text": "out",
+"start": 52.159,
+"end": 52.319
+},
+{
+"text": "more",
+"start": 52.319,
+"end": 52.479
+},
+{
+"text": "than",
+"start": 52.479,
+"end": 52.559
+},
+{
+"text": "twice",
+"start": 52.559,
+"end": 52.879
+},
+{
+"text": "the",
+"start": 52.879,
+"end": 52.959
+},
+{
+"text": "energy",
+"start": 52.959,
+"end": 53.359
+},
+{
+"text": "our",
+"start": 53.359,
+"end": 53.519
+},
+{
+"text": "whole",
+"start": 53.519,
+"end": 53.759
+},
+{
+"text": "civilization",
+"start": 53.759,
+"end": 54.399
+},
+{
+"text": "uses,",
+"start": 54.399,
+"end": 54.879
+},
+{
+"text": "and",
+"start": 54.879,
+"end": 55.119
+},
+{
+"text": "we're",
+"start": 55.119,
+"end": 55.279
+},
+{
+"text": "only",
+"start": 55.279,
+"end": 55.519
+},
+{
+"text": "just",
+"start": 55.519,
+"end": 55.679
+},
+{
+"text": "starting",
+"start": 55.679,
+"end": 55.999
+},
+{
+"text": "to",
+"start": 55.999,
+"end": 56.079
+},
+{
+"text": "figure",
+"start": 56.079,
+"end": 56.319
+},
+{
+"text": "out",
+"start": 56.319,
+"end": 56.479
+},
+{
+"text": "how",
+"start": 56.479,
+"end": 56.639
+},
+{
+"text": "to",
+"start": 56.639,
+"end": 56.719
+},
+{
+"text": "reach",
+"start": 56.719,
+"end": 56.959
+},
+{
+"text": "it.",
+"start": 56.959,
+"end": 57.279
+},
+{
+"text": "So",
+"start": 57.279,
+"end": 57.439
+},
+{
+"text": "would",
+"start": 57.519,
+"end": 57.759
+},
+{
+"text": "you",
+"start": 57.759,
+"end": 57.919
+},
+{
+"text": "want",
+"start": 57.919,
+"end": 58.079
+},
+{
+"text": "a",
+"start": 58.079,
+"end": 58.159
+},
+{
+"text": "geothermal",
+"start": 58.159,
+"end": 58.799
+},
+{
+"text": "plant",
+"start": 58.799,
+"end": 59.119
+},
+{
+"text": "powering",
+"start": 59.119,
+"end": 59.519
+},
+{
+"text": "your",
+"start": 59.519,
+"end": 59.679
+},
+{
+"text": "town?",
+"start": 59.679,
+"end": 60.239
+},
+{
+"text": "Tell",
+"start": 60.239,
+"end": 60.479
+},
+{
+"text": "me",
+"start": 60.479,
+"end": 60.639
+},
+{
+"text": "in",
+"start": 60.639,
+"end": 60.799
+},
+{
+"text": "the",
+"start": 60.799,
+"end": 60.879
+},
+{
+"text": "comments.",
+"start": 60.879,
+"end": 61.519
+},
+{
+"text": "Thanks",
+"start": 61.519,
+"end": 61.839
+},
+{
+"text": "for",
+"start": 61.839,
+"end": 61.999
+},
+{
+"text": "watching.",
+"start": 61.999,
+"end": 62.319
+}
+]

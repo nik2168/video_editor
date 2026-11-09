@@ -1,0 +1,351 @@
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\nold way"
+  }
+ ],
+ [
+  "It's because",
+  "blue",
+  {
+   "nums": [
+    {
+     "big": "Heat",
+     "small": "hot rock",
+     "x": 120,
+     "y": 330,
+     "at": 0.1,
+     "rot": -3
+    },
+    {
+     "big": "Water",
+     "small": "to carry it up",
+     "x": 640,
+     "y": 330,
+     "at": 0.3,
+     "rot": 2
+    },
+    {
+     "big": "Cracks",
+     "small": "so the water can flow",
+     "x": 1240,
+     "y": 330,
+     "at": 0.5,
+     "rot": -2
+    }
+   ],
+   "tags": [
+    {
+     "text": "All in one place",
+     "cls": "callout md w",
+     "x": 140,
+     "y": 70,
+     "rot": -2,
+     "at": 0.05
+    }
+   ]
+  }
+ ],
+ [
+  "You only get",
+  "blank",
+  {
+   "bv": "strokkur-video",
+   "src": "Strokkur geyser, Iceland",
+   "tags": [
+    {
+     "text": "Heat + water + cracks",
+     "cls": "callout md",
+     "x": 120,
+     "y": 100,
+     "rot": -2,
+     "at": 0.05
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/one-does-not-simply.jpg",
+     "lay": "r",
+     "w": 780,
+     "at": "all three|+0.3",
+     "cap": "Find all three in one place",
+     "y": 80
+    }
+   ]
+  }
+ ],
+ [
+  "Everywhere else",
+  "xsec",
+  {
+   "seed": 43,
+   "scenery": 5,
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.0,
+     "z": 0.85
+    }
+   ],
+   "glow": [
+    {
+     "x": 960,
+     "km": 2.0,
+     "rx": 1100,
+     "ry": 200,
+     "at": 0.1,
+     "to": 0.7
+    }
+   ],
+   "tags": [
+    {
+     "text": "Hot · dry · solid",
+     "cls": "callout md",
+     "x": 340,
+     "y": 110,
+     "rot": -2,
+     "at": 0.1
+    },
+    {
+     "text": "No water · no cracks",
+     "cls": "chip",
+     "x": 360,
+     "y": 300,
+     "at": "solid"
+    }
+   ]
+  }
+ ],
+ [
+  "So scientists",
+  "xsec",
+  {
+   "seed": 45,
+   "scenery": 3,
+   "bores": [
+    {
+     "id": "a",
+     "x": 420,
+     "to": 2.0,
+     "w": 34,
+     "pod": "none"
+    },
+    {
+     "id": "b",
+     "x": 780,
+     "to": 2.0,
+     "w": 34,
+     "pod": "none"
+    }
+   ],
+   "cracks": {
+    "a": "a",
+    "b": "b",
+    "n": 6,
+    "at": "cracks ourselves"
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.4,
+     "x": 900,
+     "z": 0.9
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/imagination-spongebob.jpg",
+     "lay": "r",
+     "w": 760,
+     "at": "make the|-0.2",
+     "cap": "Just make the cracks"
+    }
+   ]
+  }
+ ],
+ [
+  "In the 1970s",
+  "graph",
+  {
+   "photo": {
+    "img": "assets/img/real/fenton-hill.jpg",
+    "cap": "Fenton Hill, Los Alamos",
+    "w": 640,
+    "h": 760
+   },
+   "title": {
+    "text": "Los Alamos · 1970s",
+    "at": 0.05
+   },
+   "notes": [
+    {
+     "text": "it worked...",
+     "x": 900,
+     "y": 330,
+     "at": "It worked",
+     "cls": "lg"
+    },
+    {
+     "text": "...but the water flowed too slowly",
+     "x": 900,
+     "y": 500,
+     "at": "flow fast",
+     "cls": "sm"
+    },
+    {
+     "text": "to pay for the wells",
+     "x": 900,
+     "y": 620,
+     "at": "pay for",
+     "cls": "sm r"
+    }
+   ],
+   "circles": [
+    {
+     "x": 1120,
+     "y": 370,
+     "r": 200,
+     "at": "It worked"
+    }
+   ]
+  }
+ ],
+ [
+  "Later",
+  "map",
+  {
+   "pins": [
+    {
+     "lon": 7.59,
+     "lat": 47.56,
+     "big": "M3.4",
+     "name": "Basel · 2006",
+     "at": "Switzerland",
+     "side": "l"
+    }
+   ],
+   "tags": [
+    {
+     "text": "Shut down",
+     "cls": "callout md",
+     "x": 1180,
+     "y": 640,
+     "rot": 2,
+     "at": "shut down"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "lon": 5,
+     "lat": 45,
+     "z": 1.4
+    },
+    {
+     "at": 0.2,
+     "lon": 9,
+     "lat": 47.2,
+     "z": 7,
+     "dur": 1.4
+    }
+   ],
+   "gv": {
+    "src": "this-is-fine",
+    "at": "earthquake",
+    "dur": 2.0,
+    "full": true,
+    "cap": "Basel, 2006:"
+   }
+  }
+ ],
+ [
+  "And in 2017",
+  "map",
+  {
+   "pins": [
+    {
+     "lon": 129.37,
+     "lat": 36.02,
+     "big": "M5.4",
+     "name": "Pohang · 2017",
+     "at": "South Korea",
+     "side": "l"
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/pohang.jpg",
+     "x": 1010,
+     "y": 220,
+     "w": 820,
+     "h": 560,
+     "cap": "Pohang, South Korea",
+     "at": "people",
+     "rot": 2
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "lon": 120,
+     "lat": 35,
+     "z": 1.4
+    },
+    {
+     "at": 0.3,
+     "lon": 136,
+     "lat": 36,
+     "z": 6.5,
+     "dur": 1.6
+    }
+   ]
+  }
+ ],
+ [
+  "For decades",
+  "xsec",
+  {
+   "seed": 47,
+   "scenery": 4,
+   "night": {
+    "at": 0.05,
+    "dur": 0.6
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.25,
+     "z": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "For decades...",
+     "cls": "callout md w",
+     "x": 160,
+     "y": 110,
+     "rot": -2,
+     "at": 0.1,
+     "out": "dead"
+    },
+    {
+     "text": "Dead end",
+     "cls": "callout",
+     "x": 520,
+     "y": 120,
+     "rot": -3,
+     "at": "dead"
+    }
+   ],
+   "gv": {
+    "src": "coffin-dance",
+    "at": "^end|+0.05",
+    "dur": 2.2,
+    "full": true,
+    "cap": "Homemade geothermal, for decades:"
+   }
+  }
+ ]
+]

@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import json
 import queue
+import shutil
 import random
 import re
 import threading
@@ -35,9 +36,9 @@ PROC_STATS = OUT / ".process_stats.json"
 
 MODELS = schema.build_models()
 DEFAULT_SETTINGS = {"warmup": True}
-GROUP_CHARS = {"qwen-clone": 220, "chatterbox-ml": 300, "ming": 220}
-HARD_CHARS = {"qwen-clone": 1200, "chatterbox-ml": 400, "ming": 1200}
-DEFAULT_CPS = {"qwen-clone": 14.0, "chatterbox-ml": 12.0, "ming": 14.0}
+GROUP_CHARS = {"qwen-clone": 220, "chatterbox-ml": 300, "ming": 220, "kokoro": 1}  # kokoro: one sentence per call
+HARD_CHARS = {"qwen-clone": 1200, "chatterbox-ml": 400, "ming": 1200, "kokoro": 400}
+DEFAULT_CPS = {"qwen-clone": 14.0, "chatterbox-ml": 12.0, "ming": 14.0, "kokoro": 15.0}
 
 _tasks: queue.Queue = queue.Queue()
 _pending: list[dict] = []  # mirror of the queue for the UI
@@ -122,6 +123,22 @@ def find_take(job_id: str) -> dict | None:
 def _append_history(rec: dict) -> None:
     with _history_lock, HISTORY.open("a") as fh:
         fh.write(json.dumps(rec) + "\n")
+
+
+def add_upload(src: Path, name: str) -> dict:
+    """Decode any audio/video file to a mono float wav and add it to History as a take to clean up."""
+    tid = uuid.uuid4().hex[:10]
+    raw = OUT / f"upload-{tid}.raw.wav"
+    postfx._ffmpeg(["-y", "-i", str(src), "-vn", "-ac", "1", "-c:a", "pcm_f32le", str(raw)])
+    info = sf.info(str(raw))
+    final = OUT / f"upload-{tid}.wav"
+    shutil.copyfile(raw, final)
+    rec = {"id": tid, "group": None, "created": time.time(), "model": "upload", "model_name": "Uploaded audio",
+           "text": name, "params": {}, "postfx": {}, "seed": None, "sr": info.samplerate, "duration": info.duration,
+           "metrics": {}, "files": {"raw": raw.name, "final": final.name}, "post": None, "label": name}
+    _append_history(rec)
+    hub.publish("history", {"added": rec})
+    return rec
 
 
 def _rewrite_history(items_oldest_first: list[dict]) -> None:
@@ -498,7 +515,7 @@ def _run_generate(job: dict) -> None:
 
 PREVIEWS = OUT / "previews"
 PREVIEW_VERSION = "v2"
-PREVIEW_ORDER = ["chatterbox-ml", "qwen-clone", "ming"]  # each model loads once
+PREVIEW_ORDER = ["chatterbox-ml", "qwen-clone", "ming", "kokoro"]  # each model loads once
 PREVIEW_TEXT = {
     "en": "Hi there! This is a quick sample of my voice, so you can hear how I sound before you choose me.",
     "es": "¡Hola! Esta es una muestra rápida de mi voz, para que escuches cómo sueno antes de elegirme.",

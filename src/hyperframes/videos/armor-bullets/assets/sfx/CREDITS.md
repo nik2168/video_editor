@@ -1,0 +1,12 @@
+All from BigSoundBank (https://bigsoundbank.com), each page marked CC0 (public domain), no attribution required. Clips are trimmed; blade-skid and flyby are also slowed.
+- gunshot: #0438 Shot in .357 Magnum 9mm
+- cock, cock-click: #1984 Pistol, cocking #1
+- anvil-a/b/c: #3589 Anvil #1
+- blade-skid: #0129 Sword
+- swing, flyby: #0573 Whoosh #2
+- mace-steel: #1771 Falling sheet steel bar #1
+- mace-iron: #0235 Iron bar falls #2
+- arrow-hit: #0548 An arrow on a target
+- bow-release: #0549 Archery
+- mail-rings: #0357 Small chain #3
+- casing: #1355 Bullet case 9 mm on concrete #1

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "Deeper"
+  }
+ ],
+ [
+  "What happens",
+  "xsec",
+  {
+   "seed": 111,
+   "scenery": 4,
+   "layers": [
+    {
+     "to": 0.12,
+     "c": "#7A4A2C",
+     "tex": "peb"
+    },
+    {
+     "to": 0.7,
+     "c": "#874336",
+     "tex": "dash",
+     "band": true
+    },
+    {
+     "to": 1.6,
+     "c": "#9C5A3A",
+     "tex": "dots",
+     "band": true
+    },
+    {
+     "to": 2.6,
+     "c": "#BD7042",
+     "tex": "dash",
+     "band": true
+    },
+    {
+     "to": 3.6,
+     "c": "#C9542E",
+     "tex": "dots",
+     "band": true,
+     "hot": true
+    },
+    {
+     "to": 5.0,
+     "c": "#E2502A",
+     "tex": "dots",
+     "hot": true
+    }
+   ],
+   "bores": [
+    {
+     "id": "a",
+     "x": 860,
+     "to": 4.6,
+     "w": 40,
+     "at": "deeper",
+     "dur": 3.0,
+     "pod": "bit"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.2,
+     "z": 1.0
+    },
+    {
+     "at": "deeper",
+     "km": 4.3,
+     "x": 900,
+     "dur": 3.0
+    }
+   ],
+   "gauge": {
+    "max": 5,
+    "temp": true,
+    "at": "deeper",
+    "keys": [
+     {
+      "at": 0,
+      "d": 0,
+      "temp": 15
+     },
+     {
+      "at": "deeper",
+      "d": 4.6,
+      "temp": 300,
+      "dur": 3.0
+     }
+    ]
+   },
+   "tags": [
+    {
+     "text": "What's next?",
+     "cls": "callout md",
+     "x": 160,
+     "y": 110,
+     "rot": -2,
+     "at": 0.1
+    }
+   ]
+  }
+ ],
+ [
+  "^go|+0.25",
+  "qc",
+  {
+   "clip": "movie-03",
+   "name": "The Core (2003)"
+  }
+ ],
+ [
+  "Above",
+  "xsec",
+  {
+   "seed": 111,
+   "scenery": 4,
+   "layers": [
+    {
+     "to": 0.12,
+     "c": "#7A4A2C",
+     "tex": "peb"
+    },
+    {
+     "to": 0.7,
+     "c": "#874336",
+     "tex": "dash",
+     "band": true
+    },
+    {
+     "to": 1.6,
+     "c": "#9C5A3A",
+     "tex": "dots",
+     "band": true
+    },
+    {
+     "to": 2.6,
+     "c": "#BD7042",
+     "tex": "dash",
+     "band": true
+    },
+    {
+     "to": 3.6,
+     "c": "#C9542E",
+     "tex": "dots",
+     "band": true,
+     "hot": true
+    },
+    {
+     "to": 5.0,
+     "c": "#E2502A",
+     "tex": "dots",
+     "hot": true
+    }
+   ],
+   "bores": [
+    {
+     "id": "a",
+     "x": 860,
+     "to": 4.6,
+     "w": 40,
+     "pod": "bit"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 4.2,
+     "x": 900,
+     "z": 1.0
+    }
+   ],
+   "gauge": {
+    "max": 5,
+    "temp": true,
+    "keys": [
+     {
+      "at": 0,
+      "d": 4.6,
+      "temp": 380
+     }
+    ]
+   },
+   "brk": [
+    {
+     "x": 1060,
+     "from": 3.6,
+     "to": 4.6,
+     "text": "374°C+",
+     "sub": "superhot rock",
+     "at": "374"
+    }
+   ],
+   "fl": [
+    {
+     "side": "l",
+     "at": "374"
+    },
+    {
+     "side": "r",
+     "at": "374"
+    }
+   ]
+  }
+ ],
+ [
+  "water turns",
+  "graph",
+  {
+   "title": {
+    "text": "Above 374°C...",
+    "at": 0.05,
+    "x": 300,
+    "y": 100
+   },
+   "notes": [
+    {
+     "text": "liquid",
+     "x": 360,
+     "y": 380,
+     "at": 0.2,
+     "cls": "lg"
+    },
+    {
+     "text": "gas",
+     "x": 1300,
+     "y": 380,
+     "at": 0.4,
+     "cls": "lg"
+    },
+    {
+     "text": "supercritical = a bit of both",
+     "x": 520,
+     "y": 620,
+     "at": "supercritical",
+     "cls": "lg r"
+    },
+    {
+     "text": "and it carries way more energy",
+     "x": 560,
+     "y": 800,
+     "at": "more energy",
+     "cls": "sm"
+    }
+   ],
+   "circles": [
+    {
+     "x": 900,
+     "y": 690,
+     "r": 520,
+     "at": "supercritical|+0.3"
+    }
+   ],
+   "gv": {
+    "src": "why-not-both",
+    "at": "gas|+0.1",
+    "dur": 1.8,
+    "full": true,
+    "cap": "Supercritical water:"
+   }
+  }
+ ],
+ [
+  "Some researchers",
+  "blue",
+  {
+   "nums": [
+    {
+     "big": "5–10×",
+     "small": "more power per well (modelled)",
+     "x": 560,
+     "y": 260,
+     "at": 0.1
+    }
+   ],
+   "prop": {
+    "art": "plant",
+    "w": 420,
+    "dy": 60
+   }
+  }
+ ],
+ [
+  "In 2009",
+  "map",
+  {
+   "pins": [
+    {
+     "lon": -16.78,
+     "lat": 65.7,
+     "big": "2009",
+     "name": "Krafla, Iceland",
+     "at": "Iceland",
+     "side": "l"
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/krafla-iddp.jpg",
+     "x": 1020,
+     "y": 230,
+     "w": 800,
+     "h": 520,
+     "cap": "Krafla, Iceland",
+     "at": "magma",
+     "rot": 2
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "lon": -10,
+     "lat": 60,
+     "z": 2.0
+    },
+    {
+     "at": "drilling team",
+     "lon": -9,
+     "lat": 65,
+     "z": 6,
+     "dur": 1.6
+    }
+   ],
+   "gv": {
+    "src": "bob-ross",
+    "at": "accident|-0.1",
+    "dur": 2.0,
+    "full": true,
+    "cap": "Hitting magma by accident:"
+   }
+  }
+ ],
+ [
+  "That well",
+  "xsec",
+  {
+   "seed": 113,
+   "scenery": 3,
+   "pxkm": 600,
+   "bores": [
+    {
+     "id": "a",
+     "x": 900,
+     "to": 2.1,
+     "w": 40,
+     "pod": "bit"
+    }
+   ],
+   "glow": [
+    {
+     "x": 900,
+     "km": 2.35,
+     "rx": 520,
+     "ry": 200,
+     "to": 1,
+     "c": "#FFE24A"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.5,
+     "x": 960,
+     "z": 0.95
+    }
+   ],
+   "brk": [
+    {
+     "x": 760,
+     "from": 0,
+     "to": 2.1,
+     "text": "2.1 KM",
+     "sub": "magma!",
+     "at": 0.2,
+     "side": "l"
+    }
+   ],
+   "labs": [
+    {
+     "x": 1040,
+     "km": 1.4,
+     "big": "450°C+",
+     "small": "steam",
+     "at": "450"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/absolute-cinema.png",
+     "lay": "c",
+     "w": 760,
+     "at": "most powerful"
+    }
+   ]
+  }
+ ],
+ [
+  "Now startups",
+  "xsec",
+  {
+   "seed": 119,
+   "scenery": 3,
+   "pxkm": 600,
+   "bores": [
+    {
+     "id": "a",
+     "x": 700,
+     "to": 2.4,
+     "w": 40,
+     "at": 0.1,
+     "dur": 2.4,
+     "pod": "bit"
+    }
+   ],
+   "glow": [
+    {
+     "x": 700,
+     "km": 2.45,
+     "rx": 200,
+     "ry": 140,
+     "at": "millimeter",
+     "to": 1,
+     "c": "#F4FFB0",
+     "c2": "#C9FF0B"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.4,
+     "x": 900,
+     "z": 0.95
+    }
+   ],
+   "labs": [
+    {
+     "x": 300,
+     "km": 1.4,
+     "big": "Quaise",
+     "name": "millimeter waves",
+     "sub": "melts rock",
+     "at": "startups|+0.6"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/img/real/microwave.png",
+     "cut": true,
+     "lay": "r",
+     "w": 820,
+     "at": "microwave|-0.1",
+     "cap": "...but for rock"
+    }
+   ],
+   "tags": [
+    {
+     "text": "Not making power yet",
+     "cls": "callout md",
+     "x": 120,
+     "y": 90,
+     "rot": -2,
+     "at": "None of"
+    }
+   ]
+  }
+ ],
+ [
+  "For more than",
+  "blank",
+  {
+   "bv": "coal-mine",
+   "tags": [
+    {
+     "text": "Ancient sunlight",
+     "cls": "callout md",
+     "x": 120,
+     "y": 100,
+     "rot": -2,
+     "at": "sunlight"
+    }
+   ]
+  }
+ ],
+ [
+  "in the form",
+  "blank",
+  {
+   "bv": "pumpjack",
+   "tags": [
+    {
+     "text": "Coal & oil",
+     "cls": "callout md w",
+     "x": 120,
+     "y": 100,
+     "rot": -2,
+     "at": "coal"
+    }
+   ]
+  }
+ ],
+ [
+  "And all that",
+  "planet",
+  {
+   "photo": {
+    "img": "assets/img/earth.jpg",
+    "out": "ground under us"
+   },
+   "r": 380,
+   "cx": 760,
+   "cy": 560,
+   "rays": {
+    "at": "leaking",
+    "n": 20
+   },
+   "stat": {
+    "big": "2.5×",
+    "small": "more than we use",
+    "x": 1260,
+    "y": 300,
+    "at": "twice"
+   }
+  }
+ ],
+ [
+  "So would you",
+  "xsec",
+  {
+   "seed": 117,
+   "scenery": 3,
+   "objs": [
+    {
+     "art": "house",
+     "x": 300,
+     "w": 200
+    },
+    {
+     "art": "house",
+     "x": 540,
+     "w": 180
+    },
+    {
+     "art": "plant",
+     "x": 860,
+     "w": 420,
+     "at": "geothermal plant"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "Your town?",
+     "cls": "callout",
+     "x": 200,
+     "y": 110,
+     "rot": -3,
+     "at": "your town|-0.2"
+    },
+    {
+     "text": "Tell me in the comments",
+     "cls": "chip",
+     "x": 240,
+     "y": 330,
+     "at": "comments"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/they-dont-know.png",
+     "lay": "r",
+     "w": 760,
+     "at": "town|+0.1",
+     "cap": "Me, knowing what's under your town"
+    }
+   ]
+  }
+ ],
+ [
+  "thanks",
+  "endcard",
+  {
+   "credits": [
+    [
+     "Voice",
+     "Kokoro · am_puck"
+    ],
+    [
+     "Music",
+     "Kevin MacLeod · Impact Andante"
+    ],
+    [
+     "Map",
+     "Natural Earth · EOX Sentinel-2"
+    ],
+    [
+     "Sources",
+     "in the description"
+    ]
+   ]
+  }
+ ]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+        /*@CUT_CSS*/
+      </style>
+
+      <div id="s11-deeper-root" data-composition-id="s11-deeper" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm ca"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        /*@CUT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s11-deeper-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s11-deeper"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

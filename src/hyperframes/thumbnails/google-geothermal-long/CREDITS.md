@@ -1,0 +1,28 @@
+# Thumbnail credits (google-geothermal-long)
+
+- google-dc-4k.jpg / google-dc.jpg: "Google Data Center, Council Bluffs Iowa" by Chad Davis, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg
+- pichai-serious.png (cut out from pichai-2023-src.jpg): "Sundar Pichai (2023)", European Commission, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Sundar_Pichai_(2023).jpg
+- pichai.png: Sundar Pichai by Lukasz Kobus / European Commission, CC BY 4.0 (from google-geothermal-v3)
+- belchatow.jpg: "Bełchatów Power Plant" by PGEGiEK, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bełchatów_Power_Plant.jpg
+- binary-plant.jpg: "Neal Hot Springs geothermal plant" by Tedder, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Neal_Hot_Springs_geothermal_plant.jpg
+- fervo-blanford-rig.jpg: "Project Blanford" by Stefan.chamorro, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Project_Blanford.jpg
+- fervo-pad.png: frame from "Fervo Energy | The Geothermal Decade", Fervo Energy, https://www.youtube.com/watch?v=2zanVt2H_1Y (fair use, commentary)
+- lava.jpg: "Molten Lava in Pahoehoe Skylight", USGS, public domain
+- Logos (google-logo.png, meta.svg, amazon.svg) are trademarks of their owners.
+- Fonts: Anton, Inter (Google Fonts, OFL); Rubik, Lilita One (OFL).
+- aws.svg: "Amazon Web Services Logo", Wikimedia Commons (Apache License 2.0 file; the AWS mark is a trademark of Amazon), https://commons.wikimedia.org/wiki/File:Amazon_Web_Services_Logo.svg
+- pichai-bright.png: cut out of ref-split-src.png, an AI-generated thumbnail the user supplied (11-03); used for #12 (face only). belchatow.jpg and fervo-blanford-rig.jpg as credited above.
+- #16 "COAL $1M+ A DAY": own calc from Bełchatów CO2 30.1 Mt (2020; bankier.pl / euronews.com) × EU ETS ~€70/t ≈ €2B/yr ≈ $5–6M/day. "$0 FUEL": script line "that heat is free".
+- earth.jpg (#17-#19): "The Earth seen from Apollo 17", NASA, public domain, https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg (resized to 1400px)
+- #17-#19 text: 5,400°C = core temp (script s2); FREE HEAT = "that heat is free"; 24/7 POWER = Google wants clean power every hour (s1).
+- dc-racks.jpg (#21): "NOIRLab HQ Server Racks (6V6A0404-CC)", NOIRLab/NSF/AURA/T. Slovinský, CC BY 4.0, https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0404-CC).jpg
+- #23 (t23-dc-underground): google-dc-4k.jpg as credited above; strata + drill are own SVG. "2+ KM" = script s1 "more than two kilometers" (Project Red, ~7,700 ft). Cutaway layout after the user-supplied ref screenshot, no ref pixels used.
+- #24/#24b (t24-ref-3panel): dc-racks.jpg / google-dc-4k.jpg as credited above; crust section, arrow, lava are own SVG in the layout of the ref video thumbnail, no ref pixels used. "2+ KM" as in #23.
+- google-dc-douglas.jpg (#24b): Google Douglas County data center exterior, supplied by the user 11-04 (douglas-county-exterior webp from Downloads); source and licence not recorded.
+- gemini.svg (#24/#24b): Google Gemini mark, trademark of Google, copied from videos/google-500b-loss.
+- #24/#24b depth label changed to "13.2 KM" at the user's request 11-04; not from facts.md (script: 2+ km; Fervo record ~19,500 ft measured depth; Kola 12.2 km).
+- #25 (t25-crisp): #24b regraded brighter, 1920x1080 at DPR 1.5, light PIL unsharp (radius 1.1, 55%, threshold 3). Same assets and same unsourced 13.2 KM label.
+- #26-#28 (t26/t27/t28, user's three pasted concepts 11-04): pichai-serious-clean.png = pichai-serious.png with a leftover EU-flag star fragment removed from the matte. Drill icon, rock, fractures and steam are own SVG (procedural noise, fixed seeds). tr.css copied from ai-bubble-pop. Face mirrored so he looks toward the text. EARTH'S CORE is the user's wording; the wells reach 2+ km, not the core (script s1, s2, s6).
+- #23b (t23b-cutaway-bg): crust section, arrow, lava own SVG; pichai-bright.png as credited; same unsourced 13.2 KM label as #24.
+- #23b data center is own SVG; google-logo.png as listed above.
+- #23c (t23c-powered): same assets as #23b; well, bolts and glow are own SVG. L-shaped well matches the script (down, then sideways). Same unsourced 13.2 KM label.

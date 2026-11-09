@@ -1,0 +1,25 @@
+{
+ "body": [
+  804,
+  1043
+ ],
+ "head": [
+  437,
+  450
+ ],
+ "head_at": [
+  71.0,
+  34.0
+ ],
+ "pivot_in_head": [
+  248.7,
+  251.6
+ ],
+ "face": [
+  229,
+  302,
+  260,
+  235
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/vibe.png"
+}

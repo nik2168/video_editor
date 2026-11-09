@@ -1,0 +1,566 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Rate Limiter explained: shared look (inlined into every section by build/assemble.py).
+   Dark stage, one blue accent, dark UI cards, mono labels, white corner brackets. */
+.rl-stage { position: absolute; inset: 0; overflow: hidden; background: #0a0a0a; color: #f2f2f2; font-family: "Inter", sans-serif; }
+.rl-glow { position: absolute; left: 360px; top: 140px; width: 1200px; height: 800px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 132, 255, 0.07), rgba(10, 132, 255, 0)); }
+.rl-mark { position: absolute; left: 0; top: 30px; width: 980px; text-align: center; font: 500 21px "JetBrains Mono", monospace; color: #7d7d7d; letter-spacing: 0.02em; }
+.rl-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.rl-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.rl-dots { fill: none; stroke: #3a3a3a; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0 13; }
+.rl-dots.b { stroke: #0A84FF; }
+.rl-dash { fill: none; stroke: #333; stroke-width: 2; stroke-dasharray: 7 9; }
+
+.rl-card { position: absolute; background: #151515; border: 2px solid #272727; border-radius: 20px; box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6); }
+.rl-card.hl { border-color: rgba(10, 132, 255, 0.6); box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.18), 0 0 46px rgba(10, 132, 255, 0.14), 0 26px 70px rgba(0, 0, 0, 0.6); }
+.rl-row { display: flex; align-items: center; gap: 20px; }
+.rl-ico { flex: none; width: 60px; height: 60px; border-radius: 15px; background: #0A84FF; color: #fff; display: flex; align-items: center; justify-content: center; }
+.rl-ico svg { width: 32px; height: 32px; }
+.rl-ico.dk { background: #1f1f1f; border: 2px solid #313131; color: #cfcfcf; }
+.rl-t { font: 600 34px "Inter", sans-serif; color: #f4f4f4; white-space: nowrap; letter-spacing: -0.01em; }
+.rl-s { font: 400 20px "JetBrains Mono", monospace; color: #8e8e8e; white-space: nowrap; margin-top: 6px; }
+.rl-lbl { font: 500 19px "JetBrains Mono", monospace; color: #939393; white-space: nowrap; }
+.rl-mono { font-family: "JetBrains Mono", monospace; }
+
+.rl-av { position: absolute; width: 140px; margin-left: -70px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.rl-av .sq { width: 84px; height: 84px; border-radius: 20px; background: #1b1b1b; border: 2px solid #2f2f2f; color: #d6d6d6; display: flex; align-items: center; justify-content: center; }
+.rl-av .sq svg { width: 42px; height: 42px; }
+.rl-av.bad .sq { background: #0A84FF; border-color: #4aa3ff; color: #fff; box-shadow: 0 0 40px rgba(10, 132, 255, 0.35); }
+.rl-av span { font: 500 19px "JetBrains Mono", monospace; color: #9a9a9a; white-space: nowrap; }
+.rl-av.bad span { color: #e8e8e8; }
+
+.rl-pill { position: absolute; height: 46px; padding: 0 22px; border-radius: 23px; display: flex; align-items: center; gap: 10px;
+  font: 600 20px "JetBrains Mono", monospace; white-space: nowrap; }
+.rl-pill svg { width: 22px; height: 22px; }
+.rl-pill.w { background: #f2f2f2; color: #0a0a0a; }
+.rl-pill.d { background: #161616; border: 2px solid #2d2d2d; color: #c4c4c4; }
+.rl-pill.b { background: #0a6ed1; color: #fff; }
+.rl-pill.r { background: #2a1210; border: 2px solid #ff453a; color: #ff6b61; }
+
+.rl-x { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: #f2f2f2; color: #0a0a0a;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.rl-x svg { width: 34px; height: 34px; }
+.rl-x.red { background: #ff453a; color: #fff; box-shadow: 0 0 40px rgba(255, 69, 58, 0.45); }
+.rl-x.ok { background: #0A84FF; color: #fff; }
+
+.rl-frame { position: absolute; }
+.rl-frame .in { position: absolute; inset: 0; border: 2px dashed #262626; }
+.rl-frame i { position: absolute; width: 40px; height: 40px; border: 0 solid #d8d8d8; display: block; }
+.rl-frame i:nth-of-type(1) { left: -2px; top: -2px; border-top-width: 3px; border-left-width: 3px; }
+.rl-frame i:nth-of-type(2) { right: -2px; top: -2px; border-top-width: 3px; border-right-width: 3px; }
+.rl-frame i:nth-of-type(3) { left: -2px; bottom: -2px; border-bottom-width: 3px; border-left-width: 3px; }
+.rl-frame i:nth-of-type(4) { right: -2px; bottom: -2px; border-bottom-width: 3px; border-right-width: 3px; }
+.rl-frame .cap { position: absolute; left: 0; top: -40px; font: 500 20px "JetBrains Mono", monospace; color: #8a8a8a; white-space: nowrap; }
+
+.rl-big { font: 700 210px "Inter", sans-serif; letter-spacing: -0.05em; color: #f4f4f4; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rl-bar { position: absolute; height: 10px; border-radius: 5px; background: #262626; overflow: hidden; }
+.rl-bar i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; background: #0A84FF; transform-origin: 0 50%; }
+.rl-bar.w i { background: #f2f2f2; }
+.rl-pk { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #0A84FF; box-shadow: 0 0 14px rgba(10, 132, 255, 0.9); opacity: 0; }
+.rl-pk.r { background: #ff453a; box-shadow: 0 0 14px rgba(255, 69, 58, 0.9); }
+.rl-pk.w { background: #f2f2f2; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6); }
+.rl-cap { position: absolute; left: 0; width: 980px; text-align: center; font: 400 30px "Inter", sans-serif; color: #9a9a9a; white-space: nowrap; }
+.rl-cap b { color: #f2f2f2; font-weight: 600; }
+.rl-cap em { color: #0A84FF; font-style: normal; font-weight: 600; }
+.rl-hide { opacity: 0; }
+.rl-center { position: absolute; left: 0; width: 980px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+.rl-center > .rl-pill, .rl-center > .rl-card { position: relative; }
+.rl-code { font: 500 27px/1.75 "JetBrains Mono", monospace; color: #cfcfcf; white-space: pre; }
+.rl-code .k { color: #0A84FF; }
+.rl-code .r { color: #ff6b61; }
+.rl-code .m { color: #6f6f6f; }
+.rl-world { position: absolute; inset: 0; transform: scale(1.08); transform-origin: 50% 50%; }
+
+        #s1-root { position: absolute; inset: 0; }
+        /* portrait scale: the long video's components, sized for a phone; centre x = 490 keeps clear of the Shorts buttons */
+        .rl-glow { left: -110px; top: 420px; width: 1200px; height: 1000px; }
+        .rl-mark { top: auto; bottom: 462px; font-size: 24px; }
+        .rl-t { font-size: 50px; } .rl-s { font-size: 28px; margin-top: 8px; } .rl-row { gap: 28px; }
+        .rl-ico { width: 104px; height: 104px; border-radius: 24px; } .rl-ico svg { width: 56px; height: 56px; } .rl-ico img { width: 62px; height: 62px; }
+        .rl-av { width: 240px; margin-left: -120px; } .rl-av .sq { width: 136px; height: 136px; border-radius: 30px; } .rl-av .sq svg { width: 70px; height: 70px; } .rl-av span { font-size: 30px; }
+        .rl-pill { height: 76px; padding: 0 34px; border-radius: 38px; font-size: 32px; gap: 14px; } .rl-pill svg { width: 34px; height: 34px; } .rl-pill img { width: 74px; height: 44px; object-fit: contain; }
+        .rl-x { width: 110px; height: 110px; margin: -55px 0 0 -55px; } .rl-x svg { width: 56px; height: 56px; }
+        .card { left: 150px; width: 680px; height: 170px; padding: 0 34px; display: flex; align-items: center; opacity: 0; }
+        .sc { opacity: 0; }
+        .rl-center { width: 980px; }
+        #tm { position: absolute; left: 150px; top: 214px; width: 680px; }
+        #tm .rl-bar { left: 0; top: 16px; width: 560px; height: 12px; }
+        #tm b { position: absolute; right: 0; top: -8px; font: 600 34px "JetBrains Mono", monospace; color: #f2f2f2; }
+        #tk { top: 1290px; font: 600 42px "JetBrains Mono", monospace; color: #cfcfcf; width: 980px; opacity: 0; }
+        #ms { position: absolute; left: 0; top: 730px; width: 980px; text-align: center; opacity: 0; }
+        .gw { position: absolute; top: 1090px; width: 280px; height: 170px; padding: 22px 22px; opacity: 0; }
+        .gw .rl-lbl { font-size: 26px; } .gw .lim { font: 600 40px "JetBrains Mono", monospace; color: #f2f2f2; margin-top: 14px; white-space: nowrap; }
+        .gw.hl .lim { color: #4aa3ff; }
+        .slim { height: 140px; }
+        .slim .rl-ico { width: 84px; height: 84px; border-radius: 20px; } .slim .rl-ico svg { width: 46px; height: 46px; }
+        #th { position: absolute; left: 80px; top: 560px; width: 820px; height: 461px; opacity: 0; }
+        #th img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; }
+        #th .in { border: 0; }
+      </style>
+
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="56.967">
+        <div class="rl-stage">
+          <div class="rl-glow"></div>
+          <canvas id="cv" class="rl-canvas"></canvas>
+
+          <div id="tm"><div class="rl-bar"><i id="tmb"></i></div><b id="tmn">60 s</b></div>
+          <div id="hook" class="rl-center sc" style="top: 1130px"><div class="rl-pill b" data-i="clock">system design · under 60 s</div></div>
+
+          <div id="client" class="rl-av sc" style="left: 490px; top: 430px"><div class="sq" data-i="user"></div><span>client</span></div>
+          <div id="gw" class="rl-card card" style="top: 700px"><div class="rl-row"><div class="rl-ico" data-i="shield"></div><div><div class="rl-t">API gateway</div><div class="rl-s">every request starts here</div></div></div></div>
+          <div id="redis" class="rl-card hl card" style="top: 1030px"><div class="rl-row"><div class="rl-ico"><img src="assets/img/redis.svg"></div><div><div class="rl-t">Redis</div><div class="rl-s">one bucket per user</div></div></div></div>
+          <div id="ask" class="rl-pill w sc" style="left: 520px; top: 905px">token left?</div>
+
+          <div id="bl" class="rl-center sc" style="top: 470px"><div class="rl-pill d" data-i="user">bucket · user_42</div></div>
+          <div id="p1" class="rl-center sc" style="top: 470px"><div class="rl-pill w" data-i="check">1 request = 1 token</div></div>
+          <div id="p2" class="rl-center sc" style="top: 470px"><div class="rl-pill d" data-i="clock">refill · steady rate</div></div>
+          <div id="tk" class="rl-cap"></div>
+
+          <div id="redis2" class="rl-card hl card" style="top: 490px"><div class="rl-row"><div class="rl-ico"><img src="assets/img/redis.svg"></div><div><div class="rl-t">Redis</div><div class="rl-s">token check</div></div></div></div>
+          <div id="ms"><span class="rl-big">~1 ms</span></div>
+          <div id="mem" class="rl-center sc" style="top: 1040px"><div class="rl-pill b" data-i="cpu">all in memory</div></div>
+
+          <div id="be" class="rl-card card" style="top: 1030px"><div class="rl-row"><div class="rl-ico dk" data-i="server"></div><div><div class="rl-t">backend</div><div class="rl-s">your service</div></div></div></div>
+          <div id="ok" class="rl-x ok sc" data-i="check" data-sw="3" style="left: 490px; top: 955px"></div>
+          <div id="okp" class="rl-center sc" style="top: 1250px"><div class="rl-pill w" data-i="check">forwarded</div></div>
+          <div id="no" class="rl-x red sc" data-i="x" data-sw="3" style="left: 490px; top: 955px"></div>
+          <div id="p429" class="rl-center sc" style="top: 1300px"><div class="rl-pill r" data-i="x">too many requests</div></div>
+
+          <div id="ad" class="rl-card card slim" style="top: 430px"><div class="rl-row"><div class="rl-ico dk" data-i="terminal"></div><div><div class="rl-t">admin</div><div class="rl-s">limit: 100 → 50</div></div></div></div>
+          <div id="qu" class="rl-card card slim" style="top: 640px"><div class="rl-row"><div class="rl-ico" data-i="queue"></div><div><div class="rl-t">queue</div><div class="rl-s">config message</div></div></div></div>
+          <div id="wk" class="rl-card card slim" style="top: 850px"><div class="rl-row"><div class="rl-ico" data-i="cpu"></div><div><div class="rl-t">workers</div><div class="rl-s">apply the change</div></div></div></div>
+          <div id="g1" class="rl-card gw" style="left: 50px"><div class="rl-lbl">gateway 1</div><div class="lim">limit 100</div></div>
+          <div id="g2" class="rl-card gw" style="left: 350px"><div class="rl-lbl">gateway 2</div><div class="lim">limit 100</div></div>
+          <div id="g3" class="rl-card gw" style="left: 650px"><div class="rl-lbl">gateway 3</div><div class="lim">limit 100</div></div>
+          <div id="aw" class="rl-center sc" style="top: 1300px"><div class="rl-pill d"><img src="assets/img/aws.svg">APIs / SDKs</div></div>
+          <div id="nr" class="rl-center sc" style="top: 1300px"><div class="rl-pill w" data-i="check">no restart · live now</div></div>
+
+          <div id="th" class="rl-frame"><div class="in"></div><img src="assets/img/long-thumb.png"><i></i><i></i><i></i><i></i></div>
+          <div id="cta" class="rl-center sc" style="top: 1090px"><div class="rl-pill w" data-i="check">linked in the comments</div></div>
+
+          <div class="rl-mark">@codenik</div>
+        </div>
+        <audio id="s1-vo" src="assets/voice/s1.wav" data-start="0.15" data-duration="56.210" data-track-index="10" data-volume="1" data-audio-group="voiceover"></audio>
+        <audio id="s1-sfx" src="assets/sfx/s1.wav" data-start="0" data-duration="56.967" data-track-index="12" data-volume="1" data-audio-group="sfx"></audio>
+      </div>
+
+      <script>
+        /* Rate Limiter explained: shared runtime helpers (inlined into every section by build/assemble.py).
+   Everything that changes every frame (particle titles, counters, buckets) is a pure function of the
+   section time t, drawn from one proxy "clock" tween, so seeking anywhere renders the same frame. */
+window.RL = window.RL || (function () {
+  const BLUE = "#0A84FF";
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const E = {
+    lin: (p) => p,
+    o2: (p) => 1 - (1 - p) * (1 - p),
+    o3: (p) => 1 - Math.pow(1 - p, 3),
+    o4: (p) => 1 - Math.pow(1 - p, 4),
+    io2: (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2),
+    io3: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+    i2: (p) => p * p,
+  };
+
+  function rng(seed) {
+    let s = (seed * 2654435761) >>> 0 || 1;
+    return () => {
+      s ^= s << 13; s >>>= 0;
+      s ^= s >> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  // keys: [[t, value, ease?], ...] -> value at time t (holds the ends)
+  function keys(ks, t) {
+    if (t <= ks[0][0]) return ks[0][1];
+    for (let i = 1; i < ks.length; i++) {
+      if (t < ks[i][0]) {
+        const [t0, v0] = ks[i - 1];
+        const [t1, v1, ease] = ks[i];
+        return lerp(v0, v1, (E[ease || "io2"])((t - t0) / (t1 - t0)));
+      }
+    }
+    return ks[ks.length - 1][1];
+  }
+
+  // ---- word cues from the section's whisper words -------------------------------------
+  const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9.']/g, "").replace(/\.$/, "");
+  function cues(words, offset) {
+    const toks = words.map((w) => ({ t: w.start + offset, e: w.end + offset, n: norm(w.text) }));
+    function find(phrase, after) {
+      const q = phrase.split(/\s+/).map(norm);
+      for (let i = 0; i < toks.length; i++) {
+        if (toks[i].t < (after || 0) - 0.001) continue;
+        if (q.every((x, k) => toks[i + k] && toks[i + k].n === x)) return [toks[i].t, toks[i + q.length - 1].e];
+      }
+      throw new Error("cue not found: '" + phrase + "' after " + after);
+    }
+    const at = (phrase, after) => find(phrase, after)[0];
+    at.end = (phrase, after) => find(phrase, after)[1];
+    return at;
+  }
+
+  // ---- icons (24x24, stroke) ---------------------------------------------------------
+  const P = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.8"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    server: '<rect x="4" y="4" width="16" height="7" rx="1.8"/><rect x="4" y="13" width="16" height="7" rx="1.8"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+    db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>',
+    x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4.2M12 17.2h.01"/>',
+    bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M15.5 7.5l2.5 2.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.7 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.7-3.8-9S9.4 5.6 12 3z"/>',
+    id: '<rect x="3" y="5" width="18" height="14" rx="2.2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10h4M14.5 13.5h3"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    code: '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/>',
+    ff: '<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>',
+    replay: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
+    drop: '<path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.2 5.5-9.8z"/>',
+    file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/>',
+    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+    question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8M12 17.2h.01"/>',
+    terminal: '<rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M7 9l3 3-3 3M12.5 15H17"/>',
+    queue: '<rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/>',
+  };
+  const svg = (name, sw) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round">${P[name] || ""}</svg>`;
+  function icons(root) {
+    root.querySelectorAll("[data-i]").forEach((el) => {
+      el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-i"), el.getAttribute("data-sw")));
+    });
+  }
+
+  // ---- particle (dot-matrix) titles ----------------------------------------------------
+  // add({ text, x, y, size, weight, step, r, seed, tIn, inDur, tOut, outDur, blue, align })
+  function sample(o) {
+    const c = document.createElement("canvas");
+    const g = c.getContext("2d");
+    const font = `${o.weight || 800} ${o.size}px ${o.font || "Inter"}`;
+    g.font = font;
+    if (o.ls != null) g.letterSpacing = o.ls + "px";
+    const w = Math.ceil(g.measureText(o.text).width) + 24;
+    const h = Math.ceil(o.size * 1.35);
+    c.width = w; c.height = h;
+    g.font = font;
+    if (o.ls != null) g.letterSpacing = o.ls + "px";
+    g.textBaseline = "middle";
+    g.fillStyle = "#fff";
+    g.fillText(o.text, 12, h / 2 + o.size * 0.04);
+    const data = g.getImageData(0, 0, w, h).data;
+    const pts = [];
+    const st = o.step;
+    for (let y = st / 2; y < h; y += st) {
+      for (let x = st / 2; x < w; x += st) {
+        if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 120) pts.push([x - w / 2, y - h / 2]);
+      }
+    }
+    return { pts, w, h };
+  }
+
+  function Particles(canvas) {
+    const ctx = canvas.getContext("2d");
+    canvas.width = 1080; canvas.height = 1920;
+    const titles = [];
+    const extra = [];
+    function add(o) {
+      o = Object.assign({ weight: 800, step: 8, r: 2.7, seed: 7, inDur: 1.1, outDur: 0.8, blue: 0.1, dim: 0.22, spread: 1, drift: 1 }, o);
+      const s = sample(o);
+      const R = rng(o.seed);
+      const ax = o.align === "left" ? o.x + s.w / 2 : o.x;
+      const sx = (s.w * 0.45 + 160) * o.spread, sy = (o.size * 0.9 + 60) * o.spread;
+      o.dots = s.pts.map(([px, py]) => {
+        const k = R();
+        return {
+          x: ax + px, y: o.y + py,
+          ox: (R() - 0.5) * 2 * sx, oy: (R() - 0.5) * 2 * sy,
+          d: R() * 0.55 + ((px + s.w / 2) / s.w) * 0.25,
+          vx: (110 + R() * 300) * o.drift, vy: (R() - 0.5) * 140,
+          od: R(),
+          c: k < o.blue ? BLUE : k < o.blue + o.dim ? "#6e6e6e" : "#dedede",
+          ph: R() * 6.283,
+          rr: o.r * (0.85 + R() * 0.3),
+        };
+      });
+      titles.push(o);
+      return o;
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const f of extra) f(ctx, t);
+      for (const o of titles) {
+        if (t < o.tIn) continue;
+        if (o.tOut != null && t > o.tOut + o.outDur) continue;
+        const ind = o.inDur;
+        for (const d of o.dots) {
+          const p = clamp01((t - o.tIn - d.d * ind * 0.45) / (ind * 0.55));
+          if (p <= 0) continue;
+          const e = E.o4(p);
+          let x = d.x + d.ox * (1 - e), y = d.y + d.oy * (1 - e);
+          let a = Math.min(1, p * 1.6) * (0.8 + 0.2 * Math.sin(t * 3.2 + d.ph));
+          let r = d.rr * (1 + (1 - e) * 0.9);
+          if (o.tOut != null && t > o.tOut) {
+            const q = clamp01((t - o.tOut - d.od * o.outDur * 0.4) / (o.outDur * 0.6));
+            const qe = q * q;
+            x += d.vx * qe; y += d.vy * qe;
+            a *= 1 - q;
+          }
+          if (a <= 0.01) continue;
+          ctx.globalAlpha = a;
+          ctx.fillStyle = d.c;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    return { add, draw, ctx, extra };
+  }
+
+  // ---- scene: one clock drives every per-frame binding ----------------------------------
+  function scene(D) {
+    const binds = [];
+    return {
+      bind(fn) { binds.push(fn); },
+      text(el, ks, fmt) { binds.push((t) => { el.textContent = fmt(keys(ks, t)); }); },
+      attach(tl) {
+        const clock = { t: 0 };
+        const run = () => { for (const f of binds) f(clock.t); };
+        tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: run, immediateRender: false }, 0);
+        run();
+      },
+    };
+  }
+
+  // a request dot travelling a straight hop: fades in at a, out at b
+  function hop(tl, el, a, b, t, dur, ease) {
+    tl.fromTo(el, { x: a[0], y: a[1], opacity: 0 }, { x: b[0], y: b[1], duration: dur, ease: ease || "power1.inOut", immediateRender: false }, t);
+    tl.to(el, { opacity: 1, duration: Math.min(0.08, dur / 4) }, t);
+    tl.to(el, { opacity: 0, duration: Math.min(0.1, dur / 4) }, t + dur - Math.min(0.1, dur / 4));
+  }
+
+  // tokens bucket on a canvas: outline + up to `cap` balls (fraction = pie)
+  function bucket(ctx, o, tokens, alpha) {
+    const { cx, top, wTop, wBot, h } = o;
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = "#e8e8e8";
+    ctx.lineWidth = 4;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - wTop / 2 - 10, top); ctx.lineTo(cx + wTop / 2 + 10, top);
+    ctx.stroke();
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - wTop / 2, top);
+    ctx.lineTo(cx - wBot / 2, top + h - 14);
+    ctx.quadraticCurveTo(cx - wBot / 2 + 1, top + h, cx - wBot / 2 + 16, top + h);
+    ctx.lineTo(cx + wBot / 2 - 16, top + h);
+    ctx.quadraticCurveTo(cx + wBot / 2 - 1, top + h, cx + wBot / 2, top + h - 14);
+    ctx.lineTo(cx + wTop / 2, top);
+    ctx.stroke();
+    if (o.handle !== false) {
+      ctx.setLineDash([2, 10]);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#5a5a5a";
+      ctx.beginPath();
+      ctx.ellipse(cx, top, wTop / 2 - 8, h * 0.33, 0, Math.PI, 2 * Math.PI);
+      ctx.stroke();
+    }
+    if (o.maxLine) {
+      ctx.setLineDash([7, 8]);
+      ctx.strokeStyle = "#8a8a8a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - wTop / 2 + 8, top + 22); ctx.lineTo(cx + wTop / 2 - 8, top + 22);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // balls, bottom-up rows
+    const br = o.ball || 12, pitch = br * 2 + 5;
+    const n = Math.max(0, tokens);
+    let left = n;
+    let row = 0;
+    ctx.fillStyle = o.ballColor || "#f2f2f2";
+    while (left > 0 && row < 40) {
+      const y = top + h - 12 - br - row * pitch;
+      const fr = (top + h - y) / h;
+      const wAt = wBot + (wTop - wBot) * fr - 30;
+      const per = Math.max(1, Math.floor(wAt / pitch));
+      const cnt = Math.min(per, Math.ceil(left));
+      const x0 = cx - ((per - 1) * pitch) / 2;
+      for (let i = 0; i < cnt; i++) {
+        const v = Math.min(1, left - i);
+        const x = x0 + i * pitch;
+        ctx.beginPath();
+        if (v >= 0.999) ctx.arc(x, y, br, 0, 6.2832);
+        else { ctx.moveTo(x, y); ctx.arc(x, y, br, -Math.PI / 2, -Math.PI / 2 + v * 6.2832); ctx.closePath(); }
+        ctx.fill();
+      }
+      left -= cnt;
+      row++;
+    }
+    ctx.restore();
+  }
+
+  // point on a parabola-like arc from a to b peaking `lift` px above the higher end
+  function arc(a, b, p, lift) {
+    const x = lerp(a[0], b[0], p);
+    const y = lerp(a[1], b[1], p) - Math.sin(Math.PI * p) * lift;
+    return [x, y];
+  }
+
+  // request dots flying straight hops on the canvas: [{ a:[x,y], b:[x,y], t, d, c? }]
+  function flights(list) {
+    return (ctx, t) => {
+      for (const f of list) {
+        const p = (t - f.t) / f.d;
+        if (p < 0 || p > 1) continue;
+        const e = f.ease ? E[f.ease](p) : p;
+        const x = lerp(f.a[0], f.b[0], e), y = lerp(f.a[1], f.b[1], e);
+        ctx.globalAlpha = Math.min(1, p * 8, (1 - p) * (f.hold ? 1e9 : 8));
+        ctx.fillStyle = f.c || BLUE;
+        ctx.shadowColor = f.c || BLUE;
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.arc(x, y, f.r || 8, 0, 6.2832);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      ctx.globalAlpha = 1;
+    };
+  }
+  // dotted connector on the canvas
+  function dotline(ctx, a, b, alpha, color, gap) {
+    if (alpha <= 0) return;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = Math.max(1, Math.floor(L / (gap || 13)));
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color || "#3c3c3c";
+    for (let i = 0; i <= n; i++) {
+      ctx.beginPath();
+      ctx.arc(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n), 1.9, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  // 0..1 visibility window with fades
+  const win = (t, a, b, fi, fo) => Math.min(clamp01((t - a) / (fi || 0.3)), clamp01((b - t) / (fo || 0.3)));
+
+  return { BLUE, E, rng, keys, cues, icons, svg, Particles, scene, hop, bucket, arc, clamp01, lerp, flights, dotline, win };
+})();
+
+        (function () {
+          const D = 56.967, VO = 0.15;
+          const WORDS = [{"text":"Let's","start":0.0,"end":0.32},{"text":"design","start":0.32,"end":0.64},{"text":"a","start":0.64,"end":0.72},{"text":"rate","start":0.72,"end":1.04},{"text":"limiter","start":1.04,"end":1.44},{"text":"in","start":1.44,"end":1.6},{"text":"under","start":1.6,"end":1.84},{"text":"60","start":1.84,"end":2.24},{"text":"seconds.","start":2.24,"end":3.2},{"text":"A","start":3.2,"end":3.36},{"text":"client","start":3.36,"end":3.84},{"text":"sends","start":3.84,"end":4.16},{"text":"a","start":4.16,"end":4.32},{"text":"request","start":4.32,"end":4.64},{"text":"and","start":4.72,"end":4.88},{"text":"it","start":4.88,"end":5.04},{"text":"reaches","start":5.04,"end":5.44},{"text":"the","start":5.44,"end":5.6},{"text":"API","start":5.6,"end":6.16},{"text":"gateway","start":6.16,"end":6.8},{"text":"first.","start":6.8,"end":7.36},{"text":"Before","start":7.36,"end":7.84},{"text":"anything","start":7.84,"end":8.16},{"text":"else,","start":8.16,"end":8.48},{"text":"the","start":8.48,"end":8.56},{"text":"gateway","start":8.56,"end":9.04},{"text":"asks","start":9.04,"end":9.36},{"text":"Redis","start":9.36,"end":10.0},{"text":"one","start":10.0,"end":10.24},{"text":"question,","start":10.24,"end":10.72},{"text":"does","start":10.72,"end":11.04},{"text":"this","start":11.04,"end":11.2},{"text":"user","start":11.2,"end":11.52},{"text":"have","start":11.52,"end":11.68},{"text":"a","start":11.68,"end":11.84},{"text":"token","start":11.84,"end":12.32},{"text":"left?","start":12.32,"end":13.12},{"text":"Every","start":13.12,"end":13.52},{"text":"user","start":13.52,"end":13.84},{"text":"gets","start":13.84,"end":14.08},{"text":"their","start":14.08,"end":14.24},{"text":"own","start":14.24,"end":14.48},{"text":"token","start":14.48,"end":14.88},{"text":"bucket","start":14.88,"end":15.2},{"text":"in","start":15.2,"end":15.36},{"text":"Redis.","start":15.36,"end":16.16},{"text":"Each","start":16.16,"end":16.48},{"text":"request","start":16.48,"end":16.96},{"text":"takes","start":16.96,"end":17.2},{"text":"one","start":17.2,"end":17.44},{"text":"token","start":17.44,"end":17.76},{"text":"and","start":17.84,"end":18.08},{"text":"the","start":18.08,"end":18.16},{"text":"bucket","start":18.16,"end":18.48},{"text":"refills","start":18.48,"end":19.2},{"text":"at","start":19.2,"end":19.28},{"text":"a","start":19.28,"end":19.36},{"text":"steady","start":19.36,"end":19.76},{"text":"rate.","start":19.76,"end":20.32},{"text":"We","start":20.32,"end":20.48},{"text":"use","start":20.48,"end":20.72},{"text":"Redis","start":20.72,"end":21.44},{"text":"here","start":21.44,"end":21.6},{"text":"because","start":21.6,"end":21.84},{"text":"it","start":21.84,"end":22.0},{"text":"keeps","start":22.0,"end":22.32},{"text":"everything","start":22.32,"end":22.64},{"text":"in","start":22.64,"end":22.88},{"text":"memory,","start":22.88,"end":23.36},{"text":"so","start":23.36,"end":23.6},{"text":"the","start":23.6,"end":23.68},{"text":"check","start":23.68,"end":24.08},{"text":"takes","start":24.08,"end":24.32},{"text":"about","start":24.32,"end":24.48},{"text":"a","start":24.48,"end":24.64},{"text":"millisecond.","start":24.64,"end":25.68},{"text":"If","start":25.68,"end":25.84},{"text":"there's","start":25.84,"end":26.16},{"text":"a","start":26.16,"end":26.32},{"text":"token,","start":26.32,"end":26.8},{"text":"the","start":26.8,"end":26.96},{"text":"request","start":26.96,"end":27.36},{"text":"goes","start":27.36,"end":27.6},{"text":"through","start":27.6,"end":27.84},{"text":"to","start":27.84,"end":27.92},{"text":"the","start":27.92,"end":28.08},{"text":"backend","start":28.08,"end":28.64},{"text":"service.","start":28.64,"end":29.44},{"text":"If","start":29.44,"end":29.68},{"text":"the","start":29.68,"end":29.84},{"text":"bucket","start":29.84,"end":30.24},{"text":"is","start":30.24,"end":30.4},{"text":"empty,","start":30.4,"end":31.04},{"text":"the","start":31.04,"end":31.12},{"text":"request","start":31.12,"end":31.6},{"text":"never","start":31.6,"end":31.84},{"text":"reaches","start":31.84,"end":32.24},{"text":"your","start":32.24,"end":32.4},{"text":"backend.","start":32.4,"end":33.2},{"text":"The","start":33.2,"end":33.36},{"text":"gateway","start":33.36,"end":33.84},{"text":"sends","start":33.84,"end":34.16},{"text":"back","start":34.16,"end":34.32},{"text":"a","start":34.32,"end":34.48},{"text":"429","start":34.48,"end":35.2},{"text":"too","start":35.36,"end":35.6},{"text":"many","start":35.6,"end":35.84},{"text":"requests.","start":35.84,"end":36.72},{"text":"Now","start":36.72,"end":36.96},{"text":"say","start":37.04,"end":37.36},{"text":"you","start":37.36,"end":37.52},{"text":"want","start":37.52,"end":37.68},{"text":"to","start":37.68,"end":37.76},{"text":"change","start":37.76,"end":38.08},{"text":"the","start":38.08,"end":38.16},{"text":"limits","start":38.16,"end":38.64},{"text":"while","start":38.64,"end":38.8},{"text":"the","start":38.8,"end":38.96},{"text":"system","start":38.96,"end":39.28},{"text":"is","start":39.28,"end":39.44},{"text":"running.","start":39.44,"end":40.16},{"text":"An","start":40.16,"end":40.32},{"text":"admin","start":40.32,"end":40.88},{"text":"publishes","start":40.88,"end":41.28},{"text":"the","start":41.28,"end":41.36},{"text":"new","start":41.36,"end":41.6},{"text":"config","start":41.6,"end":41.92},{"text":"to","start":41.92,"end":42.08},{"text":"a","start":42.08,"end":42.24},{"text":"queue.","start":42.24,"end":42.8},{"text":"Workers","start":42.8,"end":43.36},{"text":"pick","start":43.36,"end":43.52},{"text":"up","start":43.52,"end":43.68},{"text":"that","start":43.68,"end":43.84},{"text":"message","start":43.84,"end":44.24},{"text":"and","start":44.24,"end":44.4},{"text":"update","start":44.4,"end":44.88},{"text":"each","start":44.88,"end":45.04},{"text":"gateway's","start":45.04,"end":45.68},{"text":"in","start":45.68,"end":45.84},{"text":"memory","start":45.92,"end":46.32},{"text":"config","start":46.32,"end":46.64},{"text":"through","start":46.8,"end":47.04},{"text":"the","start":47.04,"end":47.2},{"text":"AWS","start":47.2,"end":48.0},{"text":"APIs","start":48.0,"end":48.72},{"text":"or","start":48.8,"end":49.04},{"text":"SDKS.","start":49.04,"end":50.64},{"text":"Nothing","start":50.64,"end":51.12},{"text":"restarts","start":51.12,"end":51.6},{"text":"and","start":51.68,"end":51.84},{"text":"the","start":51.84,"end":51.92},{"text":"new","start":51.92,"end":52.16},{"text":"limits","start":52.16,"end":52.48},{"text":"are","start":52.48,"end":52.64},{"text":"live.","start":52.64,"end":53.2},{"text":"The","start":53.2,"end":53.36},{"text":"full","start":53.36,"end":53.76},{"text":"system","start":53.76,"end":53.92},{"text":"design","start":54.08,"end":54.48},{"text":"video","start":54.48,"end":54.64},{"text":"is","start":54.8,"end":54.96},{"text":"linked","start":54.96,"end":55.36},{"text":"in","start":55.36,"end":55.52},{"text":"the","start":55.52,"end":55.6},{"text":"comments.","start":55.6,"end":56.08}];
+          const root = document.getElementById("s1-root");
+          RL.icons(root);
+          const at = RL.cues(WORDS, VO);
+          const tl = gsap.timeline({ paused: true });
+          const S = RL.scene(D);
+          const $ = (s) => root.querySelector(s);
+          const X = 490;
+
+          // scene boundaries come from the voice
+          const tA = at("A client") - 0.2, tB = at("Every user") - 0.1, tC = at("We use") - 0.1, tD = at("If there's") - 0.1;
+          const tE = at("If the bucket") - 0.1, tE2 = at("the request never") - 0.1, tSend = at("The gateway sends"), t429 = at("429");
+          const tF = at("Now say") - 0.1, tG = at("The full") - 0.1, END = at.end("comments") + 0.05;
+
+          // an element is on inside any of its windows: pure function of t, so seeking is safe
+          const vis = (id, wins, rise) => { const el = $(id); S.bind((t) => { let p = 0; for (const [a, b] of wins) p = Math.max(p, RL.win(t, a, b, 0.28, 0.2)); el.style.opacity = p; el.style.transform = "translateY(" + (1 - RL.E.o3(p)) * (rise == null ? 18 : rise) + "px)"; }); };
+          const hl = (id, a, b) => { const el = $(id); S.bind((t) => el.classList.toggle("hl", t >= a && t < b)); };
+
+          const tAsk = at("asks"), tRedis = at("Redis"), tDoes = at("does this");
+          vis("#hook", [[-1, tA], [END, D + 1]], 0);
+          vis("#client", [[tA, tB], [tD, tE], [tE2, tF]]);
+          vis("#gw", [[at("reaches") - 0.1, tB], [tD, tE], [tE2, tF]]);
+          vis("#redis", [[tAsk - 0.1, tB]]);
+          vis("#ask", [[tDoes, tB]]);
+          hl("#gw", at("reaches"), tAsk);
+
+          // token bucket
+          const tOwn = at("own"), tTake = at("takes"), tRefill = at("refills"), tDrain = at("bucket is");
+          const BK = { cx: X, top: 640, wTop: 640, wBot: 500, h: 600, maxLine: true, ball: 22 };
+          const toks = [[tOwn, 0], [tOwn + 1.1, 100, "o3"], [tTake + 0.2, 100], [tTake + 0.25, 99, "lin"], [tRefill + 0.4, 99], [tRefill + 0.45, 100, "lin"], [tDrain - 0.1, 100], [tDrain + 0.6, 0, "lin"]];
+          const wB = (t) => Math.max(RL.win(t, tB, tC, 0.28, 0.2), RL.win(t, tE, tE2, 0.28, 0.2));
+          vis("#bl", [[tB, tTake - 0.1]]); vis("#p1", [[tTake, tRefill - 0.1]]); vis("#p2", [[tRefill, tC]]);
+          vis("#tk", [[tOwn, tC], [tE, tE2]]);
+          S.text($("#tk"), toks, (v) => Math.round(v) + " / 100 tokens");
+
+          // why Redis
+          vis("#redis2", [[tC, tD]]); vis("#ms", [[at("the check"), tD]]); vis("#mem", [[at("keeps"), tD]]);
+
+          // allowed, then rejected
+          const tThrough = at("goes through"), tNever = at("never");
+          vis("#be", [[tD, tE], [tE2, t429 - 0.2]]); vis("#ok", [[at("service"), tE]]); vis("#okp", [[at("service"), tE]]);
+          vis("#no", [[tNever + 0.35, tF]], 0); vis("#p429", [[t429 + 0.5, tF]]);
+          S.bind((t) => { $("#be").style.filter = t > tE ? "grayscale(1) brightness(.55)" : "none"; });
+
+          // live config
+          const tLim = at("the limits"), tAd = at("admin"), tQ = at("queue"), tWk = at("Workers"), tUp = at("update"), tCfg = at("memory config"), tAws = at("AWS"), tNo = at("Nothing");
+          vis("#g1", [[tLim, tG]]); vis("#g2", [[tLim + 0.1, tG]]); vis("#g3", [[tLim + 0.2, tG]]);
+          vis("#ad", [[tAd - 0.1, tG]]); vis("#qu", [[tQ - 0.25, tG]]); vis("#wk", [[tWk, tG]]);
+          vis("#aw", [[tAws - 0.1, tNo - 0.1]]); vis("#nr", [[tNo, tG]]);
+          hl("#ad", tAd, tQ); hl("#qu", tQ, tWk + 0.2); hl("#wk", tWk + 0.2, tUp + 0.8);
+          ["#g1", "#g2", "#g3"].forEach((id, i) => { const at2 = tCfg + i * 0.28; const el = $(id), lim = el.querySelector(".lim"); S.bind((t) => { const on = t >= at2; lim.textContent = on ? "limit 50" : "limit 100"; el.classList.toggle("hl", on); }); });
+
+          // call to action
+          vis("#th", [[tG, END]]); vis("#cta", [[tG + 0.4, END]]);
+
+          // countdown: the promise on screen
+          S.bind((t) => { $("#tmn").textContent = Math.ceil(60 - t) + " s"; $("#tmb").style.transform = "scaleX(" + (1 - t / 60) + ")"; });
+
+          // dot-matrix titles
+          const P = RL.Particles($("#cv"));
+          const T = (text, a, b, o) => P.add(Object.assign({ text, x: X, y: 330, size: 124, weight: 800, step: 7, r: 2.5, seed: 11 + text.length, tIn: a - 0.2, inDur: 1.0, tOut: b - 0.45, outDur: 0.5 }, o));
+          P.add({ text: "rate limiter", x: X, y: 420, size: 136, weight: 800, step: 7, r: 2.5, seed: 3, tIn: -3, inDur: 1, tOut: tA - 0.3, outDur: 0.4 });
+          P.add({ text: "429", x: X, y: 800, size: 400, weight: 800, step: 11, r: 4.3, seed: 4, tIn: -3, inDur: 1, tOut: tA - 0.3, outDur: 0.4, blue: 0.4, dim: 0.14 });
+          T("api gateway", tA, tB); T("token bucket", tB, tC); T("why redis", tC, tD); T("token left", tD, tE); T("bucket empty", tE, tE2);
+          T("rejected", tE2, tF); T("live config", tF, tG, { y: 320 }); T("full video", tG, END + 0.3);
+          P.add({ text: "429", x: X, y: 1130, size: 320, weight: 800, step: 10, r: 3.9, seed: 5, tIn: t429 - 0.1, inDur: 0.6, tOut: tF - 0.45, outDur: 0.5, blue: 0.3, dim: 0.1, c: "r" });
+          P.add({ text: "rate limiter", x: X, y: 420, size: 136, weight: 800, step: 7, r: 2.5, seed: 3, tIn: END, inDur: 0.42 });
+          P.add({ text: "429", x: X, y: 800, size: 400, weight: 800, step: 11, r: 4.3, seed: 4, tIn: END, inDur: 0.42, blue: 0.4, dim: 0.14 });
+
+          // connectors + request dots
+          const C = [X, 620], G0 = [X, 690], G1 = [X, 880], R0 = [X, 1020];
+          const line = (a, b, f) => (ctx, t) => RL.dotline(ctx, a, b, f(t), "#4a4a4a", 15);
+          const W = (a, b) => (t) => RL.win(t, a, b, 0.3, 0.2);
+          P.extra.push(line(C, G0, (t) => Math.max(W(tA, tB)(t), W(tD, tE)(t), W(tE2, tF)(t))), line(G1, R0, (t) => Math.max(W(tAsk, tB)(t), W(tD, tE)(t), W(tE2, t429 - 0.2)(t))));
+          const A0 = [X, 570], Q0 = [X, 640], Q1 = [X, 780], W0 = [X, 850], W1 = [X, 990];
+          const gx = [190, 490, 790], GT = 1090;
+          P.extra.push(line(A0, Q0, W(tQ - 0.25, tG)), line(Q1, W0, W(tWk, tG)));
+          gx.forEach((x) => P.extra.push(line(W1, [x, GT], W(tUp - 0.1, tG))));
+          P.extra.push((ctx, t) => { const a = wB(t); if (a > 0) RL.bucket(ctx, BK, RL.keys(toks, t), a); });
+          const R = "#ff453a", WH = "#f2f2f2", big = 13;
+          const fl = [
+            { a: C, b: G0, t: at("sends"), d: 1.0, r: big }, { a: G1, b: R0, t: tAsk, d: 0.7, r: big }, { a: R0, b: G1, t: tAsk + 0.8, d: 0.6, r: big },
+            { a: [X, 640], b: [X, 470], t: tTake + 0.2, d: 0.45, c: WH, r: 22 }, { a: [X, 470], b: [X, 650], t: tRefill, d: 0.45, c: WH, r: 22 },
+            { a: C, b: G0, t: tD, d: 0.35, r: big }, { a: G1, b: R0, t: tThrough, d: 0.6, r: big },
+            { a: G1, b: [X, 955], t: tNever, d: 0.4, c: R, r: big }, { a: [X, 955], b: G1, t: tNever + 0.42, d: 0.35, c: R, r: big },
+            { a: G0, b: C, t: tSend + 0.3, d: 0.8, c: R, r: big },
+            { a: A0, b: Q0, t: at("publishes"), d: 0.7, r: big }, { a: Q1, b: W0, t: tWk, d: 0.7, r: big },
+          ];
+          for (let i = 0; i < 9; i++) fl.push({ a: [X + ((i * 53) % 220) - 110, 640], b: [X + ((i * 53) % 220) - 110, 440], t: tDrain + i * 0.06, d: 0.4, c: WH, r: 20 });
+          gx.forEach((x, i) => fl.push({ a: W1, b: [x, GT], t: tUp + i * 0.12, d: 0.7, r: big }));
+          P.extra.push(RL.flights(fl));
+
+          S.bind((t) => P.draw(t));
+          S.attach(tl);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

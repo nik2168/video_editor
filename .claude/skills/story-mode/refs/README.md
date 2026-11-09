@@ -110,8 +110,7 @@ something moving, and end fast after the payoff.
 - `thumbs/`: the 11 thumbnails.
 - `sheets/`: 22 curated 30-second frame sheets (1 frame/s, timestamp top-left). The name is
   `<channel>-<video>-<start mmss>-<what it shows>.jpg`.
-- `ident-spec.png`: our calm Tech Report ident (decision 4). `thumb-spec.png`: our thumbnail layout
-  with the badge.
+- `thumb-spec.png`: thumbnail layout (ignore its old badge).
 
 To study new references, download them with yt-dlp into `reference_folder/story_refs/<Channel>/`
 (with `--write-info-json --write-thumbnail`), then run:

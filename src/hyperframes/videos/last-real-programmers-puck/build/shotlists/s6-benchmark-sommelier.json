@@ -1,0 +1,13 @@
+[
+ [0, "blank", {"em": true}],
+ ["^chaser|+0.95", "lgs", {"items": [{"img": "assets/logos/openai-dark.svg", "lab": "NEW!", "at": "every"}, {"img": "assets/logos/claude-dark.svg", "lab": "NEW!", "at": "launch day"}, {"img": "assets/logos/googlegemini-dark.svg", "lab": "NEW!", "at": "launch day|+0.35"}], "tags": [{"text": "LAUNCH DAY, EVERY WEEK", "cls": "lab", "x": 560, "y": 120, "rot": -2, "at": "launch"}]}],
+ ["compares", "ev", {"img": "ev-aa", "w": 1640, "rot": -1, "hl": [{"p": "Gemini 4 Carbon (high)", "at": "leaderboards"}], "point": [{"p": "Gemini 4 Carbon (high)", "at": "leaderboards|-0.2"}], "src": "Artificial Analysis · LLM leaderboard · <b>3 Nov 2026</b>", "push": [1.0, 1.05]}],
+ ["and switches", "blank", {"gv": {"src": "here-we-go-again", "full": true, "dur": 2.55, "cap": "A NEW MODEL JUST TOOK #1:"}}],
+ ["top spot", "blank", {"bh": [{"rig": "m-boyfriend", "x": 700, "y": 200, "w": 560, "at": 0.0, "from": "b", "boing": 10}], "tags": [{"text": "SWITCHING. AGAIN.", "cls": "lab", "x": 160, "y": 130, "rot": -2, "at": 0.1}]}],
+ ["The problem is", "mm", {"img": "assets/img/memes/clown-applying-makeup.jpg", "ar": 0.94, "cap": false, "tags": [{"text": "TRUSTING THE LEADERBOARD", "cls": "lab", "x": 440, "y": 900, "rot": -2, "at": "trusting"}]}],
+ ["In April", "ev", {"img": "ev-illusion", "w": 1640, "rot": -1, "from": "27 private LLM variants", "to": "27 private LLM variants", "pad": 70, "hl": [{"p": "27 private LLM variants", "at": "Illusion"}], "src": "arXiv 2504.20879 · <b>29 Apr 2025</b>", "push": [1.0, 1.06]}],
+ ["They found that Meta", "blank", {"co": [{"img": "assets/img/memes/zuck-1.png", "x": 1120, "y": 170, "w": 720, "at": 0.05, "from": "r"}], "tags": [{"text": "META", "cls": "ntag", "x": 120, "y": 200, "rot": 0, "at": "Meta"}, {"text": "27 PRIVATE VERSIONS", "cls": "lab r", "x": 120, "y": 330, "rot": -2, "at": "27"}, {"text": "TESTED BEFORE LLAMA 4", "cls": "lab", "x": 120, "y": 480, "rot": -2, "at": "launch"}], "src": "The Leaderboard Illusion (Singh et al., 2025)"}],
+ ["and only the best", "mm", {"img": "assets/img/memes/lrp-they-dont-know.png", "ar": 0.997, "cap": false}],
+ ["So a top score", "blank", {"bh": [{"rig": "m-boyfriend", "x": 1180, "y": 230, "w": 560, "at": 0.05, "from": "r", "nod": [{"at": "own code", "a": 8}]}], "tags": [{"text": "A TOP SCORE", "cls": "lab", "x": 140, "y": 300, "rot": -2, "at": 0.2}, {"text": "≠ YOUR CODE", "cls": "lab r xl", "x": 140, "y": 470, "rot": -2, "at": "own code"}]}],
+ ["The best test", "mm", {"img": "assets/img/memes/lrp-yoda-wisdom.png", "ar": 0.87, "cap": false}]
+]

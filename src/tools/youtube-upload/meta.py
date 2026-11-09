@@ -15,6 +15,7 @@ Standard library only.
 from __future__ import annotations
 
 import json
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -70,7 +71,7 @@ def _rupload(url: str, video: Path, progress=lambda p: None) -> dict:
     """Meta's binary upload (Reels and IG resumable containers). A dropped connection is common
     on big files here: ask the server how much arrived (GET → {"offset": n}) and send the rest."""
     data, auth = video.read_bytes(), {"Authorization": f"OAuth {env()['META_PAGE_TOKEN']}"}
-    offset = 0
+    offset, stuck, why = 0, 0, ""
     for attempt in range(8):
         progress(offset / len(data))
         def body(start=offset, step=1 << 20):  # 1 MB slices so the bar moves while the POST runs
@@ -84,13 +85,38 @@ def _rupload(url: str, video: Path, progress=lambda p: None) -> dict:
             res = _call(req, timeout=900)
             if "debug_info" not in res:  # {"success": true} / {"h": ...}
                 return res
-        except (urllib.error.URLError, ConnectionError, TimeoutError):
-            pass
+            why = str(res["debug_info"])[:200]
+        except (urllib.error.URLError, ConnectionError, TimeoutError, yt.YTError) as e:
+            why = str(e)  # incl. Meta's "Request processing failed" at the end of a long upload: resume from offset
         time.sleep(3 * (attempt + 1))
-        offset = int(_call(urllib.request.Request(url, headers=auth), 60).get("offset", 0))
+        got = int(_call(urllib.request.Request(url, headers=auth), 60).get("offset", 0))
+        stuck = stuck + 1 if got <= offset else 0
+        offset = got
         if offset >= len(data):
             return {"success": True}
-    raise yt.YTError("The upload kept dropping (network). Try again.")
+        if stuck >= 2:  # Meta kept nothing new twice: stop resending the whole file and say why
+            raise yt.YTError(f"Meta won't accept this upload: {why}")
+    raise yt.YTError(f"The upload kept dropping: {why}")
+
+
+def small_copy(video: Path) -> Path:
+    """An 8 Mbps copy for Meta uploads (<slug>.meta.mp4, cached). Our renders are ~22 Mbps and Meta
+    re-encodes to ~5-8 anyway, so this only cuts upload time (~3x). YouTube keeps the master.
+    A video already under that rate goes as it is: re-encoding it at 8 Mbps would make it bigger."""
+    rate = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=bit_rate", "-of", "csv=p=0", str(video)],
+                          capture_output=True, text=True).stdout.strip()
+    if rate.isdigit() and int(rate) <= 10_000_000:
+        return video
+    out = video.with_suffix(".meta.mp4")
+    if out.exists() and out.stat().st_mtime >= video.stat().st_mtime:
+        return out
+    tmp = out.with_suffix(".tmp.mp4")
+    # ponytail: fixed 8 Mbps, plenty for 1080x1920 Reels
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-c:v", "libx264", "-preset", "fast",
+                    "-b:v", "8M", "-maxrate", "10M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                    "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(out)
+    return out
 
 
 def _multipart(path: str, fields: dict, file_field: str, blob: bytes, base: str = GRAPH_VIDEO) -> dict:
@@ -202,7 +228,8 @@ def publish_fb(slug: str, fields: dict, progress=lambda stage, p=None: None, for
     if reel:
         start = graph("POST", f"{page}/video_reels", upload_phase="start")
         vid = start["video_id"]
-        _rupload(start["upload_url"], video, lambda p: progress("upload", p))
+        progress("compress")
+        _rupload(start["upload_url"], small_copy(video), lambda p: progress("upload", p))
         progress("upload", 1.0)
         progress("finish")
         graph("POST", f"{page}/video_reels", upload_phase="finish", video_id=vid, description=fields["caption"],
@@ -271,7 +298,8 @@ def _ig_upload(slug: str, cap: str, progress) -> str:
     cover = fb_cover(slug)
     c = graph("POST", f"{ig}/media", media_type="REELS", upload_type="resumable", caption=cap,
               share_to_feed="true", cover_url=cover, thumb_offset=None if cover else 0)
-    _rupload(c["uri"], yt.OUTPUT / slug / f"{slug}.mp4", lambda p: progress("upload", p))
+    progress("compress")
+    _rupload(c["uri"], small_copy(yt.OUTPUT / slug / f"{slug}.mp4"), lambda p: progress("upload", p))
     progress("processing")
     for _ in range(120):  # up to 10 minutes
         st = graph("GET", c["id"], fields="status_code,status")

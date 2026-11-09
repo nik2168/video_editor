@@ -1,0 +1,25 @@
+{
+ "body": [
+  1106,
+  1689
+ ],
+ "head": [
+  817,
+  920
+ ],
+ "head_at": [
+  151.0,
+  30.0
+ ],
+ "pivot_in_head": [
+  465.5,
+  879.0
+ ],
+ "face": [
+  275,
+  337,
+  683,
+  683
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/carmack.png"
+}

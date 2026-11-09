@@ -1,0 +1,267 @@
+{
+ "video": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/renders/picture.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0.15,
+   "label": "pistol racked at the knight",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": 9,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/cock.wav"
+  },
+  {
+   "t": 4.3,
+   "label": "gunshot",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -5,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/gunshot.wav",
+   "highpass": 150
+  },
+  {
+   "t": 4.4,
+   "label": "bullet flies",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -5,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/flyby.wav"
+  },
+  {
+   "t": 4.6,
+   "label": "cut to the bullet",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -8,
+   "id": 46
+  },
+  {
+   "t": 5.45,
+   "label": "time stops",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -5,
+   "id": 14,
+   "highpass": 150
+  },
+  {
+   "t": 8.05,
+   "label": "cut to the attacker",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -8,
+   "id": 45
+  },
+  {
+   "t": 8.4,
+   "label": "armor shifts",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": 8,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/mail-rings.wav"
+  },
+  {
+   "t": 11.4,
+   "label": "sword swing",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/swing.wav"
+  },
+  {
+   "t": 11.8,
+   "label": "sword on plate",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/anvil-a.wav",
+   "highpass": 150
+  },
+  {
+   "t": 11.98,
+   "label": "blade skids off",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": -4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/blade-skid.wav"
+  },
+  {
+   "t": 14.55,
+   "label": "cut to the mace",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -9,
+   "id": 47
+  },
+  {
+   "t": 16.3,
+   "label": "mace swing",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -5,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/swing.wav"
+  },
+  {
+   "t": 16.6,
+   "label": "mace steel",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -3,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/mace-steel.wav",
+   "highpass": 150
+  },
+  {
+   "t": 16.6,
+   "label": "mace iron",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -7,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/mace-iron.wav",
+   "highpass": 150
+  },
+  {
+   "t": 16.6,
+   "label": "mace weight",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -12,
+   "id": 16,
+   "highpass": 150
+  },
+  {
+   "t": 19.6,
+   "label": "cut to the mail",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -9,
+   "id": 48
+  },
+  {
+   "t": 23.6,
+   "label": "bow release",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": 3,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/bow-release.wav"
+  },
+  {
+   "t": 23.8,
+   "label": "arrow flight",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -6,
+   "id": 43
+  },
+  {
+   "t": 24.89,
+   "label": "rings burst",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": 4,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/mail-rings.wav"
+  },
+  {
+   "t": 24.9,
+   "label": "arrow hits",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": 0,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/arrow-hit.wav",
+   "highpass": 220
+  },
+  {
+   "t": 26.7,
+   "label": "cut back to the bullet",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -8,
+   "id": 41
+  },
+  {
+   "t": 27.55,
+   "label": "cut to the compare",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -8,
+   "id": 45
+  },
+  {
+   "t": 28.0,
+   "label": "energy builds",
+   "role": "riser",
+   "anchor": "start",
+   "gain_db": -9,
+   "id": 52,
+   "max_dur": 1.4
+  },
+  {
+   "t": 31.4,
+   "label": "bullet starts",
+   "role": "riser",
+   "anchor": "start",
+   "gain_db": -8,
+   "id": 53,
+   "max_dur": 1.6
+  },
+  {
+   "t": 33.2,
+   "label": "bullet runs",
+   "role": "whoosh",
+   "anchor": "start",
+   "gain_db": -8,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/flyby.wav"
+  },
+  {
+   "t": 34.2,
+   "label": "bullet hits steel",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -6,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/anvil-c.wav",
+   "highpass": 200
+  },
+  {
+   "t": 34.2,
+   "label": "steel tears",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -5,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/mace-steel.wav",
+   "highpass": 200
+  },
+  {
+   "t": 34.2,
+   "label": "impact weight",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -15,
+   "id": 16,
+   "highpass": 200
+  },
+  {
+   "t": 35.0,
+   "label": "into you",
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -7,
+   "id": 14,
+   "highpass": 150
+  },
+  {
+   "t": 35.6,
+   "label": "casing drops",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": 2,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/casing.wav"
+  },
+  {
+   "t": 36.4,
+   "label": "gun again",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": 9,
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/armor-bullets/assets/sfx/cock-click.wav"
+  }
+ ]
+}

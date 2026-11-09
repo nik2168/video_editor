@@ -52,6 +52,7 @@ HOST = os.environ.get("TTS_HOST", "127.0.0.1")
 PORT = int(os.environ.get("TTS_PORT", "8000"))
 MAX_JSON = 200_000
 MAX_REF = 25 * 1024 * 1024
+MAX_UPLOAD = 200 * 1024 * 1024
 
 TYPES = {
     ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -294,6 +295,25 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/refs":
             self._upload_ref(parse_qs(url.query))
             return
+        if path == "/api/upload-take":
+            data = self._body(MAX_UPLOAD)
+            if data is None:
+                self._json(400, {"error": "Send an audio or video file under 200 MB."})
+                return
+            name = (parse_qs(url.query).get("name") or ["upload"])[0][:80]
+            import tempfile
+
+            with tempfile.TemporaryDirectory() as td:
+                src = Path(td) / "in"
+                src.write_bytes(data)
+                try:
+                    rec = jobs.add_upload(src, name)
+                except Exception as exc:
+                    self._json(400, {"error": f"Could not read that file: {exc}"})
+                    return
+            self._json(200, {"take": rec})
+            return
+
         body = self._json_body()
         if body is None:
             self._json(400, {"error": "Bad request."})

@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- #5 the clean take on v2's #18 (pichai + earth core): black canvas, Pichai left, and nothing on the right
+     but the Earth cutaway. The data-center card and the red arrow that made #18 busy are gone; the only line
+     is the well running from the surface into the hot layer, which is the whole story in one stroke.
+     Earth layers are drawn, not photographed, so they stay crisp at feed size.
+     Screenshot: node shot.cjs out.png t5-clean-core.html -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Lilita; src: url(LilitaOne-latin.woff2) format("woff2"); }
+@font-face { font-family: Rubik9; src: url(rubik-900.woff2) format("woff2"); font-weight: 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #04060a; }
+.glow { position: absolute; right: -170px; top: 50%; transform: translateY(-50%); width: 980px; height: 980px;
+        background: radial-gradient(circle, rgba(255,120,20,.38) 0%, rgba(255,80,10,.13) 42%, rgba(0,0,0,0) 68%); }
+.face { position: absolute; left: -66px; bottom: -24px; height: 640px; z-index: 4;
+        filter: drop-shadow(14px 10px 34px rgba(0,0,0,.9)); }
+.copy { position: absolute; left: 62px; top: 46px; z-index: 5; }
+.k { font: 900 46px/1 Rubik9, sans-serif; color: #fff; letter-spacing: 1.5px; opacity: .97;
+     text-shadow: 0 4px 14px rgba(0,0,0,.9); }
+.b { margin-top: 4px; font: 400 128px/.88 Lilita, sans-serif; color: #FFD21E; letter-spacing: -1px;
+     -webkit-text-stroke: 10px #04060a; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,.5); }
+.chip { position: absolute; left: 66px; bottom: 54px; z-index: 6; font: 900 40px/1 Rubik9, sans-serif;
+        color: #04060a; background: #1FD1FF; border-radius: 12px; padding: 13px 24px; letter-spacing: .5px;
+        box-shadow: 0 8px 22px rgba(0,0,0,.6); }
+svg.art { position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 3; }
+</style></head><body>
+<div class="glow"></div>
+<svg class="art" viewBox="0 0 1280 720">
+  <defs>
+    <clipPath id="sphere"><circle cx="958" cy="360" r="312"/></clipPath>
+    <clipPath id="lefthalf"><rect x="600" y="40" width="358" height="640"/></clipPath>
+    <clipPath id="righthalf"><rect x="958" y="40" width="360" height="640"/></clipPath>
+    <radialGradient id="mantle" cx="50%" cy="50%"><stop offset="55%" stop-color="#C4440A"/><stop offset="100%" stop-color="#7A2A05"/></radialGradient>
+    <filter id="wellglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="coreglow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="26" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <!-- left half: the planet as it looks.  right half: cut open, concentric shells -->
+  <g clip-path="url(#sphere)">
+    <g clip-path="url(#lefthalf)">
+      <image href="earth.jpg" x="646" y="48" width="624" height="624" preserveAspectRatio="xMidYMid slice"/>
+      <circle cx="958" cy="360" r="312" fill="#04060a" opacity=".22"/>
+    </g>
+    <g clip-path="url(#righthalf)">
+      <circle cx="958" cy="360" r="312" fill="url(#mantle)"/>
+      <circle cx="958" cy="360" r="306" fill="none" stroke="#5E2A12" stroke-width="13"/>
+      <g filter="url(#coreglow)">
+        <circle cx="958" cy="360" r="188" fill="#FF8A1E"/>
+        <circle cx="958" cy="360" r="104" fill="#FFD45E"/>
+        <circle cx="958" cy="360" r="44"  fill="#FFF6DC"/>
+      </g>
+      <g fill="none" stroke="rgba(0,0,0,.34)" stroke-width="4">
+        <circle cx="958" cy="360" r="188"/><circle cx="958" cy="360" r="104"/>
+      </g>
+    </g>
+  </g>
+  <!-- the cut face -->
+  <line x1="958" y1="48" x2="958" y2="672" stroke="#0b0d12" stroke-width="8"/>
+  <line x1="958" y1="48" x2="958" y2="672" stroke="rgba(255,190,90,.5)" stroke-width="2"/>
+  <circle cx="958" cy="360" r="312" fill="none" stroke="#0b0d12" stroke-width="10"/>
+  <circle cx="958" cy="360" r="312" fill="none" stroke="rgba(255,175,70,.6)" stroke-width="3"/>
+
+  <!-- no well drawn: at this scale 2 km is thinner than the outline, so a marker only reads as a speck.
+       The depth is in the copy, the heat is in the core. -->
+</svg>
+<div class="copy"><div class="k">GOOGLE DRILLED</div><div class="b">2 KM DOWN</div></div>
+<div class="chip">191&deg;C DOWN THERE</div>
+<img class="face" src="pichai-serious-clean.png">
+</body></html>

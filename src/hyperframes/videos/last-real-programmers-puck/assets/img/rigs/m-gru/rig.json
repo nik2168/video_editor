@@ -1,0 +1,21 @@
+{
+ "body": [
+  1600,
+  2080
+ ],
+ "head": [
+  770,
+  517
+ ],
+ "head_at": [
+  548.0,
+  215.0
+ ],
+ "pivot_in_head": [
+  382.0,
+  505.0
+ ],
+ "face": null,
+ "source": "src/hyperframes/videos/last-real-programmers-puck/assets/people/cut/m-gru.png",
+ "pad_top": 188
+}

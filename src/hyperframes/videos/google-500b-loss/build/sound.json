@@ -1,0 +1,5 @@
+{
+ "real_fx": "build/real/result/film_sfx_sfx_track.wav",
+ "real_db": 0.0,
+ "real_types": ["brick", "cash", "crack", "cut", "drill", "flow", "fly", "hiss", "land", "pop", "sign_land", "swish", "thump", "whoosh", "whoosh_down", "zap"]
+}

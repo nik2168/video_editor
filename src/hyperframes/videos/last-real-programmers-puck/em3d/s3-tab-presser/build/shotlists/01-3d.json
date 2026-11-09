@@ -1,0 +1,87 @@
+{
+ "title": "s3-tab-presser",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "tab",
+      "plaque": "Accepts every suggestion",
+      "boing_at": "Tab",
+      "plaque_at": "Tab|+0.3"
+     }
+    ],
+    "sign_dx": -500,
+    "sign_up": 420
+   },
+   "cam": [
+    [
+     "dolly-in",
+     0,
+     {
+      "z0": -1400,
+      "z": -150
+     }
+    ],
+    [
+     "push",
+     1.0,
+     {
+      "z": 60,
+      "ry": 3
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "sign",
+     "at": 0.15,
+     "lines": [
+      {
+       "words": "TYPE 1",
+       "size": 54
+      },
+      {
+       "words": "THE TAB PRESSER",
+       "size": 92,
+       "at": "Tab"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cue": "It's fast",
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "tab",
+      "plaque": "Accepts every suggestion",
+      "bob": [
+       [
+        "fast",
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "rush-in",
+     0
+    ],
+    [
+     "push",
+     0.72,
+     {
+      "z": 240
+     }
+    ]
+   ]
+  }
+ ]
+}

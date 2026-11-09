@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- #8, Economy Media layout ("Why Tech Companies Are Quietly Cancelling AI Data Centers"): one full-bleed aerial, big sentence-case
+     text bottom-left with the key words in a red box. Ours: a Fervo rig pad (Fervo b-roll) + Google/Meta/Amazon chips + "Big Tech Is
+     Going Underground". Pairs with: "Why Big Tech Is Betting on Heat From Underground". Screenshot: node shot.cjs out.png t8-em.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #111; font-family: Inter, sans-serif; }
+.bg { position: absolute; inset: 0; background: url(fervo-pad.png) 50% 40% / 1300px auto no-repeat; filter: saturate(1.14) contrast(1.1); }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 45%); }
+.chips { position: absolute; left: 34px; top: 30px; display: flex; gap: 14px; }
+.chip { height: 78px; padding: 0 22px; background: #fff; border-radius: 14px; display: flex; align-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.chip img { height: 40px; }
+.t { position: absolute; left: 38px; bottom: 40px; color: #fff; font: 800 104px/1.08 Inter; letter-spacing: -3px; }
+.t .w { text-shadow: 0 4px 22px rgba(0,0,0,.65); }
+.t .r { display: inline-block; background: #D9252E; padding: 2px 22px 12px; margin-top: 6px; }
+</style></head><body>
+<div class="bg"></div>
+<div class="chips"><div class="chip"><img src="google-logo.png" alt=""></div><div class="chip"><img src="meta.svg" alt=""></div><div class="chip"><img src="amazon.svg" alt="" style="height:44px;margin-top:10px"></div></div>
+<div class="t"><div class="w">Big Tech Is</div><div class="r">Going Underground</div></div>
+</body></html>

@@ -1,0 +1,13 @@
+{
+ "title": "Google's Unlimited Energy Loophole",
+ "aspect": "v",
+ "voice": "assets/voice/vo-pro.wav",
+ "lead": 0.07,
+ "tail": 1.8,
+ "subjects": {
+  "pichai": {
+   "rig": "assets/img/rigs/pichai",
+   "portrait": "assets/img/pichai-cut.png"
+  }
+ }
+}

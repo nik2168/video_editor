@@ -1,0 +1,84 @@
+{
+ "title": "s8-entry-level-ghost",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "ghost",
+      "plaque": "Class of 2025",
+      "ghost_at": "Grad",
+      "plaque_at": "Grad|+0.3"
+     }
+    ],
+    "sign_dx": -500,
+    "sign_up": 420
+   },
+   "cam": [
+    [
+     "dolly-in",
+     0,
+     {
+      "z0": -1400,
+      "z": -150
+     }
+    ],
+    [
+     "push",
+     1.0,
+     {
+      "z": 60,
+      "ry": 3
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "sign",
+     "at": "type",
+     "lines": [
+      {
+       "words": "TYPE 6",
+       "size": 54
+      },
+      {
+       "words": "THE NEW GRAD",
+       "size": 92,
+       "at": "New"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cue": "Part of the reason",
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "ghost",
+      "plaque": "Class of 2025",
+      "nod": [
+       "harder"
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "rush-in",
+     0
+    ],
+    [
+     "push",
+     0.72,
+     {
+      "z": 240
+     }
+    ]
+   ]
+  }
+ ]
+}

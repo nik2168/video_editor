@@ -1,0 +1,13 @@
+{
+ "title": "Google Pays Apple $20 Billion",
+ "aspect": "v",
+ "voice": "assets/voice/vo-pro.wav",
+ "lead": 0.07,
+ "tail": 0.7,
+ "subjects": {
+  "<name>": {
+   "rig": "assets/img/rigs/<name>",
+   "portrait": "assets/img/<name>-portrait.png"
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "video": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/grape-plasma-zd/renders/picture.mp4",
+ "keep_audio": "yes",
+ "cues": [
+  {
+   "t": 0.0,
+   "label": "microwave hum",
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/grape-plasma-zd/assets/sfx/microwave-hum.wav",
+   "role": "ambience",
+   "anchor": "start",
+   "gain_db": 4,
+   "max_dur": 10,
+   "fade_in": 0.02,
+   "fade_out": 0.25
+  },
+  {
+   "t": 0.06,
+   "label": "hook arc",
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/grape-plasma-zd/assets/sfx/arc-crackle.wav",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": -9,
+   "max_dur": 0.85,
+   "fade_out": 0.3
+  },
+  {
+   "t": 2.335,
+   "label": "plasma pop zap",
+   "id": 28,
+   "role": "hit",
+   "anchor": "start",
+   "gain_db": -8
+  },
+  {
+   "t": 2.32,
+   "label": "plasma pop arc",
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/grape-plasma-zd/assets/sfx/arc-crackle.wav",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": -6,
+   "max_dur": 0.6,
+   "fade_out": 0.15
+  },
+  {
+   "t": 2.92,
+   "label": "cut to slice",
+   "id": 47,
+   "role": "whoosh",
+   "gain_db": -3
+  },
+  {
+   "t": 3.95,
+   "label": "waves enter grape",
+   "id": 45,
+   "role": "whoosh",
+   "gain_db": -4
+  },
+  {
+   "t": 5.42,
+   "label": "cut to both halves",
+   "id": 46,
+   "role": "whoosh",
+   "gain_db": -3
+  },
+  {
+   "t": 8.2,
+   "label": "energy focuses",
+   "id": 52,
+   "role": "riser",
+   "anchor": "end",
+   "fit_dur": 2.5,
+   "gain_db": -2
+  },
+  {
+   "t": 8.27,
+   "label": "burst hit",
+   "id": 16,
+   "role": "hit",
+   "gain_db": -1
+  },
+  {
+   "t": 8.27,
+   "label": "burst zap",
+   "id": 29,
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": -6,
+   "max_dur": 1.2,
+   "fade_out": 0.3
+  },
+  {
+   "t": 8.3,
+   "label": "plasma roar",
+   "file": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/grape-plasma-zd/assets/sfx/arc-crackle.wav",
+   "role": "foley",
+   "anchor": "start",
+   "gain_db": 2,
+   "max_dur": 1.7,
+   "fade_out": 0.25
+  }
+ ]
+}

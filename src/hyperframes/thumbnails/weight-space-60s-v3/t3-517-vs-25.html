@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background-image:radial-gradient(ellipse 80% 38% at 50% 46%,rgba(112,60,255,.28),transparent 72%)}
+h1{top:300px;font-size:250px;letter-spacing:-.055em}
+h1 .b{color:#3ddc68;text-shadow:0 0 72px rgba(61,220,104,.6)}
+h1 .vs{display:block;font:italic 400 110px/1.5 S;color:#7a8095;letter-spacing:0}
+h1 .a{color:#e0443f}
+.legend{position:absolute;left:64px;right:64px;top:1000px;display:flex;justify-content:space-between;align-items:flex-start}
+.legend div{width:452px;text-align:center;font:800 58px/1.2 I;color:#fff;letter-spacing:-.02em}
+.legend b{display:block;font:italic 400 48px/1 S;color:#7a8095;margin-top:10px;letter-spacing:0}
+.brk{position:absolute;left:170px;top:1160px;width:740px;height:330px;border-radius:26px;background:#07070b;border:5px solid #23252f;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.brk i{position:absolute;display:block;height:30px;border-radius:5px}
+.ball{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;left:420px;top:238px;box-shadow:0 0 26px #fff}
+.pad{position:absolute;left:330px;top:290px;width:170px;height:14px;border-radius:7px;background:#fff}
+</style></head><body>
+<h1><span class="b">517</span><span class="vs">against</span><span class="a">25</span></h1>
+<div class="legend">
+  <div>FROM ZEROS<b>no training</b></div>
+  <div>500M STEPS<b>trained</b></div>
+</div>
+<div class="brk" id="k"><span class="ball"></span><span class="pad"></span></div>
+<script>
+const C=['#e0443f','#e08a2f','#e3cf3a','#44c767','#4a8ef0','#9a63f0'],k=document.getElementById('k');
+for(let row=0;row<5;row++)for(let col=0;col<10;col++){
+ if((row*10+col*3)%7===0)continue;
+ const e=document.createElement('i');e.style.cssText=`left:${16+col*71}px;top:${18+row*40}px;width:60px;background:${C[row]}`;k.appendChild(e)}
+</script></body></html>

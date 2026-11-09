@@ -1,0 +1,72 @@
+[
+ {
+  "id": "s1-cold-open",
+  "start": 0.0,
+  "duration": 41.467,
+  "voice": 40.555,
+  "built": true
+ },
+ {
+  "id": "s2-the-asteroid",
+  "start": 47.867,
+  "duration": 69.3,
+  "voice": 68.307,
+  "built": true
+ },
+ {
+  "id": "s3-tab-presser",
+  "start": 117.167,
+  "duration": 36.567,
+  "voice": 35.556,
+  "built": true
+ },
+ {
+  "id": "s4-vibe-founder",
+  "start": 153.734,
+  "duration": 48.7,
+  "voice": 47.709,
+  "built": true
+ },
+ {
+  "id": "s5-agent-herder",
+  "start": 202.434,
+  "duration": 39.167,
+  "voice": 38.152,
+  "built": true
+ },
+ {
+  "id": "s6-benchmark-sommelier",
+  "start": 241.601,
+  "duration": 31.1,
+  "voice": 30.09,
+  "built": true
+ },
+ {
+  "id": "s7-ai-janitor",
+  "start": 272.701,
+  "duration": 53.567,
+  "voice": 52.581,
+  "built": true
+ },
+ {
+  "id": "s8-entry-level-ghost",
+  "start": 326.268,
+  "duration": 34.633,
+  "voice": 33.628,
+  "built": true
+ },
+ {
+  "id": "s9-last-real-programmer",
+  "start": 360.901,
+  "duration": 27.767,
+  "voice": 26.756,
+  "built": true
+ },
+ {
+  "id": "s10-who-survives",
+  "start": 388.668,
+  "duration": 41.733,
+  "voice": 35.534,
+  "built": true
+ }
+]

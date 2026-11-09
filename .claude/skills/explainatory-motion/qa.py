@@ -66,3 +66,23 @@ if proj:
     for r in (e for e in ev if e["type"] == "reveal"):
         hit = [x for x in drops if abs(x[1] - r["t"]) <= 0.3 and x[2]]
         print(f"  reveal at {r['t']:.2f} s: {'drop -> boost OK' if hit else 'NO DROP/BOOST FOUND'}")
+    # voice steadiness: the voice inside the mix must track its own stem. A boom that pumps the master pulls the
+    # 1-4 kHz voice band down against the stem (google-geothermal v1: -3..-6 dB at every reveal/slam/zap).
+    stem = Path(proj) / "build/stems/voice.wav"
+    if stem.exists():
+        from scipy.signal import butter, sosfilt
+        vo = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(stem), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                                          capture_output=True, check=True).stdout, np.float32)
+        mx = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                                          capture_output=True, check=True).stdout, np.float32)
+        m = min(len(vo), len(mx)); sos = butter(4, [1000, 4000], btype="band", fs=16000, output="sos")
+        hp_ = 4800                                       # 0.3 s windows
+        def env(x):
+            x = sosfilt(sos, x[:m]); q = len(x) // hp_
+            return 10 * np.log10((x[:q * hp_].reshape(q, hp_) ** 2).mean(1) + 1e-12)
+        ev_, em_ = env(vo), env(mx)
+        talk = ev_ > ev_.max() - 30
+        diff = em_[talk] - ev_[talk]
+        dips = np.where(talk)[0][diff < np.median(diff) - 1.5]
+        print(f"  voice steadiness: {len(dips)} windows > 1.5 dB under the voice's own level "
+              f"{'OK' if len(dips) <= 2 else 'PUMPING at ' + ', '.join(f'{i * 0.3:.1f}s' for i in dips[:12])}")

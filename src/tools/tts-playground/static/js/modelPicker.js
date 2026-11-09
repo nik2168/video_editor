@@ -8,7 +8,7 @@ import { Toggle } from "./controls.js";
 import { openModal } from "./modal.js";
 import { MODEL_ICON, previewButton, voiceList } from "./voices.js";
 
-const LANGS = { "qwen-clone": "10 languages", "chatterbox-ml": "23 languages", ming: "7 languages" };
+const LANGS = { "qwen-clone": "10 languages", "chatterbox-ml": "23 languages", ming: "7 languages", kokoro: "9 languages" };
 export const STAGE_TEXT = {
   init: "Building graph", weights: "Reading weights", finalize: "Wiring weights", warmup: "Warming up",
   spawn: "Starting worker", session: "Creating session", unloading: "Unloading", ready: "Ready",

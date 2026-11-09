@@ -1,0 +1,25 @@
+{
+ "body": [
+  959,
+  1379
+ ],
+ "head": [
+  599,
+  1002
+ ],
+ "head_at": [
+  152.0,
+  33.0
+ ],
+ "pivot_in_head": [
+  353.5,
+  952.7
+ ],
+ "face": [
+  188,
+  271,
+  635,
+  635
+ ],
+ "source": "src/hyperframes/videos/google-geothermal/assets/img/pichai-cut.png"
+}

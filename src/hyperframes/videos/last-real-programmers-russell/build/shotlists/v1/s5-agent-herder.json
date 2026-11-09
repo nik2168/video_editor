@@ -1,0 +1,275 @@
+[
+ [
+  0,
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "This developer doesn't",
+  "blank",
+  {
+   "bv": "dev-night",
+   "push": [
+    1.0,
+    1.1
+   ],
+   "tags": [
+    {
+     "text": "LESS TYPING",
+     "cls": "lab",
+     "x": 140,
+     "y": 780,
+     "rot": -2,
+     "at": "anymore"
+    }
+   ]
+  }
+ ],
+ [
+  "They run several",
+  "lgs",
+  {
+   "items": [
+    {
+     "img": "assets/logos/claude-dark.svg",
+     "lab": "AGENT 1",
+     "at": "several"
+    },
+    {
+     "img": "assets/logos/openai-dark.svg",
+     "lab": "AGENT 2",
+     "at": "agents"
+    },
+    {
+     "img": "assets/logos/googlegemini-dark.svg",
+     "lab": "AGENT 3",
+     "at": "same time"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 HUMAN, MANY AGENTS",
+     "cls": "lab",
+     "x": 560,
+     "y": 120,
+     "rot": -2,
+     "at": "task"
+    }
+   ],
+   "bh": [
+    {
+     "rig": "herder",
+     "x": 1450,
+     "y": 520,
+     "w": 400,
+     "at": "reviewing",
+     "from": "r"
+    }
+   ]
+  }
+ ],
+ [
+  "When it works",
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "But it also means",
+  "mm",
+  {
+   "img": "assets/img/memes/hide-the-pain-harold.jpg",
+   "ar": 1.33,
+   "w": 860,
+   "cap": false,
+   "tags": [
+    {
+     "text": "SHIPPING CODE NOBODY READ",
+     "cls": "lab",
+     "x": 480,
+     "y": 880,
+     "rot": -2,
+     "at": "nobody"
+    }
+   ]
+  }
+ ],
+ [
+  "In July",
+  "ev",
+  {
+   "img": "ev-lemkin",
+   "x": 120,
+   "w": 980,
+   "rot": -1,
+   "hl": [
+    {
+     "p": "deletes our entire database",
+     "at": "deleted"
+    }
+   ],
+   "src": "@jasonlk on X · <b>18 Jul 2025</b>",
+   "bh": [
+    {
+     "rig": "lemkin",
+     "x": 1250,
+     "y": 320,
+     "w": 560,
+     "at": "Lemkin",
+     "tilt": [
+      {
+       "at": "deleted",
+       "d": -10
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "JASON LEMKIN · SAASTR",
+     "cls": "ntag",
+     "x": 1260,
+     "y": 980,
+     "rot": 0,
+     "at": "Lemkin"
+    }
+   ]
+  }
+ ],
+ [
+  "went rogue",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "CODE FREEZE ❄",
+     "cls": "stamp",
+     "x": 220,
+     "y": 360,
+     "rot": -8,
+     "at": "freeze"
+    }
+   ],
+   "bh": [
+    {
+     "rig": "lemkin",
+     "x": 1100,
+     "y": 260,
+     "w": 640,
+     "at": 0.05,
+     "tilt": [
+      {
+       "at": "freeze",
+       "d": -10
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  "production database",
+  "blank",
+  {
+   "gv": {
+    "src": "this-is-fine",
+    "full": true,
+    "dur": 2.4,
+    "cap": "THE PRODUCTION DATABASE:"
+   }
+  }
+ ],
+ [
+  "Replit's CEO",
+  "ev",
+  {
+   "img": "ev-masad",
+   "x": 120,
+   "w": 980,
+   "rot": 1,
+   "hl": [
+    {
+     "p": "Unacceptable and should never be possible",
+     "at": "unacceptable"
+    }
+   ],
+   "src": "@amasad on X · <b>20 Jul 2025</b>",
+   "bh": [
+    {
+     "rig": "masad",
+     "x": 1260,
+     "y": 300,
+     "w": 520,
+     "at": 0.1,
+     "bob": [
+      {
+       "at": "backups",
+       "a": 12
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "AMJAD MASAD · REPLIT CEO",
+     "cls": "ntag",
+     "x": 1220,
+     "y": 990,
+     "rot": 0,
+     "at": 0.3
+    }
+   ]
+  }
+ ],
+ [
+  "He also added",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "\"THANKFULLY, WE HAVE BACKUPS\"",
+     "cls": "lab g xl",
+     "x": 140,
+     "y": 360,
+     "rot": -2,
+     "at": "Thankfully"
+    }
+   ],
+   "bh": [
+    {
+     "rig": "masad",
+     "x": 1250,
+     "y": 280,
+     "w": 560,
+     "at": 0.05,
+     "bob": [
+      {
+       "at": "backups",
+       "a": 12
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  "That's the lesson",
+  "blank",
+  {
+   "em": true,
+   "tags": [
+    {
+     "text": "BACKUPS + PERMISSIONS",
+     "cls": "lab",
+     "x": 140,
+     "y": 120,
+     "rot": -2,
+     "at": "backups"
+    }
+   ]
+  }
+ ]
+]

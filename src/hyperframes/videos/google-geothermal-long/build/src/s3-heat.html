@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\nheat"
+  }
+ ],
+ [
+  "Imagine",
+  "xsec",
+  {
+   "seed": 21,
+   "scenery": 5,
+   "bores": [
+    {
+     "id": "a",
+     "x": 800,
+     "to": 3.6,
+     "w": 40,
+     "at": "start digging",
+     "dur": 9.0,
+     "pod": "bit"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.2,
+     "z": 1.0
+    },
+    {
+     "at": "keep going",
+     "km": 1.2,
+     "x": 900,
+     "dur": 2.4
+    },
+    {
+     "at": "every kilometer",
+     "km": 3.0,
+     "x": 900,
+     "dur": 2.2
+    }
+   ],
+   "gauge": {
+    "max": 4,
+    "temp": true,
+    "at": "start digging",
+    "keys": [
+     {
+      "at": 0,
+      "d": 0,
+      "temp": 15
+     },
+     {
+      "at": "keep going",
+      "d": 1.2,
+      "temp": 48,
+      "dur": 2.6
+     },
+     {
+      "at": "every kilometer",
+      "d": 3.4,
+      "temp": 110,
+      "dur": 2.4
+     }
+    ]
+   },
+   "labs": [
+    {
+     "x": 900,
+     "km": 1.0,
+     "big": "+25–30°C",
+     "small": "every km",
+     "at": "25"
+    }
+   ],
+   "fl": [
+    {
+     "side": "l",
+     "at": "every kilometer|+0.6"
+    }
+   ]
+  }
+ ],
+ [
+  "Keep going for",
+  "planet",
+  {
+   "r": 380,
+   "cx": 760,
+   "cy": 560,
+   "stat": {
+    "big": "5,400°C",
+    "small": "core ≈ the Sun's surface",
+    "x": 1180,
+    "y": 360,
+    "at": "core"
+   },
+   "cam": [
+    {
+     "at": 0,
+     "z": 2.4,
+     "y": 700
+    },
+    {
+     "at": 0.05,
+     "z": 1.0,
+     "y": 0,
+     "dur": 2.0
+    }
+   ]
+  }
+ ],
+ [
+  "Why is the inside",
+  "stack",
+  {
+   "x": 420,
+   "w": 600,
+   "layers": [
+    {
+     "label": "Crust",
+     "h": 60,
+     "c1": "#9C5A3A",
+     "c2": "#874336",
+     "at": 0.1
+    },
+    {
+     "label": "Mantle",
+     "h": 260,
+     "c1": "#E8894A",
+     "c2": "#F0572E",
+     "at": 0.3
+    },
+    {
+     "label": "Outer core",
+     "h": 200,
+     "c1": "#FFC940",
+     "c2": "#FFE36A",
+     "glow": "rgba(255,200,60,.35)",
+     "at": 0.5
+    },
+    {
+     "label": "Inner core",
+     "h": 130,
+     "c1": "#F0572E",
+     "c2": "#C9301A",
+     "glow": "rgba(240,87,46,.4)",
+     "at": 0.7
+    }
+   ]
+  }
+ ],
+ [
+  "About half",
+  "graph",
+  {
+   "photo": {
+    "img": "assets/img/earth.jpg",
+    "cap": "Earth · Apollo 17",
+    "w": 620,
+    "h": 760,
+    "pos": "50% 50%"
+   },
+   "title": {
+    "text": "Why is Earth hot?",
+    "at": 0.2
+   },
+   "notes": [
+    {
+     "text": "½ leftover heat",
+     "x": 900,
+     "y": 330,
+     "at": "left",
+     "cls": "lg"
+    },
+    {
+     "text": "from when Earth formed",
+     "x": 940,
+     "y": 470,
+     "at": "formed",
+     "cls": "xs"
+    },
+    {
+     "text": "½ radioactive decay",
+     "x": 900,
+     "y": 600,
+     "at": "other half",
+     "cls": "lg r"
+    },
+    {
+     "text": "uranium + thorium",
+     "x": 940,
+     "y": 740,
+     "at": "uranium",
+     "cls": "xs"
+    }
+   ]
+  }
+ ],
+ [
+  "and all of that",
+  "planet",
+  {
+   "r": 360,
+   "cx": 700,
+   "cy": 570,
+   "rays": {
+    "at": "leaking",
+    "n": 20
+   },
+   "stat": {
+    "big": "47 TW",
+    "small": "leaking out of Earth",
+    "x": 1180,
+    "y": 230,
+    "at": "47"
+   },
+   "tags": [
+    {
+     "text": "We use ~19 TW",
+     "cls": "chip",
+     "x": 1190,
+     "y": 455,
+     "at": "19"
+    }
+   ],
+   "gv": {
+    "src": "mind-blown",
+    "x": 1180,
+    "y": 660,
+    "w": 520,
+    "at": "two and a half",
+    "dur": 2.4,
+    "rot": 3,
+    "cap": "2.5× OUR ENERGY USE"
+   }
+  }
+ ],
+ [
+  "The problem is",
+  "xsec",
+  {
+   "seed": 23,
+   "scenery": 4,
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.3,
+     "z": 0.8
+    }
+   ],
+   "glow": [
+    {
+     "x": 960,
+     "km": 2.2,
+     "rx": 1400,
+     "ry": 260,
+     "at": "spread",
+     "to": 0.25,
+     "c": "#FFB23F",
+     "c2": "#FF7A1A"
+    },
+    {
+     "x": 1240,
+     "km": 1.8,
+     "rx": 260,
+     "ry": 160,
+     "at": "concentrated|-0.3",
+     "to": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "Spread thin",
+     "cls": "callout md w",
+     "x": 160,
+     "y": 110,
+     "rot": -2,
+     "at": "thin",
+     "out": "concentrated|-0.4"
+    },
+    {
+     "text": "Find the hot spot",
+     "cls": "callout md",
+     "x": 160,
+     "y": 110,
+     "rot": 2,
+     "at": "concentrated|-0.3"
+    }
+   ]
+  }
+ ]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+        /*@CUT_CSS*/
+      </style>
+
+      <div id="s3-heat-root" data-composition-id="s3-heat" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm ca"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        /*@CUT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s3-heat-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s3-heat"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

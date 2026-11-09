@@ -1,0 +1,567 @@
+[
+{
+"text": "And",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "finally,",
+"start": 0.24,
+"end": 0.64
+},
+{
+"text": "the",
+"start": 0.64,
+"end": 0.72
+},
+{
+"text": "last",
+"start": 0.72,
+"end": 0.96
+},
+{
+"text": "exhibit,",
+"start": 0.96,
+"end": 1.6
+},
+{
+"text": "the",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "last",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "real",
+"start": 2.0,
+"end": 2.16
+},
+{
+"text": "programmer.",
+"start": 2.4,
+"end": 3.2
+},
+{
+"text": "This",
+"start": 3.2,
+"end": 3.44
+},
+{
+"text": "species",
+"start": 3.44,
+"end": 3.92
+},
+{
+"text": "writes",
+"start": 3.92,
+"end": 4.16
+},
+{
+"text": "every",
+"start": 4.16,
+"end": 4.4
+},
+{
+"text": "line",
+"start": 4.4,
+"end": 4.72
+},
+{
+"text": "by",
+"start": 4.72,
+"end": 4.88
+},
+{
+"text": "hand.",
+"start": 4.88,
+"end": 5.2
+},
+{
+"text": "It",
+"start": 5.2,
+"end": 5.36
+},
+{
+"text": "reads",
+"start": 5.36,
+"end": 5.68
+},
+{
+"text": "the",
+"start": 5.68,
+"end": 5.76
+},
+{
+"text": "documentation",
+"start": 5.76,
+"end": 6.24
+},
+{
+"text": "before",
+"start": 6.24,
+"end": 6.48
+},
+{
+"text": "the",
+"start": 6.48,
+"end": 6.64
+},
+{
+"text": "error",
+"start": 6.64,
+"end": 6.96
+},
+{
+"text": "message,",
+"start": 6.96,
+"end": 7.36
+},
+{
+"text": "and",
+"start": 7.36,
+"end": 7.52
+},
+{
+"text": "it",
+"start": 7.52,
+"end": 7.68
+},
+{
+"text": "can",
+"start": 7.68,
+"end": 7.84
+},
+{
+"text": "tell",
+"start": 7.84,
+"end": 8.0
+},
+{
+"text": "you",
+"start": 8.0,
+"end": 8.08
+},
+{
+"text": "why",
+"start": 8.08,
+"end": 8.32
+},
+{
+"text": "your",
+"start": 8.32,
+"end": 8.48
+},
+{
+"text": "code",
+"start": 8.48,
+"end": 8.64
+},
+{
+"text": "is",
+"start": 8.64,
+"end": 8.8
+},
+{
+"text": "slow",
+"start": 8.8,
+"end": 9.12
+},
+{
+"text": "before",
+"start": 9.12,
+"end": 9.36
+},
+{
+"text": "you",
+"start": 9.36,
+"end": 9.52
+},
+{
+"text": "finish",
+"start": 9.52,
+"end": 9.84
+},
+{
+"text": "explaining",
+"start": 9.84,
+"end": 10.24
+},
+{
+"text": "it.",
+"start": 10.24,
+"end": 10.48
+},
+{
+"text": "In",
+"start": 10.48,
+"end": 10.64
+},
+{
+"text": "the",
+"start": 10.64,
+"end": 10.72
+},
+{
+"text": "2025",
+"start": 10.72,
+"end": 11.36
+},
+{
+"text": "Stack",
+"start": 11.36,
+"end": 11.68
+},
+{
+"text": "Overflow",
+"start": 11.68,
+"end": 12.16
+},
+{
+"text": "survey,",
+"start": 12.16,
+"end": 12.56
+},
+{
+"text": "about",
+"start": 12.56,
+"end": 12.72
+},
+{
+"text": "1",
+"start": 12.72,
+"end": 12.88
+},
+{
+"text": "in",
+"start": 12.88,
+"end": 13.04
+},
+{
+"text": "6",
+"start": 13.04,
+"end": 13.28
+},
+{
+"text": "developers",
+"start": 13.28,
+"end": 13.84
+},
+{
+"text": "said",
+"start": 13.84,
+"end": 14.08
+},
+{
+"text": "they",
+"start": 14.08,
+"end": 14.24
+},
+{
+"text": "don't",
+"start": 14.24,
+"end": 14.48
+},
+{
+"text": "use",
+"start": 14.48,
+"end": 14.64
+},
+{
+"text": "AI",
+"start": 14.64,
+"end": 15.2
+},
+{
+"text": "and",
+"start": 15.2,
+"end": 15.36
+},
+{
+"text": "don't",
+"start": 15.36,
+"end": 15.6
+},
+{
+"text": "plan",
+"start": 15.6,
+"end": 15.92
+},
+{
+"text": "to.",
+"start": 15.92,
+"end": 16.48
+},
+{
+"text": "And",
+"start": 16.48,
+"end": 16.72
+},
+{
+"text": "in",
+"start": 16.72,
+"end": 16.88
+},
+{
+"text": "the",
+"start": 16.88,
+"end": 16.96
+},
+{
+"text": "2026",
+"start": 16.96,
+"end": 17.68
+},
+{
+"text": "survey,",
+"start": 17.76,
+"end": 18.08
+},
+{
+"text": "that",
+"start": 18.08,
+"end": 18.32
+},
+{
+"text": "question",
+"start": 18.32,
+"end": 18.56
+},
+{
+"text": "wasn't",
+"start": 18.56,
+"end": 18.88
+},
+{
+"text": "asked",
+"start": 18.88,
+"end": 19.2
+},
+{
+"text": "at",
+"start": 19.2,
+"end": 19.36
+},
+{
+"text": "all.",
+"start": 19.36,
+"end": 19.76
+},
+{
+"text": "For",
+"start": 19.76,
+"end": 19.92
+},
+{
+"text": "an",
+"start": 20.0,
+"end": 20.08
+},
+{
+"text": "endangered",
+"start": 20.08,
+"end": 20.56
+},
+{
+"text": "species",
+"start": 20.56,
+"end": 20.88
+},
+{
+"text": "not",
+"start": 20.96,
+"end": 21.12
+},
+{
+"text": "being",
+"start": 21.12,
+"end": 21.36
+},
+{
+"text": "counted",
+"start": 21.36,
+"end": 21.68
+},
+{
+"text": "anymore",
+"start": 21.68,
+"end": 22.0
+},
+{
+"text": "is",
+"start": 22.08,
+"end": 22.16
+},
+{
+"text": "not",
+"start": 22.16,
+"end": 22.32
+},
+{
+"text": "a",
+"start": 22.32,
+"end": 22.4
+},
+{
+"text": "great",
+"start": 22.4,
+"end": 22.64
+},
+{
+"text": "sign.",
+"start": 22.64,
+"end": 23.12
+},
+{
+"text": "You'll",
+"start": 23.12,
+"end": 23.44
+},
+{
+"text": "usually",
+"start": 23.44,
+"end": 23.76
+},
+{
+"text": "find",
+"start": 23.76,
+"end": 24.0
+},
+{
+"text": "it",
+"start": 24.0,
+"end": 24.08
+},
+{
+"text": "in",
+"start": 24.08,
+"end": 24.24
+},
+{
+"text": "the",
+"start": 24.24,
+"end": 24.32
+},
+{
+"text": "comments",
+"start": 24.32,
+"end": 24.72
+},
+{
+"text": "under",
+"start": 24.72,
+"end": 24.96
+},
+{
+"text": "every",
+"start": 24.96,
+"end": 25.28
+},
+{
+"text": "AI",
+"start": 25.28,
+"end": 25.84
+},
+{
+"text": "launch",
+"start": 25.92,
+"end": 26.4
+},
+{
+"text": "post,",
+"start": 26.4,
+"end": 26.72
+},
+{
+"text": "and",
+"start": 26.72,
+"end": 26.88
+},
+{
+"text": "it",
+"start": 26.88,
+"end": 26.96
+},
+{
+"text": "can",
+"start": 26.96,
+"end": 27.12
+},
+{
+"text": "still",
+"start": 27.12,
+"end": 27.28
+},
+{
+"text": "spot",
+"start": 27.28,
+"end": 27.76
+},
+{
+"text": "a",
+"start": 27.76,
+"end": 27.84
+},
+{
+"text": "bug",
+"start": 27.84,
+"end": 28.08
+},
+{
+"text": "in",
+"start": 28.08,
+"end": 28.24
+},
+{
+"text": "your",
+"start": 28.24,
+"end": 28.4
+},
+{
+"text": "code",
+"start": 28.4,
+"end": 28.64
+},
+{
+"text": "faster",
+"start": 28.64,
+"end": 28.96
+},
+{
+"text": "than",
+"start": 28.96,
+"end": 29.12
+},
+{
+"text": "your",
+"start": 29.12,
+"end": 29.36
+},
+{
+"text": "agent",
+"start": 29.36,
+"end": 29.84
+},
+{
+"text": "can",
+"start": 29.84,
+"end": 30.08
+},
+{
+"text": "apologize",
+"start": 30.08,
+"end": 30.56
+},
+{
+"text": "for",
+"start": 30.56,
+"end": 30.72
+},
+{
+"text": "it.",
+"start": 30.72,
+"end": 30.96
+}
+]

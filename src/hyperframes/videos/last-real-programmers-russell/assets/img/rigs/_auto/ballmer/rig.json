@@ -1,0 +1,25 @@
+{
+ "body": [
+  1577,
+  1626
+ ],
+ "head": [
+  588,
+  638
+ ],
+ "head_at": [
+  415.0,
+  30.0
+ ],
+ "pivot_in_head": [
+  270.5,
+  604.0
+ ],
+ "face": [
+  780,
+  263,
+  545,
+  545
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/ballmer.png"
+}

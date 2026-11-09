@@ -1,0 +1,273 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /*@KIT_CSS*/
+        #s1-root { position: absolute; inset: 0; }
+        /* portrait scale, centre x = 490 keeps clear of the Shorts buttons */
+        .rl-glow { left: -110px; top: 420px; width: 1200px; height: 1000px; }
+        .rl-mark { top: 120px; }
+        .rl-t { font-size: 50px; } .rl-s { font-size: 28px; margin-top: 8px; } .rl-row { gap: 28px; }
+
+        /* partition lanes */
+        .lane { position: absolute; top: 950px; width: 240px; height: 460px; padding: 20px 18px; opacity: 0; }
+        .lane .lbl { font: 500 28px "JetBrains Mono", monospace; color: #939393; white-space: nowrap; }
+        .rl-ico { width: 104px; height: 104px; border-radius: 24px; } .rl-ico svg { width: 56px; height: 56px; } .rl-ico img { width: 62px; height: 74px; }
+        .rl-av { width: 240px; margin-left: -120px; } .rl-av .sq { width: 136px; height: 136px; border-radius: 30px; } .rl-av .sq svg { width: 70px; height: 70px; } .rl-av span { font-size: 30px; }
+        .rl-pill { height: 76px; padding: 0 34px; border-radius: 38px; font-size: 32px; gap: 14px; } .rl-pill svg { width: 34px; height: 34px; } .rl-pill img { width: 56px; height: 84px; object-fit: contain; }
+        .rl-x { width: 110px; height: 110px; margin: -55px 0 0 -55px; } .rl-x svg { width: 56px; height: 56px; }
+        .card { left: 150px; width: 680px; height: 170px; padding: 0 34px; display: flex; align-items: center; opacity: 0; }
+        .sc { opacity: 0; }
+        .rl-center { width: 980px; }
+        #tm { position: absolute; left: 150px; top: 214px; width: 680px; }
+        #tm .rl-bar { left: 0; top: 16px; width: 560px; height: 12px; }
+        #tm b { position: absolute; right: 0; top: -8px; font: 600 34px "JetBrains Mono", monospace; color: #f2f2f2; }
+
+        /* partition lanes */
+        .lane { position: absolute; top: 950px; width: 240px; height: 460px; padding: 20px 18px; opacity: 0; }
+        .lane .off { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 600 30px "JetBrains Mono", monospace; color: #4aa3ff; font-variant-numeric: tabular-nums; }
+        .lane.hl { border-color: rgba(10, 132, 255, 0.6); box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.18), 0 0 46px rgba(10, 132, 255, 0.14), 0 26px 70px rgba(0, 0, 0, 0.6); }
+        .blk { position: absolute; left: 18px; right: 18px; height: 56px; border-radius: 10px;
+          background: #17263b; border: 2px solid rgba(10, 132, 255, 0.35); opacity: 0; }
+        .blk.hot { background: #0A84FF; border-color: #4aa3ff; box-shadow: 0 0 26px rgba(10, 132, 255, 0.55); }
+        .blk.bad { background: #3d100c; border-color: #ff453a; box-shadow: 0 0 22px rgba(255, 69, 58, 0.4); }
+        .cur { position: absolute; left: -6px; width: 0; height: 0; opacity: 0; z-index: 3;
+          border: 14px solid transparent; border-left: 20px solid #0A84FF; filter: drop-shadow(0 0 10px rgba(10, 132, 255, 0.7)); }
+        .cur.bad { border-left-color: #ff453a; filter: drop-shadow(0 0 10px rgba(255, 69, 58, 0.7)); }
+        .cmt { position: absolute; left: 16px; width: 190px; height: 5px; border-radius: 3px; background: #f2f2f2; opacity: 0; z-index: 3; }
+        .chip { position: absolute; top: 895px; width: 180px; text-align: center; padding: 10px 0; border-radius: 22px; background: #1b1b1b; border: 2px solid #2f2f2f;
+          font: 600 28px "JetBrains Mono", monospace; color: #d6d6d6; white-space: nowrap; opacity: 0; }
+        .chip.dead { color: #777; border-color: #232323; background: #141414; }
+        #lost { position: absolute; left: 0; top: 1120px; width: 980px; text-align: center;
+          font: 700 92px "Inter", sans-serif; letter-spacing: -0.03em; color: #ff6b61; opacity: 0; }
+      </style>
+
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="@D@">
+        <div class="rl-stage">
+          <div class="rl-glow" data-layout-allow-overflow></div>
+          <canvas id="cv" class="rl-canvas"></canvas>
+
+          <div id="tm"><div class="rl-bar"><i id="tmb"></i></div><b id="tmn">60 s</b></div>
+          <div id="hook" class="rl-center sc" style="top: 1130px"><div class="rl-pill b" data-i="clock">consumer offsets · under 60 s</div></div>
+
+          <div id="prod" class="rl-av sc" style="left: 490px; top: 430px"><div class="sq" data-i="bolt"></div><span>producer</span></div>
+          <div id="topic" class="rl-card card" style="top: 640px"><div class="rl-row"><div class="rl-ico"><img src="assets/img/kafka.svg"></div><div><div class="rl-t">orders topic</div><div class="rl-s">3 partitions · append-only</div></div></div></div>
+
+          <div id="l0" class="rl-card lane" style="left: 90px;"><div class="lbl">partition 0</div><div class="off">off —</div></div>
+          <div id="l1" class="rl-card lane" style="left: 370px;"><div class="lbl">partition 1</div><div class="off">off —</div></div>
+          <div id="l2" class="rl-card lane" style="left: 650px;"><div class="lbl">partition 2</div><div class="off">off —</div></div>
+          <div id="cons" class="chip" style="left: 115px;">consumer 1</div>
+          <div id="c2" class="chip" style="left: 115px;">consumer 2</div>
+
+          <div id="pRead" class="rl-center sc" style="top: 1500px"><div class="rl-pill w" data-i="search">reads the data</div></div>
+          <div id="pCommit" class="rl-center sc" style="top: 1595px"><div class="rl-pill b" data-i="key">commits the offset</div></div>
+
+          <div id="oc" class="rl-card card" style="top: 620px"><div class="rl-row"><div class="rl-ico" data-i="key"></div><div><div class="rl-t">commit the offset</div><div class="rl-s">first · mistake two</div></div></div></div>
+          <div id="wk" class="rl-card card" style="top: 840px; filter: grayscale(1) brightness(.55)"><div class="rl-row"><div class="rl-ico dk" data-i="cpu"></div><div><div class="rl-t">do the work</div><div class="rl-s">interrupted</div></div></div></div>
+          <div id="x2" class="rl-x red sc" data-i="x" data-sw="3" style="left: 490px; top: 1095px"></div>
+          <div id="pDone" class="rl-center sc" style="top: 1420px"><div class="rl-pill d" data-i="check">offset says done</div></div>
+          <div id="pNo" class="rl-center sc" style="top: 1520px"><div class="rl-pill r" data-i="x">nothing was done</div></div>
+          <div id="lost"><span class="rl-big" style="color:#ff6b61">data lost</span></div>
+
+          <div id="f1" class="rl-card card" style="top: 660px"><div class="rl-row"><div class="rl-ico" data-i="cpu"></div><div><div class="rl-t">1 · do the work</div><div class="rl-s">handle the event</div></div></div></div>
+          <div id="f2" class="rl-card card" style="top: 880px"><div class="rl-row"><div class="rl-ico" data-i="key"></div><div><div class="rl-t">2 · commit the offset</div><div class="rl-s">only then</div></div></div></div>
+          <div id="pFix" class="rl-center sc" style="top: 1260px"><div class="rl-pill w" data-i="check">nothing twice · nothing lost</div></div>
+
+          <div id="pKeep" class="rl-center sc" style="top: 1500px"><div class="rl-pill d" data-i="db">events kept for days</div></div>
+          <div id="pRew" class="rl-center sc" style="top: 1595px"><div class="rl-pill w" data-i="replay">replay from any offset</div></div>
+
+          <div id="cta" class="rl-center sc" style="top: 1150px"><div class="rl-pill w" data-i="check">process first, then commit</div></div>
+
+          <div id="pAuto" class="rl-center sc" style="top: 1500px"><div class="rl-pill d" data-i="clock">auto · every 5 s</div></div>
+          <div id="pTwice" class="rl-center sc" style="top: 1595px"><div class="rl-pill r" data-i="alert">processed twice</div></div>
+
+          <div class="rl-mark" data-layout-ignore>@codenik</div>
+        </div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@KIT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s1-root");
+          RL.icons(root);
+          const at = RL.cues(WORDS, VO);
+          const tl = gsap.timeline({ paused: true });
+          const S = RL.scene(D);
+          const $ = (s) => root.querySelector(s);
+          const X = 490;
+
+          // scene boundaries from the voice
+          const tA = at("Here are") - 0.2;
+          const tB = at("producer") - 0.1, tOff = at("Every event") - 0.1;
+          const tZero = at("its position") + 0.2, zEnd = at.end("012.");
+          const tC = at("a consumer") - 0.1, tRead = at("Reading") - 0.1;
+          const tCom1 = at("commits its offset") + 0.15, tCom2 = at("committing") + 0.2, tDiff = at("two different things") - 0.1;
+          const tD = at("mistake 1") - 0.1, tAuto = at("auto-commit"), tCrash1 = at("crashes") + 0.15;
+          const tMoves = at("moves") - 0.1, tResume = at("resumes") - 0.1, tTwice = at("processed twice");
+          const tE = at("mistake 2", tD + 3) - 0.1, tCrash2 = at("crash before", tE) + 0.1;
+          const tDone = at("says done"), tNothing = at("nothing was done"), tLost = at("Data lost");
+          const tF = at("The fix") - 0.1, tFirst = at("work first"), tThen = at("commit the offset", tF);
+          const tG = at("And because") - 0.1, tRew = at("rewind"), tReplay = at("replay");
+          const tPunch = at("kafka keeps"), END = at.end("are", tPunch - 2) + 0.05;
+
+          // visibility as a pure function of t
+          const vis = (id, wins, rise) => { const el = $(id); S.bind((t) => { let p = 0; for (const [a, b] of wins) p = Math.max(p, RL.win(t, a, b, 0.28, 0.2)); el.style.opacity = p; el.style.transform = "translateY(" + (1 - RL.E.o3(p)) * (rise == null ? 18 : rise) + "px)"; }); };
+          const hl = (id, a, b) => { const el = $(id); S.bind((t) => el.classList.toggle("hl", t >= a && t < b)); };
+
+          vis("#hook", [[-1, tA]], 0);
+          vis("#prod", [[tB, tOff + 0.7]]);
+          vis("#topic", [[tB, tE - 0.4]]);
+
+          // partition lanes: online through the offset story and the replay, away for the two mistakes
+          const laneWins = (r) => r === 0 ? [[tOff, tE - 0.35], [tG - 0.2, tPunch - 0.2]] : [[tOff, tE - 0.35], [tG - 0.2, tPunch - 0.2]];
+          const lanes = [];
+          for (let r = 0; r < 3; r++) {
+            const el = $("#l" + r);
+            S.bind((t) => { let p = 0; for (const [a, b] of laneWins(r)) p = Math.max(p, RL.win(t, a, b, 0.35, 0.25)); el.style.opacity = p; el.style.transform = "translateY(" + (1 - RL.E.o3(p)) * 26 + "px)"; });
+            const off = el.querySelector(".off");
+            lanes.push({ el, off, r, blocks: [], land: [] });
+          }
+          // appends: lane0 numbers land on the words "0, 1, 2"; lanes 1,2 trail behind
+          const span = zEnd - tZero;
+          for (let r = 0; r < 3; r++) {
+            const L = lanes[r], n = r === 0 ? 5 : 4, base = tOff + 0.55 + r * 0.18;
+            L.land = r === 0 ? [tZero + span * 0.3, tZero + span * 0.55, tZero + span * 0.8, zEnd + 0.55, zEnd + 1.2]
+                             : [base, base + 0.8, base + 1.6, base + 2.4];
+            const lane = $("#l" + r);
+            for (let i = 0; i < n; i++) {
+              const b = document.createElement("div");
+              b.className = "blk"; b.id = "b" + r + i;
+              b.style.bottom = (14 + 52 + i * 70) + "px";
+              lane.appendChild(b);
+              L.blocks.push(b);
+            }
+          }
+          // block states: land scale+glow, dead dim lane0 during the crash, red re-read glow, replay hot flashes
+          const L0 = lanes[0];
+          const blkTop = (i) => 950 + 460 - (14 + 52 + i * 70) - 56;
+          lanes.forEach((L) => L.blocks.forEach((b, i) => {
+            const tLand = L.land[i];
+            S.bind((t) => {
+              const p = RL.E.o3(RL.clamp01((t - tLand) / 0.3));
+              let dim = 1;
+              if (L.r === 0 && t >= tCrash1 + 0.4 && t < tMoves) dim = 0.3;      // consumer 1 died, lane frozen
+              let cls = "";
+              if (t - tLand < 0.5) cls = "hot";                                   // fresh append flash
+              if (L.r === 0 && i === 2 && t >= tResume + 0.45 && t < tE - 0.3 && p >= 1) cls = "bad"; // read twice
+              if (t >= tReplay && t < END && p >= 1) cls = "hot";                 // replay walk
+              b.style.opacity = (t >= tLand ? 0.92 * (L.r === 0 ? dim : 1) : 0) * (0.75 + 0.25 * p);
+              b.style.transform = "scaleY(" + p + ")"; b.style.transformOrigin = "50% 100%";
+              b.classList.remove("hot", "bad"); if (cls) b.classList.add(cls);
+            });
+          }));
+          // lane footers: the offset the reader is on
+          const nLanded = (L, t) => { let n = 0; for (const lt of L.land) if (t >= lt) n++; return n; };
+          lanes.forEach((L) => S.bind((t) => { const n = nLanded(L, t); L.off.textContent = n ? "off " + (n - 1) : "off —"; }));
+          const laneHL = (r, a, b) => S.bind((t) => $("#l" + r).classList.toggle("hl", t >= a && t < b));
+          laneHL(0, tZero, tC + 2.5); laneHL(1, tOff + 0.5, tZero); laneHL(2, tOff + 1.2, tZero);
+          laneHL(0, tResume, tE - 0.3); laneHL(0, tReplay, END);
+          // consumer chips over lane 0: consumer 1 up to the crash, consumer 2 from the handover
+          const consEl = $("#cons"), c2 = $("#c2");
+          S.bind((t) => {
+            const a = RL.win(t, tC - 0.1, tMoves + 0.2, 0.3, 0.2), b = RL.win(t, tMoves, tE - 0.35, 0.3, 0.2);
+            consEl.style.opacity = Math.max(a * (t < tCrash1 ? 1 : 0.45), 0);
+            consEl.classList.toggle("dead", t >= tCrash1 + 0.3);
+            c2.style.opacity = b; c2.style.transform = "translateY(" + (1 - RL.E.o3(b)) * 16 + "px)";
+          });
+
+          // reading pills
+          vis("#pRead", [[tRead, tDiff + 0.6]]);
+          vis("#pCommit", [[tCom1, tD - 0.2], [tThen, tG - 0.2]]);
+          vis("#pAuto", [[tAuto, tE - 0.2]]);
+          vis("#pTwice", [[tTwice - 0.1, tE + 0.55]]);
+
+          // mistake two: commit first, work interrupted never happened
+          vis("#oc", [[tE, tF - 0.2]]); vis("#wk", [[tCrash2 + 0.35, tF - 0.2]]); vis("#x2", [[tCrash2, tCrash2 + 1.1]], 0);
+          vis("#pDone", [[tDone - 0.1, tF - 0.2]]); vis("#pNo", [[tNothing - 0.05, tF - 0.2]]); vis("#lost", [[tLost, tF - 0.2]]);
+          hl("#oc", tE, tCrash2 + 0.8);
+
+          // the fix: work first, then commit
+          vis("#f1", [[tF, tG]]); vis("#f2", [[tF + 0.15, tG]]); vis("#pFix", [[tFirst - 0.05, tG + 0.2]]);
+          hl("#f1", tFirst, tThen + 0.3); hl("#f2", tThen, tG);
+
+          // replay pills
+          vis("#pKeep", [[tRew, tPunch - 0.2]]);
+          vis("#pRew", [[tRew - 0.05, tPunch - 0.2]]);
+
+          // outro punch: clean stage, the takeaway stays for the last 4 s
+          vis("#cta", [[tPunch - 0.1, D + 1]]);
+
+          // countdown: the promise on screen
+          S.bind((t) => { $("#tmn").textContent = Math.max(0, Math.ceil(60 - t)) + " s"; $("#tmb").style.transform = "scaleX(" + (1 - t / 60) + ")"; });
+
+          // dot-matrix titles
+          const P = RL.Particles($("#cv"));
+          const T = (text, a, b, o) => P.add(Object.assign({ text, x: X, y: 330, size: 124, weight: 800, step: 7, r: 2.5, seed: 11 + text.length, tIn: a - 0.2, inDur: 1.0, tOut: b - 0.45, outDur: 0.5 }, o));
+          P.add({ text: "kafka", x: X, y: 420, size: 150, weight: 800, step: 7, r: 2.7, seed: 3, tIn: -3, inDur: 1, tOut: tA - 0.3, outDur: 0.4 });
+          P.add({ text: "offsets", x: X, y: 800, size: 250, weight: 800, step: 9, r: 3.9, seed: 4, tIn: -3, inDur: 1, tOut: tA - 0.3, outDur: 0.4, blue: 0.4, dim: 0.14 });
+          T("producer", tB, tOff); T("append-only", tOff, tC); T("read + commit", tC, tD);
+          T("mistake one", tD, tE); T("mistake two", tE, tF); T("the fix", tF, tG);
+          T("replay", tG, END + 0.3);
+          P.add({ text: "kafka", x: X, y: 420, size: 150, weight: 800, step: 7, r: 2.7, seed: 3, tIn: END, inDur: 0.42 });
+          P.add({ text: "offsets", x: X, y: 800, size: 250, weight: 800, step: 9, r: 3.9, seed: 4, tIn: END, inDur: 0.42, blue: 0.4, dim: 0.14 });
+
+          // canvas extras: connectors, read cursor, committed marker, event dots, rewind
+          const LXC = [210, 490, 770], LT = 950, LB = 1410;
+          const blkY = (i) => blkTop(i) + 28;
+          const curY = (R) => R === 0 ? blkY(0) + 62 : blkY(R - 1) + 36;
+          const line = (a, b, f) => (ctx, t) => RL.dotline(ctx, a, b, f(t), "#4a4a4a", 15);
+          const W = (a, b) => (t) => RL.win(t, a, b, 0.3, 0.2);
+          P.extra.push(line([X, 618], [X, 646], W(tB, tOff + 0.6)));
+          LXC.forEach((x, r) => P.extra.push(line([X, 842], [x, LT - 8], W(tOff - 0.1 + r * 0.06, tE - 0.4))));
+          LXC.forEach((x) => P.extra.push(line([X, 680], [x, LT - 8], W(tG - 0.2, tPunch - 0.4))));
+
+          // read cursor (next block to read, front-runs) + committed marker (lags behind): the core idea
+          const Rkeys = [[tC, 0], [tC + 0.8, 1, "o2"], [tRead + 0.1, 2, "o2"], [tCrash1 - 0.35, 3, "o2"], [tMoves, 3],
+                         [tResume + 0.55, 2, "o2"], [tResume + 1.35, 3, "o2"], [tE - 0.6, 3]];
+          const Ckeys = [[tC, 0], [tCom1, 1, "o2"], [tCom2, 2, "o2"]];
+          // DOM markers inside lane 0 (the lane card paints over the canvas)
+          const cur = document.createElement("div"); cur.className = "cur"; $("#l0").appendChild(cur);
+          const cmt = document.createElement("div"); cmt.className = "cmt"; $("#l0").appendChild(cmt);
+          S.bind((t) => {
+            const on = RL.win(t, tC - 0.2, tE - 0.35, 0.3, 0.2);
+            if (!on) { cur.style.opacity = 0; cmt.style.opacity = 0; return; }
+            const R = Math.round(RL.keys(Rkeys, t)), C = Math.round(RL.keys(Ckeys, t));
+            const bad = t >= tResume + 0.5 && t < tE - 0.35;
+            cur.style.opacity = on; cur.style.top = (curY(R) - 950 - 14) + "px"; cur.classList.toggle("bad", bad);
+            cmt.style.opacity = C > 0 ? on : 0; cmt.style.top = (curY(Math.max(1, C)) - 950 - 3) + "px";
+          });
+
+          // event dots: producer -> topic, then topic -> the lane that is landing a block
+          const fl = [
+            { a: [X, 578], b: [X, 634], t: tB + 0.25, d: 0.5, r: 10 },
+            { a: [X, 578], b: [X, 634], t: tZero - 0.1, d: 0.5, r: 10 },
+          ];
+          lanes.forEach((L) => L.land.forEach((lt, i) => {
+            fl.push({ a: [X, 838], b: [LXC[L.r], LT + 26], t: lt - 0.24, d: 0.36, r: 8 });
+            fl.push({ a: [LXC[L.r], blkY(i) + 90], b: [LXC[L.r], blkY(i)], t: lt, d: 0.3, r: 9, c: "#f2f2f2" });
+          }));
+          // the handover: lane 0 flies to consumer 2
+          fl.push({ a: [210, 940], b: [210, 940 + 120], t: tMoves, d: 0.45, r: 11, c: "#f2f2f2" });
+          fl.push({ a: [210, 940], b: [210, 940 + 120], t: tMoves + 0.28, d: 0.45, r: 11, c: "#f2f2f2" });
+          // processing dots: consumer -> out (read bursts), and the doubled re-walk
+          const rTimes = [tRead + 0.15, tRead + 0.9, tCom2 + 0.1, tResume + 0.55, tResume + 1.35];
+          rTimes.forEach((t, i) => fl.push({ a: [210, 1000], b: [150, 900], t, d: 0.5, r: 8, c: i >= 3 ? "#ff453a" : undefined }));
+          // rewind: dots run upwards, right to left, through the replay
+          for (let i = 0; i < 4; i++) {
+            lanes.forEach((L) => { const y0 = blkY(0), y1 = blkY(Math.min(3, L.blocks.length - 1));
+              fl.push({ a: [LXC[L.r], y0], b: [LXC[L.r], y1 - 40], t: tReplay + i * 0.22, d: 0.6, r: 8, c: "#f2f2f2" }); });
+          }
+          P.extra.push(RL.flights(fl));
+
+          S.bind((t) => P.draw(t));
+          S.attach(tl);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

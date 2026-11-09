@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Lilita One"; src: url("LilitaOne-latin.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #000; }
+.strip { position: absolute; top: 0; width: 256px; height: 720px; overflow: hidden; }
+.bg { position: absolute; inset: 0; }
+.n { position: absolute; top: 2px; width: 100%; text-align: center; font: 150px/1 Impact, "Anton", sans-serif; }
+.l { position: absolute; top: 150px; width: 100%; text-align: center; font: 44px/0.95 Impact, sans-serif; text-transform: uppercase; }
+.blur { filter: blur(6px); }
+.n, .l { z-index: 2; white-space: nowrap; color: #fff; text-shadow: 0 3px 0 #000, 0 0 10px rgba(0,0,0,.9), 0 6px 22px rgba(0,0,0,.75); }
+.n.blur { font-size: 120px; top: 14px; }
+.l.blur { top: 140px; font-size: 46px; }
+.fig { position: absolute; }
+.fig img { display: block; height: 100%; }
+/* strip-colour wash, masked to the cutout */
+.fig.p::after { content: ""; position: absolute; inset: 0; background: var(--c); mix-blend-mode: color; opacity: .6;
+  -webkit-mask: var(--m) center / contain no-repeat; }
+.fig.s img { filter: brightness(0); }
+.q { position: absolute; font: 300px/1 "Lilita One", sans-serif; color: #FFD9EC; -webkit-text-stroke: 8px #0b0b0b; paint-order: stroke fill; }
+</style></head><body>
+<script>
+// [colour, number, label, cutout, silhouette?, fig height, head-centre x (fraction of image width), fig top y, aspect, brightness]
+// 4-6 are merged into one mystery strip: blurred numbers/labels, one silhouette, one big "?"
+const S = [
+  ["#E5262B", "1", "Tab<br>Presser",   "t8/bean",      0, 552,  .40, 236, 1.1194],
+  ["#F26B1F", "2", "Vibe<br>Coder",    "t5/nick",      0, 620,  .33, 235, .857, 1.4],
+  ["#F7A41C", "3", "Agent<br>Manager", "t8/peele",     0, 553,  .43, 236, 1.4046, 1.6],
+  ["linear-gradient(90deg,#FBE21D,#8BE01E,#22C94A)", "4 5 6", "Benchmark<br>Reviewer", "t4/sommelier", 1, 480, .45, 260, .906],
+  ["#1E7BFF", "7", "Hand<br>Coder",    "t4/torvalds",  0, 1120, .47, 235, .714],
+];
+const W = 256, html = [];
+S.forEach(([c, n, l, img, sil, h, fx, y, ar, br = 1.15], i) => {
+  const x = Math.round(W / 2 - fx * h * ar), src = `${img}.png`;
+  html.push(`<div class="strip" style="left:${i * W}px">
+    <div class="bg" style="background:${c}"></div>
+    <div class="fig ${sil ? "s" : "p"}" style="height:${h}px;left:${x}px;top:${y}px;--c:${c};--m:url(${src})"><img src="${src}" style="${sil ? "" : `filter:grayscale(1) contrast(1.2) brightness(${br})`}"></div>
+    ${sil ? `<div class="q" style="left:62px;top:${y + 20}px">?</div>` : ""}
+    <div class="n ${sil ? "blur" : ""}">${n}</div><div class="l ${sil ? "blur" : ""}">${l}</div>
+  </div>`);
+});
+document.body.innerHTML = html.join("");
+</script>
+</body></html>

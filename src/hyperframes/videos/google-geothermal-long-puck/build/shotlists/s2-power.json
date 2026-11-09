@@ -1,0 +1,529 @@
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\nproblem"
+  }
+ ],
+ [
+  "A data center",
+  "blue",
+  {
+   "prop": {
+    "art": "datacenter",
+    "w": 860
+   },
+   "aim": {
+    "at": "warehouse"
+   },
+   "nums": [
+    {
+     "big": "24/7",
+     "small": "it never sleeps",
+     "x": 130,
+     "y": 140,
+     "at": "never sleeps",
+     "rot": -3
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/google-dc-inside.jpg",
+     "x": 1100,
+     "y": 110,
+     "w": 720,
+     "h": 450,
+     "cap": "Google TPU racks",
+     "at": "computers",
+     "rot": 2
+    }
+   ]
+  }
+ ],
+ [
+  "not even",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 9,
+   "clouds": 3,
+   "objs": [
+    {
+     "art": "datacenter",
+     "x": 960,
+     "w": 700
+    }
+   ],
+   "night": {
+    "at": 0,
+    "dur": 0.05
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.1
+    },
+    {
+     "at": 0.1,
+     "km": -0.3,
+     "z": 1.2,
+     "dur": 2.5,
+     "ease": "none"
+    }
+   ],
+   "tags": [
+    {
+     "text": "3 AM",
+     "cls": "callout",
+     "x": 200,
+     "y": 120,
+     "rot": -3,
+     "at": "morning|-0.4"
+    }
+   ]
+  }
+ ],
+ [
+  "And Google has",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 3,
+   "clouds": 3,
+   "objs": [
+    {
+     "art": "datacenter",
+     "x": 960,
+     "w": 600
+    },
+    {
+     "art": "datacenter",
+     "x": 400,
+     "w": 420,
+     "at": "lot"
+    },
+    {
+     "art": "datacenter",
+     "x": 1520,
+     "w": 440,
+     "at": "lot|+0.25"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.15
+    },
+    {
+     "at": "lot",
+     "km": -0.28,
+     "z": 0.95,
+     "dur": 1.2
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/logos/google.svg",
+     "logo": true,
+     "x": 780,
+     "y": 90,
+     "w": 340,
+     "at": 0.05,
+     "rot": -3
+    }
+   ]
+  }
+ ],
+ [
+  "Last year",
+  "graph",
+  {
+   "photo": {
+    "img": "assets/img/real/google-dc.jpg",
+    "cap": "A Google data center",
+    "w": 640,
+    "h": 760
+   },
+   "title": {
+    "text": "Google data centers",
+    "at": 0.05
+   },
+   "chart": {
+    "pts": [
+     [
+      "2021",
+      17.4
+     ],
+     [
+      "2024",
+      30.6
+     ],
+     [
+      "2025",
+      42.4
+     ]
+    ],
+    "unit": " TWh",
+    "max": 62,
+    "at": 0.2,
+    "dur": 1.4
+   },
+   "notes": [
+    {
+     "text": "+37% in one year!",
+     "x": 1060,
+     "y": 210,
+     "at": "37",
+     "cls": "sm r",
+     "rot": -4
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/stonks.jpg",
+     "lay": "c",
+     "w": 980,
+     "at": "^year",
+     "out": "That's|-0.12",
+     "cap": "Google's power bill"
+    }
+   ],
+   "src": "Google 2026 Environmental Report"
+  }
+ ],
+ [
+  "That's almost half",
+  "cbars",
+  {
+   "title": "Electricity in one year",
+   "unit": " TWh",
+   "labW": 660,
+   "items": [
+    {
+     "lab": "All geothermal on Earth",
+     "v": 99,
+     "at": 0.1
+    },
+    {
+     "lab": "Google data centers",
+     "v": 42,
+     "hi": true,
+     "at": "geothermal"
+    }
+   ],
+   "src": "REN21 GSR 2025 (2024) · Google 2026 Environmental Report (2025)"
+  }
+ ],
+ [
+  "Google wants",
+  "dots",
+  {
+   "title": "Clean power, every single hour",
+   "cell": 60,
+   "gap": 8,
+   "rows": [
+    {
+     "lab": "Goal, 2030",
+     "n": 24,
+     "lit": 24,
+     "cols": 24,
+     "round": true,
+     "dur": 1.2,
+     "val": 100,
+     "at": 0.1
+    },
+    {
+     "lab": "Google, 2025",
+     "n": 24,
+     "lit": 16,
+     "cols": 24,
+     "round": true,
+     "dur": 1.0,
+     "val": 65,
+     "hi": true,
+     "at": "Right now"
+    }
+   ],
+   "src": "Google 2026 Environmental Report"
+  }
+ ],
+ [
+  "That last third",
+  "xsec",
+  {
+   "seed": 11,
+   "scenery": 3,
+   "clouds": 2,
+   "objs": [
+    {
+     "art": "solar",
+     "x": 460,
+     "w": 260
+    },
+    {
+     "art": "solar",
+     "x": 760,
+     "w": 260
+    },
+    {
+     "art": "windmill",
+     "x": 1240,
+     "w": 180
+    },
+    {
+     "art": "windmill",
+     "x": 1520,
+     "w": 160
+    }
+   ],
+   "night": {
+    "at": "goes down",
+    "dur": 0.8
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.05
+    }
+   ],
+   "tags": [
+    {
+     "text": "The hard part",
+     "cls": "callout md",
+     "x": 160,
+     "y": 90,
+     "rot": -3,
+     "at": 0.1
+    }
+   ],
+   "gv": {
+    "src": "jim-looks",
+    "at": "hard part|-0.1",
+    "dur": 1.9,
+    "x": 1040,
+    "y": 300,
+    "w": 800,
+    "rot": 2,
+    "cap": "Google, looking at the last third"
+   }
+  }
+ ],
+ [
+  "Solar panels",
+  "xsec",
+  {
+   "seed": 11,
+   "scenery": 3,
+   "clouds": 2,
+   "objs": [
+    {
+     "art": "solar",
+     "x": 460,
+     "w": 260
+    },
+    {
+     "art": "solar",
+     "x": 760,
+     "w": 260
+    },
+    {
+     "art": "windmill",
+     "x": 1240,
+     "w": 180
+    },
+    {
+     "art": "windmill",
+     "x": 1520,
+     "w": 160
+    }
+   ],
+   "night": {
+    "at": "goes down",
+    "dur": 0.8
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.05
+    }
+   ],
+   "tags": [
+    {
+     "text": "Solar: off",
+     "cls": "chip",
+     "x": 470,
+     "y": 250,
+     "at": "goes down|+0.3"
+    },
+    {
+     "text": "Wind: off",
+     "cls": "chip",
+     "x": 1250,
+     "y": 250,
+     "at": "wind does"
+    }
+   ],
+   "gv": {
+    "src": "homer-bush",
+    "at": "goes down|+0.15",
+    "dur": 1.6,
+    "full": true,
+    "cap": "Solar panels at sunset:"
+   }
+  }
+ ],
+ [
+  "Batteries",
+  "blue",
+  {
+   "prop": {
+    "art": "battery",
+    "w": 260
+   },
+   "nums": [
+    {
+     "big": "Hours",
+     "small": "what a battery covers",
+     "x": 100,
+     "y": 150,
+     "at": "few hours",
+     "rot": -3
+    },
+    {
+     "big": "A week?",
+     "small": "cloudy, in winter",
+     "x": 100,
+     "y": 540,
+     "at": "week",
+     "rot": 3
+    }
+   ],
+   "gv": {
+    "src": "sweating",
+    "at": "cloudy",
+    "dur": 2.0,
+    "x": 1100,
+    "y": 300,
+    "w": 760,
+    "rot": 2,
+    "cap": "Batteries in a cloudy week"
+   }
+  }
+ ],
+ [
+  "What Google needs",
+  "paper",
+  {
+   "quote": {
+    "text": "Achieving 24/7 CFE requires <b>'firm' power that's available every hour</b>.",
+    "src": "Google 2026 Environmental Report",
+    "at": 0.05,
+    "hlAt": "firm"
+   }
+  }
+ ],
+ [
+  "Nuclear is one",
+  "blue",
+  {
+   "prop": {
+    "art": "tower",
+    "w": 360
+   },
+   "pics": [
+    {
+     "img": "assets/img/real/vogtle.jpg",
+     "x": 110,
+     "y": 150,
+     "w": 640,
+     "h": 420,
+     "cap": "Vogtle, Georgia",
+     "at": 0.1
+    }
+   ],
+   "tags": [
+    {
+     "text": "Years to build",
+     "cls": "chip",
+     "x": 140,
+     "y": 640,
+     "at": "years"
+    }
+   ],
+   "gv": {
+    "src": "mr-bean-waiting",
+    "at": "years",
+    "dur": 2.2,
+    "x": 900,
+    "y": 230,
+    "w": 940,
+    "rot": 2,
+    "cap": "Waiting for a new reactor"
+   }
+  }
+ ],
+ [
+  "The other answer",
+  "xsec",
+  {
+   "seed": 12,
+   "scenery": 5,
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.2,
+     "z": 1.0
+    },
+    {
+     "at": "sitting",
+     "km": 2.4,
+     "dur": 1.4
+    }
+   ],
+   "glow": [
+    {
+     "x": 960,
+     "km": 2.9,
+     "rx": 1000,
+     "ry": 300,
+     "at": "sitting",
+     "to": 0.9
+    }
+   ],
+   "tags": [
+    {
+     "text": "Under our feet",
+     "cls": "callout",
+     "x": 260,
+     "y": 120,
+     "rot": -3,
+     "at": "feet"
+    }
+   ],
+   "fl": [
+    {
+     "side": "l",
+     "at": "whole time"
+    },
+    {
+     "side": "r",
+     "at": "whole time"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/distracted-google.jpg",
+     "lay": "c",
+     "w": 980,
+     "at": "other answer|+0.05",
+     "out": "under|-0.1"
+    }
+   ]
+  }
+ ]
+]

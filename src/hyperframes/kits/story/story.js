@@ -4,7 +4,7 @@
      {t, end, type, ...opts}, and every nested {at} is a number.
    Base types: cap, ev, tw, pc, mm, stat, date, chap, bars, code, duo (story look C, recovered from the php2shell backup).
    Story mode (stage class "sm", .claude/skills/story-mode/edit.md §6):
-     blank (nothing; extras only)  evs {items:[ev opts + at]}  ident {date}  qc {clip, name, role, q, punch, punchOrigin} (video from assemble.py, audio on)
+     blank (nothing; extras only)  evs {items:[ev opts + at]}  qc {clip, name, role, q, punch, punchOrigin} (video from assemble.py, audio on; the CODE; intro = qc {clip: "code-intro-dark"}, no name)
      ych {items:[{y, v, p}], max, partAt, pvals, dim, suffix, step}  lgs {items:[{img, n, lab, at}]}  jd {title, lines:[{x, strikeAt, nx, nxAt}]}  end {t, p}
    Extras on any shot: tags [{text, small, cls, x, y, rot, at, out}] (cls lab|stamp|px|ntag|box|bub + modifiers; none = yellow tag),
      co [{img, x, y, w, from, at, out, rot, flip}] (cutout from an edge), pt {e, steps:[{x, y, at}]}, arw [{x, y, w, rot, cls, at}],
@@ -12,7 +12,11 @@
      ev {point: [{p, at}]} = a 👉 that slides to each phrase; pt {e, size, steps, pop, stay} slides in from the right and out at the shot end.
    Added 2026-10-28 (ai-bubble-pop): dia {nodes:[{id, label, sub, x, y, w, h, c, e, at}], edges:[{a, b, label, at, c, dash, off}], dim:[{ids, at, undo}],
      coins:[{edge, at, n}], loop {at}, snap:[{edge, at}]} = a money-flow diagram built on cue (c = grn|pur|cyn|org|red|gry; edge id = "a>b");
-     extras lg [{img, x, y, w, rot, at, out}] = logos stamped onto any shot (footage included); glitch: true|{dur} = RGB-tear cut into the shot. */
+     extras lg [{img, x, y, w, rot, at, out}] = logos stamped onto any shot (footage included); glitch: true|{dur} = RGB-tear cut into the shot.
+   Added 2026-11-01 (last-real-programmers): bh [{rig, x, y, w, from, at, out, flip, head, boing, sway, bob:[{at, a}], nod:[{at, a}], tilt:[{at, until, d}]}]
+     = a bobblehead from an explainatory-motion rig (assets/img/rigs/<rig>, rig.json inlined by assemble.py as R/dir), head on a spring.
+   Asset rules (user 2026-11-08) are enforced at shot-list time by kits/story/rules.py, not here: real stock only,
+     every bv/gv/mm/co asset <= 2 uses, no Pikachu / skeptical-kid. Sound lives in each video's build/sfx.py (sparse soft pops only). */
 window.STORY = window.STORY || function (root, tl, D, WORDS, VO) {
   const ir = { immediateRender: false };
   const mk = (cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) Object.assign(d.style, style); return d; };
@@ -139,18 +143,9 @@ window.STORY = window.STORY || function (root, tl, D, WORDS, VO) {
       }
     },
     evs(cam, s) { s.items.forEach((x) => T.ev(cam, Object.assign({}, x, { t: x.at != null ? x.at : s.t }))); },  // several crops stacked/tilted, each in on its own cue
-    ident(cam, s) {  // calm title card: soft fade in, title types in, red underline draws, date fades up
-      const title = s.title || "The Tech Report", el = mk("idt", `<div class="t">${[...title].map((c) => `<span>${c}</span>`).join("")}</div><div class="u"></div><div class="d">${s.date || ""}</div>`);
-      cam.appendChild(el);
-      tl.fromTo(el, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.45, ease: "power1.out" }, ir), s.t);
-      el.querySelectorAll(".t span").forEach((c, i) => tl.set(c, { opacity: 1 }, s.t + 0.35 + i * 0.065));
-      const u0 = s.t + 0.35 + title.length * 0.065 + 0.05;
-      tl.to(el.querySelector(".u"), { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, u0);
-      tl.fromTo(el.querySelector(".d"), { opacity: 0, y: 14 }, Object.assign({ opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, ir), u0 + 0.45);
-      if (s.end < D) tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, s.end - 0.35);
-    },
     qc(cam, s) {  // the clip itself is a <video class="qc"> from assemble.py; here: their verbatim line, name tag, source pill (run adds src)
       if (s.q) { cam.appendChild(mk("qscrim")); const q = mk("qq", `“${s.q}”`); cam.appendChild(q); rise(q, s.t + 0.25, 20); }
+      if (!s.name) return;  // a montage clip carries no name tag
       const n = mk("ntag", `${s.name}${s.role ? `<small>${s.role}</small>` : ""}`, { left: "70px", bottom: "110px" });
       cam.appendChild(n); tl.fromTo(n, { opacity: 0, x: -60 }, Object.assign({ opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, ir), s.t + 0.15);
     },
@@ -186,7 +181,7 @@ window.STORY = window.STORY || function (root, tl, D, WORDS, VO) {
       });
     },
     end(cam, s) {
-      const el = mk("endc", `<div class="t">${s.title || "The Tech Report"}</div><div class="u"></div><div class="p">${s.p || "👇 Sources below"}</div>`);
+      const el = mk("endc", `<div class="t">${s.title || "CODE;"}</div><div class="u"></div><div class="p">${s.p || "👇 Sources below"}</div>`);
       cam.appendChild(el);
       tl.fromTo(el, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.5 }, ir), s.t);
     },
@@ -287,7 +282,12 @@ window.STORY = window.STORY || function (root, tl, D, WORDS, VO) {
     },
   };
 
+  // kit extensions (e.g. kits/cutaway): window.STORY_EXT(api) returns extra shot types, merged into T. No-op when absent.
+  if (window.STORY_EXT) Object.assign(T, window.STORY_EXT({ tl, D, root, stage, words, mk, px, pop, rise, ir }));
+  const EXX = T.__extra; delete T.__extra;  // a kit's extra-on-any-shot hook (e.g. cutaway memes)
+
   function extras(cam, s) {
+    if (EXX) EXX(cam, s);
     const LAB = ["lab", "stamp", "px", "ntag", "box", "bub"];
     (s.tags || []).forEach((g) => {
       const cls = g.cls || "", el = mk(LAB.includes(cls.split(" ")[0]) ? cls : "tag " + cls, g.text + (g.small ? `<small>${g.small}</small>` : ""), px({ left: g.x, top: g.y }));
@@ -303,6 +303,35 @@ window.STORY = window.STORY || function (root, tl, D, WORDS, VO) {
       const f = g.from || "r", d = { x: f === "r" ? 520 : f === "l" ? -520 : 0, y: f === "b" ? 520 : 0 };
       tl.fromTo(el, Object.assign({ opacity: 1 }, d), Object.assign({ opacity: 1, x: 0, y: 0, duration: 0.32, ease: "power3.out" }, ir), g.at);
       if (g.out != null) tl.to(el, Object.assign({ duration: 0.22, ease: "power2.in" }, { x: d.x, y: d.y }), g.out - 0.22);
+    });
+    (s.bh || []).forEach((g) => {  // bobblehead (explainatory-motion rig.py output) sliding in from an edge, head on a spring
+      const R = g.R, w = g.w || 560, k = w / R.body[0], H = R.body[1] * k, dir = g.dir;
+      const [hx, hy, hw, hh, pX, pY] = [R.head_at[0], R.head_at[1], R.head[0], R.head[1], R.pivot_in_head[0], R.pivot_in_head[1]].map((v) => v * k);
+      const o = `transform-origin:${pX}px ${pY}px`;
+      const el = mk("bh", `<img class="body" src="${dir}/body.png"><div class="hroot" style="left:${hx}px;top:${hy}px;width:${hw}px;height:${hh}px;${o};transform:scale(${g.head || 1.3})">` +
+        `<div class="hbob" style="${o}"><img src="${dir}/head.png"></div></div><img class="collar" src="${dir}/collar.png">`, px({ left: g.x, top: g.y, width: w, height: H }));
+      cam.appendChild(el);
+      const hb = el.querySelector(".hbob"), a0 = g.at == null ? s.t : g.at, b0 = g.out != null ? g.out : s.end;
+      gsap.set(el, { scaleX: g.flip ? -1 : 1 });
+      const f = g.from || "r", d = { x: f === "r" ? 700 : f === "l" ? -700 : 0, y: f === "b" ? 700 : 0 };
+      tl.fromTo(el, Object.assign({ opacity: 1 }, d), Object.assign({ opacity: 1, x: 0, y: 0, duration: 0.34, ease: "power3.out" }, ir), a0);
+      if (g.out != null) tl.to(el, { x: d.x, y: d.y, duration: 0.22, ease: "power2.in" }, g.out - 0.22);
+      // [t0, amplitude deg, hz, damping]: entry boing + bobs (side to side), nods (up/down), tilts held between at and until
+      const imp = [[a0 + 0.22, g.boing == null ? 7 : g.boing, 2.1, 0.16]].concat((g.bob || []).map((b) => [b.at, b.a || 6, 2.2, 0.17]));
+      const nods = (g.nod || []).map((b) => [b.at, b.a || 6, 2.6, 0.18]), tilts = g.tilt || [];
+      const spring = (t, L) => L.reduce((acc, [t0, A, hz, z]) => { const x = t - t0; return x > 0 ? acc + A * Math.exp(-z * 2 * Math.PI * hz * x) * Math.sin(2 * Math.PI * hz * x) : acc; }, 0);
+      const sm = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+      const sway = g.sway == null ? 1.2 : g.sway, ph = (g.x || 0) * 0.01;
+      const drive = (t) => {
+        const r = spring(t, imp) + sway * Math.sin(2 * Math.PI * 0.45 * t + ph);
+        let tt = 0;
+        for (const q of tilts) tt += (q.d || 8) * sm(q.at - 0.1, q.at + 0.25, t) * (1 - sm((q.until || q.at + 1.5) - 0.15, (q.until || q.at + 1.5) + 0.15, t));
+        const n = spring(t, nods);
+        hb.style.transform = `rotate(${r + tt}deg) translateY(${Math.abs(n) * 0.9 - Math.abs(r) * 0.7}px) scaleY(${1 - Math.abs(n) * 0.004})`;
+      };
+      const ob = { p: 0 };
+      drive(a0);
+      tl.to(ob, { p: 1, duration: Math.max(0.01, b0 - a0), ease: "none", onUpdate() { drive(a0 + ob.p * (b0 - a0)); } }, a0);
     });
     if (s.pt) {  // a pointer emoji that walks from step to step
       const st = s.pt.steps, el = mk("pt", s.pt.e || "👉", Object.assign(px({ left: st[0].x, top: st[0].y }), s.pt.size ? { fontSize: s.pt.size + "px" } : {}));

@@ -1,0 +1,7 @@
+- tab: Pixabay #6494287 by nasiklababan (https://pixabay.com/photos/man-work-computer-job-sitting-6494287/), Pixabay Content License
+- vibe: Pixabay #2568524 by StockSnap (https://pixabay.com/photos/people-man-guy-alone-curly-hair-2568524/), Pixabay Content License
+- herder: Pixabay #2132190 by pixexid (https://pixabay.com/photos/portrait-outdoor-smiling-developer-2132190/), Pixabay Content License
+- janitor: Pixabay #1850268 by Pexels (https://pixabay.com/photos/adult-annoyed-blur-burnout-1850268/), Pixabay Content License
+- ghost: Pixabay #6671174 by vd_cg (https://pixabay.com/photos/woman-student-graduate-smile-gown-6671174/), Pixabay Content License
+- purist: Pixabay #506348 by Almadrava (https://pixabay.com/photos/grandfather-old-age-grandpa-old-man-506348/), Pixabay Content License
+- sommelier: Pixabay #1690965 by shawrypa (https://pixabay.com/photos/man-smile-bold-elegant-male-1690965/), Pixabay Content License

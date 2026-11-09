@@ -87,3 +87,18 @@ the CC BY sonic boom in the description). Everything else is synthesized.
   +1 dBTP.
 - Check with `qa.py` (loudness, peak, and a drop → boost found at every reveal), and listen to `build/stems/`
   when something sounds off.
+
+## Real recorded foley (google-geothermal-v3)
+The bed, reveal drops/booms, letter tocks and counters stay synthesized. Foley moments get real recordings:
+1. `python3 src/hyperframes/kits/explainatory-motion/openverse.py <type> "<query>" --n 4 --max-dur 1.5` fills the shared
+   library `src/assets/sfx-library/` (CC0 / CC BY only; catalog.csv + CREDITS.md). Check titles: searches return word
+   pronunciations and gunshots too - delete misses from the folder, catalog.csv and CREDITS.md.
+2. Render once with the synth foley (`<slug>-synth.mp4`), then `python3 src/hyperframes/kits/explainatory-motion/realcues.py <project>`
+   writes `build/real/events.json` (typed cues) and prints `real_types`.
+3. real-sfx skill (`.claude/skills/real-sfx`, library registered in its config.json): `build_index.py`, then
+   `from_cues.py build/real/events.json --video <synth render> --out build/real/cues.json --ui library --map '<ids for crack/steam/zap/drill/water/thump>'`
+   (look the ids up by folder in `library_index.json`; they change on every re-index), `mix.py ... --plan`, `mix.py`, `critique.py`.
+   Its "list from another cut" sync warning is a false alarm here (our thumps are landings, not cuts).
+4. `build/sound.json`: `{"real_fx": "build/real/result/film_sfx_sfx_track.wav", "real_types": [...]}` - sound.py mutes
+   those synth types and adds the dry real track to the fx stem, so the voice protection still applies. Re-run
+   sound.py and remux the audio onto the synth render (`ffmpeg -map 0:v -map 1:a -c:v copy`): no re-render needed.

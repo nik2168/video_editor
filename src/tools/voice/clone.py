@@ -39,6 +39,12 @@ MODELS = {
     "qwen": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
 }
 DEFAULT_TEMP = {"chatterbox": 0.8, "qwen": 0.9}
+# Kept in step with tts-playground/schema.py and the explainatory-motion voice template.
+# repetition_penalty under 1.5 is unreachable when cloning: mlx-audio floors the ICL path at
+# max(repetition_penalty, 1.5) to stop code degeneration on reference prefills. And measuring
+# 19 takes (2026-11-06) found no sampling setting that makes a clone more expressive: seed
+# variance swamps both temperature and top_p. The reference clip and the engine are the levers.
+QWEN_P = dict(top_k=50, top_p=1.0, repetition_penalty=1.5, max_tokens=2000)
 DEFAULT_TEXT = (
     "Claude Code just got mods. A mod is a tiny TypeScript file that hooks into Claude Code, "
     "a bit like a browser extension."
@@ -109,7 +115,7 @@ def transcribe(wav: Path) -> str:
     return re.sub(r"\s+([,.!?;:])", r"\1", re.sub(r"\s+", " ", text)).strip()
 
 
-def add_voice(src: Path, name: str) -> str:
+def add_voice(src: Path, name: str, ref_text: str | None = None) -> str:
     VOICES.mkdir(parents=True, exist_ok=True)
     wav, txt, meta = VOICES / f"{name}.wav", VOICES / f"{name}.txt", VOICES / f"{name}.json"
     stamp = {"source_file": str(src.resolve()), "source_mtime": src.stat().st_mtime}
@@ -126,20 +132,23 @@ def add_voice(src: Path, name: str) -> str:
         if duration(full) < MIN_REF_S:
             raise SystemExit(f"{src} has under {MIN_REF_S:.0f} s of speech; cloning needs 5-15 s of one speaker.")
         cut = pick_cut(full)
+        # no loudness stage here on purpose: normalising this clip to -20 LUFS measured
+        # 0.946 speaker similarity against 0.950 for the raw clip over 5 seeds, i.e. no
+        # gain and a slight loss, and the limiter is a nonlinear edit the encoder sees
         ffmpeg("-i", str(full), "-t", f"{cut:.3f}",
                "-af", f"afade=t=in:d=0.01,afade=t=out:st={max(0, cut - 0.03):.3f}:d=0.03", str(wav))
     log(f"reference: {duration(wav):.1f} s -> {wav.relative_to(REPO)}")
-    text = transcribe(wav)
+    text = ref_text.strip() if ref_text else transcribe(wav)
     txt.write_text(text + "\n" if text else "")
     log(f"transcript: {text or '(none)'}")
     meta.write_text(json.dumps(old | stamp, indent=2) + "\n")
     return name
 
 
-def resolve_voice(arg: str, name: str | None) -> str:
+def resolve_voice(arg: str, name: str | None, ref_text: str | None = None) -> str:
     path = Path(arg).expanduser()
     if path.is_file():
-        return add_voice(path, safe_name(name or path.stem))
+        return add_voice(path, safe_name(name or path.stem), ref_text)
     if (VOICES / f"{arg}.wav").is_file():
         return arg
     known = ", ".join(sorted(p.stem for p in VOICES.glob("*.wav"))) or "none yet"
@@ -182,7 +191,8 @@ def synth(model_key: str, voice: str, text: str, temp: float, gap_s: float, seed
         if model_key == "chatterbox":
             gen = model.generate(text=sent, conds=conds, lang_code=lang, temperature=temp)
         else:
-            gen = model.generate(text=sent, ref_audio=ref, ref_text=ref_text or None, lang_code="auto", temperature=temp)
+            gen = model.generate(text=sent, ref_audio=ref, ref_text=ref_text or None, lang_code="auto",
+                                 temperature=temp, **QWEN_P)
         audio = np.concatenate([np.asarray(r.audio, dtype=np.float32).reshape(-1) for r in gen])
         parts.append(audio)
         log(f"  {i + 1}: {len(audio) / sr:4.1f} s  {sent[:70]}")
@@ -202,6 +212,7 @@ def main() -> None:
     ap.add_argument("--gap", type=float, default=0.3, help="silence between sentences, seconds")
     ap.add_argument("--seed", type=int)
     ap.add_argument("--name", help="library name when VOICE is a file (default: file name)")
+    ap.add_argument("--ref-text", help="exact transcript of the reference clip; skips whisper (use when you know it)")
     ap.add_argument("--out", type=Path, help="output wav (default: output/voice-tests/...)")
     ap.add_argument("--play", action="store_true", help="play the take with afplay")
     a = ap.parse_args()
@@ -210,7 +221,7 @@ def main() -> None:
         text = a.text_file.expanduser().read_text()
     else:
         text = a.text or DEFAULT_TEXT
-    voice = resolve_voice(a.voice, a.name)
+    voice = resolve_voice(a.voice, a.name, a.ref_text)
     meta_path = VOICES / f"{voice}.json"
     meta = json.loads(meta_path.read_text()) if meta_path.is_file() else {}
     temp = a.temp if a.temp is not None else meta.get(a.model, {}).get("temperature", DEFAULT_TEMP[a.model])

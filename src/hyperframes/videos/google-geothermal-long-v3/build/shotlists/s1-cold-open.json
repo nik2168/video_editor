@@ -1,0 +1,555 @@
+[
+[
+"0",
+"xsec",
+{
+"desert": false,
+"seed": 3,
+"clouds": 2,
+"objs": [
+{
+"art": "datacenter",
+"x": 960,
+"w": 600
+},
+{
+"art": "datacenter",
+"x": 380,
+"w": 420
+},
+{
+"art": "datacenter",
+"x": 1540,
+"w": 440
+}
+],
+"night": {
+"at": 0,
+"dur": 0.05
+},
+"cam": [
+{
+"at": 0,
+"km": -0.28,
+"z": 0.92
+},
+{
+"at": 0.1,
+"km": -0.28,
+"x": 120,
+"z": 1.0,
+"dur": 3.0,
+"ease": "none"
+}
+],
+"tags": [
+{
+"text": "Never sleeps",
+"cls": "callout md",
+"x": 300,
+"y": 110,
+"rot": -2,
+"at": "sleep|-0.15"
+}
+]
+}
+],
+[
+"The one Google",
+"dots",
+{
+"title": "A data center's day",
+"rows": [
+{
+"n": 24,
+"lit": 24,
+"cols": 12,
+"round": true,
+"dur": 1.6,
+"val": 24,
+"unit": " of 24 hours",
+"hi": true,
+"lab": "Drawing full power"
+}
+],
+"cell": 96,
+"gap": 14,
+"meme": [
+{
+"img": "assets/logos/google.svg",
+"logo": true,
+"x": 1480,
+"y": 90,
+"w": 220,
+"at": "Google|+0.1",
+"rot": -3
+}
+]
+}
+],
+[
+"And that turns",
+"blue",
+{
+"nums": [
+{
+"big": "Hard to buy",
+"small": "clean power, every hour of every day",
+"x": 130,
+"y": 190,
+"at": 0.1,
+"rot": -3
+}
+],
+"aim": {
+"at": 0.9
+},
+"prop": {
+"art": "datacenter",
+"w": 520
+}
+}
+],
+[
+"So this year",
+"blue",
+{
+"nums": [
+{
+"big": "396 MW",
+"small": "Google × Fervo · Sept 2026",
+"x": 120,
+"y": 150,
+"at": "396|-0.2",
+"count": [
+0,
+396,
+1.0,
+0,
+" MW"
+]
+}
+],
+"meme": [
+{
+"img": "assets/logos/google.svg",
+"logo": true,
+"x": 170,
+"y": 520,
+"w": 300,
+"at": 0.1,
+"rot": -3
+}
+],
+"pics": [
+{
+"img": "assets/img/cape.jpg",
+"x": 1020,
+"y": 250,
+"w": 800,
+"h": 520,
+"cap": "Cape Station, Utah",
+"at": "electricity",
+"rot": 2
+}
+],
+"src": "Fervo Energy · 1 Sep 2026"
+}
+],
+[
+"never heard of",
+"blue",
+{
+"lg": [
+{
+"img": "assets/img/fervo-logo-white.png",
+"x": 560,
+"y": 330,
+"w": 800,
+"at": "Fervo Energy|-0.1"
+}
+],
+"tags": [
+{
+"text": "Founded 2017",
+"cls": "chip",
+"x": 500,
+"y": 640,
+"at": "Energy|+0.25"
+},
+{
+"text": "Houston, Texas",
+"cls": "chip",
+"x": 820,
+"y": 640,
+"at": "Energy|+0.45"
+},
+{
+"text": "Geothermal",
+"cls": "chip",
+"x": 1130,
+"y": 640,
+"at": "Energy|+0.65"
+}
+]
+}
+],
+[
+"Fervo was started",
+"blue",
+{
+"bv": "pumpjack",
+"tags": [
+{
+"text": "A drilling engineer",
+"cls": "callout md w",
+"x": 130,
+"y": 90,
+"rot": -2,
+"at": "drilling engineer|-0.1"
+},
+{
+"text": "Texas oil fields",
+"cls": "chip",
+"x": 150,
+"y": 880,
+"at": "Texas|+0.1"
+}
+]
+}
+],
+[
+"and it doesn't burn",
+"blue",
+{
+"nums": [
+{
+"big": "Burns nothing",
+"small": "no coal, no gas, no fuel bill",
+"x": 130,
+"y": 200,
+"at": "burn|-0.1",
+"rot": -2
+}
+],
+"pics": [
+{
+"img": "assets/img/real/drill-bit.jpg",
+"x": 1020,
+"y": 260,
+"w": 780,
+"h": 540,
+"cap": "It drills instead",
+"at": "It drills|-0.15",
+"rot": 2
+}
+]
+}
+],
+[
+"Out in the Nevada",
+"map",
+{
+"pins": [
+{
+"lon": -118.1,
+"lat": 40.6,
+"name": "Project Red · Nevada",
+"at": "Nevada|+0.1",
+"side": "l",
+"dx": 30
+}
+],
+"cam": [
+{
+"at": 0,
+"lon": -98,
+"lat": 39,
+"z": 2.4
+},
+{
+"at": 0.1,
+"lon": -117,
+"lat": 40,
+"z": 6.2,
+"dur": 1.8
+}
+]
+}
+],
+[
+"Fervo put a well",
+"xsec",
+{
+"desert": true,
+"seed": 7,
+"clouds": 2,
+"objs": [
+{
+"art": "rig",
+"x": 760,
+"w": 170,
+"at": 0
+}
+],
+"bores": [
+{
+"id": "a",
+"x": 760,
+"to": 2.3,
+"turn": {
+"dir": 1,
+"len": 1.0,
+"r": 130
+},
+"w": 40,
+"at": 0.15,
+"dur": 3.0,
+"pod": "pill"
+}
+],
+"cam": [
+{
+"at": 0,
+"km": 0.3,
+"z": 0.9
+},
+{
+"at": 0.4,
+"km": 1.4,
+"z": 0.85,
+"dur": 1.5
+},
+{
+"at": "sideways|-0.3",
+"km": 2.15,
+"x": 1060,
+"z": 0.95,
+"dur": 1.4
+}
+],
+"brk": [
+{
+"x": 680,
+"from": 0,
+"to": 2.3,
+"text": "2 KM+",
+"sub": "(7,000 FT)",
+"at": "straight down",
+"side": "l"
+}
+]
+}
+],
+[
+"Down there",
+"xsec",
+{
+"desert": true,
+"seed": 7,
+"clouds": 2,
+"bores": [
+{
+"id": "a",
+"x": 760,
+"to": 2.3,
+"turn": {
+"dir": 1,
+"len": 1.0,
+"r": 130
+},
+"w": 40,
+"at": 0,
+"dur": 0.05,
+"pod": "pill"
+}
+],
+"glow": [
+{
+"x": 1180,
+"km": 2.3,
+"rx": 640,
+"ry": 160,
+"at": 0,
+"to": 0.95
+}
+],
+"flow": [
+{
+"bore": "a",
+"dir": "out",
+"c": "#FF8A1E",
+"n": 10,
+"at": 0.2
+}
+],
+"cam": [
+{
+"at": 0,
+"km": 2.05,
+"x": 1060,
+"z": 0.9
+},
+{
+"at": 0.1,
+"km": 2.1,
+"x": 1060,
+"z": 0.98,
+"dur": 2.6,
+"ease": "none"
+}
+],
+"labs": [
+{
+"x": 1240,
+"km": 1.95,
+"big": "191°C",
+"small": "",
+"name": "Project Red",
+"sub": "Nevada · 2023",
+"at": "191|-0.1"
+}
+],
+"gauge": {
+"max": 3,
+"temp": true,
+"at": 0,
+"keys": [
+{
+"at": 0,
+"d": 2.3,
+"temp": 191
+}
+]
+}
+}
+],
+[
+"About the temperature",
+"blue",
+{
+"nums": [
+{
+"big": "191°C",
+"small": "same as baking cookies",
+"x": 140,
+"y": 210,
+"at": 0.05,
+"rot": -3
+}
+],
+"pics": [
+{
+"img": "assets/img/real/cookies-tray.jpg",
+"x": 1000,
+"y": 230,
+"w": 800,
+"h": 560,
+"cap": "Your oven, for cookies",
+"at": "cookies|-0.2",
+"rot": 2
+}
+]
+}
+],
+[
+"Which raises",
+"xsec",
+{
+"seed": 17,
+"scenery": 5,
+"clouds": 2,
+"cam": [
+{
+"at": 0,
+"km": -0.25,
+"z": 1.05
+},
+{
+"at": 0.2,
+"km": 2.2,
+"z": 0.8,
+"dur": 2.2
+}
+],
+"glow": [
+{
+"x": 960,
+"km": 2.9,
+"rx": 1200,
+"ry": 300,
+"at": 0.3,
+"to": 0.85
+}
+],
+"tags": [
+{
+"text": "Why isn't everyone using it?",
+"cls": "callout md",
+"x": 140,
+"y": 60,
+"rot": -2,
+"at": "why isn't"
+}
+]
+}
+],
+[
+"And when people",
+"map",
+{
+"pins": [
+{
+"lon": 7.6,
+"lat": 47.6,
+"big": "M3.4",
+"name": "Basel · 2006",
+"at": "tried",
+"side": "l"
+},
+{
+"lon": 129.4,
+"lat": 36.0,
+"big": "M5.4",
+"name": "Pohang · 2017",
+"at": "earthquakes|-0.1",
+"side": "l"
+}
+],
+"cam": [
+{
+"at": 0,
+"lon": 68,
+"lat": 40,
+"z": 1.7
+}
+],
+"tags": [
+{
+"text": "Set off earthquakes",
+"cls": "callout md w",
+"x": 120,
+"y": 90,
+"rot": -2,
+"at": "earthquakes|+0.2"
+}
+],
+"gv": {
+"src": "michael-scott-no",
+"at": "earthquakes|+0.4",
+"dur": 1.8,
+"x": 1040,
+"y": 380,
+"w": 820,
+"rot": 2
+}
+}
+],
+[
+"^earthquakes|+0.85",
+"qc",
+{
+"clip": "montage"
+}
+]
+]

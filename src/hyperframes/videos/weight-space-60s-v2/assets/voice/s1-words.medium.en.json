@@ -1,0 +1,652 @@
+[
+{
+"text": "There's",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "a",
+"start": 0.24,
+"end": 0.32
+},
+{
+"text": "new",
+"start": 0.32,
+"end": 0.56
+},
+{
+"text": "MIT",
+"start": 0.56,
+"end": 0.88
+},
+{
+"text": "research",
+"start": 1.04,
+"end": 1.36
+},
+{
+"text": "paper",
+"start": 1.36,
+"end": 1.52
+},
+{
+"text": "called",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "Weightspace",
+"start": 1.76,
+"end": 2.48
+},
+{
+"text": "Programming",
+"start": 2.64,
+"end": 3.2
+},
+{
+"text": "and",
+"start": 3.36,
+"end": 3.52
+},
+{
+"text": "it",
+"start": 3.52,
+"end": 3.68
+},
+{
+"text": "shows",
+"start": 3.68,
+"end": 4.0
+},
+{
+"text": "an",
+"start": 4.0,
+"end": 4.16
+},
+{
+"text": "AI",
+"start": 4.16,
+"end": 4.64
+},
+{
+"text": "can",
+"start": 4.64,
+"end": 4.8
+},
+{
+"text": "write",
+"start": 4.8,
+"end": 5.04
+},
+{
+"text": "another",
+"start": 5.04,
+"end": 5.36
+},
+{
+"text": "AI's",
+"start": 5.36,
+"end": 5.84
+},
+{
+"text": "weights",
+"start": 5.92,
+"end": 6.24
+},
+{
+"text": "without",
+"start": 6.32,
+"end": 6.64
+},
+{
+"text": "any",
+"start": 6.64,
+"end": 6.8
+},
+{
+"text": "training.",
+"start": 6.8,
+"end": 7.44
+},
+{
+"text": "Normally",
+"start": 7.44,
+"end": 7.84
+},
+{
+"text": "every",
+"start": 7.92,
+"end": 8.16
+},
+{
+"text": "model",
+"start": 8.16,
+"end": 8.4
+},
+{
+"text": "is",
+"start": 8.4,
+"end": 8.56
+},
+{
+"text": "trained",
+"start": 8.56,
+"end": 8.8
+},
+{
+"text": "with",
+"start": 8.8,
+"end": 8.96
+},
+{
+"text": "gradient",
+"start": 8.96,
+"end": 9.52
+},
+{
+"text": "descent.",
+"start": 9.52,
+"end": 10.32
+},
+{
+"text": "But",
+"start": 10.32,
+"end": 10.64
+},
+{
+"text": "here",
+"start": 10.64,
+"end": 10.88
+},
+{
+"text": "an",
+"start": 10.96,
+"end": 11.12
+},
+{
+"text": "LLM",
+"start": 11.12,
+"end": 11.68
+},
+{
+"text": "just",
+"start": 11.84,
+"end": 12.0
+},
+{
+"text": "reads",
+"start": 12.0,
+"end": 12.32
+},
+{
+"text": "the",
+"start": 12.32,
+"end": 12.48
+},
+{
+"text": "raw",
+"start": 12.48,
+"end": 12.8
+},
+{
+"text": "numbers,",
+"start": 12.8,
+"end": 13.28
+},
+{
+"text": "figures",
+"start": 13.28,
+"end": 13.68
+},
+{
+"text": "out",
+"start": 13.68,
+"end": 13.84
+},
+{
+"text": "what",
+"start": 13.84,
+"end": 14.0
+},
+{
+"text": "they",
+"start": 14.0,
+"end": 14.16
+},
+{
+"text": "do",
+"start": 14.16,
+"end": 14.32
+},
+{
+"text": "and",
+"start": 14.4,
+"end": 14.56
+},
+{
+"text": "edits",
+"start": 14.56,
+"end": 14.96
+},
+{
+"text": "them",
+"start": 14.96,
+"end": 15.2
+},
+{
+"text": "directly.",
+"start": 15.2,
+"end": 15.76
+},
+{
+"text": "They",
+"start": 15.76,
+"end": 16.0
+},
+{
+"text": "gave",
+"start": 16.0,
+"end": 16.16
+},
+{
+"text": "it",
+"start": 16.16,
+"end": 16.32
+},
+{
+"text": "a",
+"start": 16.32,
+"end": 16.4
+},
+{
+"text": "small",
+"start": 16.4,
+"end": 16.72
+},
+{
+"text": "coin",
+"start": 16.72,
+"end": 16.96
+},
+{
+"text": "model",
+"start": 17.12,
+"end": 17.28
+},
+{
+"text": "stuck",
+"start": 17.44,
+"end": 17.68
+},
+{
+"text": "in",
+"start": 17.68,
+"end": 17.84
+},
+{
+"text": "reasoning",
+"start": 17.84,
+"end": 18.32
+},
+{
+"text": "loops.",
+"start": 18.32,
+"end": 18.88
+},
+{
+"text": "And",
+"start": 18.88,
+"end": 19.04
+},
+{
+"text": "by",
+"start": 19.04,
+"end": 19.2
+},
+{
+"text": "changing",
+"start": 19.2,
+"end": 19.68
+},
+{
+"text": "just",
+"start": 19.68,
+"end": 19.92
+},
+{
+"text": "0.016%",
+"start": 19.92,
+"end": 21.44
+},
+{
+"text": "of",
+"start": 21.52,
+"end": 21.68
+},
+{
+"text": "its",
+"start": 21.68,
+"end": 21.84
+},
+{
+"text": "weights,",
+"start": 21.84,
+"end": 22.48
+},
+{
+"text": "its",
+"start": 22.48,
+"end": 22.56
+},
+{
+"text": "math",
+"start": 22.72,
+"end": 23.04
+},
+{
+"text": "score",
+"start": 23.12,
+"end": 23.52
+},
+{
+"text": "jumped",
+"start": 23.52,
+"end": 23.84
+},
+{
+"text": "from",
+"start": 23.84,
+"end": 24.0
+},
+{
+"text": "8%",
+"start": 24.0,
+"end": 24.48
+},
+{
+"text": "to",
+"start": 24.64,
+"end": 24.8
+},
+{
+"text": "48%.",
+"start": 24.8,
+"end": 26.16
+},
+{
+"text": "But",
+"start": 26.16,
+"end": 26.4
+},
+{
+"text": "here's",
+"start": 26.4,
+"end": 26.8
+},
+{
+"text": "the",
+"start": 26.8,
+"end": 26.96
+},
+{
+"text": "wild",
+"start": 26.96,
+"end": 27.36
+},
+{
+"text": "part.",
+"start": 27.36,
+"end": 27.84
+},
+{
+"text": "Starting",
+"start": 27.84,
+"end": 28.24
+},
+{
+"text": "from",
+"start": 28.24,
+"end": 28.4
+},
+{
+"text": "all",
+"start": 28.56,
+"end": 28.72
+},
+{
+"text": "zero's",
+"start": 28.88,
+"end": 29.28
+},
+{
+"text": "it",
+"start": 29.36,
+"end": 29.52
+},
+{
+"text": "wrote",
+"start": 29.52,
+"end": 29.76
+},
+{
+"text": "a",
+"start": 29.76,
+"end": 29.84
+},
+{
+"text": "breakout",
+"start": 29.84,
+"end": 30.16
+},
+{
+"text": "playing",
+"start": 30.32,
+"end": 30.72
+},
+{
+"text": "network",
+"start": 30.72,
+"end": 31.12
+},
+{
+"text": "from",
+"start": 31.12,
+"end": 31.28
+},
+{
+"text": "scratch",
+"start": 31.28,
+"end": 31.68
+},
+{
+"text": "that",
+"start": 31.68,
+"end": 31.84
+},
+{
+"text": "scored",
+"start": 31.84,
+"end": 32.72
+},
+{
+"text": "seventeen,",
+"start": 32.72,
+"end": 33.68
+},
+{
+"text": "while",
+"start": 33.68,
+"end": 34.08
+},
+{
+"text": "a",
+"start": 34.08,
+"end": 34.24
+},
+{
+"text": "normally",
+"start": 34.24,
+"end": 34.64
+},
+{
+"text": "trained",
+"start": 34.64,
+"end": 35.04
+},
+{
+"text": "model",
+"start": 35.04,
+"end": 35.36
+},
+{
+"text": "after",
+"start": 35.44,
+"end": 35.76
+},
+{
+"text": "500",
+"start": 35.76,
+"end": 36.32
+},
+{
+"text": "million",
+"start": 36.32,
+"end": 36.72
+},
+{
+"text": "steps",
+"start": 36.72,
+"end": 37.2
+},
+{
+"text": "scored",
+"start": 37.36,
+"end": 37.92
+},
+{
+"text": "25.",
+"start": 37.92,
+"end": 38.72
+},
+{
+"text": "It's",
+"start": 38.72,
+"end": 38.96
+},
+{
+"text": "still",
+"start": 38.96,
+"end": 39.2
+},
+{
+"text": "early,",
+"start": 39.2,
+"end": 39.68
+},
+{
+"text": "but",
+"start": 39.68,
+"end": 39.92
+},
+{
+"text": "we",
+"start": 39.92,
+"end": 40.08
+},
+{
+"text": "might",
+"start": 40.08,
+"end": 40.32
+},
+{
+"text": "soon",
+"start": 40.32,
+"end": 40.64
+},
+{
+"text": "program",
+"start": 40.64,
+"end": 40.96
+},
+{
+"text": "models",
+"start": 41.04,
+"end": 41.44
+},
+{
+"text": "instead",
+"start": 41.44,
+"end": 41.68
+},
+{
+"text": "of",
+"start": 41.68,
+"end": 41.84
+},
+{
+"text": "training",
+"start": 41.84,
+"end": 42.24
+},
+{
+"text": "them.",
+"start": 42.24,
+"end": 42.56
+},
+{
+"text": "So",
+"start": 42.56,
+"end": 42.72
+},
+{
+"text": "comment",
+"start": 42.8,
+"end": 43.2
+},
+{
+"text": "MIT",
+"start": 43.2,
+"end": 43.68
+},
+{
+"text": "and",
+"start": 43.84,
+"end": 43.92
+},
+{
+"text": "I'll",
+"start": 43.92,
+"end": 44.16
+},
+{
+"text": "send",
+"start": 44.16,
+"end": 44.32
+},
+{
+"text": "you",
+"start": 44.32,
+"end": 44.4
+},
+{
+"text": "the",
+"start": 44.4,
+"end": 44.48
+},
+{
+"text": "research",
+"start": 44.48,
+"end": 44.8
+},
+{
+"text": "paper",
+"start": 44.8,
+"end": 45.04
+},
+{
+"text": "link.",
+"start": 45.04,
+"end": 45.28
+}
+]

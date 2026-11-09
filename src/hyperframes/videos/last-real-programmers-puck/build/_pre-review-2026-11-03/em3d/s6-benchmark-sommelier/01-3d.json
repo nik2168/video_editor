@@ -1,0 +1,87 @@
+{
+ "title": "s6-benchmark-sommelier",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "sommelier",
+      "plaque": "Switches models every week",
+      "boing_at": "Benchmark",
+      "plaque_at": "Benchmark|+0.3"
+     }
+    ],
+    "sign_dx": -500,
+    "sign_up": 420
+   },
+   "cam": [
+    [
+     "dolly-in",
+     0,
+     {
+      "z0": -1400,
+      "z": -150
+     }
+    ],
+    [
+     "push",
+     1.0,
+     {
+      "z": 60,
+      "ry": 3
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "sign",
+     "at": "type",
+     "lines": [
+      {
+       "words": "TYPE 4",
+       "size": 54
+      },
+      {
+       "words": "THE BENCHMARK CHASER",
+       "size": 92,
+       "at": "Benchmark"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cue": "Keeping up",
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "sommelier",
+      "plaque": "Switches models every week",
+      "bob": [
+       [
+        "useful",
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "rush-in",
+     0
+    ],
+    [
+     "push",
+     0.72,
+     {
+      "z": 240
+     }
+    ]
+   ]
+  }
+ ]
+}

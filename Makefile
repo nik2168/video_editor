@@ -87,6 +87,10 @@ models: ## Download any missing TTS model (Hugging Face)
 	  d="$(HF_CACHE)/models--$${m//\//--}"; \
 	  if [ -z "$$(find -L "$$d/snapshots" -name '*.safetensors' -size +1k -print -quit 2>/dev/null)" ]; then \
 	    echo "downloading $$m"; $(UV) run hf download "$$m"; fi; done
+	@mkdir -p $(HOME)/.cache/kokoro-onnx; \
+	for f in kokoro-v1.0.onnx voices-v1.0.bin; do \
+	  [ -s "$(HOME)/.cache/kokoro-onnx/$$f" ] || { echo "downloading kokoro $$f"; \
+	    curl -L -o "$(HOME)/.cache/kokoro-onnx/$$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$$f"; }; done
 	@echo "all models present"
 
 upload: ## Upload output/SLUG to YouTube, scheduled for the next 7:30 PM (TO=yt,fb,ig FB= IG= TITLE= THUMB= PUBLISH_AT= PRIVATE=1 LONG= DRY=1)

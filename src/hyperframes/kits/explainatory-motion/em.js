@@ -4,6 +4,7 @@
      .w[data-t] word rise · .lt[data-t] letter drop · [data-fx=slam] · .cnt counter · [data-out] exit
      [data-fx] = pop fly-l fly-r rise drop spin tunnel ring shine sweep turntable spin2d flicker sway stack bar stamp flipin scan scanedge
                  cutline tear grow hl cardin fall wobble cta hide type none
+                 draw flow spinup spinc puff glow fillv move flyoff jitter spark  (diagram sets: drill loop earth)
      .rig[data-bob] head bobble/tilt/nod driver · [data-sign] pendulum driver · [data-phone] phone + balance
    Camera legs: dolly-in rush-in whip-in <l|r|u|d> drop-in push drift pull-back truck crane orbit fly punch roll zoom-through whip-out <dir> rise-out.
    One writer per transform: closed-form drivers own the head/sign transforms, GSAP owns the rest. */
@@ -30,7 +31,7 @@ window.EM = window.EM || function (root, tl, SCENES) {
     kf.push({ x: 0, y: 0, rotation: 0, duration: 0.02 });
     tl.to(el, { keyframes: kf }, t0);
   }
-  const FMT = { int: (v) => Math.round(v), comma: (v) => Math.round(v).toLocaleString("en-US"), d1: (v) => v.toFixed(1) };
+  const FMT = { int: (v) => Math.round(v), comma: (v) => Math.round(v).toLocaleString("en-US"), d1: (v) => v.toFixed(1), d2: (v) => v.toFixed(2) };
   function count(el, from, to, t0, t1, ease, fmt) {
     const o = { v: from }, f = FMT[fmt] || FMT.int;
     el.textContent = f(from);
@@ -110,8 +111,46 @@ window.EM = window.EM || function (root, tl, SCENES) {
       const s = el.dataset.text || "", o = { v: 0 }, a = +el.dataset.t0, b = +el.dataset.t1;
       tl.to(o, { v: s.length, duration: Math.max(0.1, b - a), ease: "none", onUpdate() { el.textContent = s.slice(0, Math.round(o.v)); } }, a);
     },
+    // ---- diagram FX (drill / loop / earth sets): SVG paths use pathLength="1"
+    draw: (el, t) => tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: Math.max(0.05, num(el, "t1", t + 0.5) - t), ease: el.dataset.ease || "power1.inOut" }, t),
+    flow: (el, t) => {
+      const s = scOf(el), d = Math.max(0.1, s.end - t);
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.25 }, t);
+      tl.fromTo(el, { strokeDashoffset: 0 }, { strokeDashoffset: -num(el, "speed", 0.35) * d, duration: d, ease: "none" }, t);
+      const f = num(el, "boost", null);
+      if (f !== null) tl.to(el, { strokeWidth: "*=1.6", filter: "brightness(1.8)", duration: 0.2, yoyo: true, repeat: 1 }, f);
+    },
+    spinup: (el, t) => { const s = scOf(el), d = Math.max(0.1, s.end - t); tl.fromTo(el, { rotation: 0 }, { rotation: num(el, "turns", 1.6) * 360 * d, duration: d, ease: "power2.in" }, t); },
+    spinc: (el) => { const s = scOf(el); tl.fromTo(el, { rotation: 0 }, { rotation: num(el, "turns", 0.5) * 360 * (s.end - s.t), duration: s.end - s.t, ease: "none" }, s.t); },
+    puff: (el, t) => {
+      const s = scOf(el), per = num(el, "per", 0.9), n = Math.max(1, Math.floor((s.end - t) / per)), h = num(el, "h", 160);
+      tl.fromTo(el, { y: 0, x: 0, scale: 0.4, opacity: 0.9 }, { y: -h, x: num(el, "dx", 0), scale: num(el, "grow", 1.8), opacity: 0, duration: per, ease: "power1.out", repeat: n - 1 }, t);
+    },
+    glow: (el, t) => {
+      const s = scOf(el), n = Math.max(1, Math.floor((s.end - t) / 0.7));
+      tl.fromTo(el, { opacity: num(el, "lo", 0.45) }, { opacity: 1, duration: 0.35, yoyo: true, repeat: n * 2 - 1, ease: "sine.inOut" }, t);
+    },
+    fillv: (el, t) => tl.fromTo(el, { scaleY: num(el, "from", 0) }, { scaleY: num(el, "to", 1), duration: Math.max(0.05, num(el, "t1", t + 1) - t), ease: "power1.inOut" }, t),
+    move: (el) => {   // data-pts = [[t, x, y], ...] in SVG units, section-local seconds
+      const pts = JSON.parse(el.dataset.pts);
+      tl.set(el, { x: pts[0][1], y: pts[0][2] }, 0);
+      for (let i = 1; i < pts.length; i++) tl.to(el, { x: pts[i][1], y: pts[i][2], duration: Math.max(0.02, pts[i][0] - pts[i - 1][0]), ease: "none" }, pts[i - 1][0]);
+    },
+    flyoff: (el, t) => tl.to(el, { x: num(el, "dx", 420), y: num(el, "dy", -380), rotation: num(el, "rot", 35), opacity: 0, duration: 0.6, ease: "power3.in" }, t),
+    jitter: (el, t) => { const d = Math.max(0.1, num(el, "t1", t + 1) - t), n = Math.round(d / 0.05); tl.fromTo(el, { x: -3 }, { x: 3, duration: d / n, repeat: n - 1, yoyo: true, ease: "none" }, t); tl.set(el, { x: 0 }, t + d); },
+    spark: (el, t) => {
+      tl.fromTo(el, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.25, duration: 0.12, ease: "power4.out" }, t);
+      tl.to(el, { scale: 1, duration: 0.2 }, t + 0.12);
+      tl.to(el, { opacity: 0.25, duration: 0.06, yoyo: true, repeat: 5 }, t + 0.32);
+      tl.to(el, { opacity: 1, duration: 0.1 }, t + 0.7);
+    },
+    lift: (el, t) => tl.fromTo(el, { z: 0 }, { z: num(el, "z", 40), duration: 0.55, ease: "back.out(1.6)" }, t),
+    fadein: (el, t) => tl.fromTo(el, { opacity: 0 }, { opacity: num(el, "to", 1), duration: Math.max(0.05, num(el, "t1", t + 0.4) - t), ease: "power1.inOut" }, t),
+    fadeout: (el, t) => tl.to(el, { opacity: 0, duration: Math.max(0.05, num(el, "t1", t + 0.4) - t), ease: "power1.inOut" }, t),
+    yaw: (el, t) => { const s = scOf(el); tl.fromTo(el, { rotationY: num(el, "from", -15) }, { rotationY: num(el, "to", 15), duration: Math.max(0.1, s.end - t), ease: "sine.inOut" }, t); },
     none: () => {},
   };
+  qa("svg [data-fx]").forEach((el) => gsap.set(el, { transformOrigin: el.dataset.origin || "50% 50%" }));
   qa("[data-fx]").forEach((el) => {
     const f = FX[el.dataset.fx];
     if (!f) throw new Error("explainatory-motion: unknown data-fx " + el.dataset.fx);
@@ -132,6 +171,22 @@ window.EM = window.EM || function (root, tl, SCENES) {
   qa("[data-fx=cutline][data-out]").forEach((el) => { if (el.dataset.out !== "") tl.to(el, { opacity: 0, duration: 0.15 }, +el.dataset.out); });
 
   // ---------------------------------------------------------------- closed-form drivers
+  qa("[data-zoom]").forEach((el) => {   // map set: exponential zoom through nested 4x satellite levels, keys = [[t, level], ...]
+    const s = scOf(el), k = JSON.parse(el.dataset.zoom);
+    const p = (t) => {
+      if (t <= k[0][0]) return k[0][1];
+      for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * smooth(k[i - 1][0], k[i][0], t);
+      return k[k.length - 1][1];
+    };
+    const M = +el.dataset.m, parts = qa("[data-lvl]", el).map((c) => [c, +c.dataset.lvl]);
+    driver(s.t, s.end, (t) => {        // resize, don't scale: each level rasterises at its real on-screen size
+      const z = Math.pow(4, p(t));
+      for (const [c, l] of parts) {
+        const w = M / Math.pow(4, l) * z, o = (M - w) / 2;
+        c.style.width = c.style.height = w + "px"; c.style.left = c.style.top = o + "px";
+      }
+    });
+  });
   qa(".rig[data-bob]").forEach((rig) => {
     const s = scOf(rig), hb = q(`#${rig.id}-hb`);
     const imp = JSON.parse(rig.dataset.bob || "[]"), tilt = JSON.parse(rig.dataset.tilt || "[]"), nod = JSON.parse(rig.dataset.nod || "[]");
@@ -160,8 +215,9 @@ window.EM = window.EM || function (root, tl, SCENES) {
     const d = JSON.parse(el.dataset.phone), bal = q(".pbal", el);
     tl.fromTo(el, { y: 1500, rotationX: 28 }, { y: 0, rotationX: 0, duration: 0.6, ease: "power3.out" }, d.up);
     if (d.down !== null && d.down !== undefined) tl.to(el, { y: 1750, rotationX: -18, duration: 0.42, ease: "power3.in" }, d.down);
-    if (d.mid) { count(bal, 0, d.mid[1], d.t0, d.mid[0], "power2.in", "comma"); count(bal, d.mid[1], d.to, d.mid[0], d.t1, "power3.out", "comma"); }
-    else count(bal, 0, d.to, d.t0, d.t1, "power2.inOut", "comma");
+    const f0 = d.from || 0, fm = d.fmt || "comma";
+    if (d.mid) { count(bal, f0, d.mid[1], d.t0, d.mid[0], "power2.in", fm); count(bal, d.mid[1], d.to, d.mid[0], d.t1, "power3.out", fm); }
+    else count(bal, f0, d.to, d.t0, d.t1, "power2.inOut", fm);
     tl.fromTo(bal.parentNode, { scale: 1 }, { scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, transformOrigin: "0 50%" }, d.t1);
   });
 

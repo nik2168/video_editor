@@ -1,0 +1,25 @@
+{
+ "body": [
+  622,
+  952
+ ],
+ "head": [
+  342,
+  567
+ ],
+ "head_at": [
+  93.0,
+  33.0
+ ],
+ "pivot_in_head": [
+  238.5,
+  322.9
+ ],
+ "face": [
+  350,
+  495,
+  160,
+  202
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/ghost.png"
+}

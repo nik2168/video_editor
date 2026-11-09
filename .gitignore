@@ -31,6 +31,7 @@ src/assets/voices/samples/
 
 # local secrets
 .env
+.yt-accounts.json
 
 # the denoise binary
 src/tools/deep-filter
@@ -73,3 +74,8 @@ src/tools/ming-tts/
 ref_video/
 # stray scaffold test
 src/src/
+
+# not pushed: big video, vendored libs, nested repo
+*.webm
+**/assets/lib/
+src/tools/earshot/

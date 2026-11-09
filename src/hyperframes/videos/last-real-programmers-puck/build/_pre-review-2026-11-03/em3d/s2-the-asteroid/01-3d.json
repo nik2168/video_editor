@@ -1,0 +1,105 @@
+{
+ "title": "s2-the-asteroid",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "timeline",
+   "opts": {
+    "items": [
+     {
+      "year": "2021",
+      "label": "Copilot preview",
+      "at": "June",
+      "img": "assets/logos/githubcopilot.svg"
+     },
+     {
+      "year": "2022",
+      "label": "ChatGPT",
+      "at": "November",
+      "img": "assets/logos/openai.svg"
+     },
+     {
+      "year": "2023",
+      "label": "GPT-4",
+      "at": "Four months",
+      "img": "assets/logos/openai.svg"
+     },
+     {
+      "year": "2024",
+      "label": "Devin",
+      "at": "Cognition"
+     },
+     {
+      "year": "2025",
+      "label": "Agents in the terminal",
+      "at": "terminal",
+      "img": "assets/logos/claude.svg"
+     }
+    ]
+   }
+  },
+  {
+   "cue": "So let's look",
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "tab",
+      "plaque": "Accepts every suggestion"
+     },
+     {
+      "subject": "vibe",
+      "plaque": "Ships from a chat window"
+     },
+     {
+      "subject": "herder",
+      "plaque": "Runs six agents at once"
+     },
+     {
+      "subject": "sommelier",
+      "plaque": "Switches models every week"
+     },
+     {
+      "subject": "janitor",
+      "plaque": "Checks everyone's AI code"
+     },
+     {
+      "subject": "ghost",
+      "plaque": "Class of 2025"
+     },
+     {
+      "subject": "purist",
+      "plaque": "Writes every line"
+     }
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "x": -2600,
+       "z": -1500,
+       "ry": 14
+      },
+      "x": 0,
+      "z": -1900,
+      "ry": 0,
+      "dur": 1.2
+     }
+    ],
+    [
+     "truck",
+     1.3,
+     {
+      "x": 900,
+      "z": -1700,
+      "ry": -4,
+      "dur": 3.5
+     }
+    ]
+   ]
+  }
+ ]
+}

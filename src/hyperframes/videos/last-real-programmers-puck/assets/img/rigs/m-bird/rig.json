@@ -1,0 +1,20 @@
+{
+ "body": [
+  589,
+  900
+ ],
+ "head": [
+  258,
+  315
+ ],
+ "head_at": [
+  34.0,
+  23.0
+ ],
+ "pivot_in_head": [
+  207.0,
+  297.0
+ ],
+ "face": null,
+ "source": "src/hyperframes/videos/last-real-programmers-puck/assets/people/cut/m-bird.png"
+}

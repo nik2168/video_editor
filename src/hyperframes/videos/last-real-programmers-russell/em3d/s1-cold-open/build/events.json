@@ -1,0 +1,149 @@
+{
+"end": 40.42,
+"aspect": "h",
+"cuts": [
+0.0,
+9.69,
+24.41,
+32.49
+],
+"sections": [
+[
+"01-3d",
+0.0
+]
+],
+"events": [
+{
+"t": 0.0,
+"type": "open"
+},
+{
+"t": 9.69,
+"type": "cut",
+"kind": "whip-in"
+},
+{
+"t": 13.36,
+"type": "rise_tone"
+},
+{
+"t": 14.88,
+"type": "rise"
+},
+{
+"t": 15.02,
+"type": "rise"
+},
+{
+"t": 15.16,
+"type": "rise"
+},
+{
+"t": 15.3,
+"type": "rise"
+},
+{
+"t": 20.16,
+"type": "rise_tone"
+},
+{
+"t": 24.41,
+"type": "cut",
+"kind": "rush-in"
+},
+{
+"t": 29.38,
+"type": "slam"
+},
+{
+"t": 32.49,
+"type": "drop"
+},
+{
+"t": 32.49,
+"type": "drop"
+},
+{
+"t": 32.49,
+"type": "cut",
+"kind": "fly"
+},
+{
+"t": 32.514,
+"type": "drop"
+},
+{
+"t": 32.538,
+"type": "drop"
+},
+{
+"t": 32.562,
+"type": "drop"
+},
+{
+"t": 32.586,
+"type": "drop"
+},
+{
+"t": 32.61,
+"type": "drop"
+},
+{
+"t": 32.63,
+"type": "drop"
+},
+{
+"t": 32.634,
+"type": "drop"
+},
+{
+"t": 32.658,
+"type": "drop"
+},
+{
+"t": 32.682,
+"type": "drop"
+},
+{
+"t": 32.69,
+"type": "drop"
+},
+{
+"t": 32.706,
+"type": "drop"
+},
+{
+"t": 32.73,
+"type": "drop"
+},
+{
+"t": 32.75,
+"type": "drop"
+},
+{
+"t": 32.77,
+"type": "drop"
+},
+{
+"t": 32.81,
+"type": "drop"
+},
+{
+"t": 32.87,
+"type": "drop"
+},
+{
+"t": 33.01,
+"type": "drop"
+},
+{
+"t": 34.48,
+"type": "sign"
+},
+{
+"t": 34.72,
+"type": "sign_land"
+}
+]
+}

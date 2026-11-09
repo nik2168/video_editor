@@ -1,0 +1,647 @@
+[
+{
+"text": "The",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "sixth",
+"start": 0.16,
+"end": 0.56
+},
+{
+"text": "type",
+"start": 0.56,
+"end": 0.8
+},
+{
+"text": "is",
+"start": 0.8,
+"end": 0.88
+},
+{
+"text": "the",
+"start": 0.88,
+"end": 0.96
+},
+{
+"text": "new",
+"start": 0.96,
+"end": 1.28
+},
+{
+"text": "grad,",
+"start": 1.28,
+"end": 1.68
+},
+{
+"text": "and",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "this",
+"start": 1.84,
+"end": 2.0
+},
+{
+"text": "one",
+"start": 2.0,
+"end": 2.16
+},
+{
+"text": "is",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "harder",
+"start": 2.32,
+"end": 2.64
+},
+{
+"text": "to",
+"start": 2.64,
+"end": 2.8
+},
+{
+"text": "talk",
+"start": 2.8,
+"end": 3.12
+},
+{
+"text": "about.",
+"start": 3.12,
+"end": 3.52
+},
+{
+"text": "They",
+"start": 3.52,
+"end": 3.76
+},
+{
+"text": "did",
+"start": 3.76,
+"end": 3.92
+},
+{
+"text": "everything",
+"start": 3.92,
+"end": 4.32
+},
+{
+"text": "they",
+"start": 4.32,
+"end": 4.56
+},
+{
+"text": "were",
+"start": 4.56,
+"end": 4.72
+},
+{
+"text": "told.",
+"start": 4.72,
+"end": 5.2
+},
+{
+"text": "They",
+"start": 5.2,
+"end": 5.44
+},
+{
+"text": "got",
+"start": 5.44,
+"end": 5.6
+},
+{
+"text": "the",
+"start": 5.6,
+"end": 5.76
+},
+{
+"text": "degree,",
+"start": 5.76,
+"end": 6.32
+},
+{
+"text": "practiced",
+"start": 6.32,
+"end": 6.72
+},
+{
+"text": "on",
+"start": 6.72,
+"end": 6.88
+},
+{
+"text": "leak",
+"start": 6.88,
+"end": 7.2
+},
+{
+"text": "code,",
+"start": 7.36,
+"end": 7.76
+},
+{
+"text": "and",
+"start": 7.76,
+"end": 7.92
+},
+{
+"text": "built",
+"start": 7.92,
+"end": 8.24
+},
+{
+"text": "projects.",
+"start": 8.24,
+"end": 8.88
+},
+{
+"text": "Then",
+"start": 8.88,
+"end": 9.04
+},
+{
+"text": "they",
+"start": 9.04,
+"end": 9.2
+},
+{
+"text": "reached",
+"start": 9.2,
+"end": 9.52
+},
+{
+"text": "the",
+"start": 9.52,
+"end": 9.6
+},
+{
+"text": "job",
+"start": 9.6,
+"end": 9.92
+},
+{
+"text": "market",
+"start": 9.92,
+"end": 10.08
+},
+{
+"text": "and",
+"start": 10.16,
+"end": 10.32
+},
+{
+"text": "found",
+"start": 10.32,
+"end": 10.64
+},
+{
+"text": "it",
+"start": 10.64,
+"end": 10.8
+},
+{
+"text": "had",
+"start": 10.8,
+"end": 11.04
+},
+{
+"text": "changed.",
+"start": 11.04,
+"end": 11.76
+},
+{
+"text": "Signal",
+"start": 11.76,
+"end": 12.24
+},
+{
+"text": "Fire",
+"start": 12.32,
+"end": 12.8
+},
+{
+"text": "found",
+"start": 12.8,
+"end": 12.96
+},
+{
+"text": "that",
+"start": 12.96,
+"end": 13.12
+},
+{
+"text": "new",
+"start": 13.12,
+"end": 13.36
+},
+{
+"text": "graduates",
+"start": 13.36,
+"end": 13.84
+},
+{
+"text": "are",
+"start": 13.84,
+"end": 14.0
+},
+{
+"text": "now",
+"start": 14.0,
+"end": 14.16
+},
+{
+"text": "just",
+"start": 14.16,
+"end": 14.4
+},
+{
+"text": "7%",
+"start": 14.4,
+"end": 14.96
+},
+{
+"text": "of",
+"start": 14.96,
+"end": 15.12
+},
+{
+"text": "hires",
+"start": 15.12,
+"end": 15.6
+},
+{
+"text": "at",
+"start": 15.6,
+"end": 15.68
+},
+{
+"text": "big",
+"start": 15.68,
+"end": 15.92
+},
+{
+"text": "tech",
+"start": 15.92,
+"end": 16.16
+},
+{
+"text": "companies,",
+"start": 16.24,
+"end": 16.88
+},
+{
+"text": "down",
+"start": 16.88,
+"end": 17.2
+},
+{
+"text": "more",
+"start": 17.2,
+"end": 17.36
+},
+{
+"text": "than",
+"start": 17.36,
+"end": 17.52
+},
+{
+"text": "half",
+"start": 17.52,
+"end": 17.84
+},
+{
+"text": "since",
+"start": 17.84,
+"end": 18.08
+},
+{
+"text": "2019.",
+"start": 18.08,
+"end": 18.88
+},
+{
+"text": "In",
+"start": 18.88,
+"end": 19.04
+},
+{
+"text": "the",
+"start": 19.04,
+"end": 19.12
+},
+{
+"text": "New",
+"start": 19.12,
+"end": 19.28
+},
+{
+"text": "York",
+"start": 19.28,
+"end": 19.52
+},
+{
+"text": "Feds",
+"start": 19.52,
+"end": 19.92
+},
+{
+"text": "data,",
+"start": 20.0,
+"end": 20.48
+},
+{
+"text": "computer",
+"start": 20.48,
+"end": 20.96
+},
+{
+"text": "engineering",
+"start": 20.96,
+"end": 21.44
+},
+{
+"text": "and",
+"start": 21.44,
+"end": 21.6
+},
+{
+"text": "computer",
+"start": 21.6,
+"end": 22.0
+},
+{
+"text": "science",
+"start": 22.0,
+"end": 22.4
+},
+{
+"text": "now",
+"start": 22.4,
+"end": 22.64
+},
+{
+"text": "have",
+"start": 22.64,
+"end": 22.8
+},
+{
+"text": "some",
+"start": 22.8,
+"end": 22.96
+},
+{
+"text": "of",
+"start": 22.96,
+"end": 23.04
+},
+{
+"text": "the",
+"start": 23.04,
+"end": 23.12
+},
+{
+"text": "highest",
+"start": 23.12,
+"end": 23.44
+},
+{
+"text": "unemployment",
+"start": 23.44,
+"end": 24.0
+},
+{
+"text": "rates",
+"start": 24.0,
+"end": 24.32
+},
+{
+"text": "of",
+"start": 24.32,
+"end": 24.4
+},
+{
+"text": "any",
+"start": 24.4,
+"end": 24.64
+},
+{
+"text": "major,",
+"start": 24.64,
+"end": 25.2
+},
+{
+"text": "close",
+"start": 25.2,
+"end": 25.44
+},
+{
+"text": "to",
+"start": 25.44,
+"end": 25.6
+},
+{
+"text": "7%",
+"start": 25.6,
+"end": 26.0
+},
+{
+"text": "for",
+"start": 26.16,
+"end": 26.32
+},
+{
+"text": "computer",
+"start": 26.32,
+"end": 26.72
+},
+{
+"text": "science.",
+"start": 26.72,
+"end": 27.2
+},
+{
+"text": "Part",
+"start": 27.2,
+"end": 27.44
+},
+{
+"text": "of",
+"start": 27.44,
+"end": 27.6
+},
+{
+"text": "the",
+"start": 27.6,
+"end": 27.68
+},
+{
+"text": "reason",
+"start": 27.68,
+"end": 27.92
+},
+{
+"text": "is",
+"start": 27.92,
+"end": 28.08
+},
+{
+"text": "that",
+"start": 28.08,
+"end": 28.24
+},
+{
+"text": "the",
+"start": 28.24,
+"end": 28.4
+},
+{
+"text": "simple",
+"start": 28.4,
+"end": 28.72
+},
+{
+"text": "tasks",
+"start": 28.72,
+"end": 29.12
+},
+{
+"text": "juniors",
+"start": 29.12,
+"end": 29.68
+},
+{
+"text": "used",
+"start": 29.68,
+"end": 29.84
+},
+{
+"text": "to",
+"start": 29.84,
+"end": 29.92
+},
+{
+"text": "learn",
+"start": 29.92,
+"end": 30.16
+},
+{
+"text": "on",
+"start": 30.16,
+"end": 30.4
+},
+{
+"text": "are",
+"start": 30.4,
+"end": 30.56
+},
+{
+"text": "exactly",
+"start": 30.56,
+"end": 30.96
+},
+{
+"text": "the",
+"start": 30.96,
+"end": 31.12
+},
+{
+"text": "tasks",
+"start": 31.12,
+"end": 31.6
+},
+{
+"text": "AI",
+"start": 31.6,
+"end": 32.08
+},
+{
+"text": "tools",
+"start": 32.08,
+"end": 32.48
+},
+{
+"text": "now",
+"start": 32.48,
+"end": 32.64
+},
+{
+"text": "handle",
+"start": 32.64,
+"end": 33.04
+},
+{
+"text": "first.",
+"start": 33.04,
+"end": 33.76
+},
+{
+"text": "So",
+"start": 33.76,
+"end": 34.0
+},
+{
+"text": "the",
+"start": 34.0,
+"end": 34.16
+},
+{
+"text": "first",
+"start": 34.16,
+"end": 34.4
+},
+{
+"text": "step",
+"start": 34.4,
+"end": 34.72
+},
+{
+"text": "into",
+"start": 34.72,
+"end": 34.96
+},
+{
+"text": "the",
+"start": 34.96,
+"end": 35.04
+},
+{
+"text": "industry",
+"start": 35.04,
+"end": 35.44
+},
+{
+"text": "has",
+"start": 35.44,
+"end": 35.6
+},
+{
+"text": "become",
+"start": 35.6,
+"end": 35.92
+},
+{
+"text": "much",
+"start": 35.92,
+"end": 36.08
+},
+{
+"text": "harder",
+"start": 36.08,
+"end": 36.48
+},
+{
+"text": "to",
+"start": 36.48,
+"end": 36.56
+},
+{
+"text": "find.",
+"start": 36.56,
+"end": 36.88
+}
+]

@@ -1,0 +1,25 @@
+{
+ "body": [
+  853,
+  1178
+ ],
+ "head": [
+  554,
+  866
+ ],
+ "head_at": [
+  235.0,
+  33.0
+ ],
+ "pivot_in_head": [
+  212.2,
+  813.2
+ ],
+ "face": [
+  263,
+  278,
+  507,
+  720
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/purist.png"
+}

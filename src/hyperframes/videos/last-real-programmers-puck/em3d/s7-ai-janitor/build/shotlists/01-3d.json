@@ -1,0 +1,87 @@
+{
+ "title": "s7-ai-janitor",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "janitor",
+      "plaque": "Checks everyone's AI code",
+      "boing_at": "Reviewer",
+      "plaque_at": "Reviewer|+0.3"
+     }
+    ],
+    "sign_dx": -500,
+    "sign_up": 420
+   },
+   "cam": [
+    [
+     "dolly-in",
+     0,
+     {
+      "z0": -1400,
+      "z": -150
+     }
+    ],
+    [
+     "push",
+     1.0,
+     {
+      "z": 60,
+      "ry": 3
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "sign",
+     "at": "type",
+     "lines": [
+      {
+       "words": "TYPE 5",
+       "size": 54
+      },
+      {
+       "words": "THE REVIEWER",
+       "size": 92,
+       "at": "Reviewer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cue": "Very often",
+   "set": "exhibit",
+   "opts": {
+    "cases": [
+     {
+      "subject": "janitor",
+      "plaque": "Checks everyone's AI code",
+      "bob": [
+       [
+        "maintainer",
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   "cam": [
+    [
+     "rush-in",
+     0
+    ],
+    [
+     "push",
+     0.72,
+     {
+      "z": 240
+     }
+    ]
+   ]
+  }
+ ]
+}

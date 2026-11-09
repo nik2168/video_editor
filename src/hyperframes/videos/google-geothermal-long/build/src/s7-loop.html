@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [
+  0,
+  "paper",
+  {
+   "wins": [
+    {
+     "img": "assets/img/real/binary-plant.jpg",
+     "x": 260,
+     "y": 190,
+     "w": 1400,
+     "h": 650,
+     "at": 0.05
+    }
+   ],
+   "pill": {
+    "text": "A binary geothermal plant",
+    "x": 300,
+    "y": 810
+   }
+  }
+ ],
+ [
+  "The water coming",
+  "loop",
+  {
+   "boil": "warms up",
+   "spin": "spins a turbine",
+   "boom": "now you have",
+   "back": "Big fans",
+   "tags": [
+    {
+     "text": "Kept under pressure",
+     "cls": "chip",
+     "x": 60,
+     "y": 420,
+     "at": "under pressure",
+     "out": "heat exchanger"
+    }
+   ]
+  }
+ ],
+ [
+  "The whole thing",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 61,
+   "objs": [
+    {
+     "art": "plant",
+     "x": 760,
+     "w": 560
+    },
+    {
+     "art": "datacenter",
+     "x": 1440,
+     "w": 460
+    }
+   ],
+   "night": {
+    "at": "night|-0.6",
+    "dur": 0.7
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "No smoke",
+     "cls": "callout md",
+     "x": 300,
+     "y": 110,
+     "rot": -3,
+     "at": "no smoke"
+    },
+    {
+     "text": "Day or night",
+     "cls": "callout md w",
+     "x": 980,
+     "y": 110,
+     "rot": 2,
+     "at": "day or night"
+    }
+   ]
+  }
+ ]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+        /*@CUT_CSS*/
+      </style>
+
+      <div id="s7-loop-root" data-composition-id="s7-loop" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm ca"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        /*@CUT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s7-loop-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s7-loop"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

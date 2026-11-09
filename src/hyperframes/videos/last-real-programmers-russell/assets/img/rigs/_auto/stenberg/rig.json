@@ -1,0 +1,25 @@
+{
+ "body": [
+  1440,
+  1768
+ ],
+ "head": [
+  759,
+  1131
+ ],
+ "head_at": [
+  349.0,
+  29.0
+ ],
+ "pivot_in_head": [
+  340.5,
+  1084.0
+ ],
+ "face": [
+  280,
+  326,
+  819,
+  819
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/stenberg.png"
+}

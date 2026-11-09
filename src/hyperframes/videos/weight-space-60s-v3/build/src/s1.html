@@ -1,0 +1,373 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>/*@KIT_CSS*/</style>
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="@D@" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="bgd" class="bg"></div>
+        <div id="bgp" class="bg"></div>
+
+        <div id="net" class="sc"><div class="card"><div class="hdr"><span>neural network</span><b>weights = the lines</b></div></div><canvas id="cNet"></canvas><div class="astra" id="aNet"></div></div>
+
+        <div id="blog" class="sc"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>rikiyat.github.io/blog/weight-space-programming</span></div>
+          <div class="vp"><div class="pg" id="pg1"><img src="assets/img/blog-top.png" alt="" /><div class="hl" id="h1" style="left:168px;top:42px;width:419px;height:46px"></div><div class="hl" id="h2" style="left:468px;top:100px;width:302px;height:62px"></div></div></div></div></div>
+
+        <div id="tld" class="sc"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>rikiyat.github.io/blog/weight-space-programming</span></div>
+          <div class="vp"><div class="pg" id="pg3"><img src="assets/img/blog-tldr.png" alt="" /><div class="hbox" id="hq" style="left:296px;top:27px;width:152px;height:40px"></div><div class="hl" id="h5" style="left:225px;top:147px;width:236px;height:34px"></div><div class="hl" id="h6" style="left:597px;top:30px;width:80px;height:34px"></div><div class="hl" id="h7" style="left:53px;top:69px;width:96px;height:34px"></div></div></div></div></div>
+
+        <div id="val" class="sc"><canvas id="cVal"></canvas>
+          <div class="pill" id="pSteps" style="left:290px;top:530px">gradient steps <b id="nSteps">1</b></div>
+          <div class="pill" id="pRep" style="left:690px;top:530px">repeat millions of times</div>
+          <div class="pill green" id="pLow" style="top:1320px">lowest loss</div></div>
+
+        <div id="wts" class="sc"><canvas id="cW"></canvas><div id="orb"><div class="dash"></div></div><div id="astlbl"><i><img src="assets/img/openai-black.svg" alt="" /></i>GPT-6 Astra</div>
+          <div class="lbl" id="lRaw" style="left:130px;top:836px">raw weights · 17,253 numbers</div>
+          <div id="bk"><canvas id="cBk" width="84" height="84"></canvas><div>it plays<b>Breakout</b></div><em>99%</em></div>
+          <div class="astra" id="aW"></div></div>
+
+        <div id="rng" class="sc"><canvas id="cR"></canvas><div class="qw"><div class="tile"><img src="assets/img/qwen-color.svg" alt="" /></div>Qwen3.5-0.8B</div>
+          <div class="chipw" id="k0">Wait…</div><div class="chipw" id="k1">let me re-check</div><div class="chipw" id="k2">Wait…</div><div class="chipw" id="k3">check again…</div>
+          <div class="tb"><div class="row"><span>tokens used</span><b id="nTok">0 / 32,768</b></div><div class="tr"><i id="fTok"></i></div></div>
+          <div class="pill red" id="pLim" style="top:1320px">93% of answers hit the limit</div></div>
+
+        <div id="dot" class="sc"><canvas id="cD"></canvas>
+          <div class="pill" id="pD1" style="top:1300px"><b>0.016%</b> = 1.6 dots in every 10,000</div>
+          <div class="pill blue" id="pD2" style="top:1300px">131,072 of 0.8B weights changed</div></div>
+
+        <div id="gau" class="sc"><canvas id="cG"></canvas><div id="gl">MATH-500</div><div id="gv">0%</div>
+          <div id="gq"><div class="tile"><img src="assets/img/qwen-color.svg" alt="" /></div>Qwen3.5-0.8B</div>
+          <div id="six">6×<small>better</small></div></div>
+
+        <div id="zn" class="sc"><canvas id="cZ"></canvas><div id="tagz">every weight starts at 0</div><div class="astra" id="aZ"></div></div>
+
+        <div id="gam" class="sc">
+          <div class="pill ink" id="pNo" style="top:790px">✕ no data &nbsp; ✕ no training &nbsp; ✕ no practice games</div>
+          <div id="gpan"><div class="top"><span><small>SCORE</small><span id="nSc">0</span></span><em><img src="assets/img/openai.svg" alt="" />weights by GPT-6 Astra</em></div><canvas id="cB" width="720" height="500"></canvas></div>
+          <div id="b517">517</div></div>
+
+        <div id="bar" class="sc"><div id="ba" class="barv"></div><div id="bb" class="barv"></div><div id="bl"></div>
+          <div id="na">517</div><div id="nb">25</div>
+          <div class="cn" style="left:100px">written by GPT-6 Astra<small>0 training steps</small></div>
+          <div class="cn" style="left:520px">trained normally<small>PPO</small></div>
+          <div class="pill white" id="pStp" style="left:700px;top:1040px"><span id="nStp">0</span> steps</div></div>
+
+        <div id="nxt" class="sc"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>rikiyat.github.io/blog/weight-space-programming</span></div>
+          <div class="vp" style="height:450px"><div class="pg" id="pg2"><img src="assets/img/blog-next.png" alt="" /><div class="hl" id="h3" style="left:57px;top:172px;width:428px;height:36px"></div><div id="ncov" style="top:112px;height:340px"></div></div></div></div></div>
+
+        <div id="prg" class="sc"><div class="card"><div class="sw"><span class="a" id="swa">train</span><span id="arw">→</span><span class="c" id="swc">program</span></div>
+          <div class="rw" id="rToday" style="top:250px"><u>today</u>Train weights for millions of steps</div>
+          <div class="rw n" id="rNext" style="top:360px"><u>next</u>Write the weights directly</div>
+          <div class="ft">Weight-Space Programming · MIT CSAIL</div></div></div>
+
+        <div id="cta" class="sc">
+          <div id="ban" class="card"><div class="sm me">;</div><p>@codenik replied: here's the paper<span>rikiyat.github.io/blog/weight-space-pro…</span></p></div>
+          <div id="prof" class="card"><div class="av">;</div><h5>Code Nik</h5><p>@codenik · coding and AI, explained</p><div id="sub">Subscribe</div></div>
+          <div id="cm" class="card"><h6>Comments</h6>
+            <div class="sk" style="top:84px;width:300px"></div><div class="sk" style="top:124px;width:520px"></div>
+            <div id="mine"><div class="sm">Y</div><u>MIT</u></div>
+            <div id="rep"><div class="sm me">;</div><span>Sent! Check your replies</span></div>
+            <div id="inp"><span id="typed"></span><i></i></div></div>
+          <div class="astra" id="aC"></div><div id="ring3"></div></div>
+
+        <div id="mark">@codenik</div>
+        <div id="caps"></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@KIT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s1-root");
+          const $ = (s) => root.querySelector(s);
+          const at = RL.cues(WORDS, VO), { keys, win, lerp, clamp01, E, rng } = RL;
+          const tl = gsap.timeline({ paused: true });
+          const S = RL.scene(D);
+
+          // ---- cues (whisper spellings; "seventeen" = the end of "five seventeen") -------------
+          const tRes = at("mit"), tWS = at("weight space"), tAnd = at("and it"), tAnoth = at("another"), tWo = at("without"), tNorm = at("normally"), tGrad = at("gradient"),
+            tBut = at("but here"), tReads = at("reads"), tFig = at("figures"), tEdits = at("edits"), tGave = at("they gave"), tStuck = at("stuck"), tLoops = at("loops"),
+            tAst = at("and by"), tPct = at("0.016"), tOf = at("of its"), tMath = at("its math"), t8 = at("8"), t48 = at("48"), tP = at("but here's"), tStart = at("starting"),
+            tZero = at("zeros"), tWrote = at("it wrote"), tBrk = at("breakout"), tScr = at("from scratch"), tNet = at("that scored"), t517 = at("scored", tScr) + 0.42,
+            tN2 = at("while"), tAft = at("after"), tMil2 = at("million", tAft), t25 = at("25"), tD = at("it's still"), tBw = at("but we"), tPrg = at("program"), tIns = at("instead"),
+            tTrn = at("training", tIns), tSo = at("so comment"), tCm = at("comment"), tMit = at("mit", tSo), tIll = at("and i'll"), tRp = at("research", tIll), tLnk = at("link");
+
+          // ---- helpers ------------------------------------------------------------------------
+          const fade = (el, p, b) => { el.style.opacity = p; el.style.filter = p < 0.995 && p > 0 ? `blur(${(1 - p) * (b || 12)}px)` : "none"; };
+          function scene(id, a, b, fi, fo, draw) {
+            const el = $("#" + id);
+            S.bind((t) => {
+              const p = win(t, a, b, fi || 0.26, fo || 0.22);
+              el.style.visibility = p > 0 ? "visible" : "hidden";
+              if (p <= 0) return;
+              el.style.opacity = p;
+              el.style.filter = p < 0.995 ? `blur(${(1 - p) * 24}px)` : "none";
+              el.style.transform = `scale(${(0.97 + 0.03 * E.o3(p)) * (1 + 0.025 * clamp01((t - a) / (b - a)))})`;
+              if (draw) draw(t);
+            });
+          }
+          function pop(id, a, b, base) {
+            const el = $("#" + id), B = base === undefined ? "translateX(-50%)" : base;
+            S.bind((t) => { const p = win(t, a, b, 0.24, 0.2); el.style.opacity = p; el.style.filter = p > 0 && p < 0.995 ? `blur(${(1 - p) * 10}px)` : "none";
+              el.style.transform = `${B} scale(${0.9 + 0.1 * E.o3(p)})`; });
+          }
+          const cv = (id, w, h) => { const c = $("#" + id); if (!c.width || c.width === 300) { c.width = w || 1080; c.height = h || 1920; } return c.getContext("2d"); };
+          const CUR = '<svg viewBox="0 0 24 24"><path d="M4 2l15 12-7 .8-4 6.700z" fill="#a78bff" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg>';
+          ["aNet", "aW", "aZ", "aC"].forEach((id) => { $("#" + id).innerHTML = CUR + '<span><img src="assets/img/openai.svg" alt="" />GPT-6 Astra</span>'; });
+          $("#aC").innerHTML = CUR;
+          const place = (el, x, y, p) => { el.style.transform = `translate(${x}px,${y}px)`; el.style.opacity = p === undefined ? 1 : p; };
+          const fmt = (n) => Math.round(n).toLocaleString("en-US");
+
+          // ---- captions -----------------------------------------------------------------------
+          // ^bold  _italic serif_  [selection box]; one token per whisper word, asserted below
+          const LINES = ["There's a ^new", "^MIT ^research _paper_ called", "[_Weight_ _Space_ _Programming,_]", "and it shows an ^AI", "can _write_ another [^AI's ^weights]", "without any [_training._]",
+            "_Normally,_ every ^model", "is trained with [_gradient_ descent.]", "But here, an [^LLM]", "just _reads_ the [^raw ^numbers,]", "^figures out what they _do,_", "and [^edits] them _directly._",
+            "They gave it a small [^Qwen] model", "stuck in [_reasoning_ ^loops.]", "And by changing _just_", "[^0.016%]", "of its _weights,_", "its _math_ score ^jumped", "from ^8% to [^48%.]",
+            "!But here's the [_wild_] ^part.", "Starting from [_all_ ^zeros,]", "it _wrote_ a [^Breakout ^playing]", "^network from _scratch_", "that scored [^517,]", "while a normally _trained_ ^model,", "after [^500 ^million] _steps,_", "scored [^25.]",
+            "It's still _early,_", "but we might _soon_", "[_program_] ^models", "instead of _training_ them,", "So ^comment [^“MIT”]", "and I'll ^send you", "the research paper [_link._]"];
+          const caps = $("#caps"); const phrases = []; let wi = 0;
+          LINES.forEach((src) => {
+            const big = src[0] === "!"; const el = document.createElement("div"); el.className = "cap" + (big ? " big" : "");
+            const ph = { el, words: [], sels: [] }; let host = el, sel = null;
+            src.replace(/^!/, "").split(" ").forEach((raw) => {
+              let tk = raw;
+              if (tk[0] === "[") { tk = tk.slice(1); sel = document.createElement("span"); sel.className = "sel"; const bx = document.createElement("i"); bx.className = "box"; sel.appendChild(bx); el.appendChild(sel); host = sel; ph.sels.push({ bx, sel, t: WORDS[wi].start + VO, ws: [] }); }
+              const close = tk.endsWith("]"); if (close) tk = tk.slice(0, -1);
+              const w = document.createElement("span"); w.className = "w";
+              if (tk[0] === "^") { tk = tk.slice(1); w.classList.add("b"); }
+              if (tk[0] === "_") { tk = tk.replace(/_/g, ""); w.classList.add("i"); }
+              w.textContent = tk; host.appendChild(w);
+              if (!WORDS[wi]) throw new Error("caption has more words than whisper: " + tk);
+              ph.words.push({ w, s: WORDS[wi].start + VO, e: WORDS[wi].end + VO }); if (sel) ph.sels[ph.sels.length - 1].ws.push(ph.words[ph.words.length - 1]); wi++;
+              if (close) { host = el; sel = null; }
+            });
+            caps.appendChild(el); phrases.push(ph);
+          });
+          if (wi !== WORDS.length) throw new Error("caption words " + wi + " != whisper " + WORDS.length);
+          phrases.forEach((ph, i) => { ph.a = ph.words[0].s - 0.1; const nx = phrases[i + 1]; ph.b = nx ? nx.words[0].s - 0.1 : D + 1;
+            const last = ph.words[ph.words.length - 1].e; ph.b = Math.min(ph.b, last + 0.7); });
+          phrases[0].a = -1;
+          S.bind((t) => {
+            caps.classList.toggle("paper", t >= tP - 0.04 && t < tD - 0.04); $("#mark").classList.toggle("paper", t >= tP - 0.04 && t < tD - 0.04);
+            phrases.forEach((ph) => {
+              if (t < ph.a || t > ph.b + 0.2) { ph.el.style.display = "none"; return; }
+              ph.el.style.display = "block";
+              const out = clamp01((t - ph.b) / 0.2);
+              ph.el.style.opacity = 1 - out; ph.el.style.filter = out > 0 ? `blur(${out * 14}px)` : "none";
+              const right = (w) => w.offsetLeft + w.offsetWidth + (w.parentNode.classList.contains("sel") ? w.parentNode.offsetLeft + 12 : 0);
+              let edge = 0;
+              ph.words.forEach((o, k) => {
+                const p = ph === phrases[0] && k === 0 ? 1 : clamp01((t - o.s + 0.08) / 0.16);
+                const r = right(o.w); edge = lerp(edge, r, E.o3(p));
+                o.w.style.opacity = p; o.w.style.filter = p < 0.995 ? `blur(${(1 - p) * 9}px)` : "none";
+                o.w.classList.toggle("on", t >= o.s - 0.05 && t < o.e + 0.1);
+              });
+              const lastW = ph.words[ph.words.length - 1].w, wrapped = lastW.offsetTop !== ph.words[0].w.offsetTop && !lastW.parentNode.classList.contains("sel");
+              ph.el.style.transform = wrapped ? "none" : `translateX(${(right(lastW) - edge) / 2}px)`;
+              ph.sels.forEach((s) => { s.bx.style.opacity = clamp01((t - s.t + 0.02) / 0.1);
+                let r = 0; s.ws.forEach((o) => { r = lerp(r, o.w.offsetLeft + o.w.offsetWidth + 12, E.o3(clamp01((t - o.s + 0.08) / 0.16))); });
+                s.bx.style.right = Math.max(0, s.sel.offsetWidth - r) + "px"; });
+            });
+          });
+
+          // ---- backgrounds: the only hard cuts ------------------------------------------------
+          const bgp = $("#bgp");
+          S.bind((t) => { bgp.style.opacity = t >= tP - 0.04 && t < tD - 0.04 ? 1 : 0; });
+
+          // ---- 1. hook network ----------------------------------------------------------------
+          const LX = [190, 370, 590, 790], LN = [5, 7, 7, 4];
+          const nodes = LX.map((x, l) => Array.from({ length: LN[l] }, (_, i) => [x, 700 + (i + 0.5) * (480 / LN[l])]));
+          const r1 = rng(11), edges = [];
+          for (let l = 0; l < 3; l++) nodes[l].forEach((a) => nodes[l + 1].forEach((b) => { edges.push({ a, b, red: r1() < 0.45, w: 0.14 + r1() * 0.3, flip: l * 0.3 + r1() * 0.34 }); }));
+          const cN = cv("cNet"), aNet = $("#aNet");
+          scene("net", -1, tRes + 0.42, 0.2, 0.22, (t) => {
+            const pr = keys([[0, 0.25], [tRes + 0.1, 0.8]], t);
+            cN.clearRect(0, 0, 1080, 1920);
+            edges.forEach((e) => { const on = e.flip < pr; cN.strokeStyle = on ? "#3ddc68" : e.red ? "#ef5a5f" : "#5b8cff"; cN.globalAlpha = on ? 0.75 : e.w; cN.lineWidth = on ? 3 : 2;
+              cN.beginPath(); cN.moveTo(e.a[0], e.a[1]); cN.bezierCurveTo(e.a[0] + 70, e.a[1], e.b[0] - 70, e.b[1], e.b[0], e.b[1]); cN.stroke(); });
+            cN.globalAlpha = 1;
+            nodes.forEach((L, l) => L.forEach(([x, y]) => { const lit = l / 3 < pr + 0.1; cN.fillStyle = lit ? "#eafff0" : "#0e0e12"; cN.strokeStyle = lit ? "#3ddc68" : "#8fa9e8"; cN.lineWidth = 3; cN.beginPath(); cN.arc(x, y, 13, 0, 7); cN.fill(); cN.stroke(); }));
+            place(aNet, lerp(230, 620, pr) + Math.sin(t * 1.5) * 26, 860 + Math.sin(t * 2.3) * 120);
+          });
+
+          // ---- 2. real blog page --------------------------------------------------------------
+          const sx = (id, t, a, b) => { $(id).style.transform = `scaleX(${keys([[a, 0], [b, 1, "o3"]], t)})`; };
+          scene("blog", tRes + 0.32, tAnd - 0.05, 0, 0, (t) => { sx("#h1", t, tWS, tWS + 0.45); sx("#h2", t, tWS + 0.55, tWS + 0.85);
+            $("#pg1").style.transform = `translateY(${keys([[tRes, 0], [tAnd, -12, "lin"]], t)}px)`; });
+          scene("tld", tAnd - 0.1, tNorm - 0.05, 0, 0, (t) => {
+            $("#pg3").style.transform = `translateY(${keys([[tAnd, 0], [tNorm, -14, "lin"]], t)}px)`;
+            $("#hq").style.opacity = keys([[tAnoth - 0.1, 0], [tAnoth + 0.1, 1]], t); sx("#h5", t, tAnoth + 0.3, tAnoth + 0.7); sx("#h6", t, tWo - 0.05, tWo + 0.15); sx("#h7", t, tWo + 0.15, tWo + 0.4);
+          });
+
+          // ---- 3. gradient descent ------------------------------------------------------------
+          const lossY = (x) => 1230 - 580 * Math.exp(-Math.pow((x - 90) / 235, 2)) - (x > 620 ? 250 * Math.pow((x - 620) / 270, 2) : 0);
+          const cV = cv("cVal");
+          const ballX = (u) => 620 - 500 * Math.exp(-3.4 * u) * Math.cos(u * 9.5);
+          scene("val", tNorm - 0.1, tBut - 0.05, 0, 0, (t) => {
+            const u = clamp01((t - tNorm) / (tBut - tNorm - 0.15));
+            cV.clearRect(0, 0, 1080, 1920);
+            const g = cV.createLinearGradient(0, 640, 0, 1300); g.addColorStop(0, "rgba(70,110,230,.34)"); g.addColorStop(1, "rgba(70,110,230,0)");
+            cV.beginPath(); cV.moveTo(90, 1300); for (let x = 90; x <= 890; x += 6) cV.lineTo(x, lossY(x)); cV.lineTo(890, 1300); cV.closePath(); cV.fillStyle = g; cV.fill();
+            cV.beginPath(); for (let x = 90; x <= 890; x += 6) x === 90 ? cV.moveTo(x, lossY(x)) : cV.lineTo(x, lossY(x)); cV.strokeStyle = "#8db0ff"; cV.lineWidth = 5; cV.stroke();
+            for (let k = 8; k >= 0; k--) { const uu = Math.max(0, u - k * 0.022), x = ballX(uu), y = lossY(x) - 20; cV.globalAlpha = k ? 0.34 - k * 0.035 : 1; cV.fillStyle = "#ffc24a"; cV.shadowColor = "#ffb020"; cV.shadowBlur = k ? 0 : 36; cV.beginPath(); cV.arc(x, y, k ? 10 : 20, 0, 7); cV.fill(); }
+            cV.globalAlpha = 1; cV.shadowBlur = 0;
+            $("#nSteps").textContent = fmt(Math.pow(10, u * 6.4));
+          });
+          pop("pSteps", tNorm + 0.15, tBut - 0.1); pop("pRep", tGrad - 0.3, tBut - 0.1); pop("pLow", tGrad + 0.5, tBut - 0.1);
+
+          // ---- 4. Astra reads and edits the weights --------------------------------------------
+          const GC = 24, GR = 15, CS = 30, GX = 130, GY = 880, r2 = rng(5), cells = [];
+          for (let y = 0; y < GR; y++) for (let x = 0; x < GC; x++) { const b = 0.28 + r2() * r2() * 0.9, red = r2() < 0.5; cells.push({ x, y, c: red ? [214, 62, 62] : [62, 104, 226], b }); }
+          let py = 11; const path = []; for (let x = 1; x < 23; x++) { path.push([x, py]); if (x % 2 === 0) { py += r2() < 0.78 ? -1 : 1; py = Math.max(2, Math.min(12, py)); path.push([x, py]); } }
+          const cW = cv("cW"), aW = $("#aW");
+          scene("wts", tBut - 0.1, tGave - 0.05, 0, 0, (t) => {
+            const ring = t * 2.1, sc = keys([[tReads, -1], [tFig, GR + 1, "lin"]], t), ga = win(t, tReads - 0.2, tGave + 1, 0.25, 0.2), ed = keys([[tEdits - 0.1, 0], [tGave - 0.3, 1, "io2"]], t);
+            cW.clearRect(0, 0, 1080, 1920);
+            cW.strokeStyle = "#8f7bff"; cW.lineWidth = 5; cW.lineCap = "round"; cW.beginPath(); cW.arc(490, 635, 124, ring, ring + 4.3); cW.stroke();
+            cW.globalAlpha = ga; $("#lRaw").style.opacity = ga;
+            cells.forEach((o) => { const near = t > tReads && t < tFig ? Math.max(0, 1 - Math.abs(o.y - sc) / 2.2) : 0, m = Math.min(1.5, o.b + near * 0.9);
+              cW.fillStyle = `rgb(${o.c.map((v) => Math.min(255, v * m + near * 40) | 0)})`; cW.fillRect(GX + o.x * CS, GY + o.y * CS, CS - 3, CS - 3); });
+            const n = Math.floor(ed * path.length);
+            cW.fillStyle = "#3ddc68"; for (let i = 0; i < n; i++) { const [x, y] = path[i]; cW.fillRect(GX + x * CS, GY + y * CS, CS - 3, CS - 3); }
+            cW.globalAlpha = 1;
+            const [hx, hy] = path[Math.min(path.length - 1, n)];
+            place(aW, Math.min(660, GX + hx * CS + 16), GY + hy * CS + 16, win(t, tEdits - 0.2, tGave + 1, 0.2, 0.2));
+            const op = 0.94 + Math.sin(t * 3) * 0.06; $("#orb").style.transform = `scale(${op})`;
+          });
+          pop("bk", tFig + 0.05, tEdits - 0.02, "");
+          { const c = $("#cBk").getContext("2d"); c.fillStyle = "#07070b"; c.fillRect(0, 0, 84, 84); ["#e5484d", "#f5803e", "#f5c33b", "#4cc38a"].forEach((col, r) => { c.fillStyle = col; for (let i = 0; i < 6; i++) c.fillRect(7 + i * 12, 12 + r * 9, 10, 7); }); c.fillStyle = "#fff"; c.fillRect(30, 70, 24, 4); c.fillRect(46, 54, 5, 5); }
+
+          // ---- 5. the loop ----------------------------------------------------------------------
+          function ring(c, t, cx, cy, R, fx) {
+            c.clearRect(0, 0, 1080, 1920);
+            const rot = t * (2.2 - fx * 2.0), gap = 0.5 + fx * 1.5;
+            c.lineWidth = 28; c.lineCap = "butt";
+            for (let k = 0; k < 2; k++) {
+              const a0 = rot + k * Math.PI + gap / 2, a1 = rot + (k + 1) * Math.PI - gap / 2;
+              const g = c.createConicGradient(a0, cx, cy); const A = fx > 0.5 ? "#39e06a" : "#ffb347", B = fx > 0.5 ? "#17a846" : "#ee3f37";
+              g.addColorStop(0, A); g.addColorStop(0.5, B); g.addColorStop(1, B);
+              c.strokeStyle = g; c.shadowColor = fx > 0.5 ? "rgba(57,224,106,.5)" : "rgba(240,80,50,.55)"; c.shadowBlur = 34;
+              c.beginPath(); c.arc(cx, cy, R, a0, a1); c.stroke(); c.shadowBlur = 0;
+              const hx = cx + Math.cos(a1) * R, hy = cy + Math.sin(a1) * R, d = a1 + Math.PI / 2;
+              c.fillStyle = B; c.beginPath(); c.moveTo(hx + Math.cos(d) * 40, hy + Math.sin(d) * 40); c.lineTo(hx + Math.cos(d + 2.2) * 34, hy + Math.sin(d + 2.2) * 34); c.lineTo(hx + Math.cos(d - 2.2) * 34, hy + Math.sin(d - 2.2) * 34); c.closePath(); c.fill();
+            }
+          }
+          const cR = cv("cR"), ks = [0, 1, 2, 3].map((i) => $("#k" + i));
+          const kA = [3.7, 0.3, 2.2, 5.1], kW = [120, 240, 120, 210];
+          scene("rng", tGave - 0.1, tAst - 0.05, 0, 0, (t) => {
+            ring(cR, t, 490, 850, 240, 0);
+            ks.forEach((el, i) => { const a0 = tGave + 0.5 + i * 0.42, p = win(t, a0, tAst - 0.12, 0.2, 0.2), a = kA[i] + t * 0.22;
+              el.style.opacity = p; el.style.transform = `translate(${Math.min(880 - kW[i], Math.max(100, 490 + Math.cos(a) * 262 - kW[i] / 2))}px,${850 + Math.sin(a) * 262 - 30}px) scale(${0.85 + 0.15 * E.o3(p)})`; });
+            const f = keys([[tGave + 0.2, 0.02], [tLoops + 0.3, 1, "i2"]], t);
+            $("#fTok").style.transform = `scaleX(${f})`; $("#nTok").textContent = fmt(32768 * f) + " / 32,768";
+          });
+          pop("pLim", tStuck, tAst - 0.05);
+
+          // ---- 6. 0.016% ------------------------------------------------------------------------
+          const cD = cv("cD"), DX = 130, DY = 530, DS = 720, N = 100, sp = DS / N, H1 = [62, 38], H2 = [27, 66];
+          scene("dot", tAst - 0.1, tMath - 0.05, 0, 0, (t) => {
+            const z = keys([[tOf - 0.1, 1], [tOf + 0.5, 5.2, "io3"]], t), fx = DX + H1[0] * sp, fy = DY + H1[1] * sp, cx = lerp(fx, DX + DS / 2, clamp01((z - 1) / 4.2)), cy = lerp(fy, DY + DS / 2, clamp01((z - 1) / 4.2));
+            const X = (i) => cx + (DX + i * sp - fx) * z, Y = (j) => cy + (DY + j * sp - fy) * z, q = Math.max(1.7, 1.7 * z);
+            cD.clearRect(0, 0, 1080, 1920); cD.save(); cD.beginPath(); cD.rect(DX - 6, DY - 6, DS + 12, DS + 12); cD.clip();
+            cD.fillStyle = "rgba(255,255,255,.3)";
+            for (let i = 0; i < N; i++) { const x = X(i); if (x < DX - 10 || x > DX + DS + 10) continue; for (let j = 0; j < N; j++) { const y = Y(j); if (y < DY - 10 || y > DY + DS + 10) continue; cD.fillRect(x, y, q, q); } }
+            const p = win(t, tPct - 0.15, tMath + 1, 0.25, 0.2);
+            [H1, H2].forEach(([i, j], k) => { const x = X(i), y = Y(j); cD.globalAlpha = p; cD.fillStyle = "#fff"; cD.fillRect(x - q, y - q, q * 3, q * 3);
+              for (let r = 0; r < 2; r++) { const ph = (t * 0.8 + r * 0.5 + k * 0.3) % 1; cD.globalAlpha = p * (1 - ph); cD.strokeStyle = "#6f9bff"; cD.lineWidth = 4; cD.beginPath(); cD.arc(x + q / 2, y + q / 2, (22 + ph * 44) * (0.7 + z * 0.3), 0, 7); cD.stroke(); }
+              cD.globalAlpha = p; cD.strokeStyle = "#6f9bff"; cD.lineWidth = 3; cD.beginPath(); cD.arc(x + q / 2, y + q / 2, 22 * (0.7 + z * 0.3), 0, 7); cD.stroke(); });
+            cD.restore(); cD.globalAlpha = 1;
+          });
+          pop("pD1", tPct - 0.1, tOf - 0.1); pop("pD2", tOf - 0.1, tMath - 0.05);
+
+          // ---- 7. gauge -------------------------------------------------------------------------
+          const cG = cv("cG"), A0 = Math.PI * 0.75, SW = Math.PI * 1.5;
+          scene("gau", tMath - 0.1, tP - 0.1, 0, 0.16, (t) => {
+            const v = keys([[tMath + 0.2, 0], [t8 + 0.1, 7.9, "o2"], [t48 - 0.1, 7.9], [t48 + 0.65, 48.1, "o3"]], t), hot = v > 12;
+            cG.clearRect(0, 0, 1080, 1920); cG.lineCap = "round"; cG.lineWidth = 34;
+            cG.strokeStyle = "#1d1d23"; cG.beginPath(); cG.arc(490, 860, 300, A0, A0 + SW); cG.stroke();
+            cG.strokeStyle = "#3ddc68"; cG.shadowColor = "rgba(61,220,104,.6)"; cG.shadowBlur = hot ? 38 : 12; cG.beginPath(); cG.arc(490, 860, 300, A0, A0 + SW * Math.max(0.005, v / 100)); cG.stroke(); cG.shadowBlur = 0;
+            const g = $("#gv"); g.textContent = Math.round(v) + "%"; g.style.color = hot ? "#3ddc68" : "#fff";
+          });
+          S.bind((t) => { const p = win(t, t48 + 0.55, tP - 0.14, 0.18, 0.15), el = $("#six"); el.style.opacity = p; el.style.transform = `rotate(-7deg) scale(${0.7 + 0.3 * E.o4(p)})`; });
+
+          // ---- 9. written from zeros (paper) ----------------------------------------------------
+          const ZX = [190, 370, 590, 790], ZN = [6, 8, 8, 4];
+          const zn = ZX.map((x, l) => Array.from({ length: ZN[l] }, (_, i) => [x, (i + 0.5) * (440 / ZN[l])]));
+          const r3 = rng(23), ze = []; for (let l = 0; l < 3; l++) zn[l].forEach((a) => zn[l + 1].forEach((b) => ze.push({ a, b, l, red: r3() < 0.4, d: r3() * 0.22 })));
+          const cZ = cv("cZ"), aZ = $("#aZ"), tagz = $("#tagz");
+          scene("zn", tStart - 0.1, tN2 - 0.05, 0, 0, (t) => {
+            const up = keys([[tBrk - 0.2, 0], [tBrk + 0.35, 1, "io3"]], t), sc = lerp(1, 0.72, up), oy = lerp(640, 440, up), ox = lerp(0, 137, up), W = keys([[tWrote, 0], [tScr + 0.2, 1, "io2"]], t);
+            const P = ([x, y]) => [x * sc + ox, y * sc + oy];
+            cZ.clearRect(0, 0, 1080, 1920);
+            ze.forEach((e) => { const p = clamp01((W * 3.4 - e.l - e.d) / 1); if (p <= 0) return; const [ax, ay] = P(e.a), [bx, by] = P(e.b);
+              cZ.globalAlpha = 0.5 * p; cZ.strokeStyle = e.red ? "#e0585e" : "#3a6df0"; cZ.lineWidth = 2; cZ.beginPath(); cZ.moveTo(ax, ay); cZ.bezierCurveTo(ax + 60 * sc, ay, bx - 60 * sc, by, lerp(ax, bx, p), lerp(ay, by, p)); cZ.stroke(); });
+            cZ.globalAlpha = 1;
+            zn.forEach((L, l) => L.forEach((n) => { const [x, y] = P(n), f = clamp01(W * 3.4 - l + 0.5), r = 18 * sc + 2;
+              cZ.fillStyle = f > 0.5 ? "#2f6bf0" : "#faf9f5"; cZ.strokeStyle = f > 0.5 ? "#2f6bf0" : "#9aa7bd"; cZ.lineWidth = 3; cZ.beginPath(); cZ.arc(x, y, r, 0, 7); cZ.fill(); cZ.stroke();
+              if (f <= 0.5) { cZ.fillStyle = "#6e7a90"; cZ.font = `600 ${Math.round(20 * sc + 2)}px Inter`; cZ.textAlign = "center"; cZ.textBaseline = "middle"; cZ.fillText("0", x, y + 1); } }));
+            const b = win(t, tZero - 0.05, tBrk - 0.1, 0.16, 0.2);
+            if (b > 0) { cZ.globalAlpha = b; cZ.fillStyle = "rgba(82,134,255,.16)"; cZ.strokeStyle = "#4f80f5"; cZ.lineWidth = 3; cZ.fillRect(130, 590, 720, 540); cZ.strokeRect(130, 590, 720, 540);
+              [[130, 590], [850, 1130]].forEach(([x, y]) => { cZ.fillStyle = "#fff"; cZ.beginPath(); cZ.arc(x, y, 9, 0, 7); cZ.fill(); cZ.stroke(); }); cZ.globalAlpha = 1; }
+            tagz.style.opacity = b; tagz.style.transform = `translate(300px,1150px) rotate(-3deg) scale(${0.9 + 0.1 * b})`;
+            const h = Math.min(3, W * 3.4);
+            place(aZ, Math.min(660, lerp(ZX[0], ZX[3], h / 3) * sc + ox - 20), oy + (220 + Math.sin(t * 5) * 130) * sc, win(t, tWrote - 0.1, tScr + 0.3, 0.16, 0.2));
+          });
+
+          // ---- 10. Breakout ---------------------------------------------------------------------
+          const cB = cv("cB", 720, 500), RC = ["#e5484d", "#f5803e", "#f5c33b", "#4cc38a", "#3e8ef7", "#8e5bf5"], r4 = rng(9), order = Array.from({ length: 72 }, (_, i) => i);
+          for (let i = 71; i > 0; i--) { const j = Math.floor(r4() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+          const tri = (x) => 1 - Math.abs(((x % 2) + 2) % 2 - 1) * 2;
+          scene("gam", tBrk - 0.15, tN2 - 0.05, 0, 0, (t) => {
+            const play = t >= tNet - 0.1, sc = keys([[tNet, 0], [t517 + 0.05, 517, "o2"]], t), gone = new Set(order.slice(0, Math.floor(sc / 517 * 34)));
+            cB.clearRect(0, 0, 720, 500);
+            for (let r = 0; r < 6; r++) for (let c = 0; c < 12; c++) { if (gone.has(r * 12 + c)) continue; cB.fillStyle = RC[r]; cB.fillRect(26 + c * 56, 86 + r * 26, 52, 22); }
+            const u = play ? t - tNet : 0, bx = 360 + tri(u * 0.9 + 0.13) * 320, by = 330 + tri(u * 1.9 + 0.4) * 110;
+            cB.fillStyle = "#fff"; cB.fillRect(Math.max(10, Math.min(590, bx - 60)), 462, 120, 12);
+            for (let k = play ? 4 : 0; k >= 0; k--) { const uu = u - k * 0.02; cB.globalAlpha = k ? 0.3 - k * 0.05 : 1; cB.beginPath(); cB.arc(360 + tri(uu * 0.9 + 0.13) * 320, 330 + tri(uu * 1.9 + 0.4) * 110, 9, 0, 7); cB.fill(); } cB.globalAlpha = 1;
+            $("#nSc").textContent = Math.round(sc);
+            const dim = play ? 1 : 0.42; $("#cB").style.opacity = dim;
+          });
+          pop("pNo", tScr, tN2 - 0.1);
+          S.bind((t) => { const el = $("#b517"), p = win(t, t517 - 0.02, tN2 - 0.1, 0.14, 0.28); el.style.opacity = p; el.style.transform = `scale(${0.8 + 0.2 * E.o4(clamp01((t - t517) / 0.3))})`; });
+
+          // ---- 11. 517 vs 25 --------------------------------------------------------------------
+          scene("bar", tN2 - 0.1, tD - 0.04, 0, 0.01, (t) => {
+            const s = keys([[tAft, 0], [tMil2 + 0.45, 5e8, "o2"]], t), b = keys([[t25 - 0.03, 0], [t25 + 0.2, 1, "o3"]], t);
+            $("#nStp").textContent = fmt(s); $("#bb").style.transform = `scaleY(${b})`; fade($("#nb"), b); 
+          });
+          pop("pStp", tAft - 0.05, tD + 1);
+
+          // ---- 12. what's next ------------------------------------------------------------------
+          scene("nxt", tD - 0.04, tPrg - 0.05, 0.01, 0, (t) => {
+            $("#ncov").style.transform = `translateY(${keys([[tD + 0.05, 0], [tD + 0.9, 340, "io2"]], t)}px)`;
+            sx("#h3", t, tBw, tBw + 0.4);
+          });
+
+          // ---- 13. train -> program -------------------------------------------------------------
+          scene("prg", tPrg - 0.1, tSo - 0.05, 0, 0, (t) => {
+            const p = win(t, tPrg - 0.05, tSo + 1, 0.22, 0.2); fade($("#swc"), p); fade($("#arw"), p); fade($("#rNext"), win(t, tPrg + 0.35, tSo + 1, 0.22, 0.2));
+            const k = keys([[tTrn - 0.05, 0], [tTrn + 0.3, 1, "o3"]], t); $("#swa").style.setProperty("--k", k); $("#rToday").classList.toggle("st", k > 0.5);
+          });
+
+          // ---- 14. subscribe, comment, reply -----------------------------------------------------
+          const aC = $("#aC"), r3el = $("#ring3"), tType = tMit - 0.1, tSend = tMit + 0.5;
+          scene("cta", tSo - 0.1, D + 1, 0, 0, (t) => {
+            const m1 = keys([[tSo, 0], [tCm - 0.02, 1, "io3"]], t), m2 = keys([[tCm + 0.15, 0], [tSend - 0.1, 1, "io3"]], t);
+            place(aC, lerp(lerp(800, 490, m1), 816, m2), lerp(lerp(1000, 800, m1), 1262, m2), win(t, tSo - 0.1, tIll + 0.35, 0.15, 0.2));
+            $("#sub").classList.toggle("done", t >= tCm); $("#sub").textContent = t >= tCm ? "Subscribed" : "Subscribe";
+            fade($("#cm"), keys([[tCm, 0], [tCm + 0.25, 1, "o3"]], t));
+            const n = Math.round(keys([[tType, 0], [tType + 0.36, 3, "lin"]], t)); $("#typed").textContent = t >= tSend ? "" : "MIT".slice(0, n);
+            const clicks = [[tCm, 490, 800], [tSend, 816, 1262]]; const on = clicks.find((c) => t >= c[0] && t < c[0] + 0.5);
+            if (on) { const c = (t - on[0]) / 0.5; r3el.style.opacity = 1 - c; r3el.style.transform = `translate(${on[1]}px,${on[2]}px) scale(${0.4 + c * 0.9})`; } else r3el.style.opacity = 0;
+            fade($("#mine"), keys([[tSend, 0], [tSend + 0.2, 1, "o3"]], t)); fade($("#rep"), keys([[tSend + 0.45, 0], [tSend + 0.65, 1, "o3"]], t));
+            const bp = keys([[tRp - 0.15, 0], [tRp + 0.15, 1, "o3"]], t); fade($("#ban"), bp); $("#ban").style.transform = `translateY(${(1 - bp) * -24}px)`;
+          });
+
+          S.attach(tl);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

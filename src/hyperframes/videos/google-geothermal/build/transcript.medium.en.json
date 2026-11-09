@@ -1,0 +1,1850 @@
+[
+{
+"text": "Google",
+"start": 0.07,
+"end": 0.42,
+"id": "w0"
+},
+{
+"text": "just",
+"start": 0.42,
+"end": 0.64,
+"id": "w1"
+},
+{
+"text": "found",
+"start": 0.71,
+"end": 1.05,
+"id": "w2"
+},
+{
+"text": "an",
+"start": 1.05,
+"end": 1.19,
+"id": "w3"
+},
+{
+"text": "unlimited",
+"start": 1.19,
+"end": 1.81,
+"id": "w4"
+},
+{
+"text": "energy",
+"start": 1.84,
+"end": 2.28,
+"id": "w5"
+},
+{
+"text": "loophole",
+"start": 2.28,
+"end": 2.76,
+"id": "w6"
+},
+{
+"text": "to",
+"start": 2.76,
+"end": 2.89,
+"id": "w7"
+},
+{
+"text": "power",
+"start": 2.89,
+"end": 3.24,
+"id": "w8"
+},
+{
+"text": "their",
+"start": 3.24,
+"end": 3.39,
+"id": "w9"
+},
+{
+"text": "AI",
+"start": 3.4,
+"end": 3.72,
+"id": "w10"
+},
+{
+"text": "data",
+"start": 3.72,
+"end": 3.99,
+"id": "w11"
+},
+{
+"text": "centers",
+"start": 3.99,
+"end": 4.42,
+"id": "w12"
+},
+{
+"text": "and",
+"start": 4.54,
+"end": 4.64,
+"id": "w13"
+},
+{
+"text": "it's",
+"start": 4.64,
+"end": 4.96,
+"id": "w14"
+},
+{
+"text": "been",
+"start": 4.96,
+"end": 5.03,
+"id": "w15"
+},
+{
+"text": "sitting",
+"start": 5.03,
+"end": 5.43,
+"id": "w16"
+},
+{
+"text": "right",
+"start": 5.43,
+"end": 5.77,
+"id": "w17"
+},
+{
+"text": "under",
+"start": 5.77,
+"end": 6.03,
+"id": "w18"
+},
+{
+"text": "our",
+"start": 6.11,
+"end": 6.31,
+"id": "w19"
+},
+{
+"text": "feet.",
+"start": 6.31,
+"end": 6.77,
+"id": "w20"
+},
+{
+"text": "See,",
+"start": 6.8,
+"end": 7.09,
+"id": "w21"
+},
+{
+"text": "the",
+"start": 7.09,
+"end": 7.27,
+"id": "w22"
+},
+{
+"text": "earth",
+"start": 7.27,
+"end": 7.56,
+"id": "w23"
+},
+{
+"text": "is",
+"start": 7.56,
+"end": 7.68,
+"id": "w24"
+},
+{
+"text": "basically",
+"start": 7.68,
+"end": 8.21,
+"id": "w25"
+},
+{
+"text": "a",
+"start": 8.21,
+"end": 8.27,
+"id": "w26"
+},
+{
+"text": "giant",
+"start": 8.27,
+"end": 8.56,
+"id": "w27"
+},
+{
+"text": "ball",
+"start": 8.56,
+"end": 8.8,
+"id": "w28"
+},
+{
+"text": "of",
+"start": 8.8,
+"end": 8.92,
+"id": "w29"
+},
+{
+"text": "heat.",
+"start": 8.92,
+"end": 9.36,
+"id": "w30"
+},
+{
+"text": "The",
+"start": 9.36,
+"end": 9.51,
+"id": "w31"
+},
+{
+"text": "core",
+"start": 9.52,
+"end": 9.76,
+"id": "w32"
+},
+{
+"text": "is",
+"start": 9.76,
+"end": 9.92,
+"id": "w33"
+},
+{
+"text": "about",
+"start": 9.92,
+"end": 10.15,
+"id": "w34"
+},
+{
+"text": "as",
+"start": 10.23,
+"end": 10.29,
+"id": "w35"
+},
+{
+"text": "hot",
+"start": 10.29,
+"end": 10.49,
+"id": "w36"
+},
+{
+"text": "as",
+"start": 10.49,
+"end": 10.62,
+"id": "w37"
+},
+{
+"text": "the",
+"start": 10.62,
+"end": 10.8,
+"id": "w38"
+},
+{
+"text": "surface",
+"start": 10.87,
+"end": 11.24,
+"id": "w39"
+},
+{
+"text": "of",
+"start": 11.31,
+"end": 11.43,
+"id": "w40"
+},
+{
+"text": "the",
+"start": 11.43,
+"end": 11.63,
+"id": "w41"
+},
+{
+"text": "sun",
+"start": 11.63,
+"end": 11.83,
+"id": "w42"
+},
+{
+"text": "and",
+"start": 11.83,
+"end": 12.03,
+"id": "w43"
+},
+{
+"text": "it'll",
+"start": 12.03,
+"end": 12.3,
+"id": "w44"
+},
+{
+"text": "stay",
+"start": 12.36,
+"end": 12.6,
+"id": "w45"
+},
+{
+"text": "hot",
+"start": 12.64,
+"end": 12.83,
+"id": "w46"
+},
+{
+"text": "for",
+"start": 12.83,
+"end": 13.03,
+"id": "w47"
+},
+{
+"text": "billions",
+"start": 13.03,
+"end": 13.57,
+"id": "w48"
+},
+{
+"text": "of",
+"start": 13.58,
+"end": 13.71,
+"id": "w49"
+},
+{
+"text": "years.",
+"start": 13.71,
+"end": 14.39,
+"id": "w50"
+},
+{
+"text": "The",
+"start": 14.4,
+"end": 14.64,
+"id": "w51"
+},
+{
+"text": "deeper",
+"start": 14.7,
+"end": 15.16,
+"id": "w52"
+},
+{
+"text": "you",
+"start": 15.16,
+"end": 15.41,
+"id": "w53"
+},
+{
+"text": "go,",
+"start": 15.41,
+"end": 15.6,
+"id": "w54"
+},
+{
+"text": "the",
+"start": 15.67,
+"end": 15.78,
+"id": "w55"
+},
+{
+"text": "hotter",
+"start": 15.78,
+"end": 16.15,
+"id": "w56"
+},
+{
+"text": "it",
+"start": 16.15,
+"end": 16.24,
+"id": "w57"
+},
+{
+"text": "gets.",
+"start": 16.31,
+"end": 16.67,
+"id": "w58"
+},
+{
+"text": "A",
+"start": 16.67,
+"end": 16.75,
+"id": "w59"
+},
+{
+"text": "couple",
+"start": 16.75,
+"end": 17.12,
+"id": "w60"
+},
+{
+"text": "of",
+"start": 17.12,
+"end": 17.21,
+"id": "w61"
+},
+{
+"text": "miles",
+"start": 17.24,
+"end": 17.55,
+"id": "w62"
+},
+{
+"text": "under",
+"start": 17.55,
+"end": 17.86,
+"id": "w63"
+},
+{
+"text": "the",
+"start": 17.86,
+"end": 18.04,
+"id": "w64"
+},
+{
+"text": "Nevada",
+"start": 18.04,
+"end": 18.36,
+"id": "w65"
+},
+{
+"text": "desert,",
+"start": 18.43,
+"end": 18.96,
+"id": "w66"
+},
+{
+"text": "the",
+"start": 18.96,
+"end": 19.13,
+"id": "w67"
+},
+{
+"text": "rock",
+"start": 19.13,
+"end": 19.35,
+"id": "w68"
+},
+{
+"text": "is",
+"start": 19.35,
+"end": 19.46,
+"id": "w69"
+},
+{
+"text": "almost",
+"start": 19.46,
+"end": 19.79,
+"id": "w70"
+},
+{
+"text": "200",
+"start": 19.79,
+"end": 20.32,
+"id": "w71"
+},
+{
+"text": "degrees",
+"start": 20.32,
+"end": 20.64,
+"id": "w72"
+},
+{
+"text": "Celsius,",
+"start": 20.71,
+"end": 21.24,
+"id": "w73"
+},
+{
+"text": "hotter",
+"start": 21.24,
+"end": 21.64,
+"id": "w74"
+},
+{
+"text": "than",
+"start": 21.64,
+"end": 21.91,
+"id": "w75"
+},
+{
+"text": "your",
+"start": 21.91,
+"end": 22.18,
+"id": "w76"
+},
+{
+"text": "stovetop.",
+"start": 22.18,
+"end": 22.91,
+"id": "w77"
+},
+{
+"text": "Old",
+"start": 22.91,
+"end": 23.08,
+"id": "w78"
+},
+{
+"text": "geothermal",
+"start": 23.12,
+"end": 23.78,
+"id": "w79"
+},
+{
+"text": "only",
+"start": 23.78,
+"end": 24.04,
+"id": "w80"
+},
+{
+"text": "works",
+"start": 24.05,
+"end": 24.38,
+"id": "w81"
+},
+{
+"text": "in",
+"start": 24.38,
+"end": 24.51,
+"id": "w82"
+},
+{
+"text": "rare",
+"start": 24.51,
+"end": 24.78,
+"id": "w83"
+},
+{
+"text": "places",
+"start": 24.78,
+"end": 25.06,
+"id": "w84"
+},
+{
+"text": "like",
+"start": 25.18,
+"end": 25.45,
+"id": "w85"
+},
+{
+"text": "Iceland",
+"start": 25.45,
+"end": 26,
+"id": "w86"
+},
+{
+"text": "where",
+"start": 26,
+"end": 26.21,
+"id": "w87"
+},
+{
+"text": "hot",
+"start": 26.24,
+"end": 26.47,
+"id": "w88"
+},
+{
+"text": "water",
+"start": 26.55,
+"end": 26.81,
+"id": "w89"
+},
+{
+"text": "bubbles",
+"start": 26.81,
+"end": 27.27,
+"id": "w90"
+},
+{
+"text": "up",
+"start": 27.27,
+"end": 27.4,
+"id": "w91"
+},
+{
+"text": "on",
+"start": 27.4,
+"end": 27.53,
+"id": "w92"
+},
+{
+"text": "its",
+"start": 27.53,
+"end": 27.72,
+"id": "w93"
+},
+{
+"text": "own.",
+"start": 27.72,
+"end": 28.09,
+"id": "w94"
+},
+{
+"text": "Everywhere",
+"start": 28.12,
+"end": 28.76,
+"id": "w95"
+},
+{
+"text": "else,",
+"start": 28.76,
+"end": 29.15,
+"id": "w96"
+},
+{
+"text": "the",
+"start": 29.15,
+"end": 29.34,
+"id": "w97"
+},
+{
+"text": "hot",
+"start": 29.34,
+"end": 29.53,
+"id": "w98"
+},
+{
+"text": "rock",
+"start": 29.53,
+"end": 29.79,
+"id": "w99"
+},
+{
+"text": "is",
+"start": 29.79,
+"end": 29.92,
+"id": "w100"
+},
+{
+"text": "solid",
+"start": 29.99,
+"end": 30.25,
+"id": "w101"
+},
+{
+"text": "and",
+"start": 30.25,
+"end": 30.44,
+"id": "w102"
+},
+{
+"text": "water",
+"start": 30.44,
+"end": 30.77,
+"id": "w103"
+},
+{
+"text": "has",
+"start": 30.77,
+"end": 30.92,
+"id": "w104"
+},
+{
+"text": "nowhere",
+"start": 31.02,
+"end": 31.52,
+"id": "w105"
+},
+{
+"text": "to",
+"start": 31.52,
+"end": 31.67,
+"id": "w106"
+},
+{
+"text": "go.",
+"start": 31.69,
+"end": 32.24,
+"id": "w107"
+},
+{
+"text": "So",
+"start": 32.31,
+"end": 32.37,
+"id": "w108"
+},
+{
+"text": "here",
+"start": 32.37,
+"end": 32.64,
+"id": "w109"
+},
+{
+"text": "is",
+"start": 32.64,
+"end": 32.77,
+"id": "w110"
+},
+{
+"text": "the",
+"start": 32.77,
+"end": 32.97,
+"id": "w111"
+},
+{
+"text": "idea.",
+"start": 32.97,
+"end": 33.44,
+"id": "w112"
+},
+{
+"text": "If",
+"start": 33.44,
+"end": 33.57,
+"id": "w113"
+},
+{
+"text": "the",
+"start": 33.57,
+"end": 33.77,
+"id": "w114"
+},
+{
+"text": "water",
+"start": 33.77,
+"end": 34.11,
+"id": "w115"
+},
+{
+"text": "can't",
+"start": 34.11,
+"end": 34.38,
+"id": "w116"
+},
+{
+"text": "get",
+"start": 34.44,
+"end": 34.64,
+"id": "w117"
+},
+{
+"text": "to",
+"start": 34.64,
+"end": 34.76,
+"id": "w118"
+},
+{
+"text": "the",
+"start": 34.76,
+"end": 34.97,
+"id": "w119"
+},
+{
+"text": "heat,",
+"start": 34.97,
+"end": 35.52,
+"id": "w120"
+},
+{
+"text": "take",
+"start": 35.52,
+"end": 35.7,
+"id": "w121"
+},
+{
+"text": "the",
+"start": 35.75,
+"end": 35.87,
+"id": "w122"
+},
+{
+"text": "water",
+"start": 35.87,
+"end": 36.12,
+"id": "w123"
+},
+{
+"text": "to",
+"start": 36.12,
+"end": 36.22,
+"id": "w124"
+},
+{
+"text": "the",
+"start": 36.22,
+"end": 36.4,
+"id": "w125"
+},
+{
+"text": "heat.",
+"start": 36.4,
+"end": 36.79,
+"id": "w126"
+},
+{
+"text": "Google",
+"start": 36.8,
+"end": 37.09,
+"id": "w127"
+},
+{
+"text": "teamed",
+"start": 37.19,
+"end": 37.47,
+"id": "w128"
+},
+{
+"text": "up",
+"start": 37.47,
+"end": 37.58,
+"id": "w129"
+},
+{
+"text": "with",
+"start": 37.58,
+"end": 37.76,
+"id": "w130"
+},
+{
+"text": "a",
+"start": 37.83,
+"end": 37.86,
+"id": "w131"
+},
+{
+"text": "startup",
+"start": 37.86,
+"end": 38.2,
+"id": "w132"
+},
+{
+"text": "called",
+"start": 38.27,
+"end": 38.62,
+"id": "w133"
+},
+{
+"text": "Fervo",
+"start": 38.62,
+"end": 38.88,
+"id": "w134"
+},
+{
+"text": "and",
+"start": 38.89,
+"end": 39.06,
+"id": "w135"
+},
+{
+"text": "they",
+"start": 39.06,
+"end": 39.27,
+"id": "w136"
+},
+{
+"text": "borrowed",
+"start": 39.32,
+"end": 39.76,
+"id": "w137"
+},
+{
+"text": "a",
+"start": 39.76,
+"end": 39.81,
+"id": "w138"
+},
+{
+"text": "trick",
+"start": 39.81,
+"end": 40.04,
+"id": "w139"
+},
+{
+"text": "from",
+"start": 40.1,
+"end": 40.33,
+"id": "w140"
+},
+{
+"text": "oil",
+"start": 40.33,
+"end": 40.5,
+"id": "w141"
+},
+{
+"text": "drillers.",
+"start": 40.5,
+"end": 41.28,
+"id": "w142"
+},
+{
+"text": "They",
+"start": 41.28,
+"end": 41.54,
+"id": "w143"
+},
+{
+"text": "drilled",
+"start": 41.66,
+"end": 42.31,
+"id": "w144"
+},
+{
+"text": "two",
+"start": 42.39,
+"end": 42.5,
+"id": "w145"
+},
+{
+"text": "holes",
+"start": 42.5,
+"end": 42.81,
+"id": "w146"
+},
+{
+"text": "in",
+"start": 42.81,
+"end": 42.93,
+"id": "w147"
+},
+{
+"text": "a",
+"start": 42.93,
+"end": 42.96,
+"id": "w148"
+},
+{
+"text": "U-shape",
+"start": 43.03,
+"end": 43.4,
+"id": "w149"
+},
+{
+"text": "around",
+"start": 43.47,
+"end": 43.79,
+"id": "w150"
+},
+{
+"text": "a",
+"start": 43.79,
+"end": 43.85,
+"id": "w151"
+},
+{
+"text": "mile",
+"start": 43.85,
+"end": 44.1,
+"id": "w152"
+},
+{
+"text": "and",
+"start": 44.1,
+"end": 44.28,
+"id": "w153"
+},
+{
+"text": "a",
+"start": 44.28,
+"end": 44.34,
+"id": "w154"
+},
+{
+"text": "half",
+"start": 44.34,
+"end": 44.59,
+"id": "w155"
+},
+{
+"text": "straight",
+"start": 44.59,
+"end": 45.08,
+"id": "w156"
+},
+{
+"text": "down,",
+"start": 45.15,
+"end": 45.46,
+"id": "w157"
+},
+{
+"text": "then",
+"start": 45.46,
+"end": 45.71,
+"id": "w158"
+},
+{
+"text": "connected",
+"start": 45.71,
+"end": 46.26,
+"id": "w159"
+},
+{
+"text": "both.",
+"start": 46.27,
+"end": 46.7,
+"id": "w160"
+},
+{
+"text": "Fervo",
+"start": 46.7,
+"end": 47,
+"id": "w161"
+},
+{
+"text": "cracked",
+"start": 47,
+"end": 47.51,
+"id": "w162"
+},
+{
+"text": "the",
+"start": 47.59,
+"end": 47.73,
+"id": "w163"
+},
+{
+"text": "rock",
+"start": 47.73,
+"end": 48.01,
+"id": "w164"
+},
+{
+"text": "between",
+"start": 48.01,
+"end": 48.51,
+"id": "w165"
+},
+{
+"text": "the",
+"start": 48.51,
+"end": 48.72,
+"id": "w166"
+},
+{
+"text": "two",
+"start": 48.72,
+"end": 48.93,
+"id": "w167"
+},
+{
+"text": "wells",
+"start": 48.93,
+"end": 49.28,
+"id": "w168"
+},
+{
+"text": "so",
+"start": 49.28,
+"end": 49.42,
+"id": "w169"
+},
+{
+"text": "water",
+"start": 49.42,
+"end": 49.77,
+"id": "w170"
+},
+{
+"text": "can",
+"start": 49.77,
+"end": 49.96,
+"id": "w171"
+},
+{
+"text": "squeeze",
+"start": 50,
+"end": 50.44,
+"id": "w172"
+},
+{
+"text": "through.",
+"start": 50.5,
+"end": 51.19,
+"id": "w173"
+},
+{
+"text": "Cold",
+"start": 51.19,
+"end": 51.46,
+"id": "w174"
+},
+{
+"text": "water",
+"start": 51.47,
+"end": 51.82,
+"id": "w175"
+},
+{
+"text": "goes",
+"start": 51.82,
+"end": 52.09,
+"id": "w176"
+},
+{
+"text": "down",
+"start": 52.13,
+"end": 52.37,
+"id": "w177"
+},
+{
+"text": "one",
+"start": 52.46,
+"end": 52.58,
+"id": "w178"
+},
+{
+"text": "hole",
+"start": 52.59,
+"end": 52.96,
+"id": "w179"
+},
+{
+"text": "and",
+"start": 53.03,
+"end": 53.14,
+"id": "w180"
+},
+{
+"text": "super",
+"start": 53.14,
+"end": 53.45,
+"id": "w181"
+},
+{
+"text": "hot",
+"start": 53.45,
+"end": 53.6,
+"id": "w182"
+},
+{
+"text": "water",
+"start": 53.67,
+"end": 53.94,
+"id": "w183"
+},
+{
+"text": "comes",
+"start": 53.94,
+"end": 54.25,
+"id": "w184"
+},
+{
+"text": "up",
+"start": 54.25,
+"end": 54.37,
+"id": "w185"
+},
+{
+"text": "the",
+"start": 54.37,
+"end": 54.55,
+"id": "w186"
+},
+{
+"text": "other",
+"start": 54.55,
+"end": 54.86,
+"id": "w187"
+},
+{
+"text": "end.",
+"start": 54.86,
+"end": 55.22,
+"id": "w188"
+},
+{
+"text": "Up",
+"start": 55.22,
+"end": 55.34,
+"id": "w189"
+},
+{
+"text": "top,",
+"start": 55.34,
+"end": 55.64,
+"id": "w190"
+},
+{
+"text": "that",
+"start": 55.64,
+"end": 55.88,
+"id": "w191"
+},
+{
+"text": "hot",
+"start": 55.88,
+"end": 56.06,
+"id": "w192"
+},
+{
+"text": "water",
+"start": 56.06,
+"end": 56.36,
+"id": "w193"
+},
+{
+"text": "heats",
+"start": 56.37,
+"end": 56.68,
+"id": "w194"
+},
+{
+"text": "a",
+"start": 56.68,
+"end": 56.74,
+"id": "w195"
+},
+{
+"text": "second",
+"start": 56.74,
+"end": 57.19,
+"id": "w196"
+},
+{
+"text": "liquid",
+"start": 57.2,
+"end": 57.8,
+"id": "w197"
+},
+{
+"text": "that",
+"start": 57.91,
+"end": 58.13,
+"id": "w198"
+},
+{
+"text": "boils",
+"start": 58.13,
+"end": 58.47,
+"id": "w199"
+},
+{
+"text": "way",
+"start": 58.55,
+"end": 58.71,
+"id": "w200"
+},
+{
+"text": "easier",
+"start": 58.71,
+"end": 59.15,
+"id": "w201"
+},
+{
+"text": "than",
+"start": 59.15,
+"end": 59.44,
+"id": "w202"
+},
+{
+"text": "water.",
+"start": 59.44,
+"end": 59.99,
+"id": "w203"
+},
+{
+"text": "The",
+"start": 60.04,
+"end": 60.24,
+"id": "w204"
+},
+{
+"text": "vapor",
+"start": 60.24,
+"end": 60.6,
+"id": "w205"
+},
+{
+"text": "spins",
+"start": 60.6,
+"end": 60.96,
+"id": "w206"
+},
+{
+"text": "a",
+"start": 60.96,
+"end": 61.02,
+"id": "w207"
+},
+{
+"text": "turbine",
+"start": 61.03,
+"end": 61.6,
+"id": "w208"
+},
+{
+"text": "and",
+"start": 61.6,
+"end": 61.86,
+"id": "w209"
+},
+{
+"text": "boom,",
+"start": 61.86,
+"end": 62.39,
+"id": "w210"
+},
+{
+"text": "electricity.",
+"start": 62.4,
+"end": 63.36,
+"id": "w211"
+},
+{
+"text": "Then",
+"start": 63.36,
+"end": 63.6,
+"id": "w212"
+},
+{
+"text": "it",
+"start": 63.6,
+"end": 63.76,
+"id": "w213"
+},
+{
+"text": "all",
+"start": 63.76,
+"end": 63.92,
+"id": "w214"
+},
+{
+"text": "loops",
+"start": 63.92,
+"end": 64.24,
+"id": "w215"
+},
+{
+"text": "back",
+"start": 64.31,
+"end": 64.49,
+"id": "w216"
+},
+{
+"text": "around.",
+"start": 64.49,
+"end": 65.06,
+"id": "w217"
+},
+{
+"text": "So",
+"start": 65.06,
+"end": 65.18,
+"id": "w218"
+},
+{
+"text": "how",
+"start": 65.18,
+"end": 65.31,
+"id": "w219"
+},
+{
+"text": "much",
+"start": 65.39,
+"end": 65.62,
+"id": "w220"
+},
+{
+"text": "power",
+"start": 65.62,
+"end": 65.93,
+"id": "w221"
+},
+{
+"text": "are",
+"start": 65.93,
+"end": 66.12,
+"id": "w222"
+},
+{
+"text": "we",
+"start": 66.12,
+"end": 66.24,
+"id": "w223"
+},
+{
+"text": "talking?",
+"start": 66.24,
+"end": 66.87,
+"id": "w224"
+},
+{
+"text": "The",
+"start": 66.87,
+"end": 67,
+"id": "w225"
+},
+{
+"text": "first",
+"start": 67.07,
+"end": 67.37,
+"id": "w226"
+},
+{
+"text": "test",
+"start": 67.37,
+"end": 67.62,
+"id": "w227"
+},
+{
+"text": "made",
+"start": 67.62,
+"end": 67.87,
+"id": "w228"
+},
+{
+"text": "three",
+"start": 67.87,
+"end": 68.16,
+"id": "w229"
+},
+{
+"text": "and",
+"start": 68.18,
+"end": 68.37,
+"id": "w230"
+},
+{
+"text": "a",
+"start": 68.37,
+"end": 68.43,
+"id": "w231"
+},
+{
+"text": "half",
+"start": 68.43,
+"end": 68.66,
+"id": "w232"
+},
+{
+"text": "megawatts.",
+"start": 68.78,
+"end": 69.52,
+"id": "w233"
+},
+{
+"text": "The",
+"start": 69.59,
+"end": 69.72,
+"id": "w234"
+},
+{
+"text": "next",
+"start": 69.72,
+"end": 69.98,
+"id": "w235"
+},
+{
+"text": "plant",
+"start": 69.98,
+"end": 70.31,
+"id": "w236"
+},
+{
+"text": "is",
+"start": 70.31,
+"end": 70.44,
+"id": "w237"
+},
+{
+"text": "25",
+"start": 70.44,
+"end": 70.84,
+"id": "w238"
+},
+{
+"text": "times",
+"start": 70.84,
+"end": 71.16,
+"id": "w239"
+},
+{
+"text": "bigger",
+"start": 71.17,
+"end": 71.57,
+"id": "w240"
+},
+{
+"text": "and",
+"start": 71.57,
+"end": 71.77,
+"id": "w241"
+},
+{
+"text": "this",
+"start": 71.77,
+"end": 72.03,
+"id": "w242"
+},
+{
+"text": "year",
+"start": 72.03,
+"end": 72.28,
+"id": "w243"
+},
+{
+"text": "Google",
+"start": 72.35,
+"end": 72.69,
+"id": "w244"
+},
+{
+"text": "sent",
+"start": 72.69,
+"end": 72.95,
+"id": "w245"
+},
+{
+"text": "the",
+"start": 72.95,
+"end": 73.15,
+"id": "w246"
+},
+{
+"text": "biggest",
+"start": 73.15,
+"end": 73.57,
+"id": "w247"
+},
+{
+"text": "deal",
+"start": 73.61,
+"end": 73.87,
+"id": "w248"
+},
+{
+"text": "of",
+"start": 73.87,
+"end": 73.99,
+"id": "w249"
+},
+{
+"text": "its",
+"start": 74.06,
+"end": 74.2,
+"id": "w250"
+},
+{
+"text": "kind",
+"start": 74.2,
+"end": 74.56,
+"id": "w251"
+},
+{
+"text": "ever,",
+"start": 74.56,
+"end": 75.36,
+"id": "w252"
+},
+{
+"text": "396",
+"start": 75.43,
+"end": 76.13,
+"id": "w253"
+},
+{
+"text": "megawatts.",
+"start": 76.13,
+"end": 77.14,
+"id": "w254"
+},
+{
+"text": "But",
+"start": 77.14,
+"end": 77.39,
+"id": "w255"
+},
+{
+"text": "drilling",
+"start": 77.39,
+"end": 78.08,
+"id": "w256"
+},
+{
+"text": "a",
+"start": 78.08,
+"end": 78.12,
+"id": "w257"
+},
+{
+"text": "mile",
+"start": 78.19,
+"end": 78.5,
+"id": "w258"
+},
+{
+"text": "into",
+"start": 78.5,
+"end": 78.82,
+"id": "w259"
+},
+{
+"text": "rock",
+"start": 78.87,
+"end": 79.18,
+"id": "w260"
+},
+{
+"text": "costs",
+"start": 79.18,
+"end": 79.6,
+"id": "w261"
+},
+{
+"text": "a",
+"start": 79.63,
+"end": 79.69,
+"id": "w262"
+},
+{
+"text": "fortune",
+"start": 79.69,
+"end": 80.25,
+"id": "w263"
+},
+{
+"text": "and",
+"start": 80.3,
+"end": 80.54,
+"id": "w264"
+},
+{
+"text": "every",
+"start": 80.54,
+"end": 80.97,
+"id": "w265"
+},
+{
+"text": "well",
+"start": 80.97,
+"end": 81.31,
+"id": "w266"
+},
+{
+"text": "cools",
+"start": 81.31,
+"end": 81.68,
+"id": "w267"
+},
+{
+"text": "down",
+"start": 81.75,
+"end": 81.98,
+"id": "w268"
+},
+{
+"text": "over",
+"start": 82.18,
+"end": 82.41,
+"id": "w269"
+},
+{
+"text": "time.",
+"start": 82.41,
+"end": 82.97,
+"id": "w270"
+},
+{
+"text": "So",
+"start": 82.97,
+"end": 83.04,
+"id": "w271"
+},
+{
+"text": "you",
+"start": 83.11,
+"end": 83.25,
+"id": "w272"
+},
+{
+"text": "keep",
+"start": 83.25,
+"end": 83.54,
+"id": "w273"
+},
+{
+"text": "drilling",
+"start": 83.54,
+"end": 84.11,
+"id": "w274"
+},
+{
+"text": "new",
+"start": 84.19,
+"end": 84.33,
+"id": "w275"
+},
+{
+"text": "ones.",
+"start": 84.33,
+"end": 84.82,
+"id": "w276"
+},
+{
+"text": "The",
+"start": 84.84,
+"end": 85.04,
+"id": "w277"
+},
+{
+"text": "heat",
+"start": 85.04,
+"end": 85.33,
+"id": "w278"
+},
+{
+"text": "is",
+"start": 85.33,
+"end": 85.46,
+"id": "w279"
+},
+{
+"text": "unlimited",
+"start": 85.47,
+"end": 86.12,
+"id": "w280"
+},
+{
+"text": "but",
+"start": 86.12,
+"end": 86.33,
+"id": "w281"
+},
+{
+"text": "the",
+"start": 86.33,
+"end": 86.5,
+"id": "w282"
+},
+{
+"text": "cheap",
+"start": 86.55,
+"end": 86.9,
+"id": "w283"
+},
+{
+"text": "power",
+"start": 86.9,
+"end": 87.26,
+"id": "w284"
+},
+{
+"text": "is",
+"start": 87.26,
+"end": 87.4,
+"id": "w285"
+},
+{
+"text": "not.",
+"start": 87.4,
+"end": 87.89,
+"id": "w286"
+},
+{
+"text": "Now",
+"start": 87.93,
+"end": 88.12,
+"id": "w287"
+},
+{
+"text": "you",
+"start": 88.12,
+"end": 88.32,
+"id": "w288"
+},
+{
+"text": "just",
+"start": 88.32,
+"end": 88.59,
+"id": "w289"
+},
+{
+"text": "need",
+"start": 88.59,
+"end": 88.87,
+"id": "w290"
+},
+{
+"text": "to",
+"start": 88.88,
+"end": 89.04,
+"id": "w291"
+},
+{
+"text": "figure",
+"start": 89.11,
+"end": 89.43,
+"id": "w292"
+},
+{
+"text": "out",
+"start": 89.43,
+"end": 89.63,
+"id": "w293"
+},
+{
+"text": "how",
+"start": 89.63,
+"end": 89.83,
+"id": "w294"
+},
+{
+"text": "to",
+"start": 89.83,
+"end": 89.96,
+"id": "w295"
+},
+{
+"text": "build",
+"start": 89.96,
+"end": 90.29,
+"id": "w296"
+},
+{
+"text": "one",
+"start": 90.29,
+"end": 90.49,
+"id": "w297"
+},
+{
+"text": "under",
+"start": 90.49,
+"end": 90.82,
+"id": "w298"
+},
+{
+"text": "your",
+"start": 90.82,
+"end": 91.08,
+"id": "w299"
+},
+{
+"text": "house.",
+"start": 91.08,
+"end": 91.58,
+"id": "w300"
+},
+{
+"text": "Would",
+"start": 91.59,
+"end": 91.93,
+"id": "w301"
+},
+{
+"text": "you",
+"start": 91.93,
+"end": 92.13,
+"id": "w302"
+},
+{
+"text": "tell",
+"start": 92.13,
+"end": 92.39,
+"id": "w303"
+},
+{
+"text": "me",
+"start": 92.39,
+"end": 92.5,
+"id": "w304"
+},
+{
+"text": "in",
+"start": 92.55,
+"end": 92.65,
+"id": "w305"
+},
+{
+"text": "the",
+"start": 92.65,
+"end": 92.85,
+"id": "w306"
+},
+{
+"text": "comments?",
+"start": 92.85,
+"end": 93.44,
+"id": "w307"
+}
+]

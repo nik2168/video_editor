@@ -100,6 +100,11 @@ A scene starts `lead` (0.07 s) before its cue word. The first scene is `"cue": 0
 | `cards` | `items` [{img, at, w, x, y, z, rot, hl: [{x, y, w, h, at} in %]}] | Real screenshots or posts floating at depth. The camera flies to each card on its `at`, and a highlighter wipes over the phrase. Use for evidence in long-form. |
 | `bars` | `items` [{label, v, value, at, c: [top, bottom]}], `max_h` | A 3D bar chart, each bar rising on its cue with a value tag. |
 | `timeline` | `items` [{year, label, at, img}], `gap` | A glowing rail; the camera trucks to each year on its cue. |
+| `map` | `name` (from `maptiles.py`), `zoom` [[at, level]...] (level +1 = 4× closer), `tilt`, `states` [{name, at, lift, out, color}], `pin` {at, flag_at, logos}, `pins` [{name, at, logos, flag_side}], `scribble` {at, r} | A real satellite zoom (Sentinel-2 cloudless, EOX, CC BY 4.0) on a tilted 3D plane in a star field. A state outline draws, rises as a slab and fades before the dive; a pin drops with a logo flag; a red scribble circles the spot. Levels are resized every frame, never scaled, so deep zooms stay sharp. (google-geothermal-v2) |
+| `block` | `top`, `front`, `rig` (images), `a`/`b` {at, turn, until}, `wells_done`, `tape`, `thermo` {at, until, from, to}, `crack_at`, `cold_at`, `hot_at`, `oven_at`, `cool` {at, until}, `rigs_at`, `house` {at, until}, `top_y` | The hero diorama: a floating 3D cuboid of ground (satellite top = a match cut from `map`, rock-strata photo front and sides) with real drill-rig cutouts on top. Wells draw down and turn into a U, a measuring tape counts depth, a glass thermometer fills, cracks flash, blue/orange flows and a steam plume, an oven glow, a blue cool-down with rigs multiplying, a toy house. Orbit the camera to show the sides. |
+| `globe` | `img` (Apollo 17), `open_at`, `labels` [[text, at] ×3], `tag` {text, at} | The real Earth on a slow yaw; its top-right quarter flies off to show crust / mantle / core with a pulsing core glow. |
+| `plant` | `bg`, `turbine`, `dc`, `boil_at`, `spin_at`, `boom_at`, `loop_at`, `labels` | A binary (ORC) power plant from real photos: plant-photo backdrop, heat-exchanger box with glowing coils, glossy pipes with flows, the real turbine with a spinning blade blur, generator bolt, a data-center card whose LEDs light up. Use `"end|+1"` for cues a split scene doesn't reach. |
+| `turntable` + `heat` {at, until} | | The object turns red-hot (filtered copy + bloom) between the two cues; used for the stove coil. |
 
 **Backgrounds** (`bg` where a set takes one): `studio`, `velvet`, `neon`, an image path (a far, dimmed, blurred
 photo plane with a floor), `radial-green` / `radial-blue` / `radial-red` / `radial-dark` (with rotating rays).
@@ -108,7 +113,7 @@ photo plane with a floor), `radial-green` / `radial-blue` / `radial-red` / `radi
 | Overlay | opts | |
 |---|---|---|
 | `sign` | `at` (drop), `lines` [{at, words, fx}], `slam` {at, word, cls} | A wood sign falls on ropes, bounces taut and swings like a pendulum. The slam word kicks it again, with a shake. |
-| `phone` | `at`, `out`, `title`, `label`, `sub`, `rows` [[k, v, colour]], `counter` {at, until, to, mid: [phrase, value], prefix}, `dof` | A bank-app phone rises in front. The balance counts (slow to `mid`, then fast), with a punch at the end. The set behind racks out of focus. |
+| `phone` | `at`, `out`, `title`, `label`, `sub`, `rows` [[k, v, colour]], `counter` {at, until, to, from, mid: [phrase, value], prefix, suffix, fmt (comma/int/d1/d2), color}, `dof` | A bank-app phone rises in front. The balance counts (slow to `mid`, then fast), with a punch at the end. The set behind racks out of focus. |
 | `rain` | `at`, `n`, `img` | Bills (or any image) fall through depth. |
 | `question` | `at`, `out`, `x`, `y`, `size` | A gold "?" pops and wobbles. |
 | `comments` | `at`, `type_at`, `text`, `chips` [{at, user, text}] | A comment box rises, a comment types itself, and reply chips pop. |
@@ -178,3 +183,11 @@ A set needs:
 Keep **one writer per transform**: closed-form drivers (`driver()`) own the head and sign transforms, and GSAP
 owns everything else. Check with an example compile (`hyperframes check` 0 errors) in both aspects before using it
 in a video.
+
+
+## 10. The Shorts safe zone (9:16)
+Text must sit inside `SAFE = (70, 260, 900, 1400)` (x0, y0, x1, y1): clear of the Shorts header, the right-hand
+buttons and the bottom title. Every slot lives inside it, and `assemble.py` stops the build when a line's box, or its
+estimated width (0.6 em a character), falls outside. Fix by lowering `size` or splitting the line. The comments box,
+question mark, phone and sign were moved inside it too. World labels on the new sets go through `tag()`, which checks
+the same box.

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Launch-film theme (sonnet-5-5-launch), thumbnail 3: the AA chip → fan-out from 10.3–20.9 s on paper.
+         Four round buttons with the real icons, scores under them, Sonnet ringed in clay. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f3f0ee; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Inter, sans-serif; color: #141413;
+        background: radial-gradient(60% 30% at 50% 52%, rgba(242, 183, 154, 0.22) 0%, rgba(242, 183, 154, 0) 100%), #f3f0ee; }
+      #lines { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #lines path { fill: none; stroke: #cfc8c2; stroke-width: 3; }
+
+      #brand { position: absolute; left: 78px; top: 104px; display: flex; align-items: center; gap: 20px; }
+      #brand img { width: 74px; height: 74px; }
+      #brand span { font-size: 72px; font-weight: 700; letter-spacing: -0.03em; }
+      #title { position: absolute; left: 70px; top: 196px; display: flex; align-items: center; font-size: 176px; font-weight: 700;
+        letter-spacing: -0.05em; line-height: 1; white-space: pre; }
+      #title .v { font-weight: 400; color: #c4633f; }
+      #title .cur { width: 9px; height: 150px; margin-left: 14px; background: #d9a48f; }
+
+      #chip { position: absolute; left: 540px; top: 480px; height: 116px; padding: 0 44px; border-radius: 30px; background: #ffffff;
+        display: flex; align-items: center; gap: 20px; font-size: 52px; letter-spacing: -0.02em; white-space: nowrap;
+        box-shadow: 0 16px 36px rgba(90, 55, 35, 0.1); transform: translateX(-50%); }
+      #chip svg { width: 50px; height: 50px; }
+      #sub { position: absolute; left: 560px; top: 626px; font-size: 38px; color: #6f6964; white-space: nowrap; }
+
+      .btn { position: absolute; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: #ffffff;
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 36px rgba(90, 55, 35, 0.12); }
+      .btn .ico { width: 116px; height: 116px; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 2px rgba(20, 20, 19, 0.08); }
+      .btn .ico img { width: 108%; height: 108%; margin: -4%; display: block; }
+      .btn .oa { width: 104px; height: 104px; }
+      .dim { opacity: 0.55; }
+      #ring { position: absolute; left: 400px; top: 900px; width: 244px; height: 244px; margin: -122px 0 0 -122px; border-radius: 50%; border: 7px solid #d97757; }
+      .nm { position: absolute; width: 280px; margin-left: -140px; text-align: center; font-size: 36px; color: #5f5954; white-space: nowrap; }
+      .sc { position: absolute; width: 280px; margin-left: -140px; text-align: center; font-size: 130px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+
+      #pill { position: absolute; left: 540px; top: 1330px; height: 128px; padding: 0 48px; border-radius: 32px; background: #0b0b0b; color: #ffffff;
+        display: flex; align-items: center; gap: 22px; font-size: 46px; letter-spacing: -0.02em; white-space: nowrap; transform: translateX(-50%); }
+      #pill .ico { width: 72px; height: 72px; border-radius: 18px; overflow: hidden; }
+      #pill .ico img { width: 108%; height: 108%; margin: -4%; display: block; }
+      #pill b { color: #f2b79a; font-weight: 700; }
+      #src { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; font-size: 28px; color: #5a5450; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <svg id="lines" viewBox="0 0 1080 1920">
+        <path d="M540 596 L540 700" />
+        <path d="M540 700 C540 760 150 740 150 800" /><path d="M540 700 C540 760 400 740 400 800" />
+        <path d="M540 700 C540 760 680 740 680 800" /><path d="M540 700 C540 760 930 740 930 800" />
+      </svg>
+      <div id="brand"><img src="assets/claude-orange.svg" alt="Claude" /><span>Claude</span></div>
+      <div id="title"><span>Sonnet</span><span class="v"> 5.5</span><span class="cur"></span></div>
+
+      <div id="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#141413" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
+        <span>Artificial Analysis</span>
+      </div>
+      <div id="sub">Intelligence Index</div>
+
+      <div id="ring"></div>
+      <div class="btn" style="left:150px;top:900px"><div class="ico"><img src="assets/hi-opus.png" alt="" /></div></div>
+      <div class="btn" style="left:400px;top:900px"><div class="ico"><img src="assets/hi-sonnet.png" alt="" /></div></div>
+      <div class="btn dim" style="left:680px;top:900px"><div class="ico"><img src="assets/hi-fable.png" alt="" /></div></div>
+      <div class="btn dim" style="left:930px;top:900px"><img class="oa" src="assets/openai.svg" alt="" /></div>
+      <div class="nm" style="left:150px;top:1036px">Opus 5.5</div>
+      <div class="nm" style="left:400px;top:1036px">Sonnet 5.5</div>
+      <div class="nm" style="left:680px;top:1036px">Fable 5.1</div>
+      <div class="nm" style="left:930px;top:1036px">GPT-6 Astra</div>
+      <div class="sc" style="left:150px;top:1090px">58</div>
+      <div class="sc" style="left:400px;top:1090px;color:#c4633f">56</div>
+      <div class="sc" style="left:680px;top:1090px;color:#8b847e">53</div>
+      <div class="sc" style="left:930px;top:1090px;color:#8b847e">53</div>
+
+      <div id="pill"><div class="ico"><img src="assets/hi-sonnet.png" alt="" /></div><span>Beats <b>Fable 5.1</b> &amp; <b>GPT-6 Astra</b></span></div>
+      <div id="src">Source: Artificial Analysis · Intelligence Index v4.3.2</div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

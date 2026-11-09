@@ -1,0 +1,25 @@
+{
+ "body": [
+  1204,
+  1690
+ ],
+ "head": [
+  383,
+  451
+ ],
+ "head_at": [
+  443.0,
+  31.0
+ ],
+ "pivot_in_head": [
+  238.0,
+  428.0
+ ],
+ "face": [
+  516,
+  239,
+  330,
+  330
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/torvalds.png"
+}

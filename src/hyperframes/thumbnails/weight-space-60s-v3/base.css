@@ -1,0 +1,12 @@
+@font-face{font-family:I;src:url(inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:S;src:url(instrument-serif-latin-400-italic.woff2);font-style:italic}
+*{margin:0;box-sizing:border-box}
+/* 1080x1920. YouTube overlays the Shorts title + view count over the bottom ~380px: keep it empty. */
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#08080a;color:#fff;font-family:I;
+  background-image:radial-gradient(ellipse 78% 40% at 50% 54%,rgba(112,60,255,.30),transparent 72%)}
+h1{position:absolute;left:40px;width:1000px;font:800 206px/.94 I;letter-spacing:-.05em;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border-radius:999px;font:800 44px I;white-space:nowrap}
+.chip.p{background:linear-gradient(135deg,#8a4dff,#6a2ff0);box-shadow:0 12px 40px rgba(116,60,255,.55)}
+.chip.d{background:#15161c;border:3px solid #2b2e3a;color:#9aa0b4}
+.chip img{width:42px;height:42px}
+canvas{position:absolute;left:0;top:0}

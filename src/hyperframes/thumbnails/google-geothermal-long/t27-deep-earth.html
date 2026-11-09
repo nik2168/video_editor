@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- #27 (user concept 2, 11-04): Pichai filling the right half with an amber rim light, DEEP EARTH / CLEAN AI. Screenshot: DPR=1.5 node shot.cjs out.png t27-deep-earth.html -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="tr.css">
+<style>
+  html, body { background: #1C1B1B; }
+  .glow { position: absolute; left: 640px; top: -60px; width: 760px; height: 860px; background: radial-gradient(closest-side, rgba(255,150,40,.42), rgba(255,110,20,.16) 60%, transparent); }
+  .block { position: absolute; left: 10px; width: 640px; top: 128px; text-align: center; }
+  .block .t { position: static; display: block; line-height: 1.04; color: #FFF4D2; font-size: 152px; }
+  .block .t.r { color: #FF2A4D; }
+  .block .gap { height: 26px; }
+  .face { left: 425px; top: 8px; height: 1010px; transform: scaleX(-1); filter: url(#rim) contrast(1.05) saturate(1.05); }
+</style></head><body>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <!-- rim = silhouette minus itself shifted: dx>0 lights the image's left edge, which is the right edge after the mirror -->
+    <filter id="rim" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="20" dy="4" result="o"/>
+      <feComposite in="SourceAlpha" in2="o" operator="out" result="e"/>
+      <feGaussianBlur in="e" stdDeviation="9" result="b"/>
+      <feFlood flood-color="#FFA63C" flood-opacity=".8"/>
+      <feComposite in2="b" operator="in" result="c"/>
+      <feComposite in="c" in2="SourceAlpha" operator="in" result="r"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="r"/></feMerge>
+    </filter>
+  </defs></svg>
+  <div class="glow"></div>
+  <img class="face" src="pichai-serious-clean.png" alt="">
+  <div class="block">
+    <div class="t">Deep</div><div class="t">Earth</div>
+    <div class="gap"></div>
+    <div class="t r">Clean AI</div>
+  </div>
+</body></html>

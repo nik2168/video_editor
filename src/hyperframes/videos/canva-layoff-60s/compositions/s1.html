@@ -1,0 +1,716 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>/* Weight-Space Short: dark/paper stage, word-synced captions with a Figma-style selection box, blur-morph scenes. */
+@font-face { font-family: "ISerif"; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+#s1-root { position: absolute; inset: 0; overflow: hidden; background: #08080a; color: #f2f2f4; font-family: "Inter", sans-serif; }
+.bg { position: absolute; inset: 0; }
+#bgd { background:
+  radial-gradient(ellipse 72% 52% at 46% 46%, rgba(255,255,255,.045), transparent 70%),
+  linear-gradient(rgba(255,255,255,.016) 1px, transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg, rgba(255,255,255,.016) 1px, transparent 1px) 0 0/48px 48px, #08080a; }
+#bgp { background: radial-gradient(ellipse 80% 55% at 46% 40%, #faf9f5 0%, #eeede8 58%, #e2e1da 100%); opacity: 0; }
+.sc { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform-origin: 490px 900px; }
+.sc canvas { position: absolute; left: 0; top: 0; }
+
+/* captions */
+#caps { position: absolute; left: 60px; top: 290px; width: 860px; z-index: 50; }
+.cap { position: absolute; left: 0; top: 0; width: 860px; text-align: center; font: 500 54px/1.2 "Inter", sans-serif; letter-spacing: -.022em; display: none; color: rgba(255,255,255,.6); }
+.cap.big { top: 600px; font-size: 76px; }
+.w { display: inline-block; margin: 0 .12em; }
+.w.b { color: #fff; font-weight: 700; }
+.w.i { font: italic 400 1.24em/1 "ISerif", serif; letter-spacing: -.012em; color: #fff; }
+.w.on { color: #fff; }
+#caps.paper .cap { color: rgba(20,20,22,.52); }
+#caps.paper .w.b, #caps.paper .w.i, #caps.paper .w.on { color: #111114; }
+.sel { position: relative; display: inline-block; margin: 0 .12em; padding: 0 .14em; }
+.sel .w { position: relative; margin: 0 .06em; color: #fff; font-weight: 700; }
+.sel .w.i { font-weight: 400; }
+#caps.paper .sel .w { color: #111114; }
+.box { position: absolute; inset: 2px 0 0 0; background: rgba(82,134,255,.26); border: 3px solid #5b8cff; border-radius: 6px; opacity: 0; transform-origin: left center; }
+.box::before, .box::after { content: ""; position: absolute; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid #5b8cff; }
+.box::before { left: -9px; top: -9px; } .box::after { right: -9px; bottom: -9px; }
+
+/* shared props */
+.card { position: absolute; background: #0e0e12; border: 1px solid rgba(255,255,255,.09); border-radius: 30px; }
+.pill { position: absolute; left: 490px; transform: translateX(-50%); white-space: nowrap; opacity: 0; display: flex; align-items: center; gap: 12px;
+  padding: 16px 28px; border-radius: 40px; font: 600 30px "Inter", sans-serif; background: #16161b; color: #f2f2f4; border: 1px solid rgba(255,255,255,.1); }
+.pill b { color: #7ea6ff; font-weight: 700; } .pill.white { background: #fff; color: #111; border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+.pill.blue { background: #3f77f5; border: 0; color: #fff; } .pill.green { background: #2fbf57; border: 0; color: #06230f; font-weight: 700; }
+.pill.red { background: #2a1214; border-color: #6d2a2e; color: #ff8d86; }
+.pill.ink { background: #fff; color: #333; border: 1px solid #dcdbd4; }
+.astra { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; pointer-events: none; z-index: 9; }
+.astra svg { width: 40px; height: 40px; margin: -4px 0 0 -4px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.astra span { margin: 26px 0 0 -4px; display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; background: linear-gradient(135deg, #8a4dff, #6a2ff0);
+  color: #fff; font: 600 28px "Inter", sans-serif; white-space: nowrap; box-shadow: 0 8px 26px rgba(116,60,255,.5); }
+.astra img { width: 26px; height: 26px; }
+
+/* net card */
+#net .card { left: 100px; top: 540px; width: 780px; height: 680px; }
+.hdr { position: absolute; left: 34px; right: 34px; top: 26px; display: flex; justify-content: space-between; font: 500 28px "Inter", sans-serif; color: #8f8f98; }
+.hdr b { color: #7ea6ff; font-weight: 600; }
+
+/* browser */
+.brw { position: absolute; left: 90px; top: 530px; width: 800px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12); }
+.bar { height: 54px; background: #1a1a1f; display: flex; align-items: center; gap: 9px; padding: 0 20px; }
+.bar i { width: 13px; height: 13px; border-radius: 50%; background: #4b4b53; }
+.bar span { margin-left: 14px; flex: 1; background: #0e0e12; color: #a9a9b2; font: 500 22px "Inter", sans-serif; padding: 7px 18px; border-radius: 16px; }
+.vp { position: relative; height: 590px; overflow: hidden; background: #fff; }
+.pg { position: absolute; left: 0; top: 0; width: 800px; }
+.pg img { display: block; width: 800px; }
+.hl { position: absolute; background: #ffe34d; mix-blend-mode: multiply; transform-origin: left center; transform: scaleX(0); border-radius: 4px; }
+
+/* orb */
+#orb { position: absolute; left: 385px; top: 530px; width: 210px; height: 210px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 30%, #c3a4ff 0%, #8450f5 38%, #4d1fc4 72%, #2c0f85 100%); box-shadow: 0 0 90px rgba(126,70,255,.65), inset 0 -18px 40px rgba(18,0,70,.6); display: flex; align-items: center; justify-content: center; }
+#orb img { width: 96px; height: 96px; opacity: .95; }
+#astlbl { position: absolute; left: 490px; top: 768px; transform: translateX(-50%); font: 600 30px "Inter", sans-serif; color: #e6e0ff; white-space: nowrap; }
+.lbl { position: absolute; font: 500 28px "Inter", sans-serif; color: #8f8f98; white-space: nowrap; }
+
+/* qwen */
+.qw { position: absolute; left: 490px; top: 800px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font: 600 32px "Inter", sans-serif; color: #f2f2f4; white-space: nowrap; }
+.tile { width: 62px; height: 62px; border-radius: 16px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.tile img { width: 44px; height: 44px; }
+.chipw { position: absolute; left: 0; top: 0; padding: 12px 22px; border-radius: 20px; background: #fff; color: #111; font: 600 28px "Inter", sans-serif; white-space: nowrap; opacity: 0; box-shadow: 0 8px 22px rgba(0,0,0,.4); }
+.tb { position: absolute; left: 130px; top: 1230px; width: 720px; }
+.tb .row { display: flex; justify-content: space-between; font: 500 28px "Inter", sans-serif; color: #8f8f98; margin-bottom: 12px; } .tb .row b { color: #f2f2f4; font-weight: 600; }
+.tb .tr { height: 14px; border-radius: 7px; background: #1d1d23; overflow: hidden; } .tb .tr i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #ffae3d, #f0473c); transform-origin: left center; }
+
+/* gauge */
+#gv { position: absolute; left: 90px; top: 760px; width: 800px; text-align: center; font: 800 170px/1 "Inter", sans-serif; letter-spacing: -.04em; color: #fff; }
+#gl { position: absolute; left: 90px; top: 700px; width: 800px; text-align: center; font: 600 30px "Inter", sans-serif; letter-spacing: .06em; color: #8f8f98; }
+#gq { position: absolute; left: 490px; top: 952px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font: 600 28px "Inter", sans-serif; color: #c9c9d1; white-space: nowrap; }
+#gq .tile { width: 42px; height: 42px; border-radius: 11px; } #gq .tile img { width: 30px; height: 30px; }
+
+/* game */
+#gpan { position: absolute; left: 130px; top: 880px; width: 720px; height: 500px; border-radius: 24px; background: #06060a; overflow: hidden; box-shadow: 0 26px 60px rgba(0,0,0,.35); }
+#gpan .top { position: absolute; left: 24px; right: 24px; top: 16px; display: flex; justify-content: space-between; align-items: center; color: #fff; font: 700 30px "Inter", sans-serif; z-index: 2; }
+#gpan .top small { font: 600 24px "Inter", sans-serif; letter-spacing: .14em; color: #8f8f98; margin-right: 12px; }
+#gpan .top em { font: 600 26px "Inter", sans-serif; font-style: normal; color: #d9ccff; background: rgba(122,70,255,.22); padding: 7px 14px; border-radius: 14px; display: flex; gap: 8px; align-items: center; }
+#gpan .top em img { width: 22px; height: 22px; }
+#b517 { position: absolute; left: 130px; top: 1030px; width: 720px; text-align: center; font: 800 210px/1 "Inter", sans-serif; letter-spacing: -.03em; color: #fff; opacity: 0; text-shadow: 0 0 34px #ffcf6a, 0 0 90px #ff9d2e; }
+#tagz { position: absolute; left: 0; top: 0; padding: 12px 24px; border-radius: 22px; background: #111; color: #fff; font: 600 28px "Inter", sans-serif; white-space: nowrap; opacity: 0; }
+
+/* bars */
+.barv { position: absolute; bottom: 650px; width: 260px; border-radius: 16px 16px 0 0; transform-origin: bottom center; }
+#ba { left: 150px; height: 620px; background: linear-gradient(#a06bff, #6a2ff0); }
+#bb { left: 570px; height: 30px; background: #55554f; transform: scaleY(0); }
+#bl { position: absolute; left: 100px; top: 1270px; width: 780px; height: 3px; background: #c9c8c0; }
+.cn { position: absolute; width: 360px; text-align: center; color: #1a1a1c; font: 700 30px "Inter", sans-serif; top: 1286px; } .cn small { display: block; font: 500 28px "Inter", sans-serif; color: #77776f; margin-top: 6px; }
+#na { position: absolute; left: 100px; top: 530px; width: 360px; text-align: center; font: 800 100px/1 "Inter", sans-serif; letter-spacing: -.03em; color: #6a2ff0; }
+#nb { position: absolute; left: 520px; top: 1130px; width: 360px; text-align: center; font: 800 100px/1 "Inter", sans-serif; letter-spacing: -.03em; color: #33332f; opacity: 0; }
+
+/* program */
+#prg .card { left: 100px; top: 560px; width: 780px; height: 640px; }
+.sw { position: absolute; left: 0; right: 0; top: 74px; display: flex; justify-content: center; align-items: center; gap: 26px; font: 500 58px "Inter", sans-serif; color: #8f8f98; }
+.sw .a { padding: 14px 40px; border-radius: 50px; background: #1d1d23; } .sw .c { padding: 10px 50px 16px; border-radius: 50px; background: #39e06a; color: #06230f; font: italic 400 76px/1 "ISerif", serif; box-shadow: 0 0 50px rgba(57,224,106,.4); }
+.rw { position: absolute; left: 0; right: 0; height: 110px; display: flex; align-items: center; gap: 20px; padding: 0 34px; font: 600 31px "Inter", sans-serif; color: #e6e6ea; border-top: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
+.rw u { text-decoration: none; font: 700 24px "Inter", sans-serif; padding: 7px 14px; border-radius: 12px; background: #24242b; color: #a9a9b2; }
+.rw.n { background: rgba(57,224,106,.1); } .rw.n u { background: #39e06a; color: #06230f; }
+.ft { position: absolute; left: 34px; bottom: 26px; font: 500 28px "Inter", sans-serif; color: #6f6f78; }
+
+/* cta */
+#cc { left: 100px; top: 560px; width: 780px; height: 640px; }
+#cc h4 { position: absolute; left: 36px; top: 30px; font: 700 36px "Inter", sans-serif; color: #fff; }
+.pin { position: absolute; left: 24px; right: 24px; top: 104px; height: 262px; border-radius: 20px; padding: 20px 20px; }
+.pinby { display: flex; gap: 10px; align-items: center; font: 500 28px "Inter", sans-serif; color: #a9a9b2; margin-left: 92px; }
+.pinby svg { width: 24px; height: 24px; }
+.av { position: absolute; left: 20px; top: 56px; width: 74px; height: 74px; border-radius: 50%; background: #fff; color: #0a0a0a; font: 800 44px/70px "Inter", sans-serif; text-align: center; }
+.cmt { margin: 10px 0 0 92px; font: 500 30px/1.34 "Inter", sans-serif; color: #f2f2f4; }
+.cmt b { display: block; font-weight: 600; color: #a9a9b2; font-size: 28px; margin-bottom: 4px; }
+.cmt a { color: #6ea8ff; display: block; font-size: 29px; font-weight: 600; }
+.sk { position: absolute; left: 44px; height: 22px; border-radius: 11px; background: #1d1d23; }
+#ring3 { position: absolute; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 4px solid #7ea6ff; opacity: 0; }
+
+/* v2: beats that follow the reference */
+#mark { position: absolute; left: 60px; top: 1660px; width: 860px; text-align: center; font: 500 34px "Inter", sans-serif; color: rgba(255,255,255,.42); z-index: 40; }
+#mark.paper { color: rgba(20,20,22,.5); }
+.cap { line-height: 1.16; }
+.hbox { position: absolute; background: rgba(82,134,255,.18); border: 3px solid #4f80f5; border-radius: 5px; opacity: 0; }
+.hbox::before, .hbox::after { content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid #4f80f5; }
+.hbox::before { left: -8px; top: -8px; } .hbox::after { right: -8px; bottom: -8px; }
+#orb .dash { width: 96px; height: 13px; border-radius: 7px; background: #fff; box-shadow: 0 0 22px rgba(255,255,255,.75); }
+#astlbl { display: flex; align-items: center; gap: 12px; } #astlbl i { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; } #astlbl img { width: 28px; height: 28px; }
+#bk { position: absolute; left: 240px; top: 846px; width: 500px; height: 118px; border-radius: 26px; background: #fff; color: #111; display: flex; align-items: center; gap: 20px; padding: 0 24px; opacity: 0; box-shadow: 0 16px 40px rgba(0,0,0,.5); z-index: 5; }
+#bk canvas { position: static; width: 84px; height: 84px; border-radius: 14px; }
+#bk div { flex: 1; font: 500 26px/1 "Inter", sans-serif; color: #66666e; } #bk div b { display: block; margin-top: 2px; font: italic 400 58px/1 "ISerif", serif; color: #111; }
+#bk em { font: 700 34px "Inter", sans-serif; font-style: normal; color: #1fae4a; }
+#six { position: absolute; left: 640px; top: 548px; padding: 12px 26px; border-radius: 34px; background: linear-gradient(135deg, #ffcf5c, #f4a92a); color: #2a1a00; font: 800 52px "Inter", sans-serif; opacity: 0; display: flex; align-items: baseline; gap: 8px; box-shadow: 0 0 44px rgba(255,190,70,.5); }
+#six small { font: 700 26px "Inter", sans-serif; }
+#ncov { position: absolute; left: 0; width: 800px; background: #fff; }
+.sw .a { position: relative; } .sw .a::after { content: ""; position: absolute; left: 22px; right: 22px; top: 50%; height: 6px; border-radius: 3px; background: #ff6b61; transform: scaleX(var(--k, 0)); transform-origin: left center; }
+.rw.st { color: #ff8d86; text-decoration: line-through; text-decoration-thickness: 3px; }
+#prof { position: absolute; left: 100px; top: 620px; width: 780px; height: 232px; }
+#prof .av { left: 28px; top: 26px; width: 104px; height: 104px; font: 800 62px/98px "Inter", sans-serif; }
+#prof h5 { position: absolute; left: 156px; top: 28px; font: 700 40px "Inter", sans-serif; color: #fff; } #prof p { position: absolute; left: 156px; top: 80px; font: 500 28px "Inter", sans-serif; color: #a9a9b2; white-space: nowrap; }
+#sub { position: absolute; left: 28px; right: 28px; top: 150px; height: 62px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font: 700 30px "Inter", sans-serif; background: #3f77f5; color: #fff; }
+#sub.done { background: #24242b; color: #d9d9df; }
+#cm { position: absolute; left: 100px; top: 870px; width: 780px; height: 450px; opacity: 0; }
+#cm h6 { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font: 700 30px "Inter", sans-serif; color: #fff; }
+#mine, #rep { position: absolute; left: 32px; right: 32px; opacity: 0; display: flex; gap: 16px; align-items: flex-start; color: #e6e6ea; font: 500 28px "Inter", sans-serif; }
+#mine { top: 196px; } #rep { top: 276px; } #mine u { text-decoration: none; padding: 4px 16px; border-radius: 10px; background: #fff; color: #111; font-weight: 800; } .sm { width: 46px; height: 46px; flex: none; border-radius: 50%; background: #2c2c34; color: #cfcfd6; text-align: center; font: 700 26px/46px "Inter", sans-serif; } .sm.me { background: #fff; color: #0a0a0a; font-weight: 800; }
+#inp { position: absolute; left: 24px; right: 24px; bottom: 22px; height: 70px; border-radius: 35px; background: #1b1b21; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; font: 600 30px "Inter", sans-serif; color: #fff; }
+#inp i { width: 46px; height: 46px; border-radius: 50%; background: #3f77f5; }
+#ban { position: absolute; left: 100px; top: 500px; width: 780px; height: 104px; opacity: 0; display: flex; align-items: center; gap: 18px; padding: 0 22px; }
+#ban .sm { width: 62px; height: 62px; font-size: 36px; line-height: 62px; } #ban p { font: 600 28px/1.25 "Inter", sans-serif; color: #fff; white-space: nowrap; overflow: hidden; } #ban p span { display: block; color: #6ea8ff; font-weight: 500; }
+
+/* ---- Canva layoff Short ---- */
+#hk .lg { position: absolute; left: 290px; top: 470px; width: 400px; height: 135px; border-radius: 28px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+#hk .lg img { width: 330px; display: block; }
+#hk #big { position: absolute; left: 90px; top: 625px; width: 800px; text-align: center; font: 800 236px/1 "Inter", sans-serif; letter-spacing: -.045em; color: #fff; }
+#hk #bigs { position: absolute; left: 90px; top: 872px; width: 800px; text-align: center; font: 600 36px "Inter", sans-serif; color: #8f8f98; letter-spacing: .02em; }
+#hk .pill { top: 1450px; }
+.pill.org { background: #ff7a45; border: 0; color: #2a0f00; font-weight: 800; }
+#qt .who { position: absolute; left: 90px; top: 450px; display: flex; align-items: center; gap: 22px; opacity: 0; }
+#qt .who img { width: 118px; height: 118px; border-radius: 50%; object-fit: cover; object-position: 50% 8%; background: #fff; border: 4px solid #fff; }
+#qt .who b { display: block; font: 700 40px "Inter", sans-serif; color: #fff; } #qt .who small { display: block; font: 500 28px "Inter", sans-serif; color: #8f8f98; margin-top: 4px; }
+#qt .brw { top: 620px; } #qt .vp { height: 340px; } #fh .vp { height: 560px; }
+#org { position: absolute; left: 0; top: 0; }
+#pk .hd { position: absolute; left: 490px; top: 442px; transform: translateX(-50%); white-space: nowrap; }
+.pc { position: absolute; left: 100px; width: 780px; height: 150px; border-radius: 28px; background: #0e0e12; border: 1px solid rgba(255,255,255,.09); display: flex; align-items: center; gap: 26px; padding: 0 28px; opacity: 0; }
+.pc .tl { width: 98px; height: 98px; border-radius: 24px; flex: none; display: flex; align-items: center; justify-content: center; font: 800 40px "Inter", sans-serif; letter-spacing: -.03em; color: #fff; }
+.pc .tl svg { width: 52px; height: 52px; }
+.pc h3 { font: 700 40px/1.1 "Inter", sans-serif; color: #fff; letter-spacing: -.02em; } .pc h3 b { color: #7ea6ff; font-weight: 800; }
+.pc p { font: 500 27px/1.2 "Inter", sans-serif; color: #8f8f98; margin-top: 8px; }
+.pc.on { border-color: #5b8cff; box-shadow: 0 0 0 3px rgba(91,140,255,.35), 0 0 50px rgba(91,140,255,.25); }
+.astra.cv span { background: #fff; padding: 8px 16px; box-shadow: 0 8px 26px rgba(0,0,0,.45); } .astra.cv img { width: auto; height: 32px; }
+#wh canvas { position: absolute; left: 0; top: 0; } #wh #qq { position: absolute; left: 90px; top: 800px; width: 800px; text-align: center; font: 800 250px/1 "Inter", sans-serif; color: #fff; opacity: 0; text-shadow: 0 0 60px rgba(255,255,255,.4); }
+#wh .pill { top: 1230px; }
+#mc { text-align: center; }
+#mc .q { position: absolute; left: 70px; width: 840px; top: 520px; color: #111114; }
+#mc .qm { font: italic 400 380px/.7 "ISerif", serif; color: #8a877b; height: 190px; display: block; }
+#mc .qt { font: italic 400 112px/1.12 "ISerif", serif; letter-spacing: -.01em; display: block; margin-top: 30px; }
+#mc .qt .mk { background: linear-gradient(#ffe34d, #ffe34d) 0 74% / var(--k, 0%) 52% no-repeat; padding: 0 .06em; }
+#mc .src { position: absolute; left: 490px; top: 1210px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 14px 28px; border-radius: 40px; background: #fff; border: 1px solid #dcdbd4; font: 600 32px "Inter", sans-serif; color: #333; white-space: nowrap; opacity: 0; }
+#mc .src i { width: 44px; height: 44px; border-radius: 10px; background: #111114; color: #fff; font: 800 28px/44px "Inter", sans-serif; font-style: normal; text-align: center; }
+
+#pBig { position: absolute; left: 90px; top: 740px; width: 800px; text-align: center; font: italic 400 150px/1.05 "ISerif", serif; color: #fff; opacity: 0; letter-spacing: -.01em; }
+</style>
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="41.333" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="bgd" class="bg"></div>
+        <div id="bgp" class="bg"></div>
+
+        <div id="hk" class="sc"><div class="lg"><img src="assets/img/canva.jpg" alt="" /></div><div id="big">1,271</div><div id="bigs">employees affected</div><canvas id="cH"></canvas>
+          <div class="pill org" id="p22">22% of the company</div></div>
+
+        <div id="fh" class="sc"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>fortune.com/2026/11/06/canva-layoffs-severance-package</span></div>
+          <div class="vp"><div class="pg" id="pg1"><img src="assets/img/fort-head.png" alt="" /><div class="hl" id="h1" style="left:277px;top:114px;width:78px;height:39px"></div><div class="hl" id="h2" style="left:89px;top:312px;width:199px;height:24px"></div></div></div></div></div>
+
+        <div id="qt" class="sc"><canvas id="org" width="1080" height="1920"></canvas><div class="who" id="who"><img src="assets/img/perkins.png" alt="" /><div><b>Melanie Perkins</b><small>Canva co-founder &amp; CEO</small></div></div>
+          <div class="brw"><div class="bar"><i></i><i></i><i></i><span>fortune.com/2026/11/06/canva-layoffs-severance-package</span></div>
+          <div class="vp"><div class="pg" id="pg2"><img src="assets/img/fort-slowed.png" alt="" /><div class="hl" id="h3" style="left:664px;top:30px;width:97px;height:24px"></div><div class="hl" id="h4" style="left:0px;top:59px;width:286px;height:24px"></div><div class="hl" id="h5" style="left:356px;top:256px;width:387px;height:24px"></div><div class="hl" id="h6" style="left:0px;top:284px;width:134px;height:24px"></div></div></div></div></div>
+
+        <div id="pk" class="sc"><div id="pBig">the exit package</div><div class="pill hd" id="pHd" style="left:490px">What leaving Canva gets you</div>
+          <div class="pc" id="c0" style="top:520px"><div class="tl" style="background:#3f77f5">6 mo</div><div><h3>At least <b>6 months</b> of salary</h3><p>wherever you live</p></div></div>
+          <div class="pc" id="c1" style="top:690px"><div class="tl" style="background:#2fbf57"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></div><div><h3><b>12 months</b> of healthcare</h3><p>where Canva already provides it</p></div></div>
+          <div class="pc" id="c2" style="top:860px"><div class="tl" style="background:#8a4dff">1:1</div><div><h3>Career <b>coaching</b></h3><p>one-on-one, plus interview prep</p></div></div>
+          <div class="pc" id="c3" style="top:1030px"><div class="tl" style="background:#55555f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="5" width="15" height="10" rx="1.500"/><path d="M2.500 19h19"/></svg></div><div><h3>Keep your <b>MacBook</b></h3><p>one-year vesting cliff removed</p></div></div>
+          <div class="pc" id="c4" style="top:1200px"><div class="tl" style="background:linear-gradient(135deg,#ffcf5c,#f4a92a);color:#2a1a00">$10K</div><div><h3><b>$10,000</b> grant</h3><p>start a business or project · no equity taken</p></div></div>
+          <div class="astra cv" id="aPk"></div></div>
+
+        <div id="wh" class="sc"><canvas id="cW"></canvas><div id="qq">?</div>
+          <div class="pill green" id="w1" style="left:290px;top:1220px">new role</div>
+          <div class="pill blue" id="w2" style="left:690px;top:1220px">move to Sydney</div>
+          <div class="pill red" id="w3" style="top:1320px">how many actually leave: not said</div></div>
+
+        <div id="mc" class="sc"><div class="q"><span class="qm">“</span><span class="qt">a <span class="mk" id="mk">master class</span> in how to handle layoffs</span></div>
+          <div class="src" id="src"><i>F</i>Fortune headline, Nov 6</div></div>
+
+        <div id="mark">@codenik</div>
+        <div id="caps"></div>
+        <audio id="s1-vo" src="assets/voice/s1.wav" data-start="0.15" data-duration="39.668" data-track-index="10" data-volume="1" data-audio-group="voiceover"></audio>
+        <audio id="s1-sfx" src="assets/sfx/s1.wav" data-start="0" data-duration="41.333" data-track-index="12" data-volume="1" data-audio-group="sfx"></audio>
+      </div>
+
+      <script>
+        /* Rate Limiter explained: shared runtime helpers (inlined into every section by build/assemble.py).
+   Everything that changes every frame (particle titles, counters, buckets) is a pure function of the
+   section time t, drawn from one proxy "clock" tween, so seeking anywhere renders the same frame. */
+window.RL = window.RL || (function () {
+  const BLUE = "#0A84FF";
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const E = {
+    lin: (p) => p,
+    o2: (p) => 1 - (1 - p) * (1 - p),
+    o3: (p) => 1 - Math.pow(1 - p, 3),
+    o4: (p) => 1 - Math.pow(1 - p, 4),
+    io2: (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2),
+    io3: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+    i2: (p) => p * p,
+  };
+
+  function rng(seed) {
+    let s = (seed * 2654435761) >>> 0 || 1;
+    return () => {
+      s ^= s << 13; s >>>= 0;
+      s ^= s >> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  // keys: [[t, value, ease?], ...] -> value at time t (holds the ends)
+  function keys(ks, t) {
+    if (t <= ks[0][0]) return ks[0][1];
+    for (let i = 1; i < ks.length; i++) {
+      if (t < ks[i][0]) {
+        const [t0, v0] = ks[i - 1];
+        const [t1, v1, ease] = ks[i];
+        return lerp(v0, v1, (E[ease || "io2"])((t - t0) / (t1 - t0)));
+      }
+    }
+    return ks[ks.length - 1][1];
+  }
+
+  // ---- word cues from the section's whisper words -------------------------------------
+  const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9.']/g, "").replace(/\.$/, "");
+  function cues(words, offset) {
+    const toks = words.map((w) => ({ t: w.start + offset, e: w.end + offset, n: norm(w.text) }));
+    function find(phrase, after) {
+      const q = phrase.split(/\s+/).map(norm);
+      for (let i = 0; i < toks.length; i++) {
+        if (toks[i].t < (after || 0) - 0.001) continue;
+        if (q.every((x, k) => toks[i + k] && toks[i + k].n === x)) return [toks[i].t, toks[i + q.length - 1].e];
+      }
+      throw new Error("cue not found: '" + phrase + "' after " + after);
+    }
+    const at = (phrase, after) => find(phrase, after)[0];
+    at.end = (phrase, after) => find(phrase, after)[1];
+    return at;
+  }
+
+  // ---- icons (24x24, stroke) ---------------------------------------------------------
+  const P = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.8"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    server: '<rect x="4" y="4" width="16" height="7" rx="1.8"/><rect x="4" y="13" width="16" height="7" rx="1.8"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+    db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>',
+    x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4.2M12 17.2h.01"/>',
+    bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M15.5 7.5l2.5 2.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.7 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.7-3.8-9S9.4 5.6 12 3z"/>',
+    id: '<rect x="3" y="5" width="18" height="14" rx="2.2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10h4M14.5 13.5h3"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    code: '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/>',
+    ff: '<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>',
+    replay: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
+    drop: '<path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.2 5.5-9.8z"/>',
+    file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/>',
+    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+    question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8M12 17.2h.01"/>',
+    terminal: '<rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M7 9l3 3-3 3M12.5 15H17"/>',
+    queue: '<rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/>',
+  };
+  const svg = (name, sw) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round">${P[name] || ""}</svg>`;
+  function icons(root) {
+    root.querySelectorAll("[data-i]").forEach((el) => {
+      el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-i"), el.getAttribute("data-sw")));
+    });
+  }
+
+  // ---- particle (dot-matrix) titles ----------------------------------------------------
+  // add({ text, x, y, size, weight, step, r, seed, tIn, inDur, tOut, outDur, blue, align })
+  function sample(o) {
+    const c = document.createElement("canvas");
+    const g = c.getContext("2d");
+    const font = `${o.weight || 800} ${o.size}px ${o.font || "Inter"}`;
+    g.font = font;
+    if (o.ls != null) g.letterSpacing = o.ls + "px";
+    const w = Math.ceil(g.measureText(o.text).width) + 24;
+    const h = Math.ceil(o.size * 1.35);
+    c.width = w; c.height = h;
+    g.font = font;
+    if (o.ls != null) g.letterSpacing = o.ls + "px";
+    g.textBaseline = "middle";
+    g.fillStyle = "#fff";
+    g.fillText(o.text, 12, h / 2 + o.size * 0.04);
+    const data = g.getImageData(0, 0, w, h).data;
+    const pts = [];
+    const st = o.step;
+    for (let y = st / 2; y < h; y += st) {
+      for (let x = st / 2; x < w; x += st) {
+        if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 120) pts.push([x - w / 2, y - h / 2]);
+      }
+    }
+    return { pts, w, h };
+  }
+
+  function Particles(canvas) {
+    const ctx = canvas.getContext("2d");
+    canvas.width = 1080; canvas.height = 1920;
+    const titles = [];
+    const extra = [];
+    function add(o) {
+      o = Object.assign({ weight: 800, step: 8, r: 2.7, seed: 7, inDur: 1.1, outDur: 0.8, blue: 0.1, dim: 0.22, spread: 1, drift: 1 }, o);
+      const s = sample(o);
+      const R = rng(o.seed);
+      const ax = o.align === "left" ? o.x + s.w / 2 : o.x;
+      const sx = (s.w * 0.45 + 160) * o.spread, sy = (o.size * 0.9 + 60) * o.spread;
+      o.dots = s.pts.map(([px, py]) => {
+        const k = R();
+        return {
+          x: ax + px, y: o.y + py,
+          ox: (R() - 0.5) * 2 * sx, oy: (R() - 0.5) * 2 * sy,
+          d: R() * 0.55 + ((px + s.w / 2) / s.w) * 0.25,
+          vx: (110 + R() * 300) * o.drift, vy: (R() - 0.5) * 140,
+          od: R(),
+          c: k < o.blue ? BLUE : k < o.blue + o.dim ? "#6e6e6e" : "#dedede",
+          ph: R() * 6.283,
+          rr: o.r * (0.85 + R() * 0.3),
+        };
+      });
+      titles.push(o);
+      return o;
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const f of extra) f(ctx, t);
+      for (const o of titles) {
+        if (t < o.tIn) continue;
+        if (o.tOut != null && t > o.tOut + o.outDur) continue;
+        const ind = o.inDur;
+        for (const d of o.dots) {
+          const p = clamp01((t - o.tIn - d.d * ind * 0.45) / (ind * 0.55));
+          if (p <= 0) continue;
+          const e = E.o4(p);
+          let x = d.x + d.ox * (1 - e), y = d.y + d.oy * (1 - e);
+          let a = Math.min(1, p * 1.6) * (0.8 + 0.2 * Math.sin(t * 3.2 + d.ph));
+          let r = d.rr * (1 + (1 - e) * 0.9);
+          if (o.tOut != null && t > o.tOut) {
+            const q = clamp01((t - o.tOut - d.od * o.outDur * 0.4) / (o.outDur * 0.6));
+            const qe = q * q;
+            x += d.vx * qe; y += d.vy * qe;
+            a *= 1 - q;
+          }
+          if (a <= 0.01) continue;
+          ctx.globalAlpha = a;
+          ctx.fillStyle = d.c;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    return { add, draw, ctx, extra };
+  }
+
+  // ---- scene: one clock drives every per-frame binding ----------------------------------
+  function scene(D) {
+    const binds = [];
+    return {
+      bind(fn) { binds.push(fn); },
+      text(el, ks, fmt) { binds.push((t) => { el.textContent = fmt(keys(ks, t)); }); },
+      attach(tl) {
+        const clock = { t: 0 };
+        const run = () => { for (const f of binds) f(clock.t); };
+        tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: run, immediateRender: false }, 0);
+        run();
+      },
+    };
+  }
+
+  // a request dot travelling a straight hop: fades in at a, out at b
+  function hop(tl, el, a, b, t, dur, ease) {
+    tl.fromTo(el, { x: a[0], y: a[1], opacity: 0 }, { x: b[0], y: b[1], duration: dur, ease: ease || "power1.inOut", immediateRender: false }, t);
+    tl.to(el, { opacity: 1, duration: Math.min(0.08, dur / 4) }, t);
+    tl.to(el, { opacity: 0, duration: Math.min(0.1, dur / 4) }, t + dur - Math.min(0.1, dur / 4));
+  }
+
+  // tokens bucket on a canvas: outline + up to `cap` balls (fraction = pie)
+  function bucket(ctx, o, tokens, alpha) {
+    const { cx, top, wTop, wBot, h } = o;
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = "#e8e8e8";
+    ctx.lineWidth = 4;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - wTop / 2 - 10, top); ctx.lineTo(cx + wTop / 2 + 10, top);
+    ctx.stroke();
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - wTop / 2, top);
+    ctx.lineTo(cx - wBot / 2, top + h - 14);
+    ctx.quadraticCurveTo(cx - wBot / 2 + 1, top + h, cx - wBot / 2 + 16, top + h);
+    ctx.lineTo(cx + wBot / 2 - 16, top + h);
+    ctx.quadraticCurveTo(cx + wBot / 2 - 1, top + h, cx + wBot / 2, top + h - 14);
+    ctx.lineTo(cx + wTop / 2, top);
+    ctx.stroke();
+    if (o.handle !== false) {
+      ctx.setLineDash([2, 10]);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#5a5a5a";
+      ctx.beginPath();
+      ctx.ellipse(cx, top, wTop / 2 - 8, h * 0.33, 0, Math.PI, 2 * Math.PI);
+      ctx.stroke();
+    }
+    if (o.maxLine) {
+      ctx.setLineDash([7, 8]);
+      ctx.strokeStyle = "#8a8a8a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - wTop / 2 + 8, top + 22); ctx.lineTo(cx + wTop / 2 - 8, top + 22);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // balls, bottom-up rows
+    const br = o.ball || 12, pitch = br * 2 + 5;
+    const n = Math.max(0, tokens);
+    let left = n;
+    let row = 0;
+    ctx.fillStyle = o.ballColor || "#f2f2f2";
+    while (left > 0 && row < 40) {
+      const y = top + h - 12 - br - row * pitch;
+      const fr = (top + h - y) / h;
+      const wAt = wBot + (wTop - wBot) * fr - 30;
+      const per = Math.max(1, Math.floor(wAt / pitch));
+      const cnt = Math.min(per, Math.ceil(left));
+      const x0 = cx - ((per - 1) * pitch) / 2;
+      for (let i = 0; i < cnt; i++) {
+        const v = Math.min(1, left - i);
+        const x = x0 + i * pitch;
+        ctx.beginPath();
+        if (v >= 0.999) ctx.arc(x, y, br, 0, 6.2832);
+        else { ctx.moveTo(x, y); ctx.arc(x, y, br, -Math.PI / 2, -Math.PI / 2 + v * 6.2832); ctx.closePath(); }
+        ctx.fill();
+      }
+      left -= cnt;
+      row++;
+    }
+    ctx.restore();
+  }
+
+  // point on a parabola-like arc from a to b peaking `lift` px above the higher end
+  function arc(a, b, p, lift) {
+    const x = lerp(a[0], b[0], p);
+    const y = lerp(a[1], b[1], p) - Math.sin(Math.PI * p) * lift;
+    return [x, y];
+  }
+
+  // request dots flying straight hops on the canvas: [{ a:[x,y], b:[x,y], t, d, c? }]
+  function flights(list) {
+    return (ctx, t) => {
+      for (const f of list) {
+        const p = (t - f.t) / f.d;
+        if (p < 0 || p > 1) continue;
+        const e = f.ease ? E[f.ease](p) : p;
+        const x = lerp(f.a[0], f.b[0], e), y = lerp(f.a[1], f.b[1], e);
+        ctx.globalAlpha = Math.min(1, p * 8, (1 - p) * (f.hold ? 1e9 : 8));
+        ctx.fillStyle = f.c || BLUE;
+        ctx.shadowColor = f.c || BLUE;
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.arc(x, y, f.r || 8, 0, 6.2832);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      ctx.globalAlpha = 1;
+    };
+  }
+  // dotted connector on the canvas
+  function dotline(ctx, a, b, alpha, color, gap) {
+    if (alpha <= 0) return;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = Math.max(1, Math.floor(L / (gap || 13)));
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color || "#3c3c3c";
+    for (let i = 0; i <= n; i++) {
+      ctx.beginPath();
+      ctx.arc(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n), 1.9, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  // 0..1 visibility window with fades
+  const win = (t, a, b, fi, fo) => Math.min(clamp01((t - a) / (fi || 0.3)), clamp01((b - t) / (fo || 0.3)));
+
+  return { BLUE, E, rng, keys, cues, icons, svg, Particles, scene, hop, bucket, arc, clamp01, lerp, flights, dotline, win };
+})();
+
+        (function () {
+          const D = 41.333, VO = 0.15;
+          const WORDS = [{"text":"Canva","start":0.1,"end":0.39},{"text":"just","start":0.4,"end":0.72},{"text":"told","start":0.72,"end":1.04},{"text":"1,271","start":1.04,"end":2.17},{"text":"people","start":2.17,"end":2.7},{"text":"their","start":2.7,"end":3.02},{"text":"jobs","start":3.02,"end":3.26},{"text":"are","start":3.33,"end":3.47},{"text":"changing.","start":3.47,"end":4.02},{"text":"That's","start":4.12,"end":4.41},{"text":"22%","start":4.42,"end":4.89},{"text":"of","start":4.89,"end":5.02},{"text":"the","start":5.02,"end":5.22},{"text":"company,","start":5.22,"end":5.84},{"text":"and","start":5.94,"end":6.01},{"text":"everyone","start":6.01,"end":6.36},{"text":"is","start":6.49,"end":6.58},{"text":"praising","start":6.58,"end":7.04},{"text":"how","start":7.04,"end":7.21},{"text":"they","start":7.21,"end":7.44},{"text":"did","start":7.44,"end":7.61},{"text":"it.","start":7.61,"end":7.92},{"text":"The","start":8.02,"end":8.09},{"text":"founder,","start":8.09,"end":8.6},{"text":"Melanie","start":8.6,"end":8.99},{"text":"Perkins,","start":9.0,"end":9.52},{"text":"said,","start":9.52,"end":10.06},{"text":"growth","start":10.16,"end":10.48},{"text":"slowed","start":10.49,"end":10.92},{"text":"this","start":10.92,"end":11.14},{"text":"year","start":11.21,"end":11.5},{"text":"for","start":11.5,"end":11.71},{"text":"the","start":11.71,"end":11.92},{"text":"first","start":11.92,"end":12.28},{"text":"time","start":12.28,"end":12.57},{"text":"in","start":12.57,"end":12.71},{"text":"a","start":12.71,"end":12.76},{"text":"decade.","start":12.78,"end":13.48},{"text":"So","start":13.48,"end":13.58},{"text":"they're","start":13.58,"end":13.95},{"text":"cutting","start":13.95,"end":14.33},{"text":"layers","start":14.33,"end":14.68},{"text":"and","start":14.68,"end":14.86},{"text":"merging","start":14.86,"end":15.28},{"text":"teams","start":15.28,"end":15.59},{"text":"that","start":15.6,"end":15.86},{"text":"overlap.","start":15.86,"end":16.52},{"text":"But","start":16.62,"end":16.71},{"text":"look","start":16.71,"end":16.97},{"text":"at","start":16.97,"end":17.05},{"text":"what","start":17.17,"end":17.36},{"text":"you","start":17.36,"end":17.55},{"text":"get","start":17.55,"end":17.74},{"text":"when","start":17.74,"end":18.0},{"text":"you","start":18.0,"end":18.19},{"text":"leave.","start":18.19,"end":18.56},{"text":"At","start":18.66,"end":18.7},{"text":"least","start":18.7,"end":19.04},{"text":"six","start":19.04,"end":19.25},{"text":"months","start":19.25,"end":19.64},{"text":"of","start":19.71,"end":19.8},{"text":"salary,","start":19.8,"end":20.32},{"text":"no","start":20.32,"end":20.42},{"text":"matter","start":20.42,"end":20.7},{"text":"where","start":20.7,"end":20.94},{"text":"you","start":20.94,"end":21.08},{"text":"live.","start":21.08,"end":21.4},{"text":"A","start":21.4,"end":21.54},{"text":"full","start":21.54,"end":21.75},{"text":"year","start":21.75,"end":21.97},{"text":"of","start":22.09,"end":22.12},{"text":"healthcare,","start":22.12,"end":22.91},{"text":"where","start":22.91,"end":23.2},{"text":"Canva","start":23.2,"end":23.48},{"text":"already","start":23.48,"end":23.88},{"text":"covers","start":23.88,"end":24.22},{"text":"it.","start":24.22,"end":24.53},{"text":"One-on-one","start":24.64,"end":25.09},{"text":"career","start":25.19,"end":25.42},{"text":"coaching.","start":25.43,"end":26.04},{"text":"You","start":26.18,"end":26.27},{"text":"even","start":26.27,"end":26.52},{"text":"keep","start":26.52,"end":26.77},{"text":"your","start":26.77,"end":27.02},{"text":"MacBook.","start":27.02,"end":27.68},{"text":"And","start":27.78,"end":27.86},{"text":"there's","start":27.86,"end":28.21},{"text":"a","start":28.33,"end":28.34},{"text":"$10,000","start":28.34,"end":29.43},{"text":"grant","start":29.43,"end":29.73},{"text":"to","start":29.73,"end":29.85},{"text":"start","start":29.85,"end":30.2},{"text":"a","start":30.2,"end":30.23},{"text":"business","start":30.29,"end":30.68},{"text":"or","start":30.78,"end":30.81},{"text":"a","start":30.81,"end":30.87},{"text":"project","start":30.87,"end":31.2},{"text":"of","start":31.33,"end":31.46},{"text":"your","start":31.46,"end":31.72},{"text":"own","start":31.72,"end":31.92},{"text":"with","start":31.92,"end":32.18},{"text":"no","start":32.18,"end":32.31},{"text":"equity","start":32.31,"end":32.7},{"text":"taken.","start":32.7,"end":33.23},{"text":"Canva","start":33.38,"end":33.63},{"text":"hasn't","start":33.63,"end":34.06},{"text":"said","start":34.06,"end":34.35},{"text":"how","start":34.35,"end":34.56},{"text":"many","start":34.56,"end":34.78},{"text":"people","start":34.87,"end":35.27},{"text":"actually","start":35.29,"end":35.83},{"text":"leave,","start":35.89,"end":36.28},{"text":"but","start":36.38,"end":36.44},{"text":"LinkedIn","start":36.44,"end":36.81},{"text":"is","start":36.93,"end":37.0},{"text":"calling","start":37.0,"end":37.36},{"text":"it","start":37.43,"end":37.52},{"text":"a","start":37.52,"end":37.59},{"text":"masterclass","start":37.59,"end":38.39},{"text":"in","start":38.5,"end":38.52},{"text":"how","start":38.52,"end":38.7},{"text":"to","start":38.7,"end":38.82},{"text":"handle","start":38.82,"end":39.18},{"text":"layoffs.","start":39.18,"end":39.8}];
+          const root = document.getElementById("s1-root");
+          const $ = (s) => root.querySelector(s);
+          const at = RL.cues(WORDS, VO), { keys, win, lerp, clamp01, E, rng } = RL;
+          const tl = gsap.timeline({ paused: true });
+          const S = RL.scene(D);
+
+          // ---- cues (whisper spellings) -------------------------------------------------------
+          const t0 = at("canva"), tNum = at("1,271"), tThat = at("that's"), t22 = at("22%"), tEv = at("everyone"), tPra = at("praising"), tHow = at("how they"),
+            tFo = at("the founder"), tGrow = at("growth"), tSlow = at("slowed"), tDec = at("decade."), tSo = at("so they're"), tCut = at("cutting"), tLay = at("layers"), tMerg = at("merging"), tOv = at("overlap."),
+            tBut = at("but look"), tSix = at("six"), tFull = at("a full"), tHc = at("healthcare,"), tOne = at("one-on-one"), tEven = at("you even"), tAnd = at("and there's"), tGr = at("grant"), tEq = at("no equity"),
+            tHas = at("canva hasn't"), tAct = at("actually"), tLv = at("leave,", tHas), tLi = at("but linkedin"), tMc = at("masterclass");
+
+          // ---- helpers ------------------------------------------------------------------------
+          const fade = (el, p, b) => { el.style.opacity = p; el.style.filter = p < 0.995 && p > 0 ? `blur(${(1 - p) * (b || 12)}px)` : "none"; };
+          function scene(id, a, b, fi, fo, draw) {
+            const el = $("#" + id);
+            S.bind((t) => {
+              const p = win(t, a, b, fi || 0.26, fo || 0.22);
+              el.style.visibility = p > 0 ? "visible" : "hidden";
+              if (p <= 0) return;
+              el.style.opacity = p;
+              el.style.filter = p < 0.995 ? `blur(${(1 - p) * 24}px)` : "none";
+              el.style.transform = `scale(${(0.97 + 0.03 * E.o3(p)) * (1 + 0.025 * clamp01((t - a) / (b - a)))})`;
+              if (draw) draw(t);
+            });
+          }
+          function pop(id, a, b, base) {
+            const el = $("#" + id), B = base === undefined ? "translateX(-50%)" : base;
+            S.bind((t) => { const p = win(t, a, b, 0.24, 0.2); el.style.opacity = p; el.style.filter = p > 0 && p < 0.995 ? `blur(${(1 - p) * 10}px)` : "none";
+              el.style.transform = `${B} scale(${0.9 + 0.1 * E.o3(p)})`; });
+          }
+          const cv = (id, w, h) => { const c = $("#" + id); if (!c.width || c.width === 300) { c.width = w || 1080; c.height = h || 1920; } return c.getContext("2d"); };
+          const CUR = '<svg viewBox="0 0 24 24"><path d="M4 2l15 12-7 .8-4 6.700z" fill="#a78bff" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg>';
+          $("#aPk").innerHTML = CUR + '<span><img src="assets/img/canva.jpg" alt="" /></span>';
+          const place = (el, x, y, p) => { el.style.transform = `translate(${x}px,${y}px)`; el.style.opacity = p === undefined ? 1 : p; };
+          const sx = (id, t, a, b) => { $(id).style.transform = `scaleX(${keys([[a, 0], [b, 1, "o3"]], t)})`; };
+
+          // ---- captions -----------------------------------------------------------------------
+          // ^bold  _italic serif_  [selection box]; one token per whisper word, asserted below
+          const LINES = ["^Canva just told", "[^1,271] people _their_", "_jobs_ are [^changing.]", "That's [^22%] of the company,", "and everyone is _praising_", "how they did it.",
+            "The _founder,_ ^Melanie ^Perkins,", "said, growth [_slowed_ this ^year]", "for the first time in a [^decade.]", "So they're ^cutting ^layers", "and _merging_ teams that [^overlap.]",
+            "But look at ^what you ^get", "when you [^leave.]", "At least [^six ^months] of salary,", "no matter where you _live._", "A full ^year of [^healthcare,]", "where Canva already covers it.",
+            "[^One-on-one ^career ^coaching.]", "You even keep your [^MacBook.]", "And there's a [^$10,000] ^grant", "to start a _business_", "or a project of your _own_", "with no [^equity ^taken.]",
+            "Canva hasn't said how many", "people actually ^leave,", "but ^LinkedIn is calling it", "a [_masterclass_]", "in how to handle ^layoffs."];
+          const caps = $("#caps"); const phrases = []; let wi = 0;
+          LINES.forEach((src) => {
+            const big = src[0] === "!"; const el = document.createElement("div"); el.className = "cap" + (big ? " big" : "");
+            const ph = { el, words: [], sels: [] }; let host = el, sel = null;
+            src.replace(/^!/, "").split(" ").forEach((raw) => {
+              let tk = raw;
+              if (tk[0] === "[") { tk = tk.slice(1); sel = document.createElement("span"); sel.className = "sel"; const bx = document.createElement("i"); bx.className = "box"; sel.appendChild(bx); el.appendChild(sel); host = sel; ph.sels.push({ bx, sel, t: WORDS[wi].start + VO, ws: [] }); }
+              const close = tk.endsWith("]"); if (close) tk = tk.slice(0, -1);
+              const w = document.createElement("span"); w.className = "w";
+              if (tk[0] === "^") { tk = tk.slice(1); w.classList.add("b"); }
+              if (tk[0] === "_") { tk = tk.replace(/_/g, ""); w.classList.add("i"); }
+              w.textContent = tk; host.appendChild(w);
+              if (!WORDS[wi]) throw new Error("caption has more words than whisper: " + tk);
+              ph.words.push({ w, s: WORDS[wi].start + VO, e: WORDS[wi].end + VO }); if (sel) ph.sels[ph.sels.length - 1].ws.push(ph.words[ph.words.length - 1]); wi++;
+              if (close) { host = el; sel = null; }
+            });
+            caps.appendChild(el); phrases.push(ph);
+          });
+          if (wi !== WORDS.length) throw new Error("caption words " + wi + " != whisper " + WORDS.length);
+          phrases.forEach((ph, i) => { ph.a = ph.words[0].s - 0.1; const nx = phrases[i + 1]; ph.b = nx ? nx.words[0].s - 0.1 : D + 1;
+            const last = ph.words[ph.words.length - 1].e; ph.b = Math.min(ph.b, last + 0.7); });
+          phrases[0].a = -1;
+          S.bind((t) => {
+            caps.classList.toggle("paper", t >= tLi - 0.04 && t < D + 2); $("#mark").classList.toggle("paper", t >= tLi - 0.04 && t < D + 2);
+            phrases.forEach((ph) => {
+              if (t < ph.a || t > ph.b + 0.2) { ph.el.style.display = "none"; return; }
+              ph.el.style.display = "block";
+              const out = clamp01((t - ph.b) / 0.2);
+              ph.el.style.opacity = 1 - out; ph.el.style.filter = out > 0 ? `blur(${out * 14}px)` : "none";
+              const right = (w) => w.offsetLeft + w.offsetWidth + (w.parentNode.classList.contains("sel") ? w.parentNode.offsetLeft + 12 : 0);
+              let edge = 0;
+              ph.words.forEach((o, k) => {
+                const p = ph === phrases[0] && k === 0 ? 1 : clamp01((t - o.s + 0.08) / 0.16);
+                const r = right(o.w); edge = lerp(edge, r, E.o3(p));
+                o.w.style.opacity = p; o.w.style.filter = p < 0.995 ? `blur(${(1 - p) * 9}px)` : "none";
+                o.w.classList.toggle("on", t >= o.s - 0.05 && t < o.e + 0.1);
+              });
+              const lastW = ph.words[ph.words.length - 1].w, wrapped = lastW.offsetTop !== ph.words[0].w.offsetTop && !lastW.parentNode.classList.contains("sel");
+              ph.el.style.transform = wrapped ? "none" : `translateX(${(right(lastW) - edge) / 2}px)`;
+              ph.sels.forEach((s) => { s.bx.style.opacity = clamp01((t - s.t + 0.02) / 0.1);
+                let r = 0; s.ws.forEach((o) => { r = lerp(r, o.w.offsetLeft + o.w.offsetWidth + 12, E.o3(clamp01((t - o.s + 0.08) / 0.16))); });
+                s.bx.style.right = Math.max(0, s.sel.offsetWidth - r) + "px"; });
+            });
+          });
+
+          // ---- backgrounds: the only hard cuts -------------------------------------------------
+          const bgp = $("#bgp");
+          S.bind((t) => { bgp.style.opacity = t >= tLi - 0.04 && t < D + 2 ? 1 : 0; });
+
+          // ---- 1. hook: 1,271 and the 22% ------------------------------------------------------
+          const cH = cv("cH"), GX = 250, GY = 960, GS = 48, rg = rng(3), ord = Array.from({ length: 100 }, (_, i) => i);
+          for (let i = 99; i > 0; i--) { const j = Math.floor(rg() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+          const rank = new Array(100); ord.forEach((v, k) => { rank[v] = k; });
+          scene("hk", -1, tEv + 0.12, 0.2, 0.22, (t) => {
+            cH.clearRect(0, 0, 1080, 1920);
+            for (let i = 0; i < 100; i++) { const x = GX + (i % 10) * GS + GS / 2, y = GY + Math.floor(i / 10) * GS + GS / 2, k = rank[i];
+              const on = k < 22 ? clamp01((t - t22 - k * 0.03) / 0.2) : 0, pu = k < 22 ? Math.sin(clamp01((t - t22 - k * 0.03) / 0.35) * Math.PI) * 5 : 0;
+              cH.fillStyle = on > 0.5 ? "#ff7a45" : "rgba(255,255,255,.38)"; cH.shadowColor = "#ff7a45"; cH.shadowBlur = on > 0.5 ? 18 : 0;
+              cH.beginPath(); cH.arc(x, y, 14 + pu, 0, 7); cH.fill(); cH.shadowBlur = 0; }
+            const bp = 1 + 0.05 * Math.sin(clamp01((t - tNum) / 0.4) * Math.PI); $("#big").style.transform = `scale(${bp})`;
+          });
+          pop("p22", t22 - 0.05, tEv + 0.1);
+
+          // ---- 2. Fortune headline + lede -------------------------------------------------------
+          scene("fh", tEv - 0.12, tFo - 0.05, 0.2, 0.01, (t) => {
+            sx("#h1", t, tPra, tPra + 0.4); sx("#h2", t, tHow, tHow + 0.5);
+            $("#pg1").style.transform = `translateY(${keys([[tEv, 0], [tFo, -10, "lin"]], t)}px)`;
+          });
+
+          // ---- 3. Perkins' note + layers collapse -----------------------------------------------
+          const cO = cv("org"), rows = [[0.5], [0.17, 0.5, 0.83], [0.17, 0.5, 0.83], [0.1, 0.3, 0.5, 0.7, 0.9]], RY = [1110, 1195, 1280, 1365];
+          scene("qt", tFo - 0.1, tBut - 0.05, 0.01, 0.01, (t) => {
+            fade($("#who"), keys([[tFo, 0], [tFo + 0.3, 1, "o3"]], t));
+            sx("#h3", t, tGrow + 0.1, tGrow + 0.6); sx("#h4", t, tGrow + 0.55, tDec + 0.15); sx("#h5", t, tCut + 0.1, tCut + 0.7); sx("#h6", t, tCut + 0.65, tOv);
+            cO.clearRect(0, 0, 1080, 1920);
+            const a = win(t, tSo - 0.05, tBut - 0.1, 0.25, 0.2); if (a <= 0) return; cO.globalAlpha = a;
+            const col = clamp01((t - tLay) / 0.45), mg = clamp01((t - tMerg - 0.2) / 0.5), X0 = 160, W = 660;
+            rows.forEach((r, ri) => {
+              let y = RY[ri]; if (ri > 1) y -= 85 * E.o3(col); if (ri === 2 && col > 0) return drawRow(r, y, 1 - col, ri);
+              drawRow(r, y, 1, ri, ri === 3 ? mg : 0);
+            });
+            function drawRow(r, y, al, ri, mer) {
+              if (ri === 2) { al = 1 - col; if (al <= 0) return; y = RY[2]; }
+              cO.globalAlpha = a * al;
+              r.forEach((f, i) => {
+                let x = X0 + f * W, w = 96; if (ri === 3 && mer) { if (i === 2) return; if (i === 1) { x = lerp(x, X0 + (0.5 + 0.1) * W, mer); w = 96 + mer * 92; } else if (i === 3) { x = lerp(x, X0 + 0.7 * W, mer); } }
+                cO.fillStyle = ri === 3 && mer > 0.4 && i === 1 ? "#ff7a45" : "#1d1d26"; cO.strokeStyle = ri === 3 && mer > 0.4 && i === 1 ? "#ff7a45" : "#5b6bff"; cO.lineWidth = 3;
+                cO.beginPath(); cO.roundRect(x - w / 2, y - 26, w, 52, 12); cO.fill(); cO.stroke();
+              });
+            }
+          });
+
+          // ---- 4. what leaving gets you ---------------------------------------------------------
+          const CT = [tSix - 0.2, tFull, tOne, tEven, tAnd], CY = [595, 765, 935, 1105, 1275];
+          const cards = [0, 1, 2, 3, 4].map((i) => $("#c" + i)), aPk = $("#aPk");
+          scene("pk", tBut - 0.1, tHas - 0.05, 0, 0, (t) => {
+            fade($("#pBig"), win(t, tBut + 0.1, tSix - 0.1, 0.3, 0.25)); fade($("#pHd"), win(t, tSix - 0.35, tHas, 0.25, 0.2));
+            cards.forEach((el, i) => { const p = win(t, CT[i], tHas - 0.1, 0.28, 0.2); el.style.opacity = p; el.style.filter = p > 0 && p < 0.995 ? `blur(${(1 - p) * 12}px)` : "none";
+              el.style.transform = `translateY(${(1 - E.o3(p)) * 40}px) scale(${0.94 + 0.06 * E.o3(p)})`;
+              const nx = i < 4 ? CT[i + 1] : tHas; el.classList.toggle("on", t >= CT[i] + 0.1 && t < nx - 0.05); });
+            let k = 0; CT.forEach((c, i) => { if (t >= c - 0.1) k = i; });
+            const cy = keys(CT.map((c, i) => [c, CY[i] - 62]), t), cx = keys(CT.map((c, i) => [c, 735 + (i % 2) * 20]), t);
+            place(aPk, cx, cy, win(t, tSix - 0.1, tHas - 0.1, 0.2, 0.2));
+          });
+
+          // ---- 5. who actually leaves -----------------------------------------------------------
+          const cW2 = cv("cW"), WX = 250, WY = 560;
+          scene("wh", tHas - 0.1, tLi - 0.05, 0, 0, (t) => {
+            cW2.clearRect(0, 0, 1080, 1920);
+            for (let i = 0; i < 100; i++) { const x = WX + (i % 10) * GS + GS / 2, y = WY + Math.floor(i / 10) * GS + GS / 2;
+              const h = ((i * 7919 + Math.floor(t * 7) * 104729) % 97) / 97, st = t < tAct ? -1 : h < 0.34 ? 0 : h < 0.62 ? 1 : 2;
+              cW2.fillStyle = st === 0 ? "#3ddc68" : st === 1 ? "#5b8cff" : st === 2 ? "#6b6b74" : "rgba(255,255,255,.38)";
+              cW2.beginPath(); cW2.arc(x, y, 14, 0, 7); cW2.fill(); }
+            const q = win(t, tLv - 0.05, tLi - 0.05, 0.2, 0.15); $("#qq").style.opacity = q * 0.9; $("#qq").style.transform = `scale(${0.85 + 0.15 * E.o4(q)})`;
+          });
+          pop("w1", tHas + 0.15, tLi - 0.1); pop("w2", tHas + 0.55, tLi - 0.1); pop("w3", tAct, tLi - 0.1);
+
+          // ---- 6. paper: the quote ---------------------------------------------------------------
+          scene("mc", tLi - 0.04, D + 1, 0.01, 0, (t) => {
+            $("#mk").style.setProperty("--k", keys([[tMc - 0.05, 0], [tMc + 0.5, 100, "o3"]], t) + "%");
+            fade($("#src"), keys([[tLi + 0.2, 0], [tLi + 0.5, 1, "o3"]], t));
+          });
+
+          S.attach(tl);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

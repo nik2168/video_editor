@@ -1,0 +1,182 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /*@KIT_CSS*/
+        #s1-root { position: absolute; inset: 0; }
+        /* portrait scale: the long video's components, sized for a phone; centre x = 490 keeps clear of the Shorts buttons */
+        .rl-glow { left: -110px; top: 420px; width: 1200px; height: 1000px; }
+        .rl-mark { top: auto; bottom: 462px; font-size: 24px; }
+        .rl-t { font-size: 50px; } .rl-s { font-size: 28px; margin-top: 8px; } .rl-row { gap: 28px; }
+        .rl-ico { width: 104px; height: 104px; border-radius: 24px; } .rl-ico svg { width: 56px; height: 56px; } .rl-ico img { width: 62px; height: 62px; }
+        .rl-av { width: 240px; margin-left: -120px; } .rl-av .sq { width: 136px; height: 136px; border-radius: 30px; } .rl-av .sq svg { width: 70px; height: 70px; } .rl-av span { font-size: 30px; }
+        .rl-pill { height: 76px; padding: 0 34px; border-radius: 38px; font-size: 32px; gap: 14px; } .rl-pill svg { width: 34px; height: 34px; } .rl-pill img { width: 74px; height: 44px; object-fit: contain; }
+        .rl-x { width: 110px; height: 110px; margin: -55px 0 0 -55px; } .rl-x svg { width: 56px; height: 56px; }
+        .card { left: 150px; width: 680px; height: 170px; padding: 0 34px; display: flex; align-items: center; opacity: 0; }
+        .sc { opacity: 0; }
+        .rl-center { width: 980px; }
+        #tm { position: absolute; left: 150px; top: 214px; width: 680px; }
+        #tm .rl-bar { left: 0; top: 16px; width: 560px; height: 12px; }
+        #tm b { position: absolute; right: 0; top: -8px; font: 600 34px "JetBrains Mono", monospace; color: #f2f2f2; }
+        #tk { top: 1290px; font: 600 42px "JetBrains Mono", monospace; color: #cfcfcf; width: 980px; opacity: 0; }
+        #ms { position: absolute; left: 0; top: 730px; width: 980px; text-align: center; opacity: 0; }
+        .gw { position: absolute; top: 1090px; width: 280px; height: 170px; padding: 22px 22px; opacity: 0; }
+        .gw .rl-lbl { font-size: 26px; } .gw .lim { font: 600 40px "JetBrains Mono", monospace; color: #f2f2f2; margin-top: 14px; white-space: nowrap; }
+        .gw.hl .lim { color: #4aa3ff; }
+        .slim { height: 140px; }
+        .slim .rl-ico { width: 84px; height: 84px; border-radius: 20px; } .slim .rl-ico svg { width: 46px; height: 46px; }
+        #th { position: absolute; left: 80px; top: 560px; width: 820px; height: 461px; opacity: 0; }
+        #th img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; }
+        #th .in { border: 0; }
+      </style>
+
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="@D@">
+        <div class="rl-stage">
+          <div class="rl-glow"></div>
+          <canvas id="cv" class="rl-canvas"></canvas>
+
+          <div id="tm"><div class="rl-bar"><i id="tmb"></i></div><b id="tmn">60 s</b></div>
+          <div id="hook" class="rl-center sc" style="top: 1130px"><div class="rl-pill b" data-i="clock">system design · under 60 s</div></div>
+
+          <div id="client" class="rl-av sc" style="left: 490px; top: 430px"><div class="sq" data-i="user"></div><span>client</span></div>
+          <div id="gw" class="rl-card card" style="top: 700px"><div class="rl-row"><div class="rl-ico" data-i="shield"></div><div><div class="rl-t">API gateway</div><div class="rl-s">every request starts here</div></div></div></div>
+          <div id="redis" class="rl-card hl card" style="top: 1030px"><div class="rl-row"><div class="rl-ico"><img src="assets/img/redis.svg"></div><div><div class="rl-t">Redis</div><div class="rl-s">one bucket per user</div></div></div></div>
+          <div id="ask" class="rl-pill w sc" style="left: 520px; top: 905px">token left?</div>
+
+          <div id="bl" class="rl-center sc" style="top: 470px"><div class="rl-pill d" data-i="user">bucket · user_42</div></div>
+          <div id="p1" class="rl-center sc" style="top: 470px"><div class="rl-pill w" data-i="check">1 request = 1 token</div></div>
+          <div id="p2" class="rl-center sc" style="top: 470px"><div class="rl-pill d" data-i="clock">refill · steady rate</div></div>
+          <div id="tk" class="rl-cap"></div>
+
+          <div id="redis2" class="rl-card hl card" style="top: 490px"><div class="rl-row"><div class="rl-ico"><img src="assets/img/redis.svg"></div><div><div class="rl-t">Redis</div><div class="rl-s">token check</div></div></div></div>
+          <div id="ms"><span class="rl-big">~1 ms</span></div>
+          <div id="mem" class="rl-center sc" style="top: 1040px"><div class="rl-pill b" data-i="cpu">all in memory</div></div>
+
+          <div id="be" class="rl-card card" style="top: 1030px"><div class="rl-row"><div class="rl-ico dk" data-i="server"></div><div><div class="rl-t">backend</div><div class="rl-s">your service</div></div></div></div>
+          <div id="ok" class="rl-x ok sc" data-i="check" data-sw="3" style="left: 490px; top: 955px"></div>
+          <div id="okp" class="rl-center sc" style="top: 1250px"><div class="rl-pill w" data-i="check">forwarded</div></div>
+          <div id="no" class="rl-x red sc" data-i="x" data-sw="3" style="left: 490px; top: 955px"></div>
+          <div id="p429" class="rl-center sc" style="top: 1300px"><div class="rl-pill r" data-i="x">too many requests</div></div>
+
+          <div id="ad" class="rl-card card slim" style="top: 430px"><div class="rl-row"><div class="rl-ico dk" data-i="terminal"></div><div><div class="rl-t">admin</div><div class="rl-s">limit: 100 → 50</div></div></div></div>
+          <div id="qu" class="rl-card card slim" style="top: 640px"><div class="rl-row"><div class="rl-ico" data-i="queue"></div><div><div class="rl-t">queue</div><div class="rl-s">config message</div></div></div></div>
+          <div id="wk" class="rl-card card slim" style="top: 850px"><div class="rl-row"><div class="rl-ico" data-i="cpu"></div><div><div class="rl-t">workers</div><div class="rl-s">apply the change</div></div></div></div>
+          <div id="g1" class="rl-card gw" style="left: 50px"><div class="rl-lbl">gateway 1</div><div class="lim">limit 100</div></div>
+          <div id="g2" class="rl-card gw" style="left: 350px"><div class="rl-lbl">gateway 2</div><div class="lim">limit 100</div></div>
+          <div id="g3" class="rl-card gw" style="left: 650px"><div class="rl-lbl">gateway 3</div><div class="lim">limit 100</div></div>
+          <div id="aw" class="rl-center sc" style="top: 1300px"><div class="rl-pill d"><img src="assets/img/aws.svg">APIs / SDKs</div></div>
+          <div id="nr" class="rl-center sc" style="top: 1300px"><div class="rl-pill w" data-i="check">no restart · live now</div></div>
+
+          <div id="th" class="rl-frame"><div class="in"></div><img src="assets/img/long-thumb.png"><i></i><i></i><i></i><i></i></div>
+          <div id="cta" class="rl-center sc" style="top: 1090px"><div class="rl-pill w" data-i="check">linked in the comments</div></div>
+
+          <div class="rl-mark">@codenik</div>
+        </div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@KIT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s1-root");
+          RL.icons(root);
+          const at = RL.cues(WORDS, VO);
+          const tl = gsap.timeline({ paused: true });
+          const S = RL.scene(D);
+          const $ = (s) => root.querySelector(s);
+          const X = 490;
+
+          // scene boundaries come from the voice
+          const tA = at("A client") - 0.2, tB = at("Every user") - 0.1, tC = at("We use") - 0.1, tD = at("If there's") - 0.1;
+          const tE = at("If the bucket") - 0.1, tE2 = at("the request never") - 0.1, tSend = at("The gateway sends"), t429 = at("429");
+          const tF = at("Now say") - 0.1, tG = at("The full") - 0.1, END = at.end("comments") + 0.05;
+
+          // an element is on inside any of its windows: pure function of t, so seeking is safe
+          const vis = (id, wins, rise) => { const el = $(id); S.bind((t) => { let p = 0; for (const [a, b] of wins) p = Math.max(p, RL.win(t, a, b, 0.28, 0.2)); el.style.opacity = p; el.style.transform = "translateY(" + (1 - RL.E.o3(p)) * (rise == null ? 18 : rise) + "px)"; }); };
+          const hl = (id, a, b) => { const el = $(id); S.bind((t) => el.classList.toggle("hl", t >= a && t < b)); };
+
+          const tAsk = at("asks"), tRedis = at("Redis"), tDoes = at("does this");
+          vis("#hook", [[-1, tA], [END, D + 1]], 0);
+          vis("#client", [[tA, tB], [tD, tE], [tE2, tF]]);
+          vis("#gw", [[at("reaches") - 0.1, tB], [tD, tE], [tE2, tF]]);
+          vis("#redis", [[tAsk - 0.1, tB]]);
+          vis("#ask", [[tDoes, tB]]);
+          hl("#gw", at("reaches"), tAsk);
+
+          // token bucket
+          const tOwn = at("own"), tTake = at("takes"), tRefill = at("refills"), tDrain = at("bucket is");
+          const BK = { cx: X, top: 640, wTop: 640, wBot: 500, h: 600, maxLine: true, ball: 22 };
+          const toks = [[tOwn, 0], [tOwn + 1.1, 100, "o3"], [tTake + 0.2, 100], [tTake + 0.25, 99, "lin"], [tRefill + 0.4, 99], [tRefill + 0.45, 100, "lin"], [tDrain - 0.1, 100], [tDrain + 0.6, 0, "lin"]];
+          const wB = (t) => Math.max(RL.win(t, tB, tC, 0.28, 0.2), RL.win(t, tE, tE2, 0.28, 0.2));
+          vis("#bl", [[tB, tTake - 0.1]]); vis("#p1", [[tTake, tRefill - 0.1]]); vis("#p2", [[tRefill, tC]]);
+          vis("#tk", [[tOwn, tC], [tE, tE2]]);
+          S.text($("#tk"), toks, (v) => Math.round(v) + " / 100 tokens");
+
+          // why Redis
+          vis("#redis2", [[tC, tD]]); vis("#ms", [[at("the check"), tD]]); vis("#mem", [[at("keeps"), tD]]);
+
+          // allowed, then rejected
+          const tThrough = at("goes through"), tNever = at("never");
+          vis("#be", [[tD, tE], [tE2, t429 - 0.2]]); vis("#ok", [[at("service"), tE]]); vis("#okp", [[at("service"), tE]]);
+          vis("#no", [[tNever + 0.35, tF]], 0); vis("#p429", [[t429 + 0.5, tF]]);
+          S.bind((t) => { $("#be").style.filter = t > tE ? "grayscale(1) brightness(.55)" : "none"; });
+
+          // live config
+          const tLim = at("the limits"), tAd = at("admin"), tQ = at("queue"), tWk = at("Workers"), tUp = at("update"), tCfg = at("memory config"), tAws = at("AWS"), tNo = at("Nothing");
+          vis("#g1", [[tLim, tG]]); vis("#g2", [[tLim + 0.1, tG]]); vis("#g3", [[tLim + 0.2, tG]]);
+          vis("#ad", [[tAd - 0.1, tG]]); vis("#qu", [[tQ - 0.25, tG]]); vis("#wk", [[tWk, tG]]);
+          vis("#aw", [[tAws - 0.1, tNo - 0.1]]); vis("#nr", [[tNo, tG]]);
+          hl("#ad", tAd, tQ); hl("#qu", tQ, tWk + 0.2); hl("#wk", tWk + 0.2, tUp + 0.8);
+          ["#g1", "#g2", "#g3"].forEach((id, i) => { const at2 = tCfg + i * 0.28; const el = $(id), lim = el.querySelector(".lim"); S.bind((t) => { const on = t >= at2; lim.textContent = on ? "limit 50" : "limit 100"; el.classList.toggle("hl", on); }); });
+
+          // call to action
+          vis("#th", [[tG, END]]); vis("#cta", [[tG + 0.4, END]]);
+
+          // countdown: the promise on screen
+          S.bind((t) => { $("#tmn").textContent = Math.ceil(60 - t) + " s"; $("#tmb").style.transform = "scaleX(" + (1 - t / 60) + ")"; });
+
+          // dot-matrix titles
+          const P = RL.Particles($("#cv"));
+          const T = (text, a, b, o) => P.add(Object.assign({ text, x: X, y: 330, size: 124, weight: 800, step: 7, r: 2.5, seed: 11 + text.length, tIn: a - 0.2, inDur: 1.0, tOut: b - 0.45, outDur: 0.5 }, o));
+          P.add({ text: "rate limiter", x: X, y: 420, size: 136, weight: 800, step: 7, r: 2.5, seed: 3, tIn: -3, inDur: 1, tOut: tA - 0.3, outDur: 0.4 });
+          P.add({ text: "429", x: X, y: 800, size: 400, weight: 800, step: 11, r: 4.3, seed: 4, tIn: -3, inDur: 1, tOut: tA - 0.3, outDur: 0.4, blue: 0.4, dim: 0.14 });
+          T("api gateway", tA, tB); T("token bucket", tB, tC); T("why redis", tC, tD); T("token left", tD, tE); T("bucket empty", tE, tE2);
+          T("rejected", tE2, tF); T("live config", tF, tG, { y: 320 }); T("full video", tG, END + 0.3);
+          P.add({ text: "429", x: X, y: 1130, size: 320, weight: 800, step: 10, r: 3.9, seed: 5, tIn: t429 - 0.1, inDur: 0.6, tOut: tF - 0.45, outDur: 0.5, blue: 0.3, dim: 0.1, c: "r" });
+          P.add({ text: "rate limiter", x: X, y: 420, size: 136, weight: 800, step: 7, r: 2.5, seed: 3, tIn: END, inDur: 0.42 });
+          P.add({ text: "429", x: X, y: 800, size: 400, weight: 800, step: 11, r: 4.3, seed: 4, tIn: END, inDur: 0.42, blue: 0.4, dim: 0.14 });
+
+          // connectors + request dots
+          const C = [X, 620], G0 = [X, 690], G1 = [X, 880], R0 = [X, 1020];
+          const line = (a, b, f) => (ctx, t) => RL.dotline(ctx, a, b, f(t), "#4a4a4a", 15);
+          const W = (a, b) => (t) => RL.win(t, a, b, 0.3, 0.2);
+          P.extra.push(line(C, G0, (t) => Math.max(W(tA, tB)(t), W(tD, tE)(t), W(tE2, tF)(t))), line(G1, R0, (t) => Math.max(W(tAsk, tB)(t), W(tD, tE)(t), W(tE2, t429 - 0.2)(t))));
+          const A0 = [X, 570], Q0 = [X, 640], Q1 = [X, 780], W0 = [X, 850], W1 = [X, 990];
+          const gx = [190, 490, 790], GT = 1090;
+          P.extra.push(line(A0, Q0, W(tQ - 0.25, tG)), line(Q1, W0, W(tWk, tG)));
+          gx.forEach((x) => P.extra.push(line(W1, [x, GT], W(tUp - 0.1, tG))));
+          P.extra.push((ctx, t) => { const a = wB(t); if (a > 0) RL.bucket(ctx, BK, RL.keys(toks, t), a); });
+          const R = "#ff453a", WH = "#f2f2f2", big = 13;
+          const fl = [
+            { a: C, b: G0, t: at("sends"), d: 1.0, r: big }, { a: G1, b: R0, t: tAsk, d: 0.7, r: big }, { a: R0, b: G1, t: tAsk + 0.8, d: 0.6, r: big },
+            { a: [X, 640], b: [X, 470], t: tTake + 0.2, d: 0.45, c: WH, r: 22 }, { a: [X, 470], b: [X, 650], t: tRefill, d: 0.45, c: WH, r: 22 },
+            { a: C, b: G0, t: tD, d: 0.35, r: big }, { a: G1, b: R0, t: tThrough, d: 0.6, r: big },
+            { a: G1, b: [X, 955], t: tNever, d: 0.4, c: R, r: big }, { a: [X, 955], b: G1, t: tNever + 0.42, d: 0.35, c: R, r: big },
+            { a: G0, b: C, t: tSend + 0.3, d: 0.8, c: R, r: big },
+            { a: A0, b: Q0, t: at("publishes"), d: 0.7, r: big }, { a: Q1, b: W0, t: tWk, d: 0.7, r: big },
+          ];
+          for (let i = 0; i < 9; i++) fl.push({ a: [X + ((i * 53) % 220) - 110, 640], b: [X + ((i * 53) % 220) - 110, 440], t: tDrain + i * 0.06, d: 0.4, c: WH, r: 20 });
+          gx.forEach((x, i) => fl.push({ a: W1, b: [x, GT], t: tUp + i * 0.12, d: 0.7, r: big }));
+          P.extra.push(RL.flights(fl));
+
+          S.bind((t) => P.draw(t));
+          S.attach(tl);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

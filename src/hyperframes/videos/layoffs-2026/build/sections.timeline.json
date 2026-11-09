@@ -1,0 +1,51 @@
+[
+ {
+  "id": "s1-cold-open",
+  "start": 0.0,
+  "duration": 42.0,
+  "voice": 41.089,
+  "built": true
+ },
+ {
+  "id": "s2-canva",
+  "start": 42.0,
+  "duration": 36.267,
+  "voice": 35.278,
+  "built": true
+ },
+ {
+  "id": "s3-the-list",
+  "start": 78.267,
+  "duration": 54.967,
+  "voice": 53.966,
+  "built": true
+ },
+ {
+  "id": "s4-three-reasons",
+  "start": 133.234,
+  "duration": 86.233,
+  "voice": 85.242,
+  "built": true
+ },
+ {
+  "id": "s5-india",
+  "start": 219.467,
+  "duration": 52.567,
+  "voice": 51.568,
+  "built": true
+ },
+ {
+  "id": "s6-human",
+  "start": 272.034,
+  "duration": 35.467,
+  "voice": 34.371,
+  "built": true
+ },
+ {
+  "id": "s7-close",
+  "start": 307.501,
+  "duration": 26.067,
+  "voice": 19.86,
+  "built": true
+ }
+]

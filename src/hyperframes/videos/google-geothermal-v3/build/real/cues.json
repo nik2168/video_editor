@@ -1,0 +1,1066 @@
+{
+ "video": "/Users/nikhilkoshal/Documents/video_editor/output/google-geothermal-v3/google-geothermal-v3-synth.mp4",
+ "keep_audio": "auto",
+ "cues": [
+  {
+   "t": 4.697,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.42,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0
+  },
+  {
+   "t": 4.847,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.55,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -2
+  },
+  {
+   "t": 7.985,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9
+  },
+  {
+   "t": 7.99,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": 2
+  },
+  {
+   "t": 9.92,
+   "label": "thump x0.90",
+   "_g": 0.9,
+   "role": "hit",
+   "id": 17,
+   "gain_db": -0.9
+  },
+  {
+   "t": 11.31,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 18,
+   "gain_db": 0.0
+  },
+  {
+   "t": 11.68,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 19,
+   "gain_db": 0.0
+  },
+  {
+   "t": 11.77,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 20,
+   "gain_db": 0.0
+  },
+  {
+   "t": 11.83,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -2
+  },
+  {
+   "t": 11.83,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -3
+  },
+  {
+   "t": 12.12,
+   "label": "drill x0.90",
+   "_g": 0.9,
+   "role": "foley",
+   "id": 0,
+   "gain_db": -0.9
+  },
+  {
+   "t": 13.78,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 21,
+   "gain_db": 0.0
+  },
+  {
+   "t": 14.13,
+   "label": "drill x0.90",
+   "_g": 0.9,
+   "role": "foley",
+   "id": 0,
+   "gain_db": -0.9
+  },
+  {
+   "t": 16.76,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.42,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": 1
+  },
+  {
+   "t": 16.91,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.55,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -1
+  },
+  {
+   "t": 20.08,
+   "label": "thump x0.90",
+   "_g": 0.9,
+   "role": "hit",
+   "id": 22,
+   "gain_db": -0.9
+  },
+  {
+   "t": 20.46,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0
+  },
+  {
+   "t": 20.58,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.55,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -2
+  },
+  {
+   "t": 21.885,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.42,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": 2
+  },
+  {
+   "t": 21.9,
+   "label": "steam x0.90",
+   "_g": 0.9,
+   "role": "foley",
+   "id": 11,
+   "gain_db": -0.9
+  },
+  {
+   "t": 22.035,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.55,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -3
+  },
+  {
+   "t": 22.49,
+   "label": "crack",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 9,
+   "gain_db": 0.0
+  },
+  {
+   "t": 26.81,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": 1
+  },
+  {
+   "t": 27.12,
+   "label": "water x0.70",
+   "_g": 0.7,
+   "role": "foley",
+   "id": 27,
+   "gain_db": -3.1
+  },
+  {
+   "t": 28.71,
+   "label": "water x0.70",
+   "_g": 0.7,
+   "role": "foley",
+   "id": 27,
+   "gain_db": -3.1
+  },
+  {
+   "t": 28.96,
+   "label": "steam x0.90",
+   "_g": 0.9,
+   "role": "foley",
+   "id": 12,
+   "gain_db": -0.9
+  },
+  {
+   "t": 31.55,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.37,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -1
+  },
+  {
+   "t": 32.28,
+   "label": "crack",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 9,
+   "gain_db": 2
+  },
+  {
+   "t": 32.33,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.5,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0
+  },
+  {
+   "t": 32.56,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": 2
+  },
+  {
+   "t": 32.85,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -3
+  },
+  {
+   "t": 33.06,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": 1
+  },
+  {
+   "t": 34.39,
+   "label": "thump x0.90",
+   "_g": 0.9,
+   "role": "hit",
+   "id": 23,
+   "gain_db": -0.9
+  },
+  {
+   "t": 34.87,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -2
+  },
+  {
+   "t": 36.92,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -1
+  },
+  {
+   "t": 37.52,
+   "label": "steam x0.90",
+   "_g": 0.9,
+   "role": "foley",
+   "id": 11,
+   "gain_db": -0.9
+  },
+  {
+   "t": 38.56,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9
+  },
+  {
+   "t": 38.84,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.42,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": 2
+  },
+  {
+   "t": 38.99,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.55,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -3
+  },
+  {
+   "t": 39.16,
+   "label": "steam x0.90",
+   "_g": 0.9,
+   "role": "foley",
+   "id": 12,
+   "gain_db": -0.9
+  },
+  {
+   "t": 39.68,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -2
+  },
+  {
+   "t": 40.11,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": 2
+  },
+  {
+   "t": 40.8,
+   "label": "zap",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 28,
+   "gain_db": 0.0
+  },
+  {
+   "t": 40.9,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -3
+  },
+  {
+   "t": 41.11,
+   "label": "zap",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 29,
+   "gain_db": 0.0
+  },
+  {
+   "t": 41.21,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": 1
+  },
+  {
+   "t": 41.71,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -1
+  },
+  {
+   "t": 43.86,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9
+  },
+  {
+   "t": 43.86,
+   "label": "water x0.70",
+   "_g": 0.7,
+   "role": "foley",
+   "id": 27,
+   "gain_db": -3.1
+  },
+  {
+   "t": 44.25,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": 1
+  },
+  {
+   "t": 44.37,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.55,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -1
+  },
+  {
+   "t": 46.32,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -2
+  },
+  {
+   "t": 46.73,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0
+  },
+  {
+   "t": 50.14,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 24,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.224,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 25,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.308,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 26,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.392,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 17,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.477,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 18,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.561,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 19,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.645,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 20,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.729,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 21,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.813,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 22,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.89,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.37,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -2
+  },
+  {
+   "t": 50.898,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 23,
+   "gain_db": -4.4
+  },
+  {
+   "t": 50.982,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 24,
+   "gain_db": -4.4
+  },
+  {
+   "t": 51.066,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 25,
+   "gain_db": -4.4
+  },
+  {
+   "t": 51.15,
+   "label": "thump x0.60",
+   "_g": 0.6,
+   "role": "hit",
+   "id": 26,
+   "gain_db": -4.4
+  },
+  {
+   "t": 51.21,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 17,
+   "gain_db": 0.0
+  },
+  {
+   "t": 52.49,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 18,
+   "gain_db": 0.0
+  },
+  {
+   "t": 52.84,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": 2
+  },
+  {
+   "t": 55.74,
+   "label": "coins",
+   "_g": 1.0,
+   "pick": {
+    "role": "coin",
+    "max_dur": 3.0
+   },
+   "gain_db": 0.0
+  },
+  {
+   "t": 56.31,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": 2
+  },
+  {
+   "t": 56.97,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 19,
+   "gain_db": 0.0
+  },
+  {
+   "t": 57.3,
+   "label": "whoosh x0.60",
+   "_g": 0.6,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.35,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -6.4,
+   "pitch": -3
+  },
+  {
+   "t": 57.42,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -3
+  },
+  {
+   "t": 58.4,
+   "label": "whoosh x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.8,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -3.9,
+   "pitch": 1
+  },
+  {
+   "t": 59.06,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.42,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -1
+  },
+  {
+   "t": 59.21,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.55,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0
+  },
+  {
+   "t": 61.67,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 20,
+   "gain_db": 0.0
+  },
+  {
+   "t": 61.85,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 21,
+   "gain_db": 0.0
+  },
+  {
+   "t": 62.26,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 22,
+   "gain_db": 0.0
+  },
+  {
+   "t": 62.56,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 23,
+   "gain_db": 0.0
+  },
+  {
+   "t": 62.74,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -2
+  },
+  {
+   "t": 65.61,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.37,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": 2
+  },
+  {
+   "t": 67.11,
+   "label": "thump",
+   "_g": 1.0,
+   "role": "hit",
+   "id": 24,
+   "gain_db": 0.0
+  },
+  {
+   "t": 67.41,
+   "label": "drill x0.90",
+   "_g": 0.9,
+   "role": "foley",
+   "id": 0,
+   "gain_db": -0.9
+  },
+  {
+   "t": 68.18,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.39,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -3
+  },
+  {
+   "t": 68.49,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": 1
+  },
+  {
+   "t": 69.03,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9,
+   "pitch": -1
+  },
+  {
+   "t": 69.53,
+   "label": "pop x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "pop",
+    "max_dur": 0.6,
+    "onsets_max": 1
+   },
+   "gain_db": -1.9
+  }
+ ],
+ "_draft": {
+  "source": "/Users/nikhilkoshal/Documents/video_editor/src/hyperframes/videos/google-geothermal-v3/build/real/events.json",
+  "events": 90,
+  "thinned": 12,
+  "thinned_by_kind": {
+   "thump": 12
+  },
+  "fused": 0,
+  "routed": {
+   "whoosh": 28,
+   "pop": 19,
+   "thump": 28,
+   "drill": 3,
+   "steam": 4,
+   "crack": 2,
+   "water": 3,
+   "zap": 2,
+   "coins": 1
+  },
+  "unmapped": {},
+  "sync": {
+   "verdict": "mismatch",
+   "total": 40,
+   "matched": 34,
+   "median_offset_s": 0.051,
+   "within_tol": 0.33,
+   "within_after_shift": 0.3,
+   "quarters": [
+    {
+     "from": 11.7,
+     "to": 50.3,
+     "median_offset_s": 0.093,
+     "n": 8
+    },
+    {
+     "from": 50.4,
+     "to": 50.6,
+     "median_offset_s": -0.244,
+     "n": 8
+    },
+    {
+     "from": 50.7,
+     "to": 51.0,
+     "median_offset_s": 0.321,
+     "n": 8
+    },
+    {
+     "from": 51.0,
+     "to": 62.6,
+     "median_offset_s": 0.026,
+     "n": 10
+    }
+   ],
+   "drift": true
+  },
+  "stems": null,
+  "voice": null,
+  "retimed": null,
+  "baked": {
+   "share": 0.06,
+   "chance": 0.06,
+   "at_db": 2.35,
+   "shifted_db": 3.17,
+   "quiet": 0.0
+  },
+  "baked_strong": false,
+  "keep_audio_decision": null,
+  "declared": 102,
+  "voiced": 90,
+  "clamped_quiet": 0,
+  "layer_lufs": null,
+  "base_kind": null,
+  "screen_rec": false,
+  "music_ref": [],
+  "reference_layer": [],
+  "typing_runs": [],
+  "first_event_t": 4.7,
+  "time_map": null,
+  "unlisted_synth_onsets": [],
+  "kinds_user": {
+   "crack": {
+    "ids": [
+     9,
+     10
+    ],
+    "role": "hit"
+   },
+   "steam": {
+    "ids": [
+     11,
+     12
+    ],
+    "role": "foley"
+   },
+   "zap": {
+    "ids": [
+     28,
+     29,
+     30
+    ],
+    "role": "hit"
+   },
+   "drill": {
+    "ids": [
+     0
+    ],
+    "role": "foley"
+   },
+   "water": {
+    "ids": [
+     27
+    ],
+    "role": "foley"
+   },
+   "thump": {
+    "ids": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "role": "hit"
+   }
+  }
+ }
+}

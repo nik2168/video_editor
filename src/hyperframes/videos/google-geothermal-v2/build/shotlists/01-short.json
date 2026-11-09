@@ -1,0 +1,1439 @@
+{
+ "title": "Google's unlimited energy loophole v2 (the whole Short, one section)",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "teal",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     }
+    ],
+    "bob": [
+     [
+      "unlimited",
+      7
+     ],
+     [
+      "loophole",
+      -5
+     ],
+     [
+      "ai",
+      6
+     ]
+    ]
+   },
+   "props": [
+    {
+     "img": "assets/img/dc.jpg",
+     "at": "ai",
+     "fx": "fly-r",
+     "x": 80,
+     "y": 930,
+     "w": 300,
+     "z": 170,
+     "rot": -6
+    }
+   ],
+   "text": [
+    {
+     "at": "google",
+     "words": "GOOGLE FOUND",
+     "fx": "rise",
+     "slot": "top",
+     "size": 84
+    },
+    {
+     "at": "unlimited",
+     "words": "*UNLIMITED*",
+     "fx": "drop",
+     "y": 390,
+     "size": 138
+    },
+    {
+     "at": "energy",
+     "words": "ENERGY *LOOPHOLE*",
+     "fx": "rise",
+     "y": 1270,
+     "size": 74,
+     "out": "ai|-0.1"
+    },
+    {
+     "at": "ai",
+     "words": "FOR +A.I.+ DATA CENTERS",
+     "fx": "rise",
+     "y": 1270,
+     "size": 62,
+     "times": [
+      "ai",
+      "ai",
+      "data",
+      "centers"
+     ]
+    }
+   ],
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "so the thing is",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "violet",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     },
+     {
+      "img": "assets/img/fervo-logo-white.png",
+      "at": "fervo",
+      "w": 280
+     }
+    ],
+    "bob": [
+     [
+      "teamed",
+      6
+     ],
+     [
+      "fervo",
+      -7
+     ]
+    ],
+    "nod": [
+     "startup"
+    ]
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "push",
+     0.34,
+     {
+      "z": 150,
+      "ry": -3
+     }
+    ],
+    [
+     "punch",
+     "fervo",
+     {
+      "z": 70
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "google",
+     "words": "GOOGLE ×",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104
+    },
+    {
+     "at": "startup",
+     "words": "A STARTUP",
+     "fx": "rise",
+     "y": 410,
+     "size": 80,
+     "out": "fervo|-0.1"
+    },
+    {
+     "at": "fervo",
+     "words": "*FERVO*",
+     "fx": "drop",
+     "y": 400,
+     "size": 120
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "and they drilled a hole",
+   "set": "map",
+   "opts": {
+    "name": "red",
+    "tilt": 44,
+    "zoom": [
+     [
+      0,
+      -0.15
+     ],
+     [
+      "mile",
+      0.45
+     ],
+     [
+      "nevada",
+      1.25
+     ],
+     [
+      "desert|+0.25",
+      2.2
+     ],
+     [
+      "end",
+      4.0
+     ]
+    ],
+    "states": [
+     {
+      "name": "Nevada",
+      "at": "nevada|-0.35",
+      "lift": "nevada",
+      "out": "desert|-0.15"
+     }
+    ],
+    "pin": {
+     "at": "desert",
+     "flag_at": "desert",
+     "logos": [
+      "assets/img/google-logo.png",
+      "assets/img/fervo-logo.png"
+     ]
+    },
+    "scribble": {
+     "at": "desert|+0.45",
+     "r": 120
+    }
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": -500,
+       "rx": 14
+      },
+      "z": 0,
+      "rx": 4,
+      "dur": 1.0
+     }
+    ],
+    [
+     "drift",
+     1.0,
+     {
+      "z": 120,
+      "ry": -4,
+      "rx": 2
+     }
+    ],
+    [
+     "punch",
+     "nevada",
+     {
+      "z": 60
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "mile",
+     "fx": "count",
+     "from": 0,
+     "to": 1.5,
+     "fmt": "d1",
+     "until": "half",
+     "suffix": " MILES",
+     "slot": "top",
+     "size": 118,
+     "screen": true,
+     "out": "nevada|-0.1"
+    },
+    {
+     "at": "straight",
+     "words": "STRAIGHT DOWN",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 80,
+     "screen": true,
+     "out": "nevada|-0.1"
+    },
+    {
+     "at": "nevada",
+     "words": "*NEVADA* DESERT",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "then it took a hard",
+   "set": "block",
+   "opts": {
+    "a": {
+     "at": 0.05,
+     "turn": "sideways|-0.2",
+     "until": "sideways|+0.5"
+    },
+    "b": {
+     "at": "drilled",
+     "turn": "sideways",
+     "until": "again|+0.2"
+    },
+    "tape": true,
+    "top_y": 820
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 200,
+       "rx": -34,
+       "y": 260
+      },
+      "z": -120,
+      "rx": -8,
+      "y": 40,
+      "dur": 0.9
+     }
+    ],
+    [
+     "orbit",
+     "sideways|-0.3",
+     {
+      "x": 0,
+      "y": -40,
+      "z": -60,
+      "ry": -20,
+      "rx": -4,
+      "dur": 1.1
+     }
+    ],
+    [
+     "orbit",
+     "drilled",
+     {
+      "x": 30,
+      "y": -80,
+      "z": -20,
+      "ry": 18,
+      "rx": -2,
+      "dur": 1.4
+     }
+    ],
+    [
+     "punch",
+     "again",
+     {
+      "z": 50
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "hard",
+     "words": "HARD TURN",
+     "fx": "rise",
+     "slot": "top",
+     "size": 110,
+     "screen": true,
+     "out": "drilled|-0.1"
+    },
+    {
+     "at": "sideways",
+     "words": "*SIDEWAYS*",
+     "fx": "drop",
+     "slot": "top2",
+     "size": 100,
+     "screen": true,
+     "out": "drilled|-0.1"
+    },
+    {
+     "at": "second",
+     "words": "A 2ND HOLE",
+     "fx": "rise",
+     "slot": "top",
+     "size": 110,
+     "screen": true
+    }
+   ],
+   "exit": "whip-out r"
+  },
+  {
+   "cue": "why because",
+   "set": "block",
+   "opts": {
+    "wells_done": true,
+    "thermo": {
+     "at": "down",
+     "until": "200|+0.5",
+     "to": 1
+    },
+    "top_y": 820
+   },
+   "cam": [
+    [
+     "whip-in l",
+     0
+    ],
+    [
+     "fly",
+     0.4,
+     {
+      "x": 110,
+      "y": 70,
+      "z": 10,
+      "ry": 10,
+      "dur": 1.6
+     }
+    ],
+    [
+     "punch",
+     "200",
+     {
+      "z": 70
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "why",
+     "words": "WHY?",
+     "fx": "drop",
+     "slot": "top",
+     "size": 150,
+     "screen": true,
+     "out": "rock|-0.1"
+    },
+    {
+     "at": "200",
+     "fx": "count",
+     "from": 0,
+     "to": 200,
+     "until": "celsius",
+     "suffix": "°C",
+     "slot": "top",
+     "size": 190,
+     "color": "red",
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "hotter than your stove",
+   "set": "turntable",
+   "opts": {
+    "img": "assets/img/stove.png",
+    "ratio": 1,
+    "heat": {
+     "at": "hotter",
+     "until": "top"
+    }
+   },
+   "cam": [
+    [
+     "whip-in u",
+     0
+    ],
+    [
+     "drift",
+     0.34,
+     {
+      "ry": 6,
+      "z": 140
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "hotter",
+     "words": "HOTTER THAN",
+     "fx": "rise",
+     "slot": "top",
+     "size": 100
+    },
+    {
+     "at": "stove",
+     "words": "YOUR !STOVE!",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 100
+    }
+   ],
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "fervo cracked",
+   "set": "block",
+   "opts": {
+    "wells_done": true,
+    "crack_at": "cracked",
+    "oven_at": "oven",
+    "top_y": 820
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "fly",
+     0.3,
+     {
+      "x": 0,
+      "y": -200,
+      "z": 160,
+      "ry": -8,
+      "dur": 1.4
+     }
+    ],
+    [
+     "orbit",
+     "squeeze",
+     {
+      "x": 0,
+      "y": -220,
+      "z": 200,
+      "ry": 10,
+      "dur": 1.3
+     }
+    ],
+    [
+     "pull-back",
+     "basically",
+     {
+      "z": -40
+     }
+    ],
+    [
+     "punch",
+     "oven",
+     {
+      "z": 80
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "cracked",
+     "words": "CRACK THE *ROCK*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 96,
+     "screen": true,
+     "out": "basically|-0.1"
+    },
+    {
+     "at": "giant",
+     "words": "A GIANT UNDERGROUND",
+     "fx": "rise",
+     "slot": "top",
+     "size": 62,
+     "screen": true
+    },
+    {
+     "at": "oven",
+     "words": "!OVEN!",
+     "fx": "slam",
+     "slot": "top2",
+     "size": 150,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "cold water goes",
+   "set": "block",
+   "opts": {
+    "wells_done": true,
+    "cold_at": "cold",
+    "hot_at": "super",
+    "top_y": 820
+   },
+   "cam": [
+    [
+     "drop-in",
+     0
+    ],
+    [
+     "fly",
+     0.36,
+     {
+      "x": 80,
+      "y": -120,
+      "z": 80,
+      "ry": -10,
+      "dur": 1.2
+     }
+    ],
+    [
+     "truck",
+     "super",
+     {
+      "x": -100,
+      "y": -60,
+      "z": 80,
+      "ry": 12
+     }
+    ],
+    [
+     "crane",
+     "vapor",
+     {
+      "y": 160,
+      "rx": 4,
+      "dur": 1.2
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "cold",
+     "words": "+COLD+ IN",
+     "fx": "rise",
+     "slot": "top",
+     "size": 120,
+     "screen": true
+    },
+    {
+     "at": "super",
+     "words": "!HOT! OUT",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 120,
+     "screen": true
+    }
+   ],
+   "exit": "rise-out"
+  },
+  {
+   "cue": "and the earth is",
+   "set": "globe",
+   "opts": {
+    "img": "assets/img/earth.jpg",
+    "open_at": "earth|+0.2",
+    "labels": [
+     [
+      "CRUST",
+      "going"
+     ],
+     [
+      "MANTLE",
+      "stay"
+     ],
+     [
+      "CORE",
+      "warm"
+     ]
+    ]
+   },
+   "cam": [
+    [
+     "dolly-in",
+     0,
+     {
+      "z0": -700
+     }
+    ],
+    [
+     "push",
+     0.8,
+     {
+      "z": 160,
+      "ry": -5
+     }
+    ],
+    [
+     "punch",
+     "billion",
+     {
+      "z": 70
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "billion",
+     "fx": "count",
+     "from": 0,
+     "to": 1000000000,
+     "fmt": "comma",
+     "until": "years",
+     "slot": "bottom",
+     "y": 1240,
+     "size": 96,
+     "color": "gold",
+     "screen": true
+    },
+    {
+     "at": "years",
+     "words": "YEARS OF HEAT",
+     "fx": "rise",
+     "y": 1345,
+     "size": 46,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "up top",
+   "set": "plant",
+   "opts": {
+    "boil_at": "boils",
+    "spin_at": "end|+1",
+    "boom_at": "end|+2",
+    "labels": true
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 400,
+       "y": 300,
+       "rx": 10
+      },
+      "z": 0,
+      "y": 40,
+      "dur": 0.9
+     }
+    ],
+    [
+     "truck",
+     "heats",
+     {
+      "x": 70,
+      "y": -60,
+      "z": 80,
+      "ry": 6
+     }
+    ],
+    [
+     "fly",
+     "boils",
+     {
+      "x": 30,
+      "y": 30,
+      "z": 60,
+      "ry": -5,
+      "dur": 1.0
+     }
+    ],
+    [
+     "drift",
+     "easier",
+     {
+      "z": 90,
+      "ry": 3
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "up",
+     "words": "UP TOP",
+     "fx": "rise",
+     "slot": "top",
+     "y": 262,
+     "size": 66,
+     "screen": true,
+     "out": "second|-0.1"
+    },
+    {
+     "at": "second",
+     "words": "A 2ND *LIQUID*",
+     "fx": "rise",
+     "slot": "top",
+     "y": 262,
+     "size": 66,
+     "screen": true,
+     "out": "boils|-0.1"
+    },
+    {
+     "at": "boils",
+     "words": "BOILS *WAY EASIER*",
+     "fx": "rise",
+     "slot": "top",
+     "y": 262,
+     "size": 66,
+     "screen": true
+    }
+   ],
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "the vapor spins",
+   "set": "plant",
+   "opts": {
+    "boil_at": 0.05,
+    "spin_at": "spins",
+    "boom_at": "boom",
+    "loop_at": "loop",
+    "labels": true
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "fly",
+     0.3,
+     {
+      "x": -60,
+      "y": 90,
+      "z": 110,
+      "ry": -6,
+      "dur": 0.9
+     }
+    ],
+    [
+     "punch",
+     "boom",
+     {
+      "z": 90
+     }
+    ],
+    [
+     "fly",
+     "electricity",
+     {
+      "x": 70,
+      "y": 140,
+      "z": 80,
+      "ry": 6,
+      "dur": 0.8
+     }
+    ],
+    [
+     "pull-back",
+     "loop|-0.3",
+     {
+      "z": -60
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "vapor",
+     "words": "VAPOR SPINS IT",
+     "fx": "rise",
+     "slot": "top",
+     "y": 262,
+     "size": 66,
+     "screen": true,
+     "out": "boom|-0.1"
+    },
+    {
+     "at": "boom",
+     "words": "*BOOM*",
+     "fx": "slam",
+     "slot": "top",
+     "y": 262,
+     "size": 120,
+     "color": "gold",
+     "screen": true,
+     "out": "loop|-0.2"
+    },
+    {
+     "at": "loop",
+     "words": "AND IT *LOOPS*",
+     "fx": "rise",
+     "slot": "top",
+     "y": 262,
+     "size": 66,
+     "screen": true
+    }
+   ],
+   "shake": [
+    [
+     "boom",
+     22,
+     0.45
+    ]
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "and you might be",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "teal",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     }
+    ],
+    "bob": [
+     [
+      "okay",
+      6
+     ]
+    ],
+    "tilt": [
+     [
+      "okay",
+      "first|-0.2",
+      12
+     ]
+    ]
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "push",
+     0.34,
+     {
+      "z": 70
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "question",
+     "at": "power",
+     "out": "end|-0.1"
+    }
+   ],
+   "text": [
+    {
+     "at": "okay",
+     "words": "OKAY, BUT",
+     "fx": "rise",
+     "slot": "top",
+     "size": 90
+    },
+    {
+     "at": "how",
+     "words": "HOW MUCH *POWER?*",
+     "fx": "rise",
+     "y": 400,
+     "size": 74
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "the first test",
+   "set": "stack",
+   "opts": {
+    "bg": "assets/img/cape.jpg",
+    "brick": "solid",
+    "bh": 44,
+    "left": {
+     "n": 1
+    },
+    "right": {
+     "n": 25,
+     "from": "25",
+     "to": "bigger|+0.35"
+    },
+    "mult": {
+     "text": "25×",
+     "at": "bigger",
+     "count_from": "times"
+    }
+   },
+   "text": [
+    {
+     "at": "first",
+     "words": "FIRST TEST",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "screen": true,
+     "out": "next|-0.1"
+    },
+    {
+     "at": "three",
+     "words": "3.5 MW",
+     "fx": "rise",
+     "slot": "left-top",
+     "x": 80,
+     "w": 420,
+     "size": 74
+    },
+    {
+     "at": "next",
+     "words": "NEXT PLANT",
+     "fx": "rise",
+     "slot": "top",
+     "size": 104,
+     "screen": true
+    }
+   ],
+   "exit": "rise-out"
+  },
+  {
+   "cue": "and this year google",
+   "set": "map",
+   "opts": {
+    "name": "red",
+    "tilt": 40,
+    "zoom": [
+     [
+      0,
+      1.9
+     ],
+     [
+      "signed",
+      0.6
+     ]
+    ],
+    "states": [
+     {
+      "name": "Nevada",
+      "at": 0.05
+     },
+     {
+      "name": "Utah",
+      "at": "signed",
+      "color": "#8fe23a"
+     }
+    ],
+    "pin": {
+     "at": 0.1
+    },
+    "pins": [
+     {
+      "name": "cape",
+      "at": "signed|+0.25",
+      "flag_at": "biggest",
+      "logos": [
+       "assets/img/google-logo.png",
+       "assets/img/fervo-logo.png"
+      ],
+      "color": "#1fb35a",
+      "flag_side": "left"
+     }
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 300
+      },
+      "z": 0,
+      "dur": 0.8
+     }
+    ],
+    [
+     "drift",
+     0.8,
+     {
+      "z": 90,
+      "ry": 4
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "phone",
+     "at": "396|-0.45",
+     "title": "Google · Energy",
+     "label": "Geothermal deal · Cape Station, Utah",
+     "sub": "Fervo Energy · 2026 PPA",
+     "rows": [
+      [
+       "Project Red (NV)",
+       "3.5 MW"
+      ],
+      [
+       "Next plant (NV)",
+       "115 MW"
+      ],
+      [
+       "Cape Station (UT)",
+       "396 MW",
+       "#8fe23a"
+      ]
+     ],
+     "counter": {
+      "at": "396",
+      "until": "megawatts|+0.4",
+      "to": 396,
+      "prefix": "",
+      "suffix": " MW"
+     }
+    }
+   ],
+   "text": [
+    {
+     "at": "biggest",
+     "words": "BIGGEST DEAL *EVER*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 76,
+     "screen": true
+    }
+   ],
+   "reveal": {
+    "at": "396",
+    "from": "deal"
+   },
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "now the catch",
+   "set": "frame",
+   "opts": {
+    "portrait": "assets/img/rig.png",
+    "word": {
+     "text": "DRILLING",
+     "at": "drilling",
+     "ribbon_at": "drilling",
+     "logo": "assets/img/fervo-logo-white.png"
+    },
+    "tunnel": {
+     "at": "costs|-0.05",
+     "pulse": "fortune"
+    }
+   },
+   "overlays": [
+    {
+     "type": "sign",
+     "at": "catch|-0.17",
+     "lines": [
+      {
+       "at": "catch",
+       "words": "THE CATCH",
+       "fx": "drop"
+      }
+     ],
+     "slam": {
+      "at": "fortune",
+      "word": "$$$"
+     }
+    }
+   ],
+   "reveal": {
+    "at": "fortune",
+    "from": "drilling"
+   },
+   "exit": "whip-out l"
+  },
+  {
+   "cue": "and every well",
+   "set": "block",
+   "opts": {
+    "wells_done": true,
+    "cool": {
+     "at": "cools",
+     "until": "down|+0.6"
+    },
+    "thermo": {
+     "at": "cools",
+     "until": "down|+0.6",
+     "from": 1,
+     "to": 0.4
+    },
+    "rigs_at": [
+     "keep",
+     "drilling",
+     "new",
+     "ones"
+    ],
+    "top_y": 820
+   },
+   "cam": [
+    [
+     "whip-in r",
+     0
+    ],
+    [
+     "fly",
+     0.3,
+     {
+      "x": 120,
+      "y": -60,
+      "z": 80,
+      "ry": 10,
+      "dur": 1.3
+     }
+    ],
+    [
+     "pull-back",
+     "keep|-0.2",
+     {
+      "z": -120,
+      "rx": 6
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "every",
+     "words": "EVERY WELL",
+     "fx": "rise",
+     "slot": "top",
+     "size": 110,
+     "screen": true
+    },
+    {
+     "at": "cools",
+     "words": "+COOLS DOWN+",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 110,
+     "screen": true,
+     "out": "keep|-0.1"
+    },
+    {
+     "at": "keep",
+     "words": "DRILL *AGAIN*",
+     "fx": "rise",
+     "slot": "top2",
+     "size": 110,
+     "screen": true
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "while the heat",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "crimson",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     }
+    ],
+    "bob": [
+     [
+      "unlimited",
+      6
+     ]
+    ],
+    "tilt": [
+     [
+      "cheap",
+      "now|-0.1",
+      -12
+     ]
+    ],
+    "nod": [
+     "not"
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 500,
+       "y": 40
+      },
+      "z": 200,
+      "y": 20,
+      "dur": 0.8
+     }
+    ],
+    [
+     "push",
+     0.8,
+     {
+      "z": 150
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "heat",
+     "words": "HEAT: +UNLIMITED+",
+     "fx": "rise",
+     "slot": "top",
+     "size": 76,
+     "screen": true,
+     "y": 285
+    },
+    {
+     "at": "cheap",
+     "words": "CHEAP POWER:",
+     "fx": "rise",
+     "y": 375,
+     "size": 76,
+     "screen": true
+    },
+    {
+     "at": "not",
+     "words": "NOT YET",
+     "fx": "slam",
+     "y": 455,
+     "size": 100,
+     "screen": true
+    }
+   ],
+   "exit": "rise-out"
+  },
+  {
+   "cue": "now you just",
+   "set": "block",
+   "opts": {
+    "house": {
+     "at": "build",
+     "until": "house|+0.3"
+    },
+    "top_y": 820
+   },
+   "cam": [
+    [
+     "drop-in",
+     0
+    ],
+    [
+     "fly",
+     0.36,
+     {
+      "x": 60,
+      "y": 60,
+      "z": -60,
+      "ry": -14,
+      "dur": 1.4
+     }
+    ],
+    [
+     "drift",
+     "build",
+     {
+      "z": 40,
+      "ry": 8
+     }
+    ]
+   ],
+   "text": [
+    {
+     "at": "figure",
+     "words": "UNDER *MY HOUSE?*",
+     "fx": "rise",
+     "slot": "top",
+     "size": 76,
+     "screen": true,
+     "times": [
+      "under",
+      "my",
+      "house"
+     ]
+    }
+   ],
+   "exit": "zoom-through"
+  },
+  {
+   "cue": "would you",
+   "set": "stage",
+   "opts": {
+    "subject": "pichai",
+    "wall": "teal",
+    "logos": [
+     {
+      "img": "assets/img/google-logo.png"
+     },
+     {
+      "img": "assets/img/fervo-logo-white.png",
+      "w": 280
+     }
+    ],
+    "bob": [
+     [
+      "would",
+      6
+     ]
+    ],
+    "tilt": [
+     [
+      "you",
+      "tell",
+      12
+     ]
+    ],
+    "nod": [
+     "tell",
+     "comments"
+    ]
+   },
+   "cam": [
+    [
+     "fly",
+     0,
+     {
+      "from": {
+       "z": 300
+      },
+      "z": -40,
+      "dur": 0.6
+     }
+    ],
+    [
+     "push",
+     0.6,
+     {
+      "z": -90,
+      "ease": "none"
+     }
+    ]
+   ],
+   "overlays": [
+    {
+     "type": "question",
+     "at": "would",
+     "out": "tell|-0.2"
+    },
+    {
+     "type": "comments",
+     "at": "tell",
+     "type_at": "me",
+     "text": "I'd drill one tomorrow",
+     "chips": [
+      {
+       "at": "tell|+0.15",
+       "user": "@geo_nerd",
+       "text": "earthquakes?"
+      },
+      {
+       "at": "comments",
+       "user": "@aiops",
+       "text": "yes please"
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "at": "would",
+     "words": "WOULD *YOU?*",
+     "fx": "drop",
+     "slot": "top",
+     "size": 110
+    }
+   ],
+   "music": [
+    [
+     "low",
+     "would|-0.2"
+    ],
+    [
+     "boost",
+     "tell"
+    ]
+   ]
+  }
+ ]
+}

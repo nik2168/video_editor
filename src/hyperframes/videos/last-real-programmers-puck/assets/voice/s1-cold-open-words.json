@@ -1,0 +1,607 @@
+[
+{
+"text": "In",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "April,",
+"start": 0.24,
+"end": 0.64
+},
+{
+"text": "Google",
+"start": 0.64,
+"end": 0.96
+},
+{
+"text": "CEO",
+"start": 1.12,
+"end": 1.68
+},
+{
+"text": "Sundar",
+"start": 1.92,
+"end": 2.48
+},
+{
+"text": "Pitchai",
+"start": 2.48,
+"end": 3.04
+},
+{
+"text": "said",
+"start": 3.2,
+"end": 3.36
+},
+{
+"text": "that",
+"start": 3.36,
+"end": 3.6
+},
+{
+"text": "75%",
+"start": 3.6,
+"end": 4.32
+},
+{
+"text": "of",
+"start": 4.48,
+"end": 4.56
+},
+{
+"text": "all",
+"start": 4.56,
+"end": 4.8
+},
+{
+"text": "new",
+"start": 4.8,
+"end": 5.04
+},
+{
+"text": "code",
+"start": 5.04,
+"end": 5.36
+},
+{
+"text": "at",
+"start": 5.36,
+"end": 5.44
+},
+{
+"text": "Google",
+"start": 5.44,
+"end": 5.92
+},
+{
+"text": "is",
+"start": 5.92,
+"end": 6.08
+},
+{
+"text": "now",
+"start": 6.08,
+"end": 6.32
+},
+{
+"text": "generated",
+"start": 6.32,
+"end": 6.88
+},
+{
+"text": "by",
+"start": 6.88,
+"end": 7.12
+},
+{
+"text": "AI.",
+"start": 7.12,
+"end": 8.0
+},
+{
+"text": "Just",
+"start": 8.0,
+"end": 8.32
+},
+{
+"text": "last",
+"start": 8.32,
+"end": 8.56
+},
+{
+"text": "fall,",
+"start": 8.56,
+"end": 8.96
+},
+{
+"text": "that",
+"start": 8.96,
+"end": 9.12
+},
+{
+"text": "number",
+"start": 9.12,
+"end": 9.36
+},
+{
+"text": "was",
+"start": 9.36,
+"end": 9.52
+},
+{
+"text": "50%.",
+"start": 9.52,
+"end": 10.4
+},
+{
+"text": "And",
+"start": 10.4,
+"end": 10.56
+},
+{
+"text": "Google",
+"start": 10.56,
+"end": 10.96
+},
+{
+"text": "isn't",
+"start": 10.96,
+"end": 11.28
+},
+{
+"text": "the",
+"start": 11.28,
+"end": 11.36
+},
+{
+"text": "only",
+"start": 11.36,
+"end": 11.6
+},
+{
+"text": "one.",
+"start": 11.6,
+"end": 12.0
+},
+{
+"text": "In",
+"start": 12.0,
+"end": 12.16
+},
+{
+"text": "this",
+"start": 12.16,
+"end": 12.32
+},
+{
+"text": "year's",
+"start": 12.32,
+"end": 12.64
+},
+{
+"text": "Stack",
+"start": 12.64,
+"end": 13.12
+},
+{
+"text": "Overflow",
+"start": 13.12,
+"end": 13.76
+},
+{
+"text": "survey,",
+"start": 13.76,
+"end": 14.24
+},
+{
+"text": "two",
+"start": 14.24,
+"end": 14.32
+},
+{
+"text": "out",
+"start": 14.4,
+"end": 14.56
+},
+{
+"text": "of",
+"start": 14.56,
+"end": 14.72
+},
+{
+"text": "three",
+"start": 14.72,
+"end": 14.96
+},
+{
+"text": "developers",
+"start": 14.96,
+"end": 15.44
+},
+{
+"text": "said",
+"start": 15.44,
+"end": 15.68
+},
+{
+"text": "they",
+"start": 15.68,
+"end": 15.92
+},
+{
+"text": "use",
+"start": 15.92,
+"end": 16.16
+},
+{
+"text": "a",
+"start": 16.16,
+"end": 16.24
+},
+{
+"text": "coding",
+"start": 16.24,
+"end": 16.64
+},
+{
+"text": "assistant",
+"start": 16.64,
+"end": 17.12
+},
+{
+"text": "or",
+"start": 17.12,
+"end": 17.36
+},
+{
+"text": "an",
+"start": 17.36,
+"end": 17.52
+},
+{
+"text": "agent,",
+"start": 17.52,
+"end": 18.0
+},
+{
+"text": "and",
+"start": 18.0,
+"end": 18.24
+},
+{
+"text": "Google's",
+"start": 18.24,
+"end": 18.72
+},
+{
+"text": "own",
+"start": 18.72,
+"end": 18.96
+},
+{
+"text": "research",
+"start": 18.96,
+"end": 19.44
+},
+{
+"text": "report",
+"start": 19.44,
+"end": 19.84
+},
+{
+"text": "on",
+"start": 19.84,
+"end": 20.0
+},
+{
+"text": "developers",
+"start": 20.0,
+"end": 20.72
+},
+{
+"text": "puts",
+"start": 20.72,
+"end": 20.96
+},
+{
+"text": "AI",
+"start": 20.96,
+"end": 21.44
+},
+{
+"text": "use",
+"start": 21.44,
+"end": 21.76
+},
+{
+"text": "at",
+"start": 21.76,
+"end": 21.92
+},
+{
+"text": "work",
+"start": 21.92,
+"end": 22.16
+},
+{
+"text": "at",
+"start": 22.16,
+"end": 22.32
+},
+{
+"text": "90%.",
+"start": 22.32,
+"end": 23.6
+},
+{
+"text": "And",
+"start": 23.6,
+"end": 23.84
+},
+{
+"text": "that",
+"start": 23.84,
+"end": 24.0
+},
+{
+"text": "leaves",
+"start": 24.0,
+"end": 24.48
+},
+{
+"text": "one",
+"start": 24.48,
+"end": 24.64
+},
+{
+"text": "group",
+"start": 24.64,
+"end": 24.96
+},
+{
+"text": "of",
+"start": 24.96,
+"end": 25.04
+},
+{
+"text": "people",
+"start": 25.04,
+"end": 25.28
+},
+{
+"text": "wondering",
+"start": 25.28,
+"end": 25.76
+},
+{
+"text": "where",
+"start": 25.76,
+"end": 26.0
+},
+{
+"text": "they",
+"start": 26.0,
+"end": 26.16
+},
+{
+"text": "fit",
+"start": 26.16,
+"end": 26.48
+},
+{
+"text": "in.",
+"start": 26.48,
+"end": 26.88
+},
+{
+"text": "The",
+"start": 26.88,
+"end": 27.04
+},
+{
+"text": "programmers",
+"start": 27.04,
+"end": 27.6
+},
+{
+"text": "who",
+"start": 27.68,
+"end": 27.84
+},
+{
+"text": "still",
+"start": 27.84,
+"end": 28.08
+},
+{
+"text": "write",
+"start": 28.08,
+"end": 28.32
+},
+{
+"text": "every",
+"start": 28.32,
+"end": 28.64
+},
+{
+"text": "line",
+"start": 28.64,
+"end": 28.96
+},
+{
+"text": "by",
+"start": 28.96,
+"end": 29.12
+},
+{
+"text": "hand.",
+"start": 29.12,
+"end": 29.6
+},
+{
+"text": "Some",
+"start": 29.6,
+"end": 29.84
+},
+{
+"text": "people",
+"start": 29.84,
+"end": 30.08
+},
+{
+"text": "call",
+"start": 30.08,
+"end": 30.32
+},
+{
+"text": "them",
+"start": 30.32,
+"end": 30.56
+},
+{
+"text": "the",
+"start": 30.56,
+"end": 30.64
+},
+{
+"text": "last",
+"start": 30.64,
+"end": 30.96
+},
+{
+"text": "real",
+"start": 30.96,
+"end": 31.12
+},
+{
+"text": "programmers.",
+"start": 31.28,
+"end": 32.0
+},
+{
+"text": "There",
+"start": 32.0,
+"end": 32.24
+},
+{
+"text": "are",
+"start": 32.24,
+"end": 32.32
+},
+{
+"text": "now",
+"start": 32.32,
+"end": 32.56
+},
+{
+"text": "seven",
+"start": 32.56,
+"end": 32.88
+},
+{
+"text": "kinds",
+"start": 32.88,
+"end": 33.12
+},
+{
+"text": "of",
+"start": 33.12,
+"end": 33.28
+},
+{
+"text": "developers.",
+"start": 33.28,
+"end": 34.0
+},
+{
+"text": "Let's",
+"start": 34.0,
+"end": 34.24
+},
+{
+"text": "see",
+"start": 34.24,
+"end": 34.4
+},
+{
+"text": "which",
+"start": 34.4,
+"end": 34.56
+},
+{
+"text": "one",
+"start": 34.56,
+"end": 34.8
+},
+{
+"text": "you",
+"start": 34.8,
+"end": 34.96
+},
+{
+"text": "are",
+"start": 34.96,
+"end": 35.12
+},
+{
+"text": "and",
+"start": 35.2,
+"end": 35.36
+},
+{
+"text": "whether",
+"start": 35.36,
+"end": 35.68
+},
+{
+"text": "the",
+"start": 35.68,
+"end": 35.76
+},
+{
+"text": "people",
+"start": 35.76,
+"end": 36.0
+},
+{
+"text": "who",
+"start": 36.0,
+"end": 36.16
+},
+{
+"text": "still",
+"start": 36.16,
+"end": 36.48
+},
+{
+"text": "code",
+"start": 36.48,
+"end": 36.88
+},
+{
+"text": "by",
+"start": 36.88,
+"end": 37.12
+},
+{
+"text": "hand",
+"start": 37.12,
+"end": 37.44
+},
+{
+"text": "are",
+"start": 37.44,
+"end": 37.68
+},
+{
+"text": "really",
+"start": 37.68,
+"end": 37.92
+},
+{
+"text": "disappearing.",
+"start": 37.92,
+"end": 38.88
+}
+]

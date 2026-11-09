@@ -1,0 +1,497 @@
+[
+{
+"text": "Imagine",
+"start": 0.08,
+"end": 0.31
+},
+{
+"text": "walking",
+"start": 0.35,
+"end": 0.6
+},
+{
+"text": "into",
+"start": 0.67,
+"end": 0.84
+},
+{
+"text": "work",
+"start": 0.87,
+"end": 1.04
+},
+{
+"text": "one",
+"start": 1.04,
+"end": 1.11
+},
+{
+"text": "morning,",
+"start": 1.2,
+"end": 1.59
+},
+{
+"text": "opening",
+"start": 1.6,
+"end": 1.93
+},
+{
+"text": "your",
+"start": 1.93,
+"end": 2.11
+},
+{
+"text": "email,",
+"start": 2.12,
+"end": 2.47
+},
+{
+"text": "and",
+"start": 2.47,
+"end": 2.58
+},
+{
+"text": "finding",
+"start": 2.59,
+"end": 2.85
+},
+{
+"text": "out",
+"start": 2.85,
+"end": 2.96
+},
+{
+"text": "your",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "job",
+"start": 3.12,
+"end": 3.33
+},
+{
+"text": "doesn't",
+"start": 3.33,
+"end": 3.83
+},
+{
+"text": "exist",
+"start": 3.92,
+"end": 4.24
+},
+{
+"text": "anymore.",
+"start": 4.24,
+"end": 4.96
+},
+{
+"text": "This",
+"start": 5.12,
+"end": 5.39
+},
+{
+"text": "week,",
+"start": 5.39,
+"end": 5.88
+},
+{
+"text": "that",
+"start": 5.91,
+"end": 6.26
+},
+{
+"text": "email",
+"start": 6.26,
+"end": 6.69
+},
+{
+"text": "went",
+"start": 6.77,
+"end": 7.05
+},
+{
+"text": "out",
+"start": 7.05,
+"end": 7.31
+},
+{
+"text": "at",
+"start": 7.31,
+"end": 7.47
+},
+{
+"text": "Canva.",
+"start": 7.48,
+"end": 8.19
+},
+{
+"text": "1,271",
+"start": 8.3,
+"end": 9.06
+},
+{
+"text": "people",
+"start": 9.09,
+"end": 9.44
+},
+{
+"text": "were",
+"start": 9.44,
+"end": 9.68
+},
+{
+"text": "told",
+"start": 9.68,
+"end": 9.87
+},
+{
+"text": "their",
+"start": 9.95,
+"end": 10.23
+},
+{
+"text": "role",
+"start": 10.23,
+"end": 10.47
+},
+{
+"text": "is",
+"start": 10.47,
+"end": 10.59
+},
+{
+"text": "affected.",
+"start": 10.59,
+"end": 11.31
+},
+{
+"text": "That's",
+"start": 11.4,
+"end": 11.62
+},
+{
+"text": "more",
+"start": 11.67,
+"end": 11.87
+},
+{
+"text": "than",
+"start": 11.87,
+"end": 12.09
+},
+{
+"text": "one",
+"start": 12.09,
+"end": 12.25
+},
+{
+"text": "in",
+"start": 12.25,
+"end": 12.36
+},
+{
+"text": "five",
+"start": 12.36,
+"end": 12.57
+},
+{
+"text": "people",
+"start": 12.57,
+"end": 12.9
+},
+{
+"text": "at",
+"start": 12.91,
+"end": 12.97
+},
+{
+"text": "the",
+"start": 13.05,
+"end": 13.15
+},
+{
+"text": "whole",
+"start": 13.2,
+"end": 13.44
+},
+{
+"text": "company.",
+"start": 13.48,
+"end": 13.96
+},
+{
+"text": "And",
+"start": 14.12,
+"end": 14.24
+},
+{
+"text": "Canva",
+"start": 14.24,
+"end": 14.57
+},
+{
+"text": "is",
+"start": 14.57,
+"end": 14.64
+},
+{
+"text": "just",
+"start": 14.71,
+"end": 14.96
+},
+{
+"text": "the",
+"start": 14.96,
+"end": 15.16
+},
+{
+"text": "latest",
+"start": 15.16,
+"end": 15.55
+},
+{
+"text": "name.",
+"start": 15.55,
+"end": 16.04
+},
+{
+"text": "This",
+"start": 16.12,
+"end": 16.31
+},
+{
+"text": "year",
+"start": 16.31,
+"end": 16.58
+},
+{
+"text": "it's",
+"start": 16.58,
+"end": 16.84
+},
+{
+"text": "been",
+"start": 16.84,
+"end": 17.11
+},
+{
+"text": "Amazon,",
+"start": 17.11,
+"end": 17.65
+},
+{
+"text": "Meta,",
+"start": 17.65,
+"end": 18.05
+},
+{
+"text": "Oracle,",
+"start": 18.05,
+"end": 18.58
+},
+{
+"text": "Microsoft,",
+"start": 18.59,
+"end": 19.34
+},
+{
+"text": "even",
+"start": 19.34,
+"end": 19.57
+},
+{
+"text": "UPS.",
+"start": 19.63,
+"end": 20.12
+},
+{
+"text": "Layoffs.fyi",
+"start": 20.2,
+"end": 21.17
+},
+{
+"text": "has",
+"start": 21.17,
+"end": 21.41
+},
+{
+"text": "counted",
+"start": 21.41,
+"end": 21.95
+},
+{
+"text": "around",
+"start": 22.0,
+"end": 22.48
+},
+{
+"text": "142,000",
+"start": 22.48,
+"end": 24.12
+},
+{
+"text": "tech",
+"start": 24.12,
+"end": 24.44
+},
+{
+"text": "jobs",
+"start": 24.44,
+"end": 24.74
+},
+{
+"text": "gone",
+"start": 25.07,
+"end": 25.11
+},
+{
+"text": "in",
+"start": 25.11,
+"end": 25.25
+},
+{
+"text": "2026.",
+"start": 25.29,
+"end": 26.6
+},
+{
+"text": "And",
+"start": 26.68,
+"end": 26.81
+},
+{
+"text": "that's",
+"start": 26.81,
+"end": 27.2
+},
+{
+"text": "only",
+"start": 27.27,
+"end": 27.47
+},
+{
+"text": "tech.",
+"start": 27.51,
+"end": 28.04
+},
+{
+"text": "In",
+"start": 28.12,
+"end": 28.14
+},
+{
+"text": "this",
+"start": 28.15,
+"end": 28.35
+},
+{
+"text": "video,",
+"start": 28.39,
+"end": 28.75
+},
+{
+"text": "we'll",
+"start": 28.75,
+"end": 29.02
+},
+{
+"text": "look",
+"start": 29.02,
+"end": 29.16
+},
+{
+"text": "at",
+"start": 29.24,
+"end": 29.35
+},
+{
+"text": "who's",
+"start": 29.35,
+"end": 29.62
+},
+{
+"text": "cutting,",
+"start": 29.62,
+"end": 30.11
+},
+{
+"text": "why",
+"start": 30.11,
+"end": 30.27
+},
+{
+"text": "they",
+"start": 30.27,
+"end": 30.49
+},
+{
+"text": "say",
+"start": 30.49,
+"end": 30.65
+},
+{
+"text": "they're",
+"start": 30.65,
+"end": 31.03
+},
+{
+"text": "cutting,",
+"start": 31.03,
+"end": 31.57
+},
+{
+"text": "and",
+"start": 31.63,
+"end": 31.67
+},
+{
+"text": "where",
+"start": 31.67,
+"end": 31.8
+},
+{
+"text": "a",
+"start": 31.8,
+"end": 31.88
+},
+{
+"text": "lot",
+"start": 31.88,
+"end": 32.02
+},
+{
+"text": "of",
+"start": 32.02,
+"end": 32.1
+},
+{
+"text": "that",
+"start": 32.15,
+"end": 32.35
+},
+{
+"text": "salary",
+"start": 32.35,
+"end": 32.67
+},
+{
+"text": "money",
+"start": 32.71,
+"end": 32.92
+},
+{
+"text": "is",
+"start": 33.0,
+"end": 33.08
+},
+{
+"text": "actually",
+"start": 33.08,
+"end": 33.45
+},
+{
+"text": "going.",
+"start": 33.53,
+"end": 34.04
+}
+]

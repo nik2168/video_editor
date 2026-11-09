@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- #9, built from #4 (Economics Explained layout): Sundar Pichai almost full height on the left, the data center aerial on the right,
+     one torn label "FREE ENERGY" with a blue gradient arrow down to the building, labelled "AI DATA CENTERS" in plain white.
+     Screenshot: node shot.cjs out.png t9-free-energy.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #222; font-family: Anton, Impact, sans-serif; }
+.bg { position: absolute; inset: 0; background: url(google-dc-4k.jpg) 30% 64% / 1650px auto no-repeat; filter: saturate(1.12) contrast(1.06) brightness(1.04); }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 36%); }
+.face { position: absolute; left: -175px; top: 16px; height: 790px; filter: drop-shadow(14px 0 30px rgba(0,0,0,.55)); }
+.stat { position: absolute; }
+.val { background: #0d0d0d; color: #FFE11A; font-size: 140px; line-height: 1; padding: 26px 40px 30px; white-space: nowrap; letter-spacing: 1px; }
+.stat { filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
+.tag { position: absolute; color: #fff; font-size: 25px; line-height: 1; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+</style></head><body>
+<div class="bg"></div>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F8BFF"/><stop offset="1" stop-color="#38E6A8"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh)" fill="none" stroke="url(#a1)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1150 232 C 1180 340, 1090 430, 948 452"/>
+    <path d="M994 408 L 942 454 L 996 498"/>
+  </g>
+</svg>
+<img class="face" src="pichai-serious.png" alt="">
+<div class="stat" style="right:40px;top:40px"><div class="val torn">FREE ENERGY</div></div>
+<div class="tag" style="left:752px;top:442px">AI DATA CENTERS</div>
+<script>
+// torn-paper edges, seeded so every render is identical (same as t4-ee.html)
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+document.querySelectorAll(".torn").forEach((el) => {
+  const pts = [], n = 40, j = 15;
+  for (let i = 0; i <= n; i++) pts.push(`${(i / n) * 100}% ${(rnd() * j).toFixed(1)}px`);
+  for (let i = n; i >= 0; i--) pts.push(`${(i / n) * 100}% calc(100% - ${(rnd() * j).toFixed(1)}px)`);
+  el.style.clipPath = `polygon(${pts.join(",")})`;
+});
+</script>
+</body></html>

@@ -35,6 +35,10 @@ PARTS = PROJ / "assets/voice/parts"
 SEEDS = PARTS / "seeds.json"
 MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
 P = dict(temperature=0.9, top_k=50, top_p=1.0, repetition_penalty=1.5, max_tokens=2000)
+# Measured 2026-11-06, 19 takes: repetition_penalty is inert below 1.5 when cloning (mlx-audio
+# floors the ICL path at max(rep, 1.5)), and neither temperature nor top_p controls how
+# expressive a take is - seed variance is bigger than either (temp 1.0 gave 5.2 LU of loudness
+# range on one seed, 1.9 LU on another). Pick seeds, not sampling params.
 BASE_SEED = 172381338
 GROUP = 220
 GAP_S = 0.1

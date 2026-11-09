@@ -1,0 +1,429 @@
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\nheat"
+  }
+ ],
+ [
+  "Imagine",
+  "xsec",
+  {
+   "seed": 21,
+   "scenery": 5,
+   "bores": [
+    {
+     "id": "a",
+     "x": 800,
+     "to": 3.6,
+     "w": 40,
+     "at": "start digging",
+     "dur": 8.0,
+     "pod": "bit"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.2,
+     "z": 1.0
+    },
+    {
+     "at": "go down",
+     "km": 1.2,
+     "x": 900,
+     "dur": 2.4
+    },
+    {
+     "at": "every kilometer",
+     "km": 2.6,
+     "x": 900,
+     "dur": 2.0
+    }
+   ],
+   "gauge": {
+    "max": 4,
+    "temp": true,
+    "at": "start digging",
+    "keys": [
+     {
+      "at": 0,
+      "d": 0,
+      "temp": 15
+     },
+     {
+      "at": "go down",
+      "d": 1.2,
+      "temp": 48,
+      "dur": 2.6
+     },
+     {
+      "at": "every kilometer",
+      "d": 2.8,
+      "temp": 98,
+      "dur": 2.2
+     }
+    ]
+   },
+   "labs": [
+    {
+     "x": 900,
+     "km": 1.0,
+     "big": "+25–30°C",
+     "small": "every km",
+     "at": "25"
+    },
+    {
+     "x": 900,
+     "km": 2.3,
+     "big": "2.3 km",
+     "name": "Fervo's well",
+     "at": "every kilometer|+0.9"
+    }
+   ]
+  }
+ ],
+ [
+  "Keep going for",
+  "planet",
+  {
+   "r": 380,
+   "cx": 640,
+   "cy": 560,
+   "stat": {
+    "big": "5,400°C",
+    "small": "the core",
+    "x": 1120,
+    "y": 120,
+    "at": "core"
+   },
+   "cam": [
+    {
+     "at": 0,
+     "z": 2.4,
+     "y": 700
+    },
+    {
+     "at": 0.05,
+     "z": 1.0,
+     "y": 0,
+     "dur": 2.0
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/sun-sdo.jpg",
+     "x": 1120,
+     "y": 420,
+     "w": 640,
+     "h": 520,
+     "cap": "The Sun's surface ≈ 5,500°C",
+     "at": "surface",
+     "rot": 2
+    }
+   ],
+   "gv": {
+    "src": "elmo-rise",
+    "at": "core|+0.3",
+    "dur": 1.7,
+    "full": true,
+    "cap": "The Earth's core:"
+   }
+  }
+ ],
+ [
+  "So why",
+  "stack",
+  {
+   "x": 420,
+   "w": 600,
+   "layers": [
+    {
+     "label": "Crust",
+     "h": 60,
+     "c1": "#9C5A3A",
+     "c2": "#874336",
+     "at": 0.05
+    },
+    {
+     "label": "Mantle",
+     "h": 260,
+     "c1": "#E8894A",
+     "c2": "#F0572E",
+     "at": 0.15
+    },
+    {
+     "label": "Outer core",
+     "h": 200,
+     "c1": "#FFC940",
+     "c2": "#FFE36A",
+     "glow": "rgba(255,200,60,.35)",
+     "at": 0.25
+    },
+    {
+     "label": "Inner core",
+     "h": 130,
+     "c1": "#F0572E",
+     "c2": "#C9301A",
+     "glow": "rgba(240,87,46,.4)",
+     "at": 0.35
+    }
+   ]
+  }
+ ],
+ [
+  "Roughly half",
+  "graph",
+  {
+   "photo": {
+    "img": "assets/img/earth.jpg",
+    "cap": "Earth · Apollo 17",
+    "w": 620,
+    "h": 760,
+    "pos": "50% 50%"
+   },
+   "title": {
+    "text": "Why is Earth hot?",
+    "at": 0.05
+   },
+   "notes": [
+    {
+     "text": "½ leftover heat",
+     "x": 900,
+     "y": 330,
+     "at": "left",
+     "cls": "lg"
+    },
+    {
+     "text": "from when Earth formed",
+     "x": 940,
+     "y": 470,
+     "at": "formed",
+     "cls": "xs"
+    },
+    {
+     "text": "½ radioactive decay",
+     "x": 900,
+     "y": 600,
+     "at": "other half",
+     "cls": "lg r"
+    },
+    {
+     "text": "uranium + thorium",
+     "x": 940,
+     "y": 740,
+     "at": "uranium",
+     "cls": "xs"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/something-of-a-scientist.jpg",
+     "lay": "c",
+     "w": 900,
+     "at": "decaying",
+     "out": "All of|-0.12",
+     "cap": "The Earth's core"
+    }
+   ]
+  }
+ ],
+ [
+  "All of that heat",
+  "planet",
+  {
+   "r": 380,
+   "cx": 700,
+   "cy": 570,
+   "rays": {
+    "at": 0.2,
+    "n": 20
+   },
+   "stat": {
+    "big": "47 TW",
+    "small": "leaking out of Earth",
+    "x": 1180,
+    "y": 230,
+    "at": "47"
+   }
+  }
+ ],
+ [
+  "Everything we do",
+  "blue",
+  {
+   "pics": [
+    {
+     "img": "assets/img/real/black-marble.jpg",
+     "x": 110,
+     "y": 170,
+     "w": 1060,
+     "h": 680,
+     "cap": "Everything humans do",
+     "at": 0.05
+    }
+   ],
+   "nums": [
+    {
+     "big": "19 TW",
+     "small": "all of humanity",
+     "x": 1260,
+     "y": 320,
+     "at": "19",
+     "rot": 2
+    }
+   ]
+  }
+ ],
+ [
+  "So the planet",
+  "planet",
+  {
+   "r": 330,
+   "cx": 520,
+   "cy": 600,
+   "rays": {
+    "at": 0,
+    "n": 20
+   },
+   "stat": {
+    "big": "2.5×",
+    "small": "more than we use",
+    "x": 120,
+    "y": 90,
+    "at": "half times"
+   },
+   "gv": {
+    "src": "mind-blown",
+    "at": "times",
+    "dur": 2.4,
+    "x": 1020,
+    "y": 280,
+    "w": 820,
+    "rot": 2,
+    "cap": "Earth's leaking 2.5× our energy"
+   }
+  }
+ ],
+ [
+  "The problem is",
+  "xsec",
+  {
+   "seed": 23,
+   "scenery": 4,
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.3,
+     "z": 0.8
+    }
+   ],
+   "glow": [
+    {
+     "x": 960,
+     "km": 2.2,
+     "rx": 1400,
+     "ry": 260,
+     "at": 0.1,
+     "to": 0.25,
+     "c": "#FFB23F",
+     "c2": "#FF7A1A"
+    }
+   ],
+   "tags": [
+    {
+     "text": "Spread thin",
+     "cls": "callout md w",
+     "x": 160,
+     "y": 110,
+     "rot": -2,
+     "at": 0.1
+    }
+   ],
+   "gv": {
+    "src": "bilbo-butter",
+    "at": "butter|-0.2",
+    "dur": 2.6,
+    "full": true,
+    "cap": "Earth's heat:"
+   }
+  }
+ ],
+ [
+  "To use it",
+  "map",
+  {
+   "pins": [
+    {
+     "lon": -19.0,
+     "lat": 64.9,
+     "at": 0.15
+    },
+    {
+     "lon": -122.8,
+     "lat": 38.8,
+     "at": 0.3
+    },
+    {
+     "lon": 10.87,
+     "lat": 43.24,
+     "at": 0.45
+    },
+    {
+     "lon": 36.3,
+     "lat": -0.9,
+     "at": 0.6
+    },
+    {
+     "lon": 110.4,
+     "lat": -7.3,
+     "at": 0.75
+    },
+    {
+     "lon": 121.0,
+     "lat": 13.0,
+     "at": 0.9
+    },
+    {
+     "lon": 176.1,
+     "lat": -38.7,
+     "at": 1.05
+    },
+    {
+     "lon": 139.0,
+     "lat": 37.0,
+     "at": 1.2
+    },
+    {
+     "lon": -99.0,
+     "lat": 19.5,
+     "at": 1.35
+    },
+    {
+     "lon": 28.0,
+     "lat": 38.0,
+     "at": 1.5
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "lon": 15,
+     "lat": 20,
+     "z": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "Find the hot spots",
+     "cls": "callout md",
+     "x": 140,
+     "y": 50,
+     "rot": -2,
+     "at": "find"
+    }
+   ]
+  }
+ ]
+]

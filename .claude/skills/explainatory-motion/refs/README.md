@@ -76,3 +76,20 @@ at 0.1 s steps.
 - **Python 3.11 rejects backslashes inside f-string expressions.** Precompute the string.
 - **A synthesized pad shorter than its release** breaks the envelope. The kit clamps attack and release to the
   note length.
+
+**Mix (google-geothermal v1 → v2)**
+- **One master compressor pumped the voice.** voice + music + fx went through a single compressor and limiter, so
+  every boom, slam and zap pulled the voice down 3–6 dB (55 windows in v1). `sound.py` now keeps the voice on its own:
+  the bed (music + fx) is ducked, low-cut under 150 Hz while he talks, compressed alone, and given only the headroom the
+  voice leaves under the limiter ceiling. `qa.py` prints a **voice steadiness** line (1–4 kHz band vs the voice stem);
+  v2 has 0 windows.
+
+**Look (google-geothermal v1 → v2)**
+- **Flat SVG diagrams rated 40%.** Same failure as Jensen v1: use real photos and satellite tiles on CSS-3D planes and
+  cuboids (`map`, `block`, `globe`, `plant`), not vector cartoons.
+- **Scaled layers go soft.** Chrome rasterises a transformed layer at its base size, so a 16–256× `scale()` zoom blurs.
+  The map driver resizes each level's width/height instead.
+- **Stacked translucent copies turn opaque.** The extruded state slab is 8 copies; keep their fill at ~0.1.
+- **Bobblehead cut.** Auto mode took the shirt-collar wings with the head. Use a waist-up original (uncropped Commons
+  file) and a hand `--poly` along the beard line with a short neck tube; clean background colour bleed with a strict
+  hue mask (g/r > 0.78, b/r < 0.45) limited to a region, never a loose RGB threshold (it punched holes in the beard).

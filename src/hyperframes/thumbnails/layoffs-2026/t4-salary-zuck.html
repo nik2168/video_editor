@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- t4 (user, 11-08): clean HDR look after google-geothermal-long-v3 t6: a calm face cutout left (Mark Zuckerberg 2025,
+     Commons CC BY-SA 4.0), ONE glowing object right (NVIDIA GB200 rack, Commons CC BY-SA 4.0 by Pokiiri), two words of
+     white Anton and a white arrow into the object. Pays off the video's open loop: the salary budget went to A.I. servers.
+     Screenshot: node shot.cjs ../../../../output/layoffs-2026/thumbnail-t4-salary-zuck.png t4-salary-zuck.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #03050a; }
+.glow { position: absolute; left: 640px; top: -60px; width: 900px; height: 900px; z-index: 1;
+        background: radial-gradient(circle, rgba(64,255,140,.42) 0%, rgba(20,190,100,.14) 38%, rgba(0,0,0,0) 64%); }
+.rack { position: absolute; right: 84px; top: 58px; height: 700px; z-index: 3; border-radius: 6px;
+        filter: contrast(1.12) saturate(1.05) brightness(1.08) drop-shadow(0 0 2px rgba(120,255,170,.9)) drop-shadow(0 0 26px rgba(40,230,120,.55)) drop-shadow(18px 22px 30px rgba(0,0,0,.9)); }
+.face { position: absolute; left: -70px; bottom: -40px; height: 780px; z-index: 4;
+        filter: drop-shadow(16px 12px 30px rgba(0,0,0,.85)) contrast(1.12) saturate(1.1) brightness(1.1); }
+.vig { position: absolute; inset: 0; z-index: 5; pointer-events: none;
+       background: radial-gradient(ellipse at 55% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+.txt { position: absolute; left: 560px; top: 46px; width: 380px; z-index: 6; text-align: center;
+       font: 400 128px/.9 Anton, sans-serif; color: #fff; letter-spacing: 2px;
+       text-shadow: 0 8px 0 rgba(0,0,0,.6), 0 0 44px rgba(0,0,0,.75); }
+svg.arrow { position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 7; }
+</style></head><body>
+<div class="glow"></div>
+<img class="rack" src="rack.png">
+<img class="face" src="zuck-2025.png">
+<div class="vig"></div>
+<div class="txt">YOUR<br>SALARY</div>
+<svg class="arrow" viewBox="0 0 1280 720">
+  <g filter="drop-shadow(0 5px 11px rgba(0,0,0,.9))">
+    <path d="M770 300 Q790 440 930 468" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+    <polygon points="968,474 930,448 928,492" fill="#fff"/>
+  </g>
+</svg>
+</body></html>

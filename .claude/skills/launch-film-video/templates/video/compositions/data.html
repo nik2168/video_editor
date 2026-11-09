@@ -1,0 +1,330 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* 10.3–33.7 s: one camera over one paper "world" of thin lines, chips and pills (the reference's diagram language).
+           AA chip → score scale (56 vs 58) → fan-out to the four models (53 · 53) → Terminal-Bench tree + black pill →
+           price area chart ($4 → $2) → price bubbles (⅕). Local time = global − 10.3. */
+        #data { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #141413; }
+        #d-cam { position: absolute; left: 0; top: 0; width: 1600px; height: 3400px; transform-origin: 0 0; }
+        #d-lines { position: absolute; left: 0; top: 0; width: 1600px; height: 3400px; }
+        #d-lines path { fill: none; stroke: #d3cdc8; stroke-width: 2; }
+
+        .shadow { filter: drop-shadow(0 10px 22px rgba(90, 55, 35, 0.09)); }
+        .chip { position: absolute; background: #ffffff; border-radius: 20px; display: flex; align-items: center; justify-content: center;
+          gap: 12px; font-size: 26px; white-space: nowrap; }
+        .chip svg { width: 26px; height: 26px; flex: none; }
+        .ico { width: 34px; height: 34px; border-radius: 9px; overflow: hidden; flex: none; box-shadow: 0 0 0 1.5px rgba(20, 20, 19, 0.1); }
+        .ico img { width: 108%; height: 108%; margin: -4%; display: block; }
+
+        /* D1: the chip handed over from the prompt pill (same box, same clip) */
+        #d-aa { position: absolute; left: 140px; top: 496px; width: 800px; height: 88px; background: #ffffff;
+          clip-path: inset(8px 210px 8px 210px round 20px); }
+        #d-aatx { position: absolute; left: 140px; top: 496px; width: 800px; height: 88px; display: flex; align-items: center;
+          justify-content: center; gap: 12px; font-size: 27px; opacity: 0; }
+        #d-aatx svg { width: 26px; height: 26px; }
+        #d-aasub { position: absolute; left: 560px; top: 612px; font-size: 19px; color: #6f6964; white-space: nowrap; opacity: 0; }
+
+        /* D2: score scale */
+        .dot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; display: flex;
+          align-items: center; justify-content: center; }
+        .dot svg { width: 14px; height: 14px; }
+        #d-dot-o { left: 540px; top: 780px; background: #3b3632; opacity: 0; }
+        #d-dot-s { left: 540px; top: 900px; background: #d97757; opacity: 0; }
+        #d-ring-s { position: absolute; left: 540px; top: 900px; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%;
+          border: 3px solid #d97757; opacity: 0; }
+        .row { position: absolute; display: flex; align-items: center; gap: 12px; font-size: 27px; white-space: nowrap; height: 40px; margin-top: -20px; opacity: 0; }
+        .row .ico { width: 34px; height: 34px; }
+        .score { position: absolute; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; height: 50px; margin-top: -25px;
+          display: flex; align-items: center; opacity: 0; }
+        #d-count { position: absolute; right: 1130px; top: 900px; height: 44px; margin-top: -22px; display: flex; align-items: center;
+          font-size: 32px; color: #e3a88e; white-space: nowrap; opacity: 0; }
+        #d-lead { position: absolute; left: 478px; top: 899px; width: 46px; border-top: 2px dotted #e0b7a4; opacity: 0; }
+        #d-brk { position: absolute; left: 0; top: 0; width: 1600px; height: 1200px; }
+        #d-brk path { fill: none; stroke: #d97757; stroke-width: 2.5; stroke-linecap: round; }
+        #d-plus2 { position: absolute; left: 905px; top: 840px; height: 44px; margin-top: -22px; display: flex; align-items: center;
+          font-size: 30px; font-weight: 700; color: #c4633f; opacity: 0; }
+
+        /* D3: fan-out buttons */
+        .btn { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; background: #ffffff;
+          display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(90, 55, 35, 0.1); opacity: 0; }
+        .btn .ico { width: 58px; height: 58px; border-radius: 15px; }
+        .btn .oa { width: 50px; height: 50px; }
+        .bring { position: absolute; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; border: 3px solid #141413; opacity: 0; }
+        .bname { position: absolute; width: 220px; margin-left: -110px; text-align: center; font-size: 22px; color: #6f6964; white-space: nowrap; opacity: 0; }
+        .bscore { position: absolute; width: 220px; margin-left: -110px; text-align: center; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; opacity: 0; }
+
+        /* D4: Terminal-Bench tree */
+        #d-tb { position: absolute; left: 310px; top: 1664px; width: 460px; height: 72px; opacity: 0; }
+        .tchip { position: absolute; top: 1825px; width: 290px; height: 70px; border-radius: 18px; background: #ffffff;
+          display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 23px; white-space: nowrap; opacity: 0; }
+        .tchip b { font-weight: 700; margin-left: 4px; }
+        .tchip .glass { position: absolute; inset: 0; border-radius: 18px; background: linear-gradient(120deg, #f2b79a 0%, #e9c4ae 60%, #f6e3d6 100%); }
+        .tchip .ico { width: 32px; height: 32px; position: relative; }
+        .tchip span { position: relative; }
+        #d-pill { position: absolute; left: 290px; top: 2032px; width: 500px; height: 96px; border-radius: 24px; background: #0b0b0b; color: #ffffff;
+          display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 32px; white-space: nowrap; opacity: 0; }
+        #d-pill .ico { width: 46px; height: 46px; border-radius: 12px; }
+        #d-pill b { color: #f2b79a; font-weight: 700; }
+
+        /* D5: area chart (world 0,2400 → 1600×900) */
+        #d-chart { position: absolute; left: 0; top: 2400px; width: 1600px; height: 900px; }
+        #d-fill { fill: rgba(217, 119, 87, 0.13); }
+        #d-curve { fill: none; stroke: #d97757; stroke-width: 3; }
+        .guide { stroke: #d9c3b7; stroke-width: 2; stroke-dasharray: 6 8; }
+        .pt { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #ffffff; border: 3.5px solid #8f8780; opacity: 0; }
+        #d-pt-s { border-color: #d97757; background: #fbe3d8; width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+        .plbl { position: absolute; width: 260px; margin-left: -130px; text-align: center; opacity: 0; }
+        .plbl .n { font-size: 22px; color: #6b6560; }
+        .plbl .v { font-size: 50px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+        #d-pl-s .v { color: #c4633f; }
+        #d-pl-s .u { font-size: 20px; color: #8a5a48; opacity: 0; }
+        #d-half { position: absolute; left: 700px; top: 2715px; height: 60px; padding: 0 22px; border-radius: 16px; background: #ffffff;
+          display: flex; align-items: center; font-size: 26px; white-space: nowrap; box-shadow: 0 10px 24px rgba(90, 55, 35, 0.1); opacity: 0; }
+        #d-half b { font-weight: 700; color: #d97757; margin-right: 8px; font-size: 30px; }
+
+        /* D6: price bubbles (screen space) */
+        .bub { position: absolute; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          text-align: center; opacity: 0; }
+        .bub .n { font-size: 26px; }
+        .bub .v { font-size: 80px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+        .bub .u { font-size: 19px; opacity: 0.8; }
+        #d-b-f { left: 108px; top: 188px; width: 424px; height: 424px; background: #d97757; color: #ffffff; }
+        #d-b-a { left: 528px; top: 258px; width: 424px; height: 424px; background: #9c4a2e; color: #ffffff; }
+        #d-b-s { left: 445px; top: 665px; width: 190px; height: 190px; background: #ffffff; color: #141413; box-shadow: 0 14px 30px rgba(90, 55, 35, 0.12); }
+        #d-b-s .n { font-size: 20px; }
+        #d-b-s .v { font-size: 54px; }
+        #d-b-s .in { display: flex; flex-direction: column; align-items: center; }
+        #d-fifth { position: absolute; left: 540px; top: 900px; height: 60px; padding: 0 24px; border-radius: 18px; background: #0b0b0b; color: #ffffff;
+          display: flex; align-items: center; font-size: 26px; white-space: nowrap; opacity: 0; }
+        #d-fifth b { font-weight: 700; color: #f2b79a; margin-right: 10px; font-size: 32px; }
+        .bub .bi { width: 46px; height: 46px; border-radius: 12px; overflow: hidden; margin-bottom: 8px; }
+        .bub .bi img { width: 108%; height: 108%; margin: -4%; display: block; }
+        .bub .bo { width: 44px; height: 44px; margin-bottom: 8px; filter: brightness(0) invert(1); }
+
+        .src { position: absolute; left: 0; right: 0; top: 1022px; text-align: center; font-size: 18px; color: #5a5450; white-space: nowrap; opacity: 0; }
+      </style>
+
+      <div id="data" data-composition-id="data" data-width="1080" data-height="1080" data-duration="23.4">
+        <div id="d-cam">
+          <svg id="d-lines" viewBox="0 0 1600 3400">
+            <!-- D1/D2 trunk -->
+            <path id="ln-trunk" pathLength="1" d="M540 576 L540 1150" />
+            <!-- D3 fan -->
+            <path class="ln-fan" pathLength="1" d="M540 1150 C540 1200 240 1190 240 1244" />
+            <path class="ln-fan" pathLength="1" d="M540 1150 C540 1200 440 1190 440 1244" />
+            <path class="ln-fan" pathLength="1" d="M540 1150 C540 1200 640 1190 640 1244" />
+            <path class="ln-fan" pathLength="1" d="M540 1150 C540 1200 840 1190 840 1244" />
+            <!-- D4: from under Sonnet's score down to the Terminal-Bench chip, the branches, and on to the black pill -->
+            <path id="ln-tb" pathLength="1" d="M440 1462 C440 1570 540 1560 540 1664" />
+            <path class="ln-br" pathLength="1" d="M540 1736 L540 1780 C540 1805 230 1795 230 1825" />
+            <path class="ln-br" pathLength="1" d="M540 1736 L540 1825" />
+            <path class="ln-br" pathLength="1" d="M540 1736 L540 1780 C540 1805 850 1795 850 1825" />
+            <path id="ln-pill" pathLength="1" d="M540 1895 L540 2032" />
+            <path id="ln-chart" pathLength="1" d="M540 2128 L540 2400" />
+          </svg>
+
+          <!-- D1 -->
+          <div class="shadow"><div id="d-aa"></div></div>
+          <div id="d-aatx">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#141413" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
+            <span>Artificial Analysis</span>
+          </div>
+          <div id="d-aasub">Intelligence Index</div>
+
+          <!-- D2 -->
+          <div id="d-lead"></div>
+          <div id="d-count">Intelligence Index:&nbsp;<span id="d-cnum">0</span></div>
+          <div id="d-ring-s"></div>
+          <div class="dot" id="d-dot-o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+          <div class="dot" id="d-dot-s"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+          <div class="row" id="d-row-o" style="left:574px;top:780px"><div class="ico"><img src="assets/logos/icon-opus.png" alt="" /></div><span>Opus 5.5</span></div>
+          <div class="row" id="d-row-s" style="left:574px;top:900px"><div class="ico"><img src="assets/logos/icon-sonnet.png" alt="" /></div><span>Sonnet 5.5</span></div>
+          <div class="score" id="d-sc-o" style="left:790px;top:780px">58</div>
+          <div class="score" id="d-sc-s" style="left:790px;top:900px;color:#c4633f">56</div>
+          <svg id="d-brk" viewBox="0 0 1600 1200"><path pathLength="1" d="M868 784 H884 V896 H868" /></svg>
+          <div id="d-plus2">+2</div>
+
+          <!-- D3 -->
+          <div class="bring" id="d-bring-s" style="left:440px;top:1300px;border-color:#d97757"></div>
+          <div class="bring" id="d-bring-f" style="left:640px;top:1300px"></div>
+          <div class="bring" id="d-bring-a" style="left:840px;top:1300px"></div>
+          <div class="btn" id="d-btn-o" style="left:240px;top:1300px"><div class="ico"><img src="assets/logos/icon-opus.png" alt="" /></div></div>
+          <div class="btn" id="d-btn-s" style="left:440px;top:1300px"><div class="ico"><img src="assets/logos/icon-sonnet.png" alt="" /></div></div>
+          <div class="btn" id="d-btn-f" style="left:640px;top:1300px"><div class="ico"><img src="assets/logos/icon-fable.png" alt="" /></div></div>
+          <div class="btn" id="d-btn-a" style="left:840px;top:1300px"><img class="oa" src="assets/logos/openai.svg" alt="" /></div>
+          <div class="bname" id="d-bn-o" style="left:240px;top:1372px">Opus 5.5</div>
+          <div class="bname" id="d-bn-s" style="left:440px;top:1372px">Sonnet 5.5</div>
+          <div class="bname" id="d-bn-f" style="left:640px;top:1372px">Fable 5.1</div>
+          <div class="bname" id="d-bn-a" style="left:840px;top:1372px">GPT-6 Astra</div>
+          <div class="bscore" id="d-bs-o" style="left:240px;top:1400px">58</div>
+          <div class="bscore" id="d-bs-s" style="left:440px;top:1400px;color:#c4633f">56</div>
+          <div class="bscore" id="d-bs-f" style="left:640px;top:1400px;color:#8b847e">53</div>
+          <div class="bscore" id="d-bs-a" style="left:840px;top:1400px;color:#8b847e">53</div>
+
+          <!-- D4 -->
+          <div class="shadow"><div class="chip" id="d-tb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#141413" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4" /></svg>
+            <span>Terminal-Bench 4.0</span>
+          </div></div>
+          <div class="shadow">
+            <div class="tchip" id="d-tc-o" style="left:85px"><div class="glass"></div><div class="ico"><img src="assets/logos/icon-opus.png" alt="" /></div><span>Opus 5.5 <b>66.4%</b></span></div>
+            <div class="tchip" id="d-tc-a" style="left:395px"><div class="glass"></div><img class="ico" src="assets/logos/openai.svg" alt="" style="width:28px;height:28px;border-radius:0" /><span>GPT-6 Astra <b>57.9%</b></span></div>
+            <div class="tchip" id="d-tc-f" style="left:705px"><div class="glass"></div><div class="ico"><img src="assets/logos/icon-fable.png" alt="" /></div><span>Fable 5.1 <b>55.8%</b></span></div>
+          </div>
+          <div id="d-pill"><div class="ico"><img src="assets/logos/icon-sonnet.png" alt="" /></div><span>Sonnet 5.5</span><b>70.6%</b></div>
+
+          <!-- D5 -->
+          <svg id="d-chart" viewBox="0 0 1600 900">
+            <defs><clipPath id="d-fillclip"><rect id="d-fillrect" x="0" y="0" width="0" height="900" /></clipPath></defs>
+            <path id="d-fill" clip-path="url(#d-fillclip)" d="M0 600 C150 600 280 300 420 300 C600 300 760 560 1000 560 C1200 560 1400 575 1600 575 L1600 900 L0 900 Z" />
+            <line class="guide" id="d-g-o" x1="420" y1="318" x2="420" y2="900" />
+            <line class="guide" id="d-g-s" x1="1000" y1="580" x2="1000" y2="900" />
+            <path id="d-curve" pathLength="1" d="M0 600 C150 600 280 300 420 300 C600 300 760 560 1000 560 C1200 560 1400 575 1600 575" />
+          </svg>
+          <div class="pt" id="d-pt-o" style="left:420px;top:2700px"></div>
+          <div class="pt" id="d-pt-s" style="left:1000px;top:2960px"></div>
+          <div class="plbl" id="d-pl-o" style="left:420px;top:2560px"><div class="n">Opus 5.5</div><div class="v">$4</div></div>
+          <div class="plbl" id="d-pl-s" style="left:1000px;top:2790px"><div class="n">Sonnet 5.5</div><div class="v">$2</div><div class="u">per 1M input tokens</div></div>
+          <div id="d-half"><b>½</b>of Opus</div>
+        </div>
+
+        <!-- D6 (screen space) -->
+        <div class="bub" id="d-b-f"><div class="bi"><img src="assets/logos/icon-fable.png" alt="" /></div><div class="n">Fable 5.1</div><div class="v">$10</div><div class="u">per 1M input tokens</div></div>
+        <div class="bub" id="d-b-a"><img class="bo" src="assets/logos/openai.svg" alt="" /><div class="n">GPT-6 Astra</div><div class="v">$10</div><div class="u">per 1M input tokens</div></div>
+        <div class="bub" id="d-b-s"><div class="in"><div class="n">Sonnet 5.5</div><div class="v">$2</div></div></div>
+        <div id="d-fifth"><b>⅕</b>the price</div>
+
+        <div class="src" id="d-src-aa">Source: Artificial Analysis · Intelligence Index v4.3.2</div>
+        <div class="src" id="d-src-tb">Terminal-Bench 4.0 · Anthropic's reported scores</div>
+        <div class="src" id="d-src-pr">Input price per 1M tokens · Claude and OpenAI pricing pages</div>
+      </div>
+
+      <script>
+        (function () {
+          const O = 10.3; // this composition starts at 10.3 s on the main timeline
+          const T = (g) => g - O;
+          const tl = gsap.timeline({ paused: true });
+          const cam = (z, cx, cy) => ({ x: 540 - cx * z, y: 540 - cy * z, scale: z });
+          const move = (g, dur, z, cx, cy, ease) => tl.to("#d-cam", { ...cam(z, cx, cy), duration: dur, ease: ease || "power3.inOut" }, T(g));
+          const pop = (sel, g, extra) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)", ...(extra || {}) }, T(g));
+          const fadeUp = (sel, g, dur) => tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: dur || 0.3, ease: "power2.out" }, T(g));
+          const draw = (sel, g, dur, ease) => tl.to(sel, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut" }, T(g));
+
+          // Frame-0 state (the pill hand-off from open.html: same chip box, camera at rest)
+          gsap.set("#d-cam", cam(1, 540, 540));
+          gsap.set("#d-lines path, #d-brk path", { strokeDasharray: 1, strokeDashoffset: 1 });
+
+          // ---------- D1 10.3–12.3 "On Artificial Analysis" ----------
+          tl.set("#d-cam", cam(1, 540, 540), 0);
+          move(10.34, 0.6, 1.45, 540, 540, "power3.out");
+          tl.fromTo("#d-aatx", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, T(10.42));
+          draw("#ln-trunk", 11.05, 1.8, "power1.inOut");
+          fadeUp("#d-aasub", 11.15);
+          move(11.05, 1.3, 1, 540, 820);
+          tl.to("#d-src-aa", { opacity: 1, duration: 0.4 }, T(10.9));
+
+          // ---------- D2 12.3–16.4 "it scores 56 while Opus leads by just 2 points at 58" ----------
+          pop("#d-dot-s", 12.3);
+          fadeUp("#d-row-s", 12.34);
+          tl.fromTo("#d-lead", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, transformOrigin: "100% 50%", duration: 0.25, ease: "power2.out" }, T(12.34));
+          tl.fromTo("#d-count", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, T(12.36));
+          const cnt = { v: 0 };
+          const cnum = document.getElementById("d-cnum");
+          tl.fromTo(cnt, { v: 0 }, { v: 56, duration: 0.5, ease: "power2.out", onUpdate: () => { cnum.textContent = Math.round(cnt.v); } }, T(12.36));
+          tl.fromTo("#d-count", { color: "#ecbfa9" }, { color: "#c4633f", duration: 0.5, ease: "none" }, T(12.36));
+          tl.fromTo("#d-ring-s", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, T(12.84));
+          pop("#d-sc-s", 12.84);
+          pop("#d-dot-o", 13.72);
+          fadeUp("#d-row-o", 13.76);
+          draw("#d-brk path", 14.9, 0.35, "power2.out");
+          pop("#d-plus2", 15.0);
+          pop("#d-sc-o", 15.86);
+
+          // ---------- D3 16.4–20.95 "Fable 5.1 and GPT-6 Astra reach only 53" ----------
+          move(16.3, 1.0, 1, 540, 1262);
+          tl.to(".ln-fan", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out", stagger: 0.05 }, T(16.6));
+          ["o", "s", "f", "a"].forEach((k, i) => {
+            tl.fromTo("#d-btn-" + k, { opacity: 0, scale: 0.5, y: 0 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.8)" }, T(16.82 + i * 0.07));
+            fadeUp("#d-bn-" + k, 16.9 + i * 0.07);
+          });
+          pop("#d-bs-o", 17.02);
+          pop("#d-bs-s", 17.09);
+          pop("#d-bring-s", 17.12);
+          // names light up as they're said
+          pop("#d-bring-f", 16.66);
+          tl.to("#d-bring-f", { opacity: 0, duration: 0.3 }, T(17.9));
+          pop("#d-bring-a", 18.24);
+          tl.to("#d-bring-a", { opacity: 0, duration: 0.3 }, T(19.35));
+          // "only 53": both scores land, their buttons dim
+          pop("#d-bs-f", 20.28);
+          pop("#d-bs-a", 20.33);
+          tl.to("#d-btn-f, #d-btn-a", { opacity: 0.5, duration: 0.3 }, T(20.3));
+          tl.to("#d-src-aa", { opacity: 0, duration: 0.3 }, T(20.8));
+
+          // ---------- D4 20.95–25.65 "In coding, Sonnet outperformed all three on Terminal-Bench" ----------
+          draw("#ln-tb", 20.92, 0.55, "power2.inOut");
+          move(20.95, 0.9, 1.55, 540, 1700);
+          pop("#d-tb", 21.3);
+          tl.to("#d-src-tb", { opacity: 1, duration: 0.4 }, T(21.6));
+          move(22.3, 1.1, 1, 540, 1880);
+          tl.to(".ln-br", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out", stagger: 0.06 }, T(22.6));
+          ["o", "a", "f"].forEach((k, i) => {
+            const g = 23.38 + i * 0.13;
+            tl.fromTo("#d-tc-" + k, { opacity: 0, y: 14, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, T(g));
+            tl.fromTo("#d-tc-" + k + " .glass", { opacity: 1 }, { opacity: 0, duration: 0.55, ease: "power1.inOut" }, T(g + 0.25));
+          });
+          draw("#ln-pill", 23.95, 0.35, "power2.out");
+          move(23.95, 0.6, 1, 540, 1980);
+          tl.fromTo("#d-pill", { opacity: 0, scale: 0.7, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(1.5)" }, T(24.24));
+          move(24.6, 0.9, 1.14, 540, 2020, "power2.inOut");
+          tl.to("#d-src-tb", { opacity: 0, duration: 0.3 }, T(25.45));
+
+          // ---------- D5 25.65–29.95 "It costs about half of Opus at $2 per million tokens" ----------
+          draw("#ln-chart", 25.5, 0.4, "power2.in");
+          move(25.62, 0.8, 1, 540, 2760);
+          tl.to("#d-src-pr", { opacity: 1, duration: 0.4 }, T(26.0));
+          // Share of the curve's length at the Opus ($4, x 420) and Sonnet ($2, x 1000) points, measured offline (1776 px total).
+          const curve = document.getElementById("d-curve");
+          const L = 1, fo = 0.2982, fs = 0.6621;
+          gsap.set(curve, { strokeDasharray: 1, strokeDashoffset: 1 });
+          const fillTo = (g, dur, x, ease) => tl.to("#d-fillrect", { attr: { width: x }, duration: dur, ease }, T(g));
+          tl.to(curve, { strokeDashoffset: L * (1 - fo), duration: 0.75, ease: "none" }, T(25.85));
+          fillTo(25.85, 0.75, 420, "none");
+          pop("#d-pt-o", 26.58);
+          fadeUp("#d-pl-o", 26.62);
+          tl.fromTo("#d-half", { opacity: 0, y: 12, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, T(26.84));
+          move(27.2, 1.2, 1, 860, 2760, "power2.inOut");
+          tl.to(curve, { strokeDashoffset: L * (1 - fs), duration: 1.1, ease: "none" }, T(27.15));
+          fillTo(27.15, 1.1, 1000, "none");
+          pop("#d-pt-s", 28.25);
+          fadeUp("#d-pl-s", 28.27);
+          tl.to("#d-pl-s .u", { opacity: 1, duration: 0.3 }, T(28.73));
+          tl.to(curve, { strokeDashoffset: 0, duration: 0.9, ease: "none" }, T(28.35));
+          fillTo(28.35, 0.9, 1600, "none");
+
+          // ---------- D6 29.95–33.7 "which is one-fifth the price of Fable and Astra" ----------
+          // The Sonnet point (world 1000,2960 → screen 680,740 at camera 860,2760) grows into the white bubble.
+          tl.to("#d-cam", { opacity: 0, duration: 0.35, ease: "power1.in" }, T(30.05));
+          tl.fromTo("#d-b-s", { opacity: 0, x: 140, y: -20, scale: 0.21 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.5, ease: "power3.inOut" }, T(29.98));
+          tl.fromTo("#d-b-s .in", { opacity: 0 }, { opacity: 1, duration: 0.25 }, T(30.3));
+          tl.fromTo("#d-b-f", { opacity: 0, scale: 0.3, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.4)" }, T(30.36));
+          tl.fromTo("#d-b-a", { opacity: 0, scale: 0.3, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.4)" }, T(30.5));
+          tl.fromTo("#d-fifth", { opacity: 0, xPercent: -50, y: 14, scale: 0.9 }, { opacity: 1, xPercent: -50, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, T(30.96));
+          tl.fromTo("#d-b-s", { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, T(31.0));
+          tl.to("#d-b-f", { scale: 1.05, duration: 0.16, yoyo: true, repeat: 1, ease: "power1.inOut" }, T(32.6));
+          tl.to("#d-b-a", { scale: 1.05, duration: 0.16, yoyo: true, repeat: 1, ease: "power1.inOut" }, T(32.97));
+          // big bubbles pop away (shrink + blur), Sonnet's bubble glides to the centre and empties for the hand-off
+          tl.to("#d-b-f, #d-b-a", { scale: 0.2, opacity: 0, filter: "blur(14px)", duration: 0.35, ease: "power2.in", stagger: 0.06 }, T(33.28));
+          tl.to("#d-fifth, #d-src-pr", { opacity: 0, duration: 0.25 }, T(33.3));
+          tl.to("#d-b-s .in", { opacity: 0, duration: 0.2 }, T(33.42));
+          tl.to("#d-b-s", { x: 540 - 540, y: 540 - 760, duration: 0.4, ease: "power3.inOut" }, T(33.3));
+
+          window.__timelines["data"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

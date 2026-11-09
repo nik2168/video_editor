@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\nproblem"
+  }
+ ],
+ [
+  "A data center",
+  "blue",
+  {
+   "prop": {
+    "art": "datacenter",
+    "w": 640
+   },
+   "aim": {
+    "at": "warehouse"
+   },
+   "nums": [
+    {
+     "big": "24/7",
+     "small": "it never sleeps",
+     "x": 130,
+     "y": 150,
+     "at": "never sleeps",
+     "rot": -3
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/google-dc-inside.jpg",
+     "x": 1250,
+     "y": 130,
+     "w": 560,
+     "h": 360,
+     "cap": "Google TPU racks",
+     "at": "computers"
+    }
+   ]
+  }
+ ],
+ [
+  "It runs at",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 9,
+   "clouds": 3,
+   "objs": [
+    {
+     "art": "datacenter",
+     "x": 960,
+     "w": 620
+    }
+   ],
+   "night": {
+    "at": "in the morning|-0.5",
+    "dur": 0.8
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.1
+    }
+   ],
+   "tags": [
+    {
+     "text": "3 PM",
+     "cls": "callout md",
+     "x": 200,
+     "y": 140,
+     "rot": -3,
+     "at": "afternoon",
+     "out": "in the morning|-0.5"
+    },
+    {
+     "text": "3 AM",
+     "cls": "callout md w",
+     "x": 200,
+     "y": 140,
+     "rot": 3,
+     "at": "in the morning"
+    }
+   ]
+  }
+ ],
+ [
+  "Google has a goal",
+  "paper",
+  {
+   "quote": {
+    "text": "We aim to run on <b>24/7 carbon-free energy</b> on every grid where we operate <b>by 2030</b>.",
+    "src": "Google 2026 Environmental Report",
+    "at": 0.1,
+    "hlAt": "every single hour"
+   }
+  }
+ ],
+ [
+  "Right now",
+  "cbars",
+  {
+   "title": "Clean power, hour by hour",
+   "unit": "%",
+   "labW": 420,
+   "items": [
+    {
+     "lab": "Google, 2025",
+     "v": 65,
+     "hi": true,
+     "at": 0.1
+    },
+    {
+     "lab": "Goal, 2030",
+     "v": 100,
+     "at": "hard part"
+    }
+   ],
+   "src": "Google 2026 Environmental Report"
+  }
+ ],
+ [
+  "Solar panels",
+  "xsec",
+  {
+   "seed": 11,
+   "scenery": 3,
+   "clouds": 2,
+   "objs": [
+    {
+     "art": "solar",
+     "x": 460,
+     "w": 240
+    },
+    {
+     "art": "solar",
+     "x": 740,
+     "w": 240
+    },
+    {
+     "art": "windmill",
+     "x": 1240,
+     "w": 170
+    },
+    {
+     "art": "windmill",
+     "x": 1500,
+     "w": 150
+    }
+   ],
+   "night": {
+    "at": "goes down",
+    "dur": 0.8
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.05
+    }
+   ],
+   "tags": [
+    {
+     "text": "Solar: off",
+     "cls": "chip",
+     "x": 470,
+     "y": 250,
+     "at": "goes down|+0.3"
+    },
+    {
+     "text": "Wind: off",
+     "cls": "chip",
+     "x": 1250,
+     "y": 250,
+     "at": "wind does"
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/solar-farm.jpg",
+     "x": 1260,
+     "y": 520,
+     "w": 540,
+     "h": 340,
+     "cap": "Solar farm",
+     "at": "goes down|+0.6",
+     "out": "wind turbines"
+    },
+    {
+     "img": "assets/img/real/wind-farm.jpg",
+     "x": 1260,
+     "y": 520,
+     "w": 540,
+     "h": 340,
+     "cap": "Wind farm",
+     "at": "wind does"
+    }
+   ]
+  }
+ ],
+ [
+  "Batteries",
+  "blue",
+  {
+   "prop": {
+    "art": "battery",
+    "w": 380
+   },
+   "nums": [
+    {
+     "big": "Hours",
+     "small": "what a battery covers",
+     "x": 130,
+     "y": 170,
+     "at": "few hours",
+     "rot": -3
+    },
+    {
+     "big": "A week?",
+     "small": "cloudy, in winter",
+     "x": 1150,
+     "y": 170,
+     "at": "week",
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ [
+  "Google's own report",
+  "paper",
+  {
+   "quote": {
+    "text": "Achieving 24/7 CFE requires <b>'firm' power that's available every hour</b>.",
+    "src": "Google 2026 Environmental Report",
+    "at": 0.1,
+    "hlAt": "firm"
+   }
+  }
+ ],
+ [
+  "Nuclear is one",
+  "blue",
+  {
+   "prop": {
+    "art": "tower",
+    "w": 360
+   },
+   "tags": [
+    {
+     "text": "Years to build",
+     "cls": "chip",
+     "x": 1240,
+     "y": 300,
+     "at": "long time"
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/vogtle.jpg",
+     "x": 120,
+     "y": 160,
+     "w": 620,
+     "h": 400,
+     "cap": "Vogtle, Georgia",
+     "at": "reactors"
+    }
+   ],
+   "gv": {
+    "src": "mr-bean-waiting",
+    "x": 1180,
+    "y": 420,
+    "w": 560,
+    "at": "long time",
+    "dur": 2.2,
+    "rot": 3,
+    "cap": "WAITING FOR A REACTOR"
+   }
+  }
+ ],
+ [
+  "The other answer",
+  "xsec",
+  {
+   "seed": 12,
+   "scenery": 5,
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.2,
+     "z": 1.0
+    },
+    {
+     "at": "sitting",
+     "km": 2.4,
+     "dur": 1.4
+    }
+   ],
+   "glow": [
+    {
+     "x": 960,
+     "km": 2.9,
+     "rx": 1000,
+     "ry": 300,
+     "at": "sitting",
+     "to": 0.9
+    }
+   ],
+   "fl": [
+    {
+     "side": "l",
+     "at": "whole time"
+    },
+    {
+     "side": "r",
+     "at": "whole time"
+    }
+   ]
+  }
+ ]
+]
+    -->
+    <template>
+      <style>
+        /* Shared story kit (src/hyperframes/kits/story), inlined into every section as @STORY_CSS by build/assemble.py.
+   Base = story look C "charcoal" (captions, evidence crops, photo cards, stat slams), recovered from the php2shell backup 2026-10-27.
+   Stage class "sm" = The Tech Report story mode (.claude/skills/story-mode/edit.md): black canvas, no captions, Lilita labels,
+   cutouts, ident, quote clips with audio. The renderer is story.js. */
+.st { position: absolute; inset: 0; overflow: hidden; --bg: #1f1f1f; --ink: #f4f4f2; --sub: #a7a7a2; --hl: #ffd23f; --red: #ff4d3d; --grn: #3ddc84; --blu: #4da3ff;
+  font-family: "Inter", "Helvetica Neue", sans-serif; color: var(--ink); }
+.st .bg { position: absolute; inset: 0; background: var(--bg); }
+.st .bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(255,255,255,.035), rgba(0,0,0,.35) 100%); }
+.st .shot { position: absolute; inset: 0; opacity: 0; }
+.st .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st .mark { position: absolute; top: 30px; right: 44px; font: 700 22px "JetBrains Mono", monospace; color: #fff; opacity: .35; z-index: 40; }
+.st .w { display: inline-block; opacity: 0; }
+/* captions: the base layer between shots */
+.st .cap { position: absolute; left: 160px; right: 160px; top: 50%; transform: translateY(-50%); text-align: center;
+  font: 800 82px/1.16 "Inter", sans-serif; letter-spacing: -0.01em; color: var(--ink); text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 34px rgba(0,0,0,.65), 0 0 6px rgba(0,0,0,.5); }
+.st .cap.lo { top: auto; bottom: 120px; transform: none; font-size: 64px; }
+.st .cap .y { color: var(--hl); } .st .cap .r { color: var(--red); } .st .cap .g { color: var(--grn); }
+.st .cap .e { font-size: 1.1em; margin-left: .15em; }
+.st .capimg { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); height: 560px; border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+.st .capimg ~ .cap { top: auto; bottom: 150px; transform: none; }
+/* evidence crops: a real page, white, framed, source label */
+.st .ev { position: absolute; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); color: #111; }
+.st .ev.dk { background: #0b0b0b; }
+.st .ev > img { display: block; width: 100%; }
+.st .hl { position: absolute; background: var(--hl); mix-blend-mode: multiply; opacity: .8; transform-origin: 0 50%; transform: scaleX(0); border-radius: 6px; }
+.st .hl.scr { mix-blend-mode: screen; opacity: .5; }
+.st .src { position: absolute; left: 48px; bottom: 40px; z-index: 35; font: 600 24px "JetBrains Mono", monospace; color: #ddd; background: rgba(0,0,0,.72); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 8px 16px; }
+.st .src b { color: var(--hl); font-weight: 700; }
+.st .tag { position: absolute; padding: 14px 30px; border-radius: 14px; font: 800 48px "Inter", sans-serif; color: #111; background: var(--hl); box-shadow: 0 14px 30px rgba(0,0,0,.45); opacity: 0; white-space: nowrap; }
+.st .tag.r { background: var(--red); color: #fff; } .st .tag.g { background: var(--grn); color: #062; } .st .tag.k { background: #f4f4f2; color: #111; }
+.st .tag small { display: block; font: 700 24px "Inter", sans-serif; opacity: .75; letter-spacing: .03em; text-transform: uppercase; }
+/* photo cards: stills, stock, memes; tilted, white border */
+.st .pc { position: absolute; background: #fff; padding: 14px; border-radius: 6px; box-shadow: 0 34px 80px rgba(0,0,0,.7); }
+.st .pc > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st .pc .pcap { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font: 900 64px "Inter", sans-serif; color: #fff; text-transform: uppercase;
+  -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 4px 0 #000; }
+/* tweet / post card (text from the post; real crop where capturable) */
+.st .tw { position: absolute; width: 1240px; background: #000; border: 1px solid #2f3336; border-radius: 26px; padding: 42px 50px; box-shadow: 0 40px 90px rgba(0,0,0,.7); color: #e7e9ea; }
+.st .tw .who { display: flex; align-items: center; gap: 22px; }
+.st .tw .av { width: 86px; height: 86px; border-radius: 50%; background: linear-gradient(135deg, #555, #222); display: flex; align-items: center; justify-content: center; font: 800 38px "Inter"; color: #fff; overflow: hidden; }
+.st .tw .av img { width: 100%; height: 100%; object-fit: cover; }
+.st .tw .nm { font: 800 38px "Inter"; } .st .tw .hd { font: 500 32px "Inter"; color: #71767b; }
+.st .tw .tx { margin-top: 30px; font: 500 52px/1.32 "Inter"; color: #e7e9ea; }
+.st .tw .tx .u { background: linear-gradient(transparent 60%, rgba(255,210,63,.55) 60%); background-size: 0% 100%; background-repeat: no-repeat; }
+.st .tw .dt { margin-top: 26px; font: 500 30px "Inter"; color: #71767b; }
+/* big moments */
+.st .stat { position: absolute; left: 0; right: 0; text-align: center; font: 900 300px/1 "Inter", sans-serif; letter-spacing: -0.04em; color: var(--hl); opacity: 0; text-shadow: 0 10px 0 rgba(0,0,0,.4); }
+.st .stat.r { color: var(--red); } .st .stat.w { color: var(--ink); }
+.st .slab { position: absolute; left: 160px; right: 160px; text-align: center; font: 800 58px/1.2 "Inter", sans-serif; color: var(--ink); opacity: 0; }
+.st .date { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+.st .date b { display: block; font: 900 170px/1 "Inter", sans-serif; letter-spacing: .04em; color: var(--ink); }
+.st .date small { display: block; margin-top: 18px; font: 700 54px "Inter"; letter-spacing: .4em; color: var(--hl); }
+.st .chap { position: absolute; inset: 0; background: #0d0d0d; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.st .chap .k { font: 700 34px "JetBrains Mono", monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--hl); opacity: 0; }
+.st .chap .t { font: 900 150px/1.04 "Inter", sans-serif; letter-spacing: -0.03em; color: var(--ink); margin-top: 24px; opacity: 0; text-align: center; }
+.st .stk { position: absolute; font-size: 170px; line-height: 1; opacity: 0; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); }
+.st .xx { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: var(--red); color: #fff; font: 900 74px/110px "Inter", sans-serif; text-align: center; transform: rotate(-12deg) scale(0); }
+.st svg.ink { position: absolute; overflow: visible; pointer-events: none; }
+.st svg.ink path { fill: none; stroke: var(--red); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+/* two bars */
+.st .bars { position: absolute; left: 0; right: 0; bottom: 190px; display: flex; justify-content: center; gap: 220px; align-items: flex-end; }
+.st .bar { width: 300px; position: relative; }
+.st .bar i { display: block; width: 100%; border-radius: 18px 18px 0 0; transform-origin: 50% 100%; transform: scaleY(0); }
+.st .bar b { position: absolute; left: 0; right: 0; text-align: center; font: 900 110px "Inter"; color: var(--ink); opacity: 0; }
+.st .bar em { position: absolute; left: -60px; right: -60px; top: 100%; margin-top: 22px; text-align: center; font: 700 44px "Inter"; font-style: normal; color: var(--sub); }
+/* code card */
+.st .code { position: absolute; background: #0b0b0b; border: 1px solid #2a2a2a; border-radius: 20px; padding: 40px 54px; font: 500 52px/1.5 "JetBrains Mono", "Menlo", monospace; color: #e8e8e8; white-space: pre; box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+.st .code .k { color: #c792ea; } .st .code .s { color: #c3e88d; } .st .code .c { color: #7f848e; } .st .code .r { color: var(--red); }
+/* two-up */
+.st .duo { position: absolute; top: 150px; width: 760px; height: 560px; }
+.st .duo .pc { position: absolute; inset: 0; }
+.st .duo h3 { position: absolute; left: 0; right: 0; top: 100%; margin-top: 48px; text-align: center; font: 900 84px "Inter"; letter-spacing: .02em; color: var(--ink); opacity: 0; }
+/* b-roll behind captions (assemble.py writes the <video>s from each shot's "bv"): darkened so white words stay crisp */
+.st video.bv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.56) saturate(.95) contrast(1.05); transform-origin: 50% 50%; }
+.st .bvv { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.18), rgba(0,0,0,.42)); opacity: 0; }
+/* meme clip card (shot "gv"): white frame, above the shot, under the watermark */
+.st video.gv { position: absolute; z-index: 30; height: auto; background: #fff; border: 12px solid #fff; border-radius: 6px; box-shadow: 0 34px 80px rgba(0,0,0,.7); opacity: 0; }
+.st .pc.mm { padding: 12px; }
+.st .pc.mm > img { object-fit: contain; background: #fff; }
+.st video.gv { box-sizing: border-box; object-fit: contain; }
+
+
+/* ================= story mode: .st.sm (The Tech Report, edit.md §1/§4/§6) ================= */
+@font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-latin.woff2") format("woff2"); }
+@font-face { font-family: "Pixelify Sans"; font-weight: 700; src: url("assets/fonts/PixelifySans-700-latin.woff2") format("woff2"); }
+.st.sm { --bg: #0F0D0E; --ink: #F7F1D7; --red: #EC213F; --yel: #F7C12D; --hl: #FFA552; --grn: #22C55E; --sub: #8f897c; --stroke: #0d0b0b; }
+.st.sm .bg::after { display: none; }
+.st.sm .mark { font: 700 20px "JetBrains Mono", monospace; color: var(--ink); opacity: .22; }
+.st.sm .ev { border-radius: 6px; box-shadow: 0 30px 70px rgba(0,0,0,.65); }
+.st.sm .hl { opacity: .6; }
+.st.sm .src { left: auto; right: 40px; bottom: 34px; font: 600 28px "Inter", sans-serif; color: #d9d3c0; background: rgba(20,18,19,.88); border: 1px solid rgba(247,241,215,.16); border-radius: 999px; padding: 8px 20px; }
+.st.sm .src b { color: var(--ink); }
+/* display labels (tags with cls): lab = cream Lilita caps, stroke + hard shadow; s smaller, r/g/y colours */
+.st .lab { position: absolute; font: 400 96px/1.02 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; white-space: nowrap; opacity: 0; z-index: 30;
+  -webkit-text-stroke: 11px var(--stroke); paint-order: stroke fill; text-shadow: 7px 7px 0 var(--stroke); }
+.st .lab small { display: block; font-size: .5em; color: var(--red); -webkit-text-stroke-width: 7px; text-shadow: 4px 4px 0 var(--stroke); }
+.st .lab.s { font-size: 64px; -webkit-text-stroke-width: 8px; text-shadow: 5px 5px 0 var(--stroke); }
+.st .lab.xl { font-size: 150px; } .st .lab.r { color: var(--red); } .st .lab.g { color: var(--grn); } .st .lab.y { color: var(--yel); }
+.st .stamp { position: absolute; font: 400 62px/1 "Lilita One", sans-serif; color: var(--red); text-transform: uppercase; white-space: nowrap; border: 7px solid var(--red); border-radius: 12px;
+  padding: 10px 24px 6px; background: rgba(15,13,14,.85); opacity: 0; z-index: 30; }
+.st .px { position: absolute; font: 700 36px "Pixelify Sans", monospace; color: var(--ink); white-space: nowrap; text-shadow: 3px 3px 0 #000; opacity: 0; z-index: 30; }
+.st .px.r { color: var(--red); }
+.st .ntag { position: absolute; font: 400 54px/1 "Lilita One", sans-serif; color: #111; background: var(--yel); padding: 10px 22px 6px; text-transform: uppercase; white-space: nowrap; opacity: 0; z-index: 30; }
+.st .ntag small { display: block; font-size: .56em; letter-spacing: .04em; margin-top: 4px; }
+.st .box { position: absolute; font: 400 52px/1 "Lilita One", sans-serif; text-transform: uppercase; white-space: nowrap; padding: 12px 24px 8px; border-radius: 8px; opacity: 0; z-index: 30;
+  box-shadow: 6px 6px 0 var(--stroke); background: var(--ink); color: #111; }
+.st .box.rd { background: var(--red); color: #fff; } .st .box.gr { background: var(--grn); color: #062; } .st .box.yw { background: var(--yel); color: #111; }
+.st .bub { position: absolute; max-width: 620px; font: 700 42px/1.22 "Inter", sans-serif; color: #111; background: #fff; border-radius: 28px; padding: 26px 34px; opacity: 0; z-index: 31; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.st .bub::after { content: ""; position: absolute; right: 70px; bottom: -34px; border: 20px solid transparent; border-top: 22px solid #fff; border-left-width: 6px; }
+.st.sm .tag { font: 400 54px/1 "Lilita One", sans-serif; color: #111; background: var(--yel); border-radius: 0; padding: 10px 22px 6px; text-transform: uppercase; box-shadow: none; }
+/* cutouts and pointers */
+.st .co { position: absolute; z-index: 25; opacity: 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+.st .co img { display: block; width: 100%; }
+.st .pt { position: absolute; font-size: 120px; line-height: 1; z-index: 32; opacity: 0; filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)); }
+.st svg.arw { position: absolute; overflow: visible; z-index: 32; opacity: 0; transform-origin: 0 50%; }
+/* word / day / numbered cards */
+.st.sm .date b { font: 400 150px/1 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; letter-spacing: .01em; -webkit-text-stroke: 12px var(--stroke); paint-order: stroke fill; text-shadow: 8px 8px 0 var(--stroke); }
+.st.sm .date small { font: 700 40px "JetBrains Mono", monospace; letter-spacing: .25em; color: var(--red); }
+.st.sm .chap { background: transparent; flex-direction: row; gap: 40px; }
+.st.sm .chap .k { font: 400 150px/1 "Lilita One", sans-serif; letter-spacing: 0; color: #fff; background: var(--red); width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 16px; }
+.st.sm .chap .t { font: 400 112px/1.02 "Lilita One", sans-serif; letter-spacing: 0; color: var(--ink); text-transform: uppercase; margin: 0; text-align: left; max-width: 1350px;
+  -webkit-text-stroke: 10px var(--stroke); paint-order: stroke fill; text-shadow: 7px 7px 0 var(--stroke); }
+.st.sm .stat { font: 400 290px/1 "Lilita One", sans-serif; letter-spacing: 0; color: var(--ink); -webkit-text-stroke: 16px var(--stroke); paint-order: stroke fill; text-shadow: 12px 12px 0 var(--stroke); }
+.st.sm .stat.r { color: var(--red); } .st.sm .stat.y { color: var(--yel); } .st.sm .stat.g { color: var(--grn); }
+.st.sm .slab { font: 400 70px/1.1 "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; -webkit-text-stroke: 9px var(--stroke); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--stroke); }
+/* ident (decision 4, refs/ident-spec.png) */
+.st .idt { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 46%, #1d1b1c, #0F0D0E 70%); opacity: 0; }
+.st .idt .t { position: absolute; left: 0; right: 0; top: 390px; text-align: center; font: 700 156px/1 "Inter", sans-serif; letter-spacing: -0.02em; color: var(--ink); white-space: pre; }
+.st .idt .t span { opacity: 0; }
+.st .idt .u { position: absolute; left: 590px; width: 740px; top: 590px; height: 8px; border-radius: 4px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+.st .idt .d { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font: 700 46px "JetBrains Mono", monospace; letter-spacing: .22em; color: #8a857b; opacity: 0; }
+/* quote clip (the subject's own words, with audio): full-frame video under the shot, name tag + source pill + their verbatim line */
+.st video.qc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.st .qq { position: absolute; left: 260px; right: 260px; top: 46px; text-align: center; font: 400 64px/1.12 "Lilita One", sans-serif; color: var(--ink); opacity: 0;
+  -webkit-text-stroke: 9px var(--stroke); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--stroke); }
+/* full-bleed meme clip in story mode (gv with full: true) */
+.st video.gv.full { border: 0; border-radius: 0; box-shadow: none; background: #000; object-fit: cover; }
+/* year chart (our own data): stacked bars, cream total + red part */
+.st .ych { position: absolute; left: 150px; right: 150px; bottom: 170px; height: 640px; display: flex; align-items: flex-end; justify-content: space-between; }
+.st .ych .yb { position: relative; width: 120px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.st .ych .tot { width: 100%; background: var(--ink); border-radius: 10px 10px 0 0; transform-origin: 50% 100%; transform: scaleY(0); position: relative; }
+.st .ych .prt { position: absolute; left: 0; right: 0; bottom: 0; background: var(--red); transform-origin: 50% 100%; transform: scaleY(0); }
+.st .ych .v { position: absolute; left: -40px; right: -40px; text-align: center; font: 400 48px "Lilita One", sans-serif; color: var(--ink); opacity: 0; -webkit-text-stroke: 6px var(--stroke); paint-order: stroke fill; }
+.st .ych .pv { color: #fff; }
+.st .ych .yl { position: absolute; left: -30px; right: -30px; top: 100%; margin-top: 16px; text-align: center; font: 700 36px "JetBrains Mono", monospace; color: var(--sub); }
+.st .ych .yb.dim .tot { filter: brightness(.35); }
+/* logo grid with count chips */
+.st .lgs { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 46px 56px; padding: 0 140px; }
+.st .lgs .li { position: relative; width: 260px; height: 260px; background: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; opacity: 0; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+.st .lgs .li img { max-width: 72%; max-height: 62%; }
+.st .lgs .li b { position: absolute; right: -22px; top: -26px; min-width: 96px; height: 96px; padding: 0 16px; border-radius: 48px; background: var(--red); color: #fff; font: 400 58px/96px "Lilita One"; text-align: center; box-shadow: 4px 4px 0 var(--stroke); }
+.st .lgs .li b.z { background: #3a3536; color: var(--ink); }
+.st .lgs .li em { position: absolute; left: -20px; right: -20px; top: 100%; margin-top: 12px; text-align: center; font: 700 30px "Inter"; font-style: normal; color: var(--ink); }
+/* job-description card: lines get struck and replaced */
+.st .jd { position: absolute; left: 460px; top: 120px; width: 1000px; background: #F7F1D7; color: #1b1817; border-radius: 10px; padding: 50px 64px; box-shadow: 0 30px 70px rgba(0,0,0,.6); transform: rotate(-1.5deg); }
+.st .jd h4 { font: 400 72px "Lilita One"; margin-bottom: 20px; }
+.st .jd p { position: relative; font: 600 44px/1.5 "Inter"; }
+.st .jd p i { position: absolute; left: -6px; right: -6px; top: 52%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+.st .jd p.n { color: var(--red); font: 700 46px/1.5 "Pixelify Sans"; opacity: 0; }
+/* end card */
+.st .endc { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, #2a1418, #0F0D0E 75%); }
+.st .endc .t { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font: 700 110px "Inter"; color: var(--ink); letter-spacing: -0.02em; }
+.st .endc .u { position: absolute; left: 700px; width: 520px; top: 440px; height: 7px; background: var(--red); border-radius: 4px; transform-origin: 0 50%; }
+.st .endc .p { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 700 44px "Pixelify Sans"; color: var(--ink); }
+/* story mode b-roll is full brightness (no caption layer to protect) */
+.st.sm video.bv { filter: none; }
+.st.sm .bvv { display: none; }
+/* story mode: tight crops get a page margin (outline sits outside the box, so the phrase-box maths is untouched) */
+.st.sm .ev { outline: 26px solid #fff; }
+.st.sm .ev.dk { outline-color: #0b0b0b; }
+.st .qscrim { position: absolute; left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(rgba(10,8,9,.78), rgba(10,8,9,0)); }
+.st .ych.dt .tot { background: #3a3536; }
+.st .ych.dt .tot > .v:not(.pv) { color: #8f897c; }
+.st.sm .bar b { font: 400 110px "Lilita One", sans-serif; -webkit-text-stroke: 10px var(--stroke); paint-order: stroke fill; }
+.st.sm .bar em { font: 400 44px "Lilita One", sans-serif; color: var(--ink); text-transform: uppercase; }
+/* meme clip labels (gv cap / lab / logos), drawn in the clip's layer */
+.st .gcap { position: absolute; background: #0d0b0b; color: #fff; font: 700 46px/1.15 "Inter", sans-serif; padding: 18px 26px; box-sizing: border-box; opacity: 0; }
+.st .glogo { position: absolute; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.st .glogo img { display: block; width: 100%; }
+.st video.gv { border-width: 0; border-radius: 4px; }
+
+/* ================= 2026-10-28 (ai-bubble-pop): money-flow diagram, logo stamps, glitch cut ================= */
+.st .dia { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.st .dia .de { fill: none; stroke-width: 7; stroke-linecap: round; }
+.st .dia .de.dash { stroke-dasharray: 18 14; }
+.st .dia .de.grn, .st .dia .dm.grn { stroke: #22C55E; fill: #22C55E; } .st .dia .de.pur, .st .dia .dm.pur { stroke: #A78BFA; fill: #A78BFA; }
+.st .dia .de.cyn, .st .dia .dm.cyn { stroke: #22D3EE; fill: #22D3EE; } .st .dia .de.org, .st .dia .dm.org { stroke: #FB923C; fill: #FB923C; }
+.st .dia .de.red, .st .dia .dm.red { stroke: #EC213F; fill: #EC213F; } .st .dia .de.gry, .st .dia .dm.gry { stroke: #6b665d; fill: #6b665d; }
+.st .dia .de.ink, .st .dia .dm.ink { stroke: #F7F1D7; fill: #F7F1D7; }
+.st .dia .de { fill: none !important; }
+.st .dia .dloop { fill: none; stroke: #F7F1D7; stroke-width: 6; stroke-dasharray: 1; opacity: .85; }
+.st .dn { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 14px; opacity: 0; z-index: 5;
+  font: 400 50px/1 "Lilita One", sans-serif; color: #0d0b0b; text-transform: uppercase; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.st .dn small { font: 700 26px "JetBrains Mono", monospace; margin-top: 8px; color: rgba(13,11,11,.75); text-transform: none; }
+.st .dn.grn { background: #22C55E; } .st .dn.pur { background: #A78BFA; } .st .dn.cyn { background: #22D3EE; } .st .dn.org { background: #FB923C; }
+.st .dn.red { background: #EC213F; color: #fff; } .st .dn.gry { background: #3a3633; color: #F7F1D7; }
+.st .dn.em { background: transparent; box-shadow: none; font-size: 110px; }
+.st .dl { position: absolute; font: 700 30px "JetBrains Mono", monospace; letter-spacing: .06em; white-space: nowrap; opacity: 0; z-index: 6;
+  text-shadow: 0 0 10px #0F0D0E, 0 0 4px #0F0D0E; }
+.st .dl.grn { color: #22C55E; } .st .dl.pur { color: #A78BFA; } .st .dl.cyn { color: #22D3EE; } .st .dl.org { color: #FB923C; } .st .dl.red { color: #EC213F; } .st .dl.ink { color: #F7F1D7; } .st .dl.gry { color: #8f897c; }
+.st .dc { position: absolute; width: 52px; height: 52px; border-radius: 50%; background: #F7C12D; color: #0d0b0b; font: 400 36px/52px "Lilita One"; text-align: center; opacity: 0; z-index: 7; box-shadow: 0 0 0 4px #0d0b0b; }
+.st .glx { position: absolute; inset: 0; z-index: 60; pointer-events: none; mix-blend-mode: screen; }
+.st .glx i { position: absolute; left: -10%; width: 120%; display: block; background: linear-gradient(90deg, rgba(236,33,63,.75), rgba(34,211,238,.75) 50%, rgba(247,241,215,.6)); }
+.st .glx i:nth-child(odd) { background: linear-gradient(90deg, rgba(34,211,238,.7), rgba(236,33,63,.7)); }
+/* bh: bobblehead (explainatory-motion rig) on the story canvas, added 2026-11-01 (last-real-programmers) */
+.st .bh { position: absolute; z-index: 26; opacity: 0; filter: drop-shadow(0 22px 34px rgba(0,0,0,.6)); }
+.st .bh .body, .st .bh .collar { position: absolute; left: 0; top: 0; width: 100%; }
+.st .bh .hroot { position: absolute; }
+.st .bh .hbob { position: absolute; inset: 0; }
+.st .bh .hbob img { width: 100%; height: 100%; display: block; }
+
+        /* Cutaway kit (src/hyperframes/kits/cutaway): styles for cutaway.js, inlined after story.css as @CUT_CSS.
+   Stage class "ca" on top of story mode "sm". Palette and type from input/google-geothermal-long/style.md. */
+@font-face { font-family: "Rubik"; font-weight: 400; src: url("assets/fonts/rubik-400.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 700; src: url("assets/fonts/rubik-700.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 800; src: url("assets/fonts/rubik-800.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("assets/fonts/jetbrains-mono-var-latin.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-700.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 900; src: url("assets/fonts/rubik-900.woff2") format("woff2"); }
+.st.ca { --lime: #C9FF0B; --hl: #C9FF0B; --ink: #f4f4f2; --dk: #1d1915; font-family: "Rubik", sans-serif; }
+.st.ca .bg { background: #171B1E; }
+.st.ca .mark { top: 30px; left: 44px; right: auto; font: 700 18px "JetBrains Mono", monospace; color: #fff; opacity: .28; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.st.ca .src { font: 700 28px "Rubik", sans-serif; letter-spacing: .02em; text-transform: uppercase; color: #d4d4d4; background: none; border: 0; padding: 0; left: 52px; bottom: 34px; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+.st.ca .src b { color: var(--lime); }
+/* story tags restyled: cls "callout" = the huge lime outlined word, "chip" = small dark label */
+.st.ca .tag.callout { font: 900 150px/0.95 "Rubik", sans-serif; color: var(--lime); background: none; padding: 0; text-transform: uppercase;
+  -webkit-text-stroke: 14px var(--dk); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,.28); box-shadow: none; letter-spacing: -.01em; }
+.st.ca .tag.callout.md { font-size: 96px; -webkit-text-stroke-width: 10px; }
+.st.ca .tag.callout.w { color: #fff; }
+.st.ca .tag.chip { font: 800 30px "Rubik", sans-serif; color: #fff; background: rgba(20,18,16,.82); border-radius: 10px; padding: 10px 18px; text-transform: uppercase; box-shadow: none; }
+
+/* xsec world */
+.ca-xv { position: absolute; inset: 0; overflow: hidden; background: #3F3327; }
+.ca-xw { position: absolute; left: 0; top: 0; will-change: transform; }
+.ca-xs { position: absolute; left: 0; top: 0; display: block; }
+.ca-art { position: absolute; line-height: 0; }
+.ca-art svg { display: block; overflow: visible; }
+.ca-img img { display: block; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.45); border: 6px solid #fff; }
+.ca-crack { filter: drop-shadow(0 0 8px #FFB23F) drop-shadow(0 0 2px #FFE38A); }
+.ca-flow circle { filter: drop-shadow(0 0 5px rgba(255,255,255,.45)); }
+.ca-pod { position: absolute; left: 0; top: 0; }
+.ca-pod.pill { border-radius: 999px; background: var(--lime); border: 7px solid var(--dk); box-shadow: inset 0 -10px 0 rgba(0,0,0,.18), 0 0 0 4px rgba(201,255,11,.25); }
+.ca-pod.bit { border-radius: 10px 10px 50% 50%; background: linear-gradient(#5182F9, #2F5BFF); border: 6px solid var(--dk); }
+.ca-pod.bit::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -26%; height: 34%; background: #C9D2DC; border: 5px solid var(--dk); border-top: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+/* labels */
+.ca-num { position: absolute; white-space: nowrap; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.45); padding-left: 0; }
+.ca-num.dot { padding-left: 40px; }
+.ca-num.dot::before { content: ""; position: absolute; left: 0; top: 18px; width: 18px; height: 18px; border-radius: 50%; background: var(--lime); border: 5px solid var(--dk); }
+.ca-num b { font: 800 64px/1.05 "Rubik", sans-serif; }
+.ca-num i { font: 400 34px "Rubik", sans-serif; font-style: normal; color: #e6e1da; }
+.ca-num u { display: block; text-decoration: none; font: 800 38px/1.25 "Rubik", sans-serif; text-transform: uppercase; }
+.ca-num s { display: block; text-decoration: none; font: 400 30px/1.2 "Rubik", sans-serif; color: #d9d4cc; text-transform: uppercase; }
+.ca-brk { position: absolute; white-space: nowrap; font: 800 76px/1 "Rubik", sans-serif; color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 0 18px rgba(0,0,0,.35); }
+.ca-brk i { display: block; font: 400 34px "Rubik", sans-serif; font-style: normal; color: #f0ebe4; margin-top: 6px; }
+.ca-big { position: absolute; white-space: nowrap; font: 800 74px/1 "Rubik", sans-serif; color: #fff; text-transform: uppercase; text-shadow: 0 5px 0 rgba(0,0,0,.3), 0 0 22px rgba(0,0,0,.3); }
+.ca-big.sm { font-size: 56px; color: var(--lime); -webkit-text-stroke: 8px var(--dk); paint-order: stroke fill; }
+.ca-stat { position: absolute; white-space: nowrap; }
+.ca-stat b { display: block; text-transform: uppercase; font: 900 150px/0.95 "Rubik", sans-serif; color: var(--lime); -webkit-text-stroke: 12px var(--dk); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,.3); }
+.ca-stat i { display: block; font: 700 40px/1.2 "Rubik", sans-serif; font-style: normal; color: #fff; text-transform: uppercase; margin-top: 10px; text-shadow: 0 3px 8px rgba(0,0,0,.5); }
+/* gauge HUD */
+.ca-gauge { position: absolute; width: 40px; z-index: 6; }
+.ca-gauge .tube { position: absolute; inset: 0; border-radius: 22px; border: 6px solid var(--dk); background: linear-gradient(#F8B37C, #F07A45 55%, #EC0C16); overflow: hidden; }
+.ca-gauge .tube i { position: absolute; left: 0; top: 14px; bottom: 14px; width: 12px; background: repeating-linear-gradient(to bottom, var(--dk) 0 3px, transparent 3px 14px); }
+.ca-gauge.l .tube i { left: auto; right: 0; }
+.ca-gauge .dot { position: absolute; left: 4px; top: -16px; width: 32px; height: 32px; border-radius: 50%; background: var(--lime); border: 6px solid var(--dk); }
+.ca-gauge .rd { position: absolute; top: -26px; right: 54px; text-align: right; white-space: nowrap; }
+.ca-gauge.l .rd { right: auto; left: 54px; text-align: left; }
+.ca-gauge .rd b { display: block; font: 800 38px/1 "Rubik", sans-serif; color: var(--lime); -webkit-text-stroke: 7px var(--dk); paint-order: stroke fill; }
+.ca-gauge .rd em { display: block; font: 800 30px/1.3 "Rubik", sans-serif; font-style: normal; color: #fff; -webkit-text-stroke: 6px var(--dk); paint-order: stroke fill; }
+.ca-fl { position: absolute; bottom: -20px; z-index: 5; }
+.ca-fl.l { left: -40px; } .ca-fl.r { right: -40px; transform: scaleX(-1); }
+.ca-fl svg { display: block; }
+/* planet on space */
+.cam.ca-space { background: #171B1E; }
+.ca-stars { position: absolute; inset: 0; }
+.ca-pw { position: absolute; inset: 0; }
+.ca-pw > svg { position: absolute; inset: 0; }
+.ca-photo { position: absolute; border-radius: 50%; overflow: hidden; }
+.ca-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* lava chapter card */
+.cam.ca-lava { background: #050403; display: flex; align-items: center; justify-content: center; }
+.ca-lt { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; text-align: center; font: 900 350px/0.9 "Rubik", sans-serif; text-transform: uppercase; letter-spacing: -.01em;
+  color: transparent; -webkit-background-clip: text; background-clip: text; background-size: 150% auto; background-position: 30% 40%; }
+.ca-lt.glow { color: #c2300a; background: none; opacity: .35; filter: blur(40px); }
+/* blue stage */
+.cam.ca-blue { background: radial-gradient(ellipse 70% 75% at 50% 52%, #2C7EE1 0%, #2A73CF 55%, #2A62AE 100%); }
+.ca-floor { position: absolute; inset: 0; }
+/* news card */
+.cam.ca-news { background: #121212; }
+.ca-news .bgimg { position: absolute; inset: -20px; opacity: .32; }
+.ca-news .bgimg img { width: 100%; height: 100%; object-fit: cover; }
+.ca-news .card { position: absolute; left: 50%; top: 50%; width: 1240px; margin-left: -620px; margin-top: -220px; background: #fff; border-radius: 26px; padding: 52px 64px 46px;
+  box-shadow: 0 40px 100px rgba(0,0,0,.6); color: #111; }
+.ca-news .card em { display: inline-block; font: 700 22px "Rubik", sans-serif; font-style: normal; letter-spacing: .08em; color: #fff; background: #2F6FE0; border-radius: 6px; padding: 6px 12px; margin-bottom: 22px; text-transform: uppercase; }
+.ca-news .card h1 { font: 700 70px/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.01em; }
+.ca-news .card .hlw { font-weight: 700; background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 85% / 0% 100%; padding: 0 4px; }
+.ca-news .card p { margin-top: 24px; font: 400 26px "Rubik", sans-serif; color: #666; }
+/* paper desk */
+.cam.ca-paper { background: #EDEBDE; }
+.cam.ca-paper::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(20,90,88,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(20,90,88,.07) 2px, transparent 2px); background-size: 160px 160px; }
+.cam.ca-paper::after { content: ""; position: absolute; inset: 0; border: 42px solid transparent; background: radial-gradient(circle, rgba(0,0,0,.16) 1.4px, transparent 1.6px) 0 0 / 9px 9px;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.ca-paper .dots { position: absolute; left: 118px; top: 82px; }
+.ca-paper .dots i { display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: var(--lime); }
+.ca-paper .dots i + i { background: #1F4A48; margin-left: -6px; }
+.ca-paper .win { position: absolute; border: 12px solid #145A58; box-shadow: inset 0 0 0 3px #0E3F3E; overflow: hidden; background: #000; }
+.ca-paper .win img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ca-paper .pill { position: absolute; font: 800 26px "Rubik", sans-serif; text-transform: uppercase; color: #1d2b2a; background: #fff; border: 5px solid #145A58; border-radius: 999px; padding: 10px 26px; white-space: nowrap; }
+/* charts on charcoal */
+.cam.ca-chart { background: #2B2B2B; }
+.cam.ca-chart::before { content: ""; position: absolute; inset: 40px; border: 2px solid rgba(255,255,255,.12); }
+.ca-chart .cb-ttl { position: absolute; left: 140px; top: 110px; font: 800 52px "Rubik", sans-serif; color: #fff; text-transform: uppercase; }
+.ca-chart .cb-row { position: absolute; left: 140px; right: 140px; display: flex; align-items: center; gap: 30px; }
+.ca-chart .cb-lab { width: 380px; flex: none; text-align: right; font: 700 40px "Rubik", sans-serif; color: #d7d7d7; text-transform: uppercase; }
+.ca-chart .cb-row.hi .cb-lab { color: #fff; }
+.ca-chart .cb-bar { flex: 1; height: 100%; position: relative; }
+.ca-chart .cb-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 6px; }
+.ca-chart .cb-val { width: 280px; flex: none; white-space: nowrap; font: 800 54px "Rubik", sans-serif; color: #fff; }
+.ca-chart .cb-row.hi .cb-val { color: var(--lime); }
+.ca-bolt { position: absolute; line-height: 0; z-index: 3; }
+.ca-big.sm.xs { font-size: 44px; -webkit-text-stroke-width: 7px; }
+/* flat world map */
+.cam.ca-map { background: radial-gradient(ellipse 80% 80% at 50% 50%, #2C7EE1 0%, #2A6FCB 60%, #255FA8 100%); }
+.ca-mw { position: absolute; left: 0; top: 0; }
+.ca-mw > svg { display: block; }
+.ca-num.map b { font-size: 60px; } .ca-num.map i { font-size: 30px; } .ca-num.map u { font-size: 44px; }
+.ca-num.map { text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 0 12px rgba(0,0,0,.45); }
+.ca-paper .quote { position: absolute; left: 220px; right: 220px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.ca-paper .quote p { position: relative; font: 400 80px/1.22 Georgia, "Times New Roman", serif; color: #1d1915; }
+.ca-paper .quote p::before { content: "\201C"; position: absolute; left: -80px; top: -40px; font: 700 180px Georgia, serif; color: #145A58; opacity: .5; }
+.ca-paper .quote .hlw { font-weight: 400; background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 88% / 0% 100%; padding: 0 4px; }
+.ca-paper .quote em { display: block; margin-top: 36px; font: 700 30px "Rubik", sans-serif; font-style: normal; color: #145A58; text-transform: uppercase; letter-spacing: .04em; }
+/* dark grid board (stack, news without a photo) */
+.cam.ca-grid { background: #2B2B2B; }
+.cam.ca-grid::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.035) 2px, transparent 2px); background-size: 96px 96px; }
+.st-slab { position: absolute; border-radius: 4px; z-index: 1; }
+.st-brk { position: absolute; width: 22px; border: 4px solid #e8e8e8; border-left: 0; z-index: 1; }
+.st-lab { position: absolute; white-space: nowrap; font: 800 70px/1 "Rubik", sans-serif; color: var(--lime); text-transform: uppercase; text-shadow: 0 4px 0 rgba(0,0,0,.35); z-index: 1; }
+.st-lab i { display: block; font: 700 30px/1.3 "Rubik", sans-serif; font-style: normal; color: #ddd; }
+.ca-news .card h2 { margin-top: 18px; font: 400 34px/1.3 "Rubik", sans-serif; color: #222; }
+.ca-news .nsrc { position: absolute; right: 230px; top: 760px; z-index: 2; font: 400 34px "Rubik", sans-serif; color: #9a9a9a; text-transform: uppercase; }
+.ca-news .card { z-index: 2; }
+/* graph paper page */
+.cam.ca-graph { background: #ECEBE6; }
+.cam.ca-graph::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(60,60,60,.09) 2px, transparent 2px), linear-gradient(90deg, rgba(60,60,60,.09) 2px, transparent 2px); background-size: 54px 54px; }
+.cam.ca-graph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%); z-index: 5; }
+.gp-photo { position: absolute; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.35); z-index: 2; }
+.gp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gp-photo span { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px; font: 700 28px "Rubik", sans-serif; color: #fff; text-transform: uppercase; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+.gp-svg { position: absolute; inset: 0; z-index: 2; }
+.gp-hand { position: absolute; z-index: 3; white-space: nowrap; font: 700 88px/1 "Caveat", cursive; color: #232323; }
+.gp-hand.sm { font-size: 58px; color: #B8361A; } .gp-hand.xs { font-size: 46px; color: #444; } .gp-hand.lg { font-size: 120px; } .gp-hand.r { color: #B8361A; }
+/* real photo card (ref Kola card): rounded, no border */
+.ca-pcard { position: absolute; border-radius: 26px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,.45); z-index: 4; }
+.ca-pcard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ca-pcard span { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px; font: 800 30px "Rubik", sans-serif; color: #fff; text-transform: uppercase; background: linear-gradient(transparent, rgba(0,0,0,.78)); }
+/* meme / logo card */
+.ca-meme { position: absolute; z-index: 20; background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 22px 50px rgba(0,0,0,.5); }
+.ca-meme img { display: block; width: 100%; max-height: 600px; object-fit: cover; object-position: 50% 0; border-radius: 10px; }
+.ca-meme b { display: block; padding: 12px 8px 4px; font: 900 40px/1.1 "Rubik", sans-serif; color: #111; text-transform: uppercase; text-align: center; }
+.ca-meme.logo { padding: 26px 34px; border-radius: 24px; }
+/* end card */
+.cam.ca-end { background: #B9C2B6; }
+.ca-end .ec-l { position: absolute; left: 0; top: 0; bottom: 0; width: 1060px; display: flex; flex-direction: column; justify-content: center; padding-left: 130px; }
+.ca-end .ec-l b { font: 800 230px/1 "JetBrains Mono", monospace; color: var(--lime); -webkit-text-stroke: 12px #143a38; paint-order: stroke fill; text-shadow: 14px 14px 0 #143a38; transform-origin: 0 50%; }
+.ca-end .ec-l i { font: 700 44px "JetBrains Mono", monospace; font-style: normal; color: #143a38; margin: 12px 0 0 12px; }
+.ca-end .ec-l em { align-self: flex-start; margin: 70px 0 0 10px; font: 800 52px "Rubik", sans-serif; font-style: normal; color: #143a38; background: var(--lime); border: 6px solid #143a38; border-radius: 16px; padding: 12px 34px; text-transform: uppercase; }
+.ca-end .ec-r { position: absolute; right: 0; top: 0; bottom: 0; width: 860px; background: #1E4D4A; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+.ca-end .ec-r u { text-decoration: none; font: 700 30px "Rubik", sans-serif; color: #1E4D4A; background: #E8E8DF; border-radius: 6px; padding: 4px 14px; margin-top: 22px; text-transform: none; }
+.ca-end .ec-r s { text-decoration: none; font: 500 36px "Rubik", sans-serif; color: #E8E8DF; }
+
+      </style>
+
+      <div id="s2-power-root" data-composition-id="s2-power" data-width="1920" data-height="1080" data-duration="45.333">
+        <div class="st sm ca"><div class="bg"></div><video id="s2-power-gv8" class="clip gv" data-shot="8" src="assets/gif/mr-bean-waiting.mp4" muted playsinline data-start="41.200" data-duration="0.900" data-ar="1.6667" data-track-index="22"></video><div class="mark" data-layout-ignore>@codenik</div></div>
+        <audio id="s2-power-vo" src="assets/voice/s2-power.wav" data-start="1.6" data-duration="43.236" data-track-index="10" data-volume="1" data-audio-group="voiceover"></audio>
+        <audio id="s2-power-sfx" src="assets/sfx/s2-power.wav" data-start="0" data-duration="45.333" data-track-index="12" data-volume="1" data-audio-group="sfx"></audio>
+      </div>
+
+      <script>
+        /* Shared story renderer (src/hyperframes/kits/story), inlined into every section as @STORY_JS by build/assemble.py.
+   const ST = STORY(root, tl, D, WORDS, VO); ST.run(SHOTS)
+   SHOTS come from the section's <!--@SHOTS [...] --> block, cue phrases already resolved to local seconds by assemble.py:
+     {t, end, type, ...opts}, and every nested {at} is a number.
+   Base types: cap, ev, tw, pc, mm, stat, date, chap, bars, code, duo (story look C, recovered from the php2shell backup).
+   Story mode (stage class "sm", .claude/skills/story-mode/edit.md §6):
+     blank (nothing; extras only)  evs {items:[ev opts + at]}  ident {date}  qc {clip, name, role, q, punch, punchOrigin} (video from assemble.py, audio on)
+     ych {items:[{y, v, p}], max, partAt, pvals, dim, suffix, step}  lgs {items:[{img, n, lab, at}]}  jd {title, lines:[{x, strikeAt, nx, nxAt}]}  end {t, p}
+   Extras on any shot: tags [{text, small, cls, x, y, rot, at, out}] (cls lab|stamp|px|ntag|box|bub + modifiers; none = yellow tag),
+     co [{img, x, y, w, from, at, out, rot, flip}] (cutout from an edge), pt {e, steps:[{x, y, at}]}, arw [{x, y, w, rot, cls, at}],
+     stk, xx, ring, push [s0, s1], src, bv (muted b-roll), gv {src, at, dur, full, x, y, w, rot, cap, lab, labCls, labX, labY, logos:[{img,x,y,w}]} (silent meme clip + its labels);
+     ev {point: [{p, at}]} = a 👉 that slides to each phrase; pt {e, size, steps, pop, stay} slides in from the right and out at the shot end.
+   Added 2026-10-28 (ai-bubble-pop): dia {nodes:[{id, label, sub, x, y, w, h, c, e, at}], edges:[{a, b, label, at, c, dash, off}], dim:[{ids, at, undo}],
+     coins:[{edge, at, n}], loop {at}, snap:[{edge, at}]} = a money-flow diagram built on cue (c = grn|pur|cyn|org|red|gry; edge id = "a>b");
+     extras lg [{img, x, y, w, rot, at, out}] = logos stamped onto any shot (footage included); glitch: true|{dur} = RGB-tear cut into the shot.
+   Added 2026-11-01 (last-real-programmers): bh [{rig, x, y, w, from, at, out, flip, head, boing, sway, bob:[{at, a}], nod:[{at, a}], tilt:[{at, until, d}]}]
+     = a bobblehead from an explainatory-motion rig (assets/img/rigs/<rig>, rig.json inlined by assemble.py as R/dir), head on a spring. */
+window.STORY = window.STORY || function (root, tl, D, WORDS, VO) {
+  const ir = { immediateRender: false };
+  const mk = (cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) Object.assign(d.style, style); return d; };
+  const px = (o) => { const s = {}; for (const k of ["left", "top", "right", "bottom", "width", "height"]) if (o[k] != null) s[k] = typeof o[k] === "number" ? o[k] + "px" : o[k]; return s; };
+  const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9.%']/g, "").replace(/\.$/, "");
+  const words = WORDS.map((w) => ({ t: w.start + VO, e: w.end + VO, x: w.text }));
+  const stage = root.querySelector(".st");
+  const FIX = { ai: "AI", "a.i.": "AI", "a.i": "AI", api: "API", "a.p.i.": "API", github: "GitHub", andre: "Andrej", karpathy: "Karpathy", stack: "Stack", overflow: "Overflow", python: "Python" };
+
+  function show(el, a, b, whip) {
+    if (a <= 0.001) gsap.set(el, { opacity: 1 });
+    else {
+      tl.set(el, { opacity: 1 }, a);
+      if (whip) tl.fromTo(el, { x: 140, filter: "blur(10px)" }, Object.assign({ x: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, ir), a);
+    }
+    if (b < D) tl.set(el, { opacity: 0 }, b);
+  }
+  const pop = (el, t, rot) => tl.fromTo(el, { opacity: 0, scale: 0.4, rotate: (rot || 0) * 2 }, Object.assign({ opacity: 1, scale: 1, rotate: rot || 0, duration: 0.3, ease: "back.out(2.2)" }, ir), t);
+  const rise = (el, t, dy) => tl.fromTo(el, { opacity: 0, y: dy == null ? 40 : dy }, Object.assign({ opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, ir), t);
+  const slam = (el, t) => {
+    tl.fromTo(el, { scale: 1.7, opacity: 0 }, Object.assign({ scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, ir), t - 0.15);
+    tl.to(el, { keyframes: [{ x: -14, y: 8 }, { x: 11, y: -6 }, { x: -4, y: 2 }, { x: 0, y: 0 }], duration: 0.13, ease: "none" }, t + 0.12);
+  };
+  const ev = (el, t) => tl.fromTo(el, { opacity: 0, y: 90, filter: "blur(26px)" }, Object.assign({ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.27, ease: "power3.out" }, ir), t);
+
+  // ---- captions: group the shot's words into short lines, each line replaces the last, words pop in on their own time
+  function cap(cam, s) {
+    const ws = words.filter((w) => w.t >= s.t - 0.01 && w.t < s.end - 0.05);
+    const max = s.max || 6, lines = [];
+    // phrases break on punctuation or a pause; a long phrase is cut into even chunks (no one-word orphans)
+    const phrases = [];
+    let cur = [];
+    ws.forEach((w, i) => {
+      const prev = ws[i - 1];
+      if (cur.length && (/[.?!,:;]$/.test(prev.x) || w.t - prev.e > 0.38)) { phrases.push(cur); cur = []; }
+      cur.push(w);
+    });
+    if (cur.length) phrases.push(cur);
+    phrases.forEach((ph) => {
+      const k = Math.ceil(ph.length / max), n = Math.ceil(ph.length / k);
+      for (let i = 0; i < ph.length; i += n) lines.push(ph.slice(i, i + n));
+    });
+    cur = [];
+    const emph = s.emph || {}, emo = s.emo || {}, emoAt = {}, F = Object.assign({}, FIX, s.fix || {});
+    ws.forEach((w, i) => { if (emo[norm(w.x)]) emoAt[norm(w.x)] = i; });
+    if (s.img) cam.appendChild(Object.assign(document.createElement("img"), { className: "capimg", src: s.img }));
+    lines.forEach((ln, li) => {
+      const a = li ? ln[0].t - 0.04 : s.t, b = li + 1 < lines.length ? lines[li + 1][0].t - 0.04 : s.end;
+      const el = mk("cap" + (s.lo ? " lo" : ""), ln.map((w) => {
+        const n = norm(w.x);
+        let txt = F[n] ? w.x.replace(/[A-Za-z.']+/, F[n]) : w.x;
+        if (w === ln[0]) txt = txt.charAt(0).toUpperCase() + txt.slice(1);
+        return `<span class="w ${emph[n] || ""}">${txt}${emo[n] && emoAt[n] === ws.indexOf(w) ? `<span class="e">${emo[n]}</span>` : ""}</span>`;
+      }).join(" "));
+      cam.appendChild(el);
+      gsap.set(el, { opacity: 0 });
+      tl.set(el, { opacity: 1 }, Math.max(0, a));
+      tl.fromTo(el, { scale: 1.05 }, Object.assign({ scale: 1, duration: 0.18, ease: "power2.out" }, ir), Math.max(0, a));
+      if (b < D) tl.set(el, { opacity: 0 }, b);
+      [...el.querySelectorAll(".w")].forEach((sp, k) => tl.fromTo(sp, { opacity: 0, y: 14, scale: 0.92 },
+        Object.assign({ opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, ir), Math.max(a, ln[k].t - 0.03)));
+    });
+  }
+
+  const MM_TOP = 60, MM_H = 760;  // meme card area: above the lower caption, fully on screen
+  const mmBox = (ar, w) => { let W = Math.min(w || 1500, MM_H * ar), H = W / ar; return [Math.round(W), Math.round(H)]; };
+  const T = {
+    cap,
+    blank() {},
+    dia(cam, s) {  // money-flow diagram: boxes pop, labelled arrows draw, older parts dim, coins travel, a loop ring closes it
+      const ns = "http://www.w3.org/2000/svg", N = {}, E = {};
+      const svg = document.createElementNS(ns, "svg"); svg.setAttribute("class", "dia"); svg.setAttribute("viewBox", "0 0 1920 1080");
+      svg.innerHTML = '<defs>' + ["grn", "pur", "cyn", "org", "red", "gry", "ink"].map((c) => `<marker id="dh-${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dm ${c}"/></marker>`).join("") + "</defs>";
+      cam.appendChild(svg);
+      s.nodes.forEach((n) => {
+        const w = n.w || 300, h = n.h || 130, el = mk("dn " + (n.c || "grn") + (n.e ? " em" : ""), n.e ? n.e : `${n.label}${n.sub ? `<small>${n.sub}</small>` : ""}`, px({ left: n.x - w / 2, top: n.y - h / 2, width: w, height: h }));
+        cam.appendChild(el); N[n.id] = Object.assign({ el, w, h }, n); pop(el, n.at != null ? n.at : s.t + 0.05, 0);
+      });
+      const clip = (A, B) => {  // where the A->B centre line leaves A's box
+        const dx = B.x - A.x, dy = B.y - A.y, k = Math.min(Math.abs((A.w / 2 + 14) / (dx || 1e-6)), Math.abs((A.h / 2 + 14) / (dy || 1e-6)));
+        return [A.x + dx * k, A.y + dy * k];
+      };
+      (s.edges || []).forEach((g) => {
+        const A = N[g.a], B = N[g.b], c = g.c || "ink", id = g.a + ">" + g.b;
+        let [x1, y1] = clip(A, B), [x2, y2] = clip(B, A);
+        const L = Math.hypot(x2 - x1, y2 - y1), ox = g.off ? (-(y2 - y1) / L) * g.off : 0, oy = g.off ? ((x2 - x1) / L) * g.off : 0;
+        x1 += ox; y1 += oy; x2 += ox; y2 += oy;
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", `M${x1} ${y1}L${x2} ${y2}`); path.setAttribute("class", "de " + c + (g.dash ? " dash" : ""));
+        path.setAttribute("pathLength", "1"); if (!g.dash) { path.style.strokeDasharray = "1"; path.style.strokeDashoffset = "1"; } else gsap.set(path, { opacity: 0 });
+        svg.appendChild(path);
+        const at = g.at != null ? g.at : s.t + 0.2;
+        if (g.dash) tl.to(path, { opacity: 1, duration: 0.3 }, at); else tl.to(path, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, at);
+        tl.set(path, { attr: { "marker-end": "url(#dh-" + c + ")" } }, at + (g.dash ? 0.05 : 0.38));  // the arrowhead lands when the line arrives
+        let lab = null;
+        if (g.label) {
+          const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, flip = ang > 90 || ang < -90, nx = -(y2 - y1) / L, ny = (x2 - x1) / L, side = g.side || -1;
+          lab = mk("dl " + c, g.label, { left: (x1 + x2) / 2 + nx * 30 * side + "px", top: (y1 + y2) / 2 + ny * 30 * side + "px", transform: `translate(-50%,-50%) rotate(${flip ? ang + 180 : ang}deg)` });
+          cam.appendChild(lab); tl.fromTo(lab, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.25 }, ir), at + 0.2);
+        }
+        E[id] = { path, lab, p: [x1, y1, x2, y2] };
+      });
+      (s.dim || []).forEach((d) => d.ids.forEach((id) => {
+        const els = N[id] ? [N[id].el] : E[id] ? [E[id].path, E[id].lab].filter(Boolean) : [];
+        els.forEach((el) => { tl.to(el, { opacity: 0.22, duration: 0.25 }, d.at); if (d.undo != null) tl.to(el, { opacity: 1, duration: 0.25 }, d.undo); });
+      }));
+      (s.coins || []).forEach((c) => {  // "$" chips sliding along an edge, staggered
+        const [x1, y1, x2, y2] = E[c.edge].p;
+        for (let i = 0; i < (c.n || 3); i++) {
+          const el = mk("dc", "$", px({ left: x1 - 26, top: y1 - 26 })); cam.appendChild(el);
+          tl.fromTo(el, { x: 0, y: 0, opacity: 1 }, Object.assign({ x: x2 - x1, y: y2 - y1, duration: 0.9, ease: "power1.inOut" }, ir), c.at + i * 0.22);
+          tl.set(el, { opacity: 0 }, c.at + i * 0.22 + 0.9);
+        }
+      });
+      (s.snap || []).forEach((g) => {  // the edge breaks: turns red and drops
+        const e = E[g.edge]; tl.set(e.path, { attr: { class: "de red" } }, g.at);
+        tl.to([e.path, e.lab].filter(Boolean), { y: 60, rotate: 6, opacity: 0.35, duration: 0.4, ease: "power2.in" }, g.at + 0.15);
+      });
+      if (s.loop) {  // a dashed ring around everything, drawn clockwise
+        const r = s.loop.r || 470, cx = s.loop.x || 960, cy = s.loop.y || 540, c = document.createElementNS(ns, "path");
+        c.setAttribute("d", `M${cx} ${cy - r}A${r} ${r * 0.82} 0 1 1 ${cx - 1} ${cy - r}`); c.setAttribute("class", "dloop"); c.setAttribute("pathLength", "1");
+        c.style.strokeDasharray = "1"; c.style.strokeDashoffset = "1"; svg.appendChild(c);
+        tl.to(c, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, s.loop.at);
+      }
+    },
+    evs(cam, s) { s.items.forEach((x) => T.ev(cam, Object.assign({}, x, { t: x.at != null ? x.at : s.t }))); },  // several crops stacked/tilted, each in on its own cue
+    ident(cam, s) {  // calm title card: soft fade in, title types in, red underline draws, date fades up
+      const title = s.title || "The Tech Report", el = mk("idt", `<div class="t">${[...title].map((c) => `<span>${c}</span>`).join("")}</div><div class="u"></div><div class="d">${s.date || ""}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.45, ease: "power1.out" }, ir), s.t);
+      el.querySelectorAll(".t span").forEach((c, i) => tl.set(c, { opacity: 1 }, s.t + 0.35 + i * 0.065));
+      const u0 = s.t + 0.35 + title.length * 0.065 + 0.05;
+      tl.to(el.querySelector(".u"), { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, u0);
+      tl.fromTo(el.querySelector(".d"), { opacity: 0, y: 14 }, Object.assign({ opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, ir), u0 + 0.45);
+      if (s.end < D) tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, s.end - 0.35);
+    },
+    qc(cam, s) {  // the clip itself is a <video class="qc"> from assemble.py; here: their verbatim line, name tag, source pill (run adds src)
+      if (s.q) { cam.appendChild(mk("qscrim")); const q = mk("qq", `“${s.q}”`); cam.appendChild(q); rise(q, s.t + 0.25, 20); }
+      if (!s.name) return;  // a montage clip carries no name tag
+      const n = mk("ntag", `${s.name}${s.role ? `<small>${s.role}</small>` : ""}`, { left: "70px", bottom: "110px" });
+      cam.appendChild(n); tl.fromTo(n, { opacity: 0, x: -60 }, Object.assign({ opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, ir), s.t + 0.15);
+    },
+    ych(cam, s) {  // our own data: one bar per year, total rises; the red part (p) grows in at partAt; dimAt greys every bar but the last
+      const max = s.max || Math.max(...s.items.map((b) => b.v)), H = 560;
+      const el = mk("ych", s.items.map((b) => `<div class="yb"><div class="tot" style="height:${(b.v / max) * H}px"><div class="prt" style="height:${((b.p || 0) / b.v) * 100}%"></div>
+        <div class="v" style="bottom:calc(100% + 10px)">${b.v}${s.suffix || ""}</div>${b.p != null ? `<div class="v pv" style="bottom:4px">${b.p}</div>` : ""}</div><div class="yl">${b.y}</div></div>`).join(""));
+      if (s.dim) el.classList.add("dt");  // grey totals: the red part is the story
+      cam.appendChild(el);
+      [...el.children].forEach((bar, i) => {
+        const at = (s.at != null ? s.at : s.t + 0.1) + i * (s.step || 0.09), tot = bar.querySelector(".tot");
+        tl.to(tot, { scaleY: 1, duration: 0.45, ease: "power3.out" }, at);
+        tl.fromTo(tot.querySelector(".v"), { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.2 }, ir), at + 0.3);
+        if (s.partAt != null) {
+          tl.to(tot.querySelector(".prt"), { scaleY: 1, duration: 0.45, ease: "power3.out" }, s.partAt + i * 0.06);
+          const pv = tot.querySelector(".pv"); if (pv && s.pvals) tl.fromTo(pv, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.2 }, ir), s.partAt + 0.3 + i * 0.06);
+        }
+      });
+    },
+    lgs(cam, s) {  // logo tiles that pop as they are read, each with a red count chip
+      const el = mk("lgs", s.items.map((g) => `<div class="li"><img src="${g.img}">${g.n != null ? `<b class="${g.n === 0 ? "z" : ""}">${g.n}</b>` : ""}${g.lab ? `<em>${g.lab}</em>` : ""}</div>`).join(""));
+      if (s.y != null) el.style.top = s.y + "px";
+      cam.appendChild(el);
+      s.items.forEach((g, i) => pop(el.children[i], g.at != null ? g.at : s.t + 0.1 + i * 0.12, 0));
+    },
+    jd(cam, s) {  // a job-description card: old lines struck out, new lines written in
+      const el = mk("jd", `<h4>${s.title}</h4>` + s.lines.map((l) => `<p>${l.x}<i></i></p>${l.nx ? `<p class="n">${l.nx}</p>` : ""}`).join(""));
+      cam.appendChild(el); ev(el, s.t + 0.02);
+      s.lines.forEach((l) => {
+        const p = [...el.querySelectorAll("p:not(.n)")].find((q) => q.textContent === l.x);
+        if (l.strikeAt != null) tl.to(p.querySelector("i"), { scaleX: 1, duration: 0.3, ease: "power2.out" }, l.strikeAt);
+        if (l.nx) rise(p.nextElementSibling, l.nxAt != null ? l.nxAt : (l.strikeAt || s.t) + 0.3, 16);
+      });
+    },
+    end(cam, s) {
+      const el = mk("endc", `<div class="t">${s.title || "The Tech Report"}</div><div class="u"></div><div class="p">${s.p || "👇 Sources below"}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0 }, Object.assign({ opacity: 1, duration: 0.5 }, ir), s.t);
+    },
+    ev(cam, s) {  // real capture + its phrase boxes (capture.cjs HL= -> <img>.json), framed from phrase `from` to `to`
+      const meta = window.EVMETA[s.img], el = mk("ev" + (s.dark ? " dk" : ""), `<img src="assets/img/${s.img}.png">`), img = el.firstChild;
+      const sc = s.w / meta.w, pad = s.pad == null ? 14 : s.pad;
+      const box = (p) => { if (!meta.hl[p]) throw new Error(s.img + ": no phrase box " + p); return meta.hl[p]; };
+      const y0 = s.from ? Math.max(0, Math.min(...box(s.from).map((r) => r[1])) - pad) : 0;
+      const y1 = s.to ? Math.min(meta.h, Math.max(...box(s.to).map((r) => r[1] + r[3])) + pad) : meta.h;
+      const h = (y1 - y0) * sc;
+      Object.assign(el.style, { width: s.w + "px", height: h + "px", left: (s.x != null ? s.x : (1920 - s.w) / 2) + "px", top: (s.y != null ? s.y : Math.max(70, (1080 - h) / 2 - 20)) + "px", transform: `rotate(${s.rot || 0}deg)` });
+      Object.assign(img.style, { position: "absolute", left: "0px", top: -y0 * sc + "px", width: s.w + "px" });
+      if (s.focus) {  // put this phrase's centre at (fx, fy) of the frame
+        const r = box(s.focus), cx = (Math.min(...r.map((q) => q[0])) + Math.max(...r.map((q) => q[0] + q[2]))) / 2 * sc, cy = ((Math.min(...r.map((q) => q[1])) + Math.max(...r.map((q) => q[1] + q[3]))) / 2 - y0) * sc;
+        const cl = (v, size, full) => (size > full ? Math.max(full - 60 - size, Math.min(60, v)) : v);  // a crop wider/taller than the frame never shows its edge
+        if (s.w > 1840) el.style.left = cl((s.fx || 960) - cx, s.w, 1920) + "px";  // a column that fits stays centred; only wide crops slide
+        el.style.top = cl((s.fy || 520) - cy, h, 1080) + "px";
+      }
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+      if (s.point && s.point.length) {  // 👉 at the left of each phrase box, in order; slides in, steps, slides out
+        const X0 = parseFloat(el.style.left), Y0 = parseFloat(el.style.top), P = s.point.map((q) => { const r = box(q.p)[0]; return { x: X0 + r[0] * sc - 150, y: Y0 + (r[1] - y0 + r[3] / 2) * sc - 62, at: q.at }; });
+        const f = mk("pt", "👉", px({ left: P[0].x, top: P[0].y })); f.style.zIndex = 33; cam.appendChild(f);
+        tl.fromTo(f, { opacity: 1, x: -700 }, Object.assign({ opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, ir), P[0].at);
+        P.slice(1).forEach((q) => tl.to(f, { x: q.x - P[0].x, y: q.y - P[0].y, duration: 0.25, ease: "power2.inOut" }, q.at - 0.12));
+        if (s.end < D) tl.to(f, { x: "-=800", duration: 0.22, ease: "power2.in" }, s.end - 0.24);
+      }
+      (s.hl || []).forEach((h) => box(h.p).forEach((r, i) => {
+        const d = mk("hl" + (s.dark ? " scr" : ""), null, { left: r[0] * sc - 5 + "px", top: (r[1] - y0) * sc - 1 + "px", width: r[2] * sc + 10 + "px", height: r[3] * sc + 2 + "px" });
+        el.appendChild(d);
+        tl.to(d, { scaleX: 1, duration: 0.35, ease: "power2.out" }, h.at + i * 0.25);
+      }));
+      return el;
+    },
+    tw(cam, s) {
+      const el = mk("tw", `<div class="who"><div class="av">${s.av ? `<img src="${s.av}">` : (s.name || "?")[0]}</div><div><div class="nm">${s.name}</div><div class="hd">${s.handle || ""}</div></div></div>
+        <div class="tx">${s.text}</div><div class="dt">${s.date || ""}</div>`, { left: (s.x != null ? s.x : 340) + "px", top: (s.y != null ? s.y : 200) + "px", transform: `rotate(${s.rot || -1.5}deg)` });
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+      (s.u || []).forEach((u, i) => { const sp = el.querySelectorAll(".u")[i]; if (sp) tl.to(sp, { backgroundSize: "100% 100%", duration: 0.4, ease: "power2.out" }, u.at); });
+      return el;
+    },
+    pc(cam, s) {
+      const el = mk("pc", `<img src="${s.img}">${s.cap ? `<div class="pcap">${s.cap}</div>` : ""}`, Object.assign({ transform: `rotate(${s.rot || 0}deg)` },
+        px({ left: s.x != null ? s.x : (1920 - (s.w || 1100)) / 2, top: s.y != null ? s.y : (1080 - (s.h || 700)) / 2, width: s.w || 1100, height: s.h || 700 })));
+      cam.appendChild(el);
+      tl.fromTo(el, { opacity: 0, scale: 1.12, rotate: (s.rot || 0) * 2.5 }, Object.assign({ opacity: 1, scale: 1, rotate: s.rot || 0, duration: 0.24, ease: "power3.out" }, ir), s.t);
+      return el;
+    },
+    mm(cam, s) {  // meme beat: one big centred card for the whole sentence (still = s.img, clip = s.gv via assemble.py), the spoken line as a lower caption
+      if (s.img) {
+        const [W, H] = mmBox(s.ar || 1.4, s.w);
+        const el = mk("pc mm", `<img src="${s.img}">`, Object.assign({ transform: `rotate(${s.rot == null ? -1.5 : s.rot}deg)` }, px({ left: (1920 - W) / 2, top: MM_TOP + (MM_H - H) / 2, width: W, height: H })));
+        cam.appendChild(el);
+        pop(el, s.t + 0.02, s.rot == null ? -1.5 : s.rot);
+      }
+      if (s.cap !== false) cap(cam, Object.assign({}, s, { lo: true, img: null, max: s.max || 7 }));
+    },
+    stat(cam, s) {
+      const n = mk("stat " + (s.cls || ""), s.v, { top: (s.y || 260) + "px" }), l = mk("slab", s.lab || "", { top: (s.y || 260) + 330 + "px" });
+      cam.append(n, l);
+      slam(n, s.at != null ? s.at : s.t + 0.1); rise(l, (s.labAt != null ? s.labAt : s.t + 0.35));
+    },
+    word(cam, s) { T.date(cam, s); },
+    date(cam, s) {
+      const el = mk("date", `<b>${s.b}</b>${s.s ? `<small>${s.s}</small>` : ""}`);
+      cam.appendChild(el);
+      [...el.children].forEach((c, i) => rise(c, s.t + 0.04 + i * 0.12, 30));
+    },
+    chap(cam, s) {
+      const el = mk("chap", `<div class="k">${s.k}</div><div class="t">${s.title}</div>`);
+      cam.appendChild(el);
+      tl.fromTo(el.children[0], { opacity: 0, y: 20 }, Object.assign({ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, ir), s.t + 0.05);
+      tl.fromTo(el.children[1], { opacity: 0, y: 40, scale: 1.04 }, Object.assign({ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, ir), s.t + 0.15);
+    },
+    bars(cam, s) {
+      const el = mk("bars", s.items.map((b) => `<div class="bar"><i style="height:${b.h}px;background:${b.c || "var(--sub)"}"></i><b style="bottom:${b.h + 20}px">${b.v}</b><em>${b.lab}</em></div>`).join(""));
+      cam.appendChild(el);
+      s.items.forEach((b, i) => {
+        const bar = el.children[i], at = b.at != null ? b.at : s.t + 0.15 + i * 0.3;
+        tl.to(bar.querySelector("i"), { scaleY: 1, duration: 0.5, ease: "power3.out" }, at);
+        rise(bar.querySelector("b"), at + 0.3, 20);
+      });
+    },
+    code(cam, s) {
+      const el = mk("code", s.html, px({ left: s.x != null ? s.x : 260, top: s.y != null ? s.y : 330 }));
+      cam.appendChild(el);
+      ev(el, s.t + 0.02);
+    },
+    duo(cam, s) {
+      [s.l, s.r].forEach((d, i) => {
+        const el = mk("duo", `<div class="pc"><img src="${d.img}"></div><h3>${d.h}</h3>`, { left: (i ? 1040 : 120) + "px", transform: `rotate(${i ? 2 : -2}deg)` });
+        cam.appendChild(el);
+        gsap.set(el, { opacity: 0 });
+        tl.fromTo(el, { opacity: 0, y: 60 }, Object.assign({ opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, ir), d.at);
+        rise(el.querySelector("h3"), d.at + 0.2, 20);
+      });
+    },
+  };
+
+  // kit extensions (e.g. kits/cutaway): window.STORY_EXT(api) returns extra shot types, merged into T. No-op when absent.
+  if (window.STORY_EXT) Object.assign(T, window.STORY_EXT({ tl, D, root, stage, words, mk, px, pop, rise, ir }));
+  const EXX = T.__extra; delete T.__extra;  // a kit's extra-on-any-shot hook (e.g. cutaway memes)
+
+  function extras(cam, s) {
+    if (EXX) EXX(cam, s);
+    const LAB = ["lab", "stamp", "px", "ntag", "box", "bub"];
+    (s.tags || []).forEach((g) => {
+      const cls = g.cls || "", el = mk(LAB.includes(cls.split(" ")[0]) ? cls : "tag " + cls, g.text + (g.small ? `<small>${g.small}</small>` : ""), px({ left: g.x, top: g.y }));
+      cam.appendChild(el);
+      if (cls.startsWith("stamp")) { tl.fromTo(el, { opacity: 0, scale: 2.2, rotate: g.rot || -8 }, Object.assign({ opacity: 1, scale: 1, rotate: g.rot || -8, duration: 0.22, ease: "power4.in" }, ir), g.at); }
+      else pop(el, g.at, g.rot || 0);
+      if (g.out != null) tl.set(el, { opacity: 0 }, g.out);
+    });
+    (s.co || []).forEach((g) => {  // frameless cutout entering from a frame edge (r, l or b), cropped by the frame
+      const el = mk("co", `<img src="${g.img}">`, px({ left: g.x, top: g.y, width: g.w || 600 }));
+      cam.appendChild(el);
+      gsap.set(el, { scaleX: g.flip ? -1 : 1, rotate: g.rot || 0 });
+      const f = g.from || "r", d = { x: f === "r" ? 520 : f === "l" ? -520 : 0, y: f === "b" ? 520 : 0 };
+      tl.fromTo(el, Object.assign({ opacity: 1 }, d), Object.assign({ opacity: 1, x: 0, y: 0, duration: 0.32, ease: "power3.out" }, ir), g.at);
+      if (g.out != null) tl.to(el, Object.assign({ duration: 0.22, ease: "power2.in" }, { x: d.x, y: d.y }), g.out - 0.22);
+    });
+    (s.bh || []).forEach((g) => {  // bobblehead (explainatory-motion rig.py output) sliding in from an edge, head on a spring
+      const R = g.R, w = g.w || 560, k = w / R.body[0], H = R.body[1] * k, dir = g.dir;
+      const [hx, hy, hw, hh, pX, pY] = [R.head_at[0], R.head_at[1], R.head[0], R.head[1], R.pivot_in_head[0], R.pivot_in_head[1]].map((v) => v * k);
+      const o = `transform-origin:${pX}px ${pY}px`;
+      const el = mk("bh", `<img class="body" src="${dir}/body.png"><div class="hroot" style="left:${hx}px;top:${hy}px;width:${hw}px;height:${hh}px;${o};transform:scale(${g.head || 1.3})">` +
+        `<div class="hbob" style="${o}"><img src="${dir}/head.png"></div></div><img class="collar" src="${dir}/collar.png">`, px({ left: g.x, top: g.y, width: w, height: H }));
+      cam.appendChild(el);
+      const hb = el.querySelector(".hbob"), a0 = g.at == null ? s.t : g.at, b0 = g.out != null ? g.out : s.end;
+      gsap.set(el, { scaleX: g.flip ? -1 : 1 });
+      const f = g.from || "r", d = { x: f === "r" ? 700 : f === "l" ? -700 : 0, y: f === "b" ? 700 : 0 };
+      tl.fromTo(el, Object.assign({ opacity: 1 }, d), Object.assign({ opacity: 1, x: 0, y: 0, duration: 0.34, ease: "power3.out" }, ir), a0);
+      if (g.out != null) tl.to(el, { x: d.x, y: d.y, duration: 0.22, ease: "power2.in" }, g.out - 0.22);
+      // [t0, amplitude deg, hz, damping]: entry boing + bobs (side to side), nods (up/down), tilts held between at and until
+      const imp = [[a0 + 0.22, g.boing == null ? 7 : g.boing, 2.1, 0.16]].concat((g.bob || []).map((b) => [b.at, b.a || 6, 2.2, 0.17]));
+      const nods = (g.nod || []).map((b) => [b.at, b.a || 6, 2.6, 0.18]), tilts = g.tilt || [];
+      const spring = (t, L) => L.reduce((acc, [t0, A, hz, z]) => { const x = t - t0; return x > 0 ? acc + A * Math.exp(-z * 2 * Math.PI * hz * x) * Math.sin(2 * Math.PI * hz * x) : acc; }, 0);
+      const sm = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+      const sway = g.sway == null ? 1.2 : g.sway, ph = (g.x || 0) * 0.01;
+      const drive = (t) => {
+        const r = spring(t, imp) + sway * Math.sin(2 * Math.PI * 0.45 * t + ph);
+        let tt = 0;
+        for (const q of tilts) tt += (q.d || 8) * sm(q.at - 0.1, q.at + 0.25, t) * (1 - sm((q.until || q.at + 1.5) - 0.15, (q.until || q.at + 1.5) + 0.15, t));
+        const n = spring(t, nods);
+        hb.style.transform = `rotate(${r + tt}deg) translateY(${Math.abs(n) * 0.9 - Math.abs(r) * 0.7}px) scaleY(${1 - Math.abs(n) * 0.004})`;
+      };
+      const ob = { p: 0 };
+      drive(a0);
+      tl.to(ob, { p: 1, duration: Math.max(0.01, b0 - a0), ease: "none", onUpdate() { drive(a0 + ob.p * (b0 - a0)); } }, a0);
+    });
+    if (s.pt) {  // a pointer emoji that walks from step to step
+      const st = s.pt.steps, el = mk("pt", s.pt.e || "👉", Object.assign(px({ left: st[0].x, top: st[0].y }), s.pt.size ? { fontSize: s.pt.size + "px" } : {}));
+      cam.appendChild(el);
+      if (s.pt.pop) pop(el, st[0].at, 0);
+      else tl.fromTo(el, { opacity: 1, x: 900 }, Object.assign({ opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, ir), st[0].at);
+      st.slice(1).forEach((p) => tl.to(el, { x: p.x - st[0].x, y: p.y - st[0].y, duration: 0.22, ease: "power2.inOut" }, p.at - 0.1));
+      if (s.end < D && !s.pt.stay) tl.to(el, { x: "+=1100", duration: 0.24, ease: "power2.in" }, s.end - 0.26);
+    }
+    (s.arw || []).forEach((g) => {  // marker arrow: red with a white outline (cls "c" = cream), pointing along +x before rotation
+      const ns = "http://www.w3.org/2000/svg", w = g.w || 260, svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "arw"); svg.setAttribute("viewBox", `0 -40 ${w} 80`);
+      Object.assign(svg.style, px({ left: g.x, top: g.y - 40, width: w, height: 80 }), { transform: `rotate(${g.rot || 0}deg)` });
+      const col = g.cls === "c" ? "#F7F1D7" : "#EC213F", d = `M 8 0 L ${w - 46} 0 M ${w - 70} -30 L ${w - 12} 0 L ${w - 70} 30`;
+      svg.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+      cam.appendChild(svg);
+      tl.fromTo(svg, { opacity: 0, scale: 0.3 }, Object.assign({ opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, ir), g.at);
+    });
+    (s.lg || []).forEach((g) => {  // a logo stamped onto the shot (footage included), slams in slightly tilted
+      const el = mk("glogo", `<img src="${g.img}">`, Object.assign(px({ left: g.x, top: g.y, width: g.w || 220 }), { zIndex: 28 })); cam.appendChild(el);
+      slam(el, g.at); gsap.set(el, { rotate: g.rot || 0 }); if (g.out != null) tl.set(el, { opacity: 0 }, g.out);
+    });
+    (s.stk || []).forEach((g) => { const el = mk("stk", g.e, px({ left: g.x, top: g.y })); cam.appendChild(el); pop(el, g.at, g.rot || 0); });
+    (s.xx || []).forEach((g) => {
+      const el = mk("xx", "✕", px({ left: g.x, top: g.y })); el.setAttribute("data-layout-allow-overlap", ""); cam.appendChild(el);
+      tl.fromTo(el, { scale: 0 }, Object.assign({ scale: 1, duration: 0.22, ease: "back.out(3)" }, ir), g.at);
+    });
+    (s.ring || []).forEach((g) => {  // hand-drawn ellipse around a box
+      const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+      svg.setAttribute("class", "ink"); Object.assign(svg.style, px({ left: g.x - 30, top: g.y - 26, width: g.w + 60, height: g.h + 52 }));
+      const W = g.w + 60, H = g.h + 52;
+      p.setAttribute("d", `M ${W * 0.55} 6 C ${W * 0.95} 4, ${W - 4} ${H * 0.3}, ${W - 6} ${H * 0.55} C ${W - 10} ${H - 4}, ${W * 0.2} ${H - 2}, 8 ${H * 0.6} C 2 ${H * 0.3}, ${W * 0.25} 8, ${W * 0.62} 14`);
+      p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1"; p.style.strokeDashoffset = "1";
+      svg.appendChild(p); cam.appendChild(svg);
+      tl.to(p, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, g.at);
+    });
+  }
+
+  return {
+    run(SHOTS) {
+      SHOTS.forEach((s, i) => {
+        const shot = mk("shot"), cam = mk("cam");
+        shot.appendChild(cam);
+        stage.insertBefore(shot, stage.querySelector(".mark"));
+        T[s.type](cam, s);
+        extras(cam, s);
+        if (s.src) shot.appendChild(mk("src", s.src));
+        if (s.bv) {  // the b-roll clip is a static <video> (framework-decoded); give it a slow push and a vignette on the caption shot
+          const v = root.querySelector('video.bv[data-shot="' + i + '"]');
+          if (v) tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: 1.08, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+          const g = mk("bvv"); cam.prepend(g); gsap.set(g, { opacity: 1 });
+          shot.style.background = "transparent";
+        }
+        if (s.type === "qc") {  // the subject's own clip (audio on): full frame under this shot's overlays
+          const v = root.querySelector('video.qc[data-shot="' + i + '"]');
+          if (v && s.punch != null) {  // a hard punch-in on the key words: slow push, cut tighter, slow push
+            tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: 1.03, duration: Math.max(0.1, s.punch - s.t), ease: "none" }, ir), s.t);
+            tl.fromTo(v, { scale: 1.18, transformOrigin: s.punchOrigin || "50% 40%" }, Object.assign({ scale: 1.21, duration: Math.max(0.1, s.end - s.punch), ease: "none" }, ir), s.punch);
+          } else if (v) tl.fromTo(v, { scale: 1.0 }, Object.assign({ scale: s.zoom || 1.04, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+        }
+        const gvLabels = (v, g, a, b) => {  // labels must sit in the clip's layer (the clip is outside the shot's stacking context)
+          const ar = +v.dataset.ar || 1.6, full = !!g.full, w = full ? 1920 : (g.w || 760), x = full ? 0 : (g.x != null ? g.x : (1920 - w) / 2), y = full ? 0 : (g.y != null ? g.y : 190), h = full ? 1080 : w / ar;
+          const add = (el) => { el.style.zIndex = 31; stage.insertBefore(el, stage.querySelector(".mark")); gsap.set(el, { opacity: 0 }); tl.set(el, { opacity: 1 }, a + 0.05); tl.set(el, { opacity: 0 }, b); };
+          if (g.cap) add(mk("gcap", g.cap, px({ left: x, top: full ? 40 : y - 96, width: full ? null : w })));
+          if (g.lab) add(mk("lab " + (g.labCls || ""), g.lab, px({ left: g.labX != null ? g.labX : x + 30, top: g.labY != null ? g.labY : y + h - 150 })));
+          (g.logos || []).forEach((l) => add(mk("glogo", `<img src="${l.img}">`, px({ left: l.x, top: l.y, width: l.w || 120 }))));
+        };
+        if (s.gv && s.gv.full) {  // story mode: silent meme clip full-bleed (≤ 3 s), over the shot
+          const v = root.querySelector('video.gv[data-shot="' + i + '"]'), a = s.gv.at != null ? s.gv.at : s.t;
+          if (v) { v.classList.add("full"); gsap.set(v, { left: 0, top: 0, width: "1920px", height: "1080px", opacity: 0 }); tl.set(v, { opacity: 1 }, a); tl.set(v, { opacity: 0 }, Math.min(s.end, a + (s.gv.dur || 3))); gvLabels(v, s.gv, a, Math.min(s.end, a + (s.gv.dur || 3))); }
+        } else if (s.gv) {  // meme clip card: a static <video> from assemble.py, framed white and popped in above the shot
+          const v = root.querySelector('video.gv[data-shot="' + i + '"]'), g = s.gv, a = g.at != null ? g.at : s.t;
+          if (v && s.type === "mm") {  // centred and big, for the whole shot
+            const [W, H] = mmBox(+v.dataset.ar || 1.6, s.w);
+            gsap.set(v, { left: (1920 - W) / 2 + "px", top: MM_TOP + (MM_H - H) / 2 + "px", width: W + "px", height: H + "px", opacity: 0 });
+            pop(v, a, g.rot == null ? -1.5 : g.rot);
+            tl.set(v, { opacity: 0 }, s.end);
+          } else if (v) {
+            const w = g.w || 760;
+            gsap.set(v, { left: (g.x != null ? g.x : (1920 - w) / 2) + "px", top: (g.y != null ? g.y : 190) + "px", width: w + "px", opacity: 0 });
+            pop(v, a, g.rot == null ? -3 : g.rot);
+            tl.set(v, { opacity: 0 }, Math.min(s.end, a + (g.dur || 3)));
+            gvLabels(v, g, a, Math.min(s.end, a + (g.dur || 3)));
+          }
+        }
+        show(shot, s.t, s.end, s.type !== "cap" && s.type !== "chap" && s.whip !== false && !s.glitch);
+        if (s.glitch) {  // RGB-tear cut: torn colour bands + a jittered, colour-shifted frame for ~0.3 s (deterministic bands)
+          const d = s.glitch.dur || 0.32, g = mk("glx", [0, 1, 2, 3, 4, 5, 6].map((k) => `<i style="top:${(k * 157 + 61) % 1000}px;height:${18 + (k * 37) % 70}px"></i>`).join(""));
+          shot.appendChild(g); gsap.set(g, { opacity: 0 });
+          const vids = [...root.querySelectorAll('video[data-shot="' + i + '"]')], tgt = [cam, ...vids];
+          tl.set(g, { opacity: 1 }, s.t); tl.set(g, { opacity: 0 }, s.t + d);
+          [...g.children].forEach((b, k) => tl.fromTo(b, { x: (k % 2 ? 1 : -1) * (120 + k * 40) }, Object.assign({ x: (k % 2 ? -1 : 1) * 60, duration: d, ease: "steps(4)" }, ir), s.t));
+          tl.fromTo(tgt, { x: -38, filter: "hue-rotate(80deg) saturate(2.4) contrast(1.4)" }, Object.assign({ keyframes: [{ x: 26 }, { x: -12 }, { x: 0, filter: "none" }], duration: d, ease: "none" }, ir), s.t);
+        }
+        const [a, b] = s.push || (s.type === "cap" ? [1, 1.025] : [1, 1.06]);
+        if (s.origin) gsap.set(cam, { transformOrigin: s.origin });
+        tl.fromTo(cam, { scale: a }, Object.assign({ scale: b, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+      });
+    },
+  };
+};
+
+
+window.EVMETA = Object.assign(window.EVMETA || {}, {});
+        /* Cutaway kit (src/hyperframes/kits/cutaway): the flat-2D science look studied frame by frame from Cleo Abram's
+   "What If You Just Keep Digging?" (spec + palette: input/google-geothermal-long/style.md). Inlined after story.js as
+   @CUT_JS by build/assemble.py; it adds shot types to STORY through window.STORY_EXT. Every motion is a tween on the
+   section timeline (seek-safe); every "random" layout comes from a seeded RNG.
+
+   xsec   the cutaway world: sky + surface (grass|desert) + wavy textured strata, positioned in km (pxkm px per km).
+          cam [{at, km, x, z, dur, ease}]  camera centre (world km / px x) and zoom; first key = the opening frame
+          layers [{to, c, tex: dots|dash|peb, band}]  objs [{art|img, x, km, w, at, out, flip}]  (art: datacenter rig plant house tree)
+          bores [{id, x, to, turn:{dir, len, r}, w, at, dur, pod: pill|bit|none, until}]  a drilled hole that draws down and turns
+          flow [{bore, dir: in|out, c, n, at, until, loops}]  dots riding a bore     cracks {a, b, n, at, dur}  jagged fractures between laterals
+          xflow {a, b, n, at, until, loops}  water crossing the cracks, cold blue -> hot orange     glow [{x, km, rx, ry, c, at, to}]
+          labs [{x, km, big, small, name, sub, at, out, dot}]  number stacks     brk [{x, from, to, text, sub, at}]  depth brackets
+          list {x, items:[{km, text, at}]}  leader line with lime nodes     gauge {max, unit, keys:[{at, d, temp, dur}]}  HUD tube
+          fl [{side: l|r, at, out}]  cartoon flames at the frame edge
+   planet the flat Earth on space: {cx, cy, r, photo:{img, out}, rays:{at, n, until}, labs:[{text, at, y}], stat:{big, small, x, y, at}, cam:[{at, z, x, y, dur}]}
+   lava   chapter card: {text, img}  huge condensed caps filled with a real lava photo, on black
+   blue   blue explainer stage: {prop:{art|img, w}, nums:[{big, small, x, y, at}], aim: true|{at} (four sketch arrows at the prop)}
+   news   headline card: {bg, cat, head (<b>..</b> = lime highlight), by, at}
+   paper  paper desk: {wins:[{img, x, y, w, h, at}], quote:{text (<b> = lime highlight), src, at, hlAt}, pill:{text, x, y, at}}
+   cbars  bars on charcoal: {title, unit, max, items:[{lab, v, c, at, hi}]}
+   graph  graph paper: {photo:{img, cap, x, y, w, h, at}, title:{text, at}, chart:{pts:[[label, v, at?]], unit, max, at, dur, c}, notes:[{text, x, y, at, cls}], circles:[{x, y, r, at}]}
+   endcard {credits:[[role, name]]}  the closing card
+   stack  layer slabs on a dark grid: {layers:[{label, sub, h, c1, c2, bg, glow, at}], x, w, gap, title}
+   any shot (story extras hook): meme [{img, x, y, w, rot, at, out, cap, from, logo}]  pics [{img, x, y, w, h, at, out, rot, cap, pos, zoom}]
+   map    flat world map (window.GEO_WORLD): {hi:[{iso, at, c}], pins:[{lon, lat, big, small, name, at, out, dx, dy}], total:{big, small, x, y, at}, cam:[{at, lon, lat, z, dur}]}  */
+window.STORY_EXT = window.STORY_EXT || function (A) {
+  const { tl, mk, px, ir, root } = A;
+  const NS = "http://www.w3.org/2000/svg", W = 1920, H = 1080;
+  const LIME = "#C9FF0B", INK = "#1d1915";
+  let uidN = 0;
+  const uid = (p) => `${root.id}-${p}${++uidN}`;
+  const sv = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+  const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const shade = (hex, f) => {  // f < 0 darker, f > 0 lighter
+    const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f));
+    return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+  };
+  const mix = (a, b, f) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)); const x = p(a), y = p(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(",") + ")"; };
+  const fmt = (v, dec) => (dec ? v.toFixed(dec) : Math.round(v).toString()).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const defaults = (s, push) => { if (s.whip == null) s.whip = false; if (!s.push) s.push = push || [1, 1.04]; };
+  const popIn = (el, t, rot) => (gsap.set(el, { opacity: 0 }), tl.fromTo(el, { opacity: 0, scale: 0.5, rotate: (rot || 0) - 6 }, Object.assign({ opacity: 1, scale: 1, rotate: rot || 0, duration: 0.36, ease: "back.out(1.7)" }, ir), t));
+  const hide = (el, t, s) => { if (t != null && t < s.end) tl.to(el, { opacity: 0, duration: 0.2, ease: "power1.in" }, t); };
+  const count = (el, from, to, t, d, fmtFn) => { const o = { v: from }; el.textContent = fmtFn(from); tl.to(o, Object.assign({ v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmtFn(o.v); } }, ir), t); };
+  const drawOn = (path, t, d, ease) => { path.setAttribute("pathLength", "1"); path.style.strokeDasharray = "1 1"; path.style.strokeDashoffset = "1"; tl.to(path, Object.assign({ strokeDashoffset: 0, duration: d, ease: ease || "power2.inOut" }, ir), t); };
+  const smooth = (pts) => {  // polyline -> smooth path through midpoints
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length - 1; i++) d += ` Q ${pts[i][0]} ${pts[i][1]} ${(pts[i][0] + pts[i + 1][0]) / 2} ${(pts[i][1] + pts[i + 1][1]) / 2}`;
+    const z = pts[pts.length - 1]; return d + ` L ${z[0]} ${z[1]}`;
+  };
+  const sample = (path, n) => {  // measure once at build time; callbacks only interpolate (seek-safe, cold-worker safe)
+    const len = path.getTotalLength(), pts = [];
+    for (let i = 0; i <= n; i++) { const q = path.getPointAtLength((len * i) / n); pts.push([q.x, q.y]); }
+    return (f) => { const u = Math.max(0, Math.min(1, f)) * n, i = Math.min(n - 1, Math.floor(u)), e = u - i; return { x: pts[i][0] + (pts[i + 1][0] - pts[i][0]) * e, y: pts[i][1] + (pts[i + 1][1] - pts[i][1]) * e }; };
+  };
+  const wave = (y0, amp, seed, step) => {
+    const r = rng(seed * 977 + 13), p = [r() * 6.3, r() * 6.3, r() * 6.3], out = [];
+    for (let x = -700; x <= W + 700; x += step || 40) out.push([x, y0 + amp * (0.62 * Math.sin(x / 190 + p[0]) + 0.28 * Math.sin(x / 71 + p[1]) + 0.1 * Math.sin(x / 23 + p[2]))]);
+    return out;
+  };
+
+  // ---- flat art (dark outlines, flat fills): [viewBox w, h, svg]
+  const ART = {
+    datacenter: [620, 250, `<g stroke="${INK}" stroke-width="6" stroke-linejoin="round">
+      <rect x="18" y="86" width="584" height="160" rx="6" fill="#DDE4EB"/><rect x="18" y="72" width="584" height="22" fill="#A7B4C2"/>
+      <rect x="40" y="128" width="540" height="30" fill="#6FB2EA"/><rect x="40" y="176" width="540" height="22" fill="#C3CED9"/>
+      <rect x="282" y="204" width="56" height="42" fill="#8C99A7"/>
+      ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${44 + i * 92}" y="34" width="70" height="40" rx="4" fill="#C3CED9"/><circle cx="${79 + i * 92}" cy="54" r="13" fill="#8C99A7"/>`).join("")}</g>
+      <g fill="#fff" opacity=".55">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<rect x="${54 + i * 60}" y="134" width="30" height="8" rx="3"/>`).join("")}</g>`],
+    rig: [240, 470, `<g stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M58 404 L108 40 M182 404 L132 40 M108 40 H132"/>
+      <path d="M66 340 L174 300 M74 280 L168 250 M82 220 L160 196 M90 160 L152 142 M98 104 L146 90 M174 340 L66 300 M168 280 L74 250 M160 220 L82 196 M152 160 L90 142" stroke-width="5"/></g>
+      <g stroke="#E8732C" stroke-width="3" fill="none" stroke-linecap="round"><path d="M58 404 L108 40 M182 404 L132 40"/></g>
+      <g stroke="${INK}" stroke-width="6" stroke-linejoin="round"><rect x="96" y="22" width="48" height="26" rx="3" fill="#E8732C"/>
+      <rect x="18" y="400" width="204" height="30" rx="4" fill="#E8732C"/><rect x="156" y="356" width="72" height="46" rx="4" fill="#DDE4EB"/>
+      <rect x="168" y="368" width="22" height="16" fill="#6FB2EA" stroke-width="4"/><rect x="40" y="430" width="16" height="36" fill="#8C99A7"/><rect x="184" y="430" width="16" height="36" fill="#8C99A7"/></g>
+      <path d="M120 48 V400" stroke="${INK}" stroke-width="4"/>`],
+    plant: [560, 260, `<g stroke="${INK}" stroke-width="6" stroke-linejoin="round">
+      <rect x="20" y="120" width="190" height="136" rx="6" fill="#DDE4EB"/><path d="M20 120 L115 72 L210 120 Z" fill="#A7B4C2"/>
+      <rect x="250" y="96" width="290" height="30" fill="#A7B4C2"/>${[0, 1, 2, 3, 4].map((i) => `<circle cx="${280 + i * 58}" cy="111" r="17" fill="#8C99A7"/>`).join("")}
+      ${[0, 1, 2, 3].map((i) => `<rect x="${262 + i * 82}" y="126" width="14" height="130" fill="#8C99A7"/>`).join("")}
+      <rect x="60" y="176" width="110" height="80" fill="#6FB2EA"/><path d="M210 210 H262" fill="none" stroke-width="12"/></g>`],
+    house: [220, 200, `<g stroke="${INK}" stroke-width="6" stroke-linejoin="round"><rect x="30" y="90" width="160" height="106" fill="#F4E6CF"/>
+      <path d="M14 98 L110 20 L206 98 Z" fill="#D9573C"/><rect x="92" y="130" width="40" height="66" fill="#8C5A3C"/><rect x="146" y="116" width="30" height="30" fill="#6FB2EA"/><rect x="44" y="116" width="30" height="30" fill="#6FB2EA"/></g>`],
+    tree: [200, 260, `<rect x="88" y="150" width="24" height="108" rx="6" fill="#7A4A2A"/><path d="M100 196 L72 164 M100 214 L130 178" stroke="#7A4A2A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="100" cy="92" r="64" fill="#4EA83F"/><circle cx="58" cy="128" r="44" fill="#4EA83F"/><circle cx="144" cy="126" r="46" fill="#4EA83F"/>
+      <circle cx="122" cy="118" r="40" fill="#3F9235"/><circle cx="84" cy="70" r="34" fill="#66C04F"/><circle cx="52" cy="122" r="22" fill="#66C04F"/>`],
+    oven: [300, 300, `<g stroke="${INK}" stroke-width="7" stroke-linejoin="round"><rect x="14" y="14" width="272" height="272" rx="18" fill="#DDE4EB"/>
+      <rect x="14" y="14" width="272" height="56" rx="18" fill="#A7B4C2"/><rect x="44" y="96" width="212" height="160" rx="12" fill="#2B2420"/>
+      <rect x="64" y="116" width="172" height="120" rx="8" fill="#FF8A1E" opacity=".9"/>${[0, 1, 2, 3].map((i) => `<circle cx="${60 + i * 60}" cy="42" r="13" fill="#fff"/>`).join("")}</g>`],
+    solar: [260, 170, `<g stroke="${INK}" stroke-width="6" stroke-linejoin="round"><path d="M126 120 V166 M80 166 H172" fill="none"/>
+      <path d="M20 112 L60 20 H240 L200 112 Z" fill="#2F5BFF"/><path d="M50 66 H220 M100 20 L80 112 M150 20 L130 112 M196 20 L174 112" fill="none" stroke-width="4" stroke="#9FC2FF"/></g>`],
+    windmill: [200, 420, `<g stroke="${INK}" stroke-width="6" stroke-linejoin="round"><path d="M92 120 L84 416 H116 L108 120 Z" fill="#F2F5F8"/>
+      <path d="M100 110 L96 14 L108 14 Z M100 110 L182 158 L176 168 Z M100 110 L18 158 L24 168 Z" fill="#F2F5F8"/><circle cx="100" cy="110" r="14" fill="#A7B4C2"/></g>`],
+    battery: [300, 180, `<g stroke="${INK}" stroke-width="7" stroke-linejoin="round"><rect x="14" y="20" width="250" height="146" rx="18" fill="#DDE4EB"/><rect x="264" y="66" width="22" height="54" rx="6" fill="#A7B4C2"/>
+      <rect x="34" y="40" width="64" height="106" rx="8" fill="#C9FF0B"/><rect x="108" y="40" width="64" height="106" rx="8" fill="#C9FF0B"/><rect x="182" y="40" width="62" height="106" rx="8" fill="#DDE4EB" stroke-dasharray="10 8"/></g>`],
+    tower: [320, 330, `<g stroke="${INK}" stroke-width="7" stroke-linejoin="round"><path d="M70 320 Q110 200 86 60 H234 Q210 200 250 320 Z" fill="#DDE4EB"/>
+      <path d="M86 60 H234" fill="none"/><path d="M80 150 Q160 166 240 150" fill="none" stroke-width="4" stroke="#A7B4C2"/></g>
+      <g fill="#fff" stroke="${INK}" stroke-width="5"><circle cx="130" cy="40" r="26"/><circle cx="170" cy="26" r="30"/><circle cx="206" cy="42" r="22"/></g>`],
+    traffic: [200, 440, `<g stroke="${INK}" stroke-width="8" stroke-linejoin="round"><rect x="92" y="330" width="16" height="106" fill="#8C99A7"/><rect x="30" y="10" width="140" height="330" rx="26" fill="#2B2B2B"/>
+      <circle cx="100" cy="72" r="38" fill="#E2502A"/><circle cx="100" cy="175" r="38" fill="#FFB21A"/><circle cx="100" cy="278" r="38" fill="#7CD33B"/></g>`],
+    shrub: [120, 60, `<ellipse cx="60" cy="40" rx="54" ry="22" fill="#8C9A55"/><ellipse cx="40" cy="30" rx="28" ry="18" fill="#A3B266"/><ellipse cx="78" cy="32" rx="24" ry="16" fill="#7B8A48"/>`],
+  };
+  const art = (name, w, flip) => {
+    const [vw, vh, g] = ART[name], h = (w * vh) / vw;
+    const d = mk("ca-art", `<svg viewBox="0 0 ${vw} ${vh}" width="${w}" height="${h}"${flip ? ' style="transform:scaleX(-1)"' : ""}>${g}</svg>`);
+    return [d, h];
+  };
+
+  // ---- the cutaway world
+  const DEF_LAYERS = [
+    { to: 0.12, c: "#7A4A2C", tex: "peb" },
+    { to: 0.7, c: "#874336", tex: "dash", band: true },
+    { to: 1.4, c: "#9C5A3A", tex: "dots", band: true },
+    { to: 2.1, c: "#BD7042", tex: "dash", band: true },
+    { to: 3.0, c: "#C9542E", tex: "dots", band: true, hot: true },
+    { to: 4.2, c: "#E2502A", tex: "dots", hot: true },
+  ];
+  function xsec(cam, s) {
+    defaults(s, [1, 1]);
+    const SKY = s.sky == null ? 640 : s.sky, K = s.pxkm || 900, Ls = s.layers || DEF_LAYERS;
+    const Hw = SKY + Ls[Ls.length - 1].to * K + 600, Y = (km) => SKY + km * K;
+    const view = mk("ca-xv"); cam.appendChild(view); view.setAttribute("data-layout-allow-overflow", "");
+    const world = mk("ca-xw", null, { width: W + "px", height: Hw + "px" }); view.appendChild(world); world.setAttribute("data-layout-allow-overflow", "");
+    const svg = sv("svg", { width: W, height: Hw, viewBox: `0 0 ${W} ${Hw}`, class: "ca-xs", overflow: "visible" }); world.appendChild(svg);
+    const defs = sv("defs", {}, svg), skyId = uid("sky");
+    const lg = sv("linearGradient", { id: skyId, x1: 0, y1: 0, x2: 0, y2: 1, gradientUnits: "userSpaceOnUse" }, defs); lg.setAttribute("y1", 0); lg.setAttribute("y2", SKY);
+    sv("stop", { offset: 0, "stop-color": s.desert ? "#4E9BE3" : "#4FA3EA" }, lg); sv("stop", { offset: 1, "stop-color": s.desert ? "#BFE0F5" : "#A9D8F8" }, lg);
+    sv("rect", { x: -700, y: -1600, width: W + 1400, height: SKY + 1640, fill: `url(#${skyId})` }, svg);
+    const r = rng(s.seed || 7);
+    for (let i = 0; i < (s.clouds == null ? 4 : s.clouds); i++) {  // flat clouds, drifting
+      const g = sv("g", { fill: "#fff", opacity: 0.92 }, svg), cx = 160 + r() * 1600, cy = SKY * (0.18 + r() * 0.4), k = 0.7 + r() * 0.7;
+      [[0, 0, 46], [44, -16, 56], [96, 0, 44], [48, 14, 40]].forEach(([dx, dy, rr]) => sv("circle", { cx: cx + dx * k, cy: cy + dy * k, r: rr * k }, g));
+      sv("rect", { x: cx - 10 * k, y: cy, width: 120 * k, height: 38 * k, rx: 18 * k }, g);
+      tl.fromTo(g, { x: 0 }, Object.assign({ x: 60 + r() * 60, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+    }
+    if (s.night) {  // day -> night: a dark sky fades over the blue, stars and a moon come out (the art keeps its lit windows)
+      const n = sv("g", { opacity: 0 }, svg), rn = rng(77);
+      sv("rect", { x: -700, y: -1600, width: W + 1400, height: SKY + 1600, fill: "#0D1B3E" }, n);
+      for (let i = 0; i < 60; i++) sv("circle", { cx: rn() * W, cy: rn() * SKY * 0.8, r: 1 + rn() * 2.2, fill: "#fff", opacity: 0.4 + rn() * 0.6 }, n);
+      sv("circle", { cx: 1560, cy: SKY * 0.28, r: 46, fill: "#F4F1DE" }, n); sv("circle", { cx: 1582, cy: SKY * 0.25, r: 40, fill: "#0D1B3E" }, n);
+      tl.to(n, Object.assign({ opacity: 1, duration: s.night.dur || 1.2, ease: "power1.inOut" }, ir), s.night.at);
+    }
+    if (s.desert) {  // Nevada/Utah: far mesas on the horizon
+      [["#C98A5E", 0.86, 120], ["#B9764E", 0.93, 70]].forEach(([c, f, amp], i) => {
+        const pts = wave(SKY - amp, amp * 0.55, 31 + i, 60).map(([x, y]) => [x, Math.min(SKY, y)]);
+        sv("path", { d: smooth(pts) + ` L ${W + 700} ${SKY + 10} L -700 ${SKY + 10} Z`, fill: c, opacity: f }, svg);
+      });
+    }
+    // strata: each polygon from its wavy top edge to the world bottom, painted top to bottom
+    Ls.forEach((L, i) => {
+      const top = i === 0 ? 0 : Ls[i - 1].to, y0 = Y(top), y1 = Y(L.to), edge = i === 0 ? wave(y0, 5, 3, 30) : wave(y0, 22, 11 + i);
+      sv("path", { d: smooth(edge) + ` L ${W + 700} ${Hw} L -700 ${Hw} Z`, fill: L.c }, svg);
+      if (i > 0) sv("path", { d: smooth(edge), fill: "none", stroke: shade(L.c, -0.28), "stroke-width": 5 }, svg);
+      if (L.band) {  // the darker streak inside a layer
+        const a = wave(y0 + (y1 - y0) * 0.38, 26, 50 + i), b = wave(y0 + (y1 - y0) * 0.62, 30, 70 + i).reverse();
+        sv("path", { d: smooth(a) + " " + smooth(b).replace(/^M/, "L") + " Z", fill: shade(L.c, -0.14) }, svg);
+      }
+      const rr = rng(100 + i), n = Math.round(((y1 - y0) * W) / (L.tex === "peb" ? 2600 : 3800)), g = sv("g", {}, svg);
+      for (let k = 0; k < n; k++) {
+        const x = rr() * W, y = y0 + 26 + rr() * Math.max(1, y1 - y0 - 52);
+        if (L.tex === "dash") sv("line", { x1: x, y1: y, x2: x + 12 + rr() * 22, y2: y + (rr() - 0.5) * 3, stroke: shade(L.c, rr() < 0.5 ? -0.16 : 0.1), "stroke-width": 5, "stroke-linecap": "round", opacity: 0.8 }, g);
+        else if (L.tex === "peb") sv("ellipse", { cx: x, cy: y, rx: 5 + rr() * 9, ry: 4 + rr() * 6, fill: shade(L.c, 0.14), stroke: shade(L.c, -0.32), "stroke-width": 2 }, g);
+        else sv("circle", { cx: x, cy: y, r: 2 + rr() * 4, fill: shade(L.c, rr() < 0.6 ? -0.2 : 0.12), opacity: 0.75 }, g);
+      }
+      if (L.hot) {  // red hairline cracks near the hot layers
+        const rc = rng(300 + i);
+        for (let k = 0; k < 7; k++) {
+          let x = rc() * W, y = y0 + 20 + rc() * (y1 - y0) * 0.5, d = `M ${x} ${y}`;
+          for (let j = 0; j < 4; j++) { x += (rc() - 0.5) * 50; y += 18 + rc() * 26; d += ` L ${x} ${y}`; }
+          sv("path", { d, fill: "none", stroke: "#FF4A2A", "stroke-width": 3, opacity: 0.7, "stroke-linecap": "round" }, svg);
+        }
+      }
+    });
+    // surface band (grass or desert sand) over the first edge
+    const top = wave(SKY - 18, 4, 5, 30);
+    sv("path", { d: smooth(top) + ` L ${W + 700} ${SKY + 10} L -700 ${SKY + 10} Z`, fill: s.desert ? "#E7C38C" : "#A6D83A" }, svg);
+    sv("path", { d: smooth(wave(SKY + 4, 4, 9, 30)), fill: "none", stroke: s.desert ? "#C4955E" : "#78AE2A", "stroke-width": 10 }, svg);
+    const grain = sv("image", { href: "assets/img/grain.png", x: -700, y: SKY, width: W + 1400, height: Hw - SKY, preserveAspectRatio: "none", opacity: 0.18, style: "mix-blend-mode:overlay" }, svg);
+    grain.setAttribute("data-layout-ignore", "");
+    // scenery
+    const rs = rng((s.seed || 7) + 40);
+    const scen = s.desert ? (s.scenery == null ? 9 : s.scenery) : (s.scenery == null ? 6 : s.scenery);
+    for (let i = 0; i < scen; i++) {
+      const x = 80 + rs() * 1760, [d, h] = art(s.desert ? "shrub" : "tree", s.desert ? 70 + rs() * 50 : 150 + rs() * 90);
+      Object.assign(d.style, { left: x + "px", top: Y(0) - h + 6 + "px" }); world.appendChild(d);
+    }
+    // objects on/in the ground
+    (s.objs || []).forEach((o) => {
+      let d, h;
+      if (o.img) { d = mk("ca-art ca-img", `<img src="${o.img}" style="width:${o.w}px">`); h = o.h || o.w * 0.66; }
+      else [d, h] = art(o.art, o.w, o.flip);
+      Object.assign(d.style, { left: o.x - o.w / 2 + "px", top: Y(o.km || 0) - h + (o.dy || 0) + "px" }); world.appendChild(d);
+      if (o.at != null) { gsap.set(d, { opacity: 0, transformOrigin: "50% 100%" }); tl.fromTo(d, { opacity: 0, scaleY: 0.2, scaleX: 0.7 }, Object.assign({ opacity: 1, scaleY: 1, scaleX: 1, duration: 0.42, ease: "back.out(1.8)" }, ir), o.at); }
+      hide(d, o.out, s);
+    });
+    // real photo cards inside the world (the ref's Kola photo next to the hole): photos [{img, x, km, w, h, at, out, rot}]
+    (s.photos || []).forEach((p) => {
+      const d = mk("ca-pcard", `<img src="${p.img}">`); Object.assign(d.style, px({ left: p.x, top: Y(p.km), width: p.w, height: p.h || Math.round(p.w * 0.66) }));
+      if (p.pos) d.querySelector("img").style.objectPosition = p.pos;
+      world.appendChild(d); popIn(d, p.at == null ? s.t + 0.2 : p.at, p.rot || 0); hide(d, p.out, s);
+    });
+    // glows (heat) under everything that moves
+    const gl = sv("g", {}, svg);
+    (s.glow || []).forEach((g) => {
+      const id = uid("gl"), rg = sv("radialGradient", { id }, defs);
+      sv("stop", { offset: 0, "stop-color": g.c || "#FFD447", "stop-opacity": 0.95 }, rg); sv("stop", { offset: 0.5, "stop-color": g.c2 || "#FF7A1A", "stop-opacity": 0.5 }, rg); sv("stop", { offset: 1, "stop-color": "#FF4A1A", "stop-opacity": 0 }, rg);
+      const e = sv("ellipse", { cx: g.x, cy: Y(g.km), rx: g.rx || 420, ry: g.ry || 160, fill: `url(#${id})`, opacity: g.at == null ? g.to || 1 : 0 }, gl);
+      if (g.at != null) tl.to(e, Object.assign({ opacity: g.to || 1, duration: g.dur || 1.2, ease: "power1.inOut" }, ir), g.at);
+    });
+    // bores
+    const B = {};
+    (s.bores || []).forEach((b) => {
+      const w = b.w || 40, x = b.x, y0 = Y(b.from || 0) - 6, y1 = Y(b.to), t = b.turn;
+      let d = `M ${x} ${y0} V ${t ? y1 - (t.r || 120) : y1}`;
+      if (t) d += ` Q ${x} ${y1} ${x + t.dir * (t.r || 120)} ${y1} H ${x + t.dir * (t.len * K)}`;
+      const g = sv("g", {}, svg);
+      const o = sv("path", { d, fill: "none", stroke: INK, "stroke-width": w + 10, "stroke-linecap": "round" }, g);
+      const m = sv("path", { d, fill: "none", stroke: "#4A3D33", "stroke-width": w, "stroke-linecap": "round" }, g);
+      const c = sv("path", { d, fill: "none", stroke: "#5E4E41", "stroke-width": w * 0.35, "stroke-linecap": "round", "stroke-dasharray": "2 26", opacity: 0.8 }, g);
+      const at = sample(m, 400);
+      B[b.id || "b"] = { at, x, y1, t, w };
+      if (b.at != null) {
+        [o, m].forEach((p) => drawOn(p, b.at, b.dur || 2.5, "power1.inOut"));
+        gsap.set(c, { opacity: 0 }); tl.to(c, { opacity: 0.8, duration: 0.3 }, b.at + (b.dur || 2.5));
+      }
+      if (b.pod !== "none") {  // the drill head rides the tip
+        const head = mk("ca-pod " + (b.pod || "pill")); world.appendChild(head);
+        const hw = b.pod === "bit" ? w + 6 : w + 18;
+        Object.assign(head.style, { width: hw + "px", height: hw * 1.25 + "px" });
+        const place = (p) => {
+          const q = at(p), q0 = at(p - 0.004);
+          const ang = (Math.atan2(q.y - q0.y, q.x - q0.x) * 180) / Math.PI - 90;
+          gsap.set(head, { x: q.x - hw / 2, y: q.y - hw * 1.25 * 0.82, rotate: p > 0 ? ang : 0, transformOrigin: `50% 82%` });
+        };
+        const pr = { p: b.at == null ? 1 : 0 }; place(pr.p);
+        if (b.at != null) { gsap.set(head, { opacity: 0 }); tl.set(head, { opacity: 1 }, b.at); }
+        if (b.at != null) tl.to(pr, Object.assign({ p: 1, duration: b.dur || 2.5, ease: "power1.inOut", onUpdate: () => place(pr.p) }, ir), b.at);
+        if (b.until != null) hide(head, b.until, s);
+      }
+    });
+    const ptAt = (bb, f) => bb.at(f);
+    // flow along bores
+    (s.flow || []).forEach((f) => {
+      const bb = B[f.bore], n = f.n || 16, g = sv("g", { class: "ca-flow" }, svg), dots = [];
+      for (let k = 0; k < n; k++) dots.push(sv("circle", { r: f.r || 9, fill: f.c || (f.dir === "out" ? "#FF8A1E" : "#4FC3FF"), stroke: INK, "stroke-width": 3, opacity: 0 }, g));
+      const pr = { u: 0 }, a = f.at, b = f.until == null ? s.end : f.until;
+      const place = () => dots.forEach((dt, k) => {
+        const fr = (pr.u + k / n) % 1, q = ptAt(bb, f.dir === "out" ? 1 - fr : fr);
+        dt.setAttribute("cx", q.x); dt.setAttribute("cy", q.y); dt.setAttribute("opacity", pr.u > 1e-4 ? Math.min(1, fr * 10, (1 - fr) * 10) : 0);
+      });
+      place();
+      tl.to(pr, Object.assign({ u: f.loops || (b - a) / 3, duration: Math.max(0.1, b - a), ease: "none", onUpdate: place }, ir), a);
+    });
+    // fractures between two laterals + water crossing them
+    let CR = [];
+    if (s.cracks) {
+      const c = s.cracks, A0 = B[c.a], B0 = B[c.b], n = c.n || 7, rc = rng(c.seed || 21);
+      const g = sv("g", { class: "ca-crack" }, svg);
+      if (!A0.t || !B0.t) {  // two straight wells: horizontal fractures between them, over the bottom `span` km
+        const xa = Math.min(A0.x, B0.x) + 20, xb = Math.max(A0.x, B0.x) - 20, yb = Math.min(A0.y1, B0.y1) - 30, ya = yb - (c.span || 0.7) * K;
+        for (let k = 0; k < n; k++) {
+          const y0 = ya + ((yb - ya) * (k + 0.5)) / n, pts = [[xa, y0]];
+          for (let j = 1; j <= 6; j++) pts.push([xa + ((xb - xa) * j) / 6, y0 + (rc() - 0.5) * 40]);
+          const p = sv("path", { d: "M " + pts.map((q) => q.join(" ")).join(" L "), fill: "none", stroke: c.c || "#FFE38A", "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
+          drawOn(p, c.at + k * 0.08, c.dur || 0.6, "power2.out");
+        }
+      } else {
+      const xa0 = A0.x + A0.t.dir * ((A0.t.r || 120) + 40), xa1 = A0.x + A0.t.dir * A0.t.len * K - A0.t.dir * 40;
+      const lo = Math.min(xa0, xa1), hi = Math.max(xa0, xa1), ya = Math.min(A0.y1, B0.y1) + 24, yb = Math.max(A0.y1, B0.y1) - 24;
+      for (let k = 0; k < n; k++) {
+        const x0 = lo + ((hi - lo) * (k + 0.5)) / n, pts = [[x0, ya - 60]];
+        for (let j = 1; j <= 6; j++) pts.push([x0 + (rc() - 0.5) * 46, ya - 60 + ((yb - ya + 120) * j) / 6]);
+        const p = sv("path", { d: "M " + pts.map((q) => q.join(" ")).join(" L "), fill: "none", stroke: c.c || "#FFE38A", "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
+        drawOn(p, c.at + k * 0.08, c.dur || 0.6, "power2.out");
+        CR.push(pts);
+      }
+      }
+    }
+    if (s.xflow && CR.length) {
+      const f = s.xflow, n = f.n || 3, g = sv("g", {}, svg), dots = [];
+      CR.forEach((pts) => { for (let k = 0; k < n; k++) dots.push([pts, k, sv("circle", { r: 8, stroke: INK, "stroke-width": 3, opacity: 0 }, g)]); });
+      const pr = { u: 0 }, a = f.at, b = f.until == null ? s.end : f.until;
+      const place = () => dots.forEach(([pts, k, dt]) => {
+        const fr = (pr.u + k / n) % 1, seg = fr * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(seg)), e = seg - i;
+        const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * e, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * e;
+        const up = f.up !== false;  // water rises from the cold well to the hot one
+        dt.setAttribute("cx", x); dt.setAttribute("cy", up ? pts[0][1] + pts[pts.length - 1][1] - y : y);
+        dt.setAttribute("fill", mix("#4FC3FF", "#FF8A1E", fr)); dt.setAttribute("opacity", pr.u > 1e-4 ? Math.min(1, fr * 8, (1 - fr) * 8) : 0);
+      });
+      place();
+      tl.to(pr, Object.assign({ u: f.loops || (b - a) / 2.2, duration: Math.max(0.1, b - a), ease: "none", onUpdate: place }, ir), a);
+    }
+    // labels: number stacks, brackets, leader list (world space, they ride the camera)
+    (s.labs || []).forEach((l) => {
+      const d = mk("ca-num" + (l.dot === false ? "" : " dot"), `${l.big ? `<b>${l.big}</b>` : ""}${l.small ? ` <i>${l.small}</i>` : ""}${l.name ? `<u>${l.name}</u>` : ""}${l.sub ? `<s>${l.sub}</s>` : ""}`);
+      Object.assign(d.style, { left: l.x + "px", top: Y(l.km) + (l.dy || 0) + "px" }); world.appendChild(d);
+      gsap.set(d, { opacity: 0 }); tl.fromTo(d, { opacity: 0, x: -24 }, Object.assign({ opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, ir), l.at);
+      hide(d, l.out, s);
+    });
+    (s.brk || []).forEach((k) => {
+      const g = sv("g", {}, svg), ya = Y(k.from || 0), yb = Y(k.to);
+      const sg = k.side === "l" ? -1 : 1;
+      const p = sv("path", { d: `M ${k.x - 22 * sg} ${ya} H ${k.x} V ${yb} H ${k.x + (k.tick || 26) * sg}`, fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-linejoin": "round" }, g);
+      drawOn(p, k.at, k.dur || 0.7);
+      const d = mk("ca-brk" + (k.side === "l" ? " l" : ""), `${k.text}${k.sub ? `<i>${k.sub}</i>` : ""}`);
+      Object.assign(d.style, k.side === "l" ? { right: W - k.x + 40 + "px", top: yb - 44 + "px", textAlign: "right" } : { left: k.x + 40 + "px", top: yb - 44 + "px" }); world.appendChild(d);
+      popIn(d, k.at + (k.dur || 0.7) - 0.1, 0); hide(d, k.out, s); if (k.out != null) tl.to(g, { opacity: 0, duration: 0.2 }, k.out);
+    });
+    if (s.list) {
+      const L = s.list, it = L.items, g = sv("g", {}, svg);
+      const ln = sv("path", { d: `M ${L.x} ${Y(it[0].km) - 30} V ${Y(it[it.length - 1].km) + 30}`, stroke: INK, "stroke-width": 5 }, g);
+      drawOn(ln, it[0].at, 0.5);
+      it.forEach((q) => {
+        sv("circle", { cx: L.x, cy: Y(q.km), r: 13, fill: LIME, stroke: INK, "stroke-width": 5, class: "ca-n" }, g);
+        const d = mk("ca-big", q.text); Object.assign(d.style, { left: L.x + 40 + "px", top: Y(q.km) - 34 + "px" }); world.appendChild(d);
+        popIn(d, q.at, -1.5);
+      });
+    }
+    // camera: centre in world km (y) / px (x), zoom z
+    const keys = (s.cam || [{ at: 0, km: -0.1 }]).map((k) => ({ at: k.at, x: k.x == null ? W / 2 : k.x, y: k.y != null ? k.y : Y(k.km), z: k.z || 1, dur: k.dur, ease: k.ease }));
+    const pos = (k) => ({ x: W / 2 - k.x * k.z, y: H / 2 - k.y * k.z, scale: k.z });
+    gsap.set(world, Object.assign({ transformOrigin: "0 0" }, pos(keys[0])));
+    for (let i = 1; i < keys.length; i++) tl.fromTo(world, pos(keys[i - 1]), Object.assign(pos(keys[i]), { duration: keys[i].dur || 2, ease: keys[i].ease || "power2.inOut" }, ir), keys[i].at);
+    // HUD: gauge + edge flames (screen space)
+    if (s.gauge) gauge(cam, s.gauge, s);
+    (s.fl || []).forEach((f) => flames(cam, f, s));
+  }
+
+  function gauge(cam, G, s) {
+    const side = G.side || "r", top = 70, h = 900, x = side === "r" ? 1776 : 110;
+    const el = mk("ca-gauge", `<div class="tube"><i></i></div><div class="dot"></div><div class="rd"><b></b><em></em></div>`);
+    el.classList.add(side); Object.assign(el.style, { left: x + "px", top: top + "px", height: h + "px" }); cam.appendChild(el);
+    const dot = el.querySelector(".dot"), rd = el.querySelector(".rd"), b = rd.querySelector("b"), em = rd.querySelector("em"), u = G.unit || "M";
+    const k0 = G.keys[0], yv = (d) => Math.min(1, d / G.max) * (h - 40) + 20;
+    const st = { d: k0.d, t: k0.temp || 0 };
+    const draw = () => { gsap.set([dot, rd], { y: yv(st.d) }); b.textContent = fmt(st.d * (u === "M" ? 1000 : 1)) + " " + u; em.textContent = G.temp ? Math.round(st.t) + "°C" : ""; };
+    draw();
+    for (let i = 1; i < G.keys.length; i++) {
+      const k = G.keys[i];
+      tl.to(st, Object.assign({ d: k.d, t: k.temp == null ? st.t : k.temp, duration: k.dur || 2, ease: k.ease || "power2.inOut", onUpdate: draw }, ir), k.at);
+    }
+    if (G.at != null) { gsap.set(el, { opacity: 0 }); tl.fromTo(el, { opacity: 0, x: side === "r" ? 60 : -60 }, Object.assign({ opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, ir), G.at); }
+  }
+
+  function flames(cam, f, s) {
+    const el = mk("ca-fl " + (f.side || "l"), `<svg viewBox="0 0 300 700" width="300" height="700">
+      <path d="M0 700 C40 600 -10 520 60 430 C90 520 120 470 110 380 C170 450 190 540 160 620 C210 580 230 520 220 470 C280 560 270 640 230 700 Z" fill="#FF5A1A" stroke="${INK}" stroke-width="6"/>
+      <path d="M20 700 C50 630 30 560 80 500 C100 560 130 540 130 470 C170 530 180 590 160 650 C190 630 200 600 200 570 C230 620 220 670 200 700 Z" fill="#FFA41E"/>
+      <path d="M50 700 C70 650 70 610 100 570 C110 610 130 600 140 560 C160 610 160 660 150 700 Z" fill="#FFE24A"/></svg>`);
+    cam.appendChild(el); gsap.set(el, { opacity: 0, transformOrigin: "50% 100%" });
+    tl.fromTo(el, { opacity: 0, scaleY: 0.3 }, Object.assign({ opacity: 1, scaleY: 1, duration: 0.45, ease: "back.out(2)" }, ir), f.at);
+    const end = f.out == null ? s.end : f.out, n = Math.max(1, Math.floor((end - f.at - 0.45) / 0.2));
+    tl.to(el.querySelector("svg"), { scaleY: 1.07, scaleX: 0.97, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: n, transformOrigin: "50% 100%" }, f.at + 0.45);
+    hide(el, f.out, s);
+  }
+
+  // ---- the flat planet on space
+  function stars(cam, seed) {
+    const r = rng(seed || 5), svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: "ca-stars" });
+    for (let i = 0; i < 170; i++) sv("circle", { cx: r() * W, cy: r() * H, r: 0.8 + r() * 1.8, fill: "#fff", opacity: 0.25 + r() * 0.6 }, svg);
+    cam.appendChild(svg);
+  }
+  function planet(cam, s) {
+    defaults(s, [1, 1.03]);
+    cam.classList.add("ca-space"); stars(cam, s.seed);
+    const R = s.r || 380, cx = s.cx || 960, cy = s.cy || 560, wrap = mk("ca-pw"); cam.appendChild(wrap); wrap.setAttribute("data-layout-allow-overflow", "");
+    const svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` }), defs = sv("defs", {}, svg), bl = uid("bl");
+    const f = sv("filter", { id: bl, x: "-30%", y: "-30%", width: "160%", height: "160%" }, defs); sv("feGaussianBlur", { stdDeviation: 14 }, f);
+    wrap.appendChild(svg);
+    sv("circle", { cx, cy, r: R * 1.03, fill: "none", stroke: "#2FC7B5", "stroke-width": 26, opacity: 0.55, filter: `url(#${bl})` }, svg);
+    sv("circle", { cx: cx - R * 0.045, cy, r: R * 1.01, fill: "#2FA7E0" }, svg);
+    sv("circle", { cx, cy, r: R, fill: "#7A4A2C" }, svg);
+    [[0.975, "#E8894A"], [0.86, "#EF9960"], [0.74, "#F2A46C"], [0.62, "#FFB648"], [0.55, "#FFD84A"], [0.4, "#FFE36A"], [0.2, "#F0572E"]].forEach(([k, c]) => sv("circle", { cx, cy, r: R * k, fill: c }, svg));
+    if (s.photo) {  // the real planet first, then the cut-away disc
+      const im = mk("ca-photo", `<img src="${s.photo.img}">`); Object.assign(im.style, { left: cx - R * 1.02 + "px", top: cy - R * 1.02 + "px", width: R * 2.04 + "px", height: R * 2.04 + "px" });
+      wrap.appendChild(im); if (s.photo.out != null) tl.to(im, { opacity: 0, scale: 0.98, duration: 0.6, ease: "power2.inOut" }, s.photo.out);
+    }
+    if (s.rays) {  // heat leaking out: white arrows from the core to the surface, in waves
+      const g = sv("g", {}, svg), n = s.rays.n || 18, rr = s.rays;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2, x0 = cx + Math.cos(a) * R * 0.24, y0 = cy + Math.sin(a) * R * 0.24, x1 = cx + Math.cos(a) * R * 0.94, y1 = cy + Math.sin(a) * R * 0.94;
+        const p = sv("path", { d: `M ${x0} ${y0} L ${x1} ${y1} M ${x1 - Math.cos(a - 0.5) * 22} ${y1 - Math.sin(a - 0.5) * 22} L ${x1} ${y1} L ${x1 - Math.cos(a + 0.5) * 22} ${y1 - Math.sin(a + 0.5) * 22}`, fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+        drawOn(p, rr.at + (i % 3) * 0.12, 0.9, "power2.out");
+      }
+      if (rr.until != null) tl.to(g, { opacity: 0, duration: 0.3 }, rr.until);
+    }
+    (s.labs || []).forEach((l, i) => {
+      const y = l.y || cy - R * 0.6 + i * 120, d = mk("ca-big sm", l.text); Object.assign(d.style, { left: cx + R + 90 + "px", top: y - 36 + "px" }); wrap.appendChild(d);
+      const p = sv("path", { d: `M ${cx + (l.r || 0.5) * R} ${y} H ${cx + R + 70}`, stroke: "#fff", "stroke-width": 4, fill: "none" }, svg);
+      sv("circle", { cx: cx + (l.r || 0.5) * R, cy: y, r: 9, fill: LIME, stroke: INK, "stroke-width": 4 }, svg);
+      drawOn(p, l.at, 0.4); popIn(d, l.at + 0.25, -1); hide(d, l.out, s);
+    });
+    if (s.stat) { const t = s.stat, d = mk("ca-stat", `<b>${t.big}</b>${t.small ? `<i>${t.small}</i>` : ""}`); Object.assign(d.style, { left: (t.x || 1250) + "px", top: (t.y || 420) + "px" }); wrap.appendChild(d); popIn(d, t.at, -2); hide(d, t.out, s); }
+    (s.cam || []).forEach((k, i, all) => {
+      const p = (q) => ({ scale: q.z || 1, x: (q.x || 0), y: (q.y || 0) });
+      if (i === 0) gsap.set(wrap, Object.assign({ transformOrigin: `${cx}px ${cy}px` }, p(k)));
+      else tl.fromTo(wrap, p(all[i - 1]), Object.assign(p(k), { duration: k.dur || 2, ease: k.ease || "power2.inOut" }, ir), k.at);
+    });
+  }
+
+  // ---- chapter card: lava letters on black
+  function lava(cam, s) {
+    defaults(s, [1, 1.08]);
+    cam.classList.add("ca-lava");
+    const t = mk("ca-lt", s.text.replace(/\n/g, "<br>")), g = mk("ca-lt glow", s.text.replace(/\n/g, "<br>"));
+    t.style.backgroundImage = `url(${s.img || "assets/img/lava-tex.svg"})`;
+    cam.appendChild(g); cam.appendChild(t);
+    tl.fromTo(t, { backgroundPosition: "30% 40%" }, Object.assign({ backgroundPosition: "70% 60%", duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+    tl.fromTo([t, g], { opacity: 0, scale: 1.12 }, Object.assign({ opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, ir), s.t);
+  }
+
+  // ---- blue explainer stage
+  function blue(cam, s) {
+    defaults(s, [1, 1.04]);
+    cam.classList.add("ca-blue");
+    const fl = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: "ca-floor" }), cid = uid("fc");
+    const cp = sv("clipPath", { id: cid }, sv("defs", {}, fl)); sv("ellipse", { cx: 960, cy: 760, rx: 560, ry: 120 }, cp);
+    sv("ellipse", { cx: 960, cy: 760, rx: 900, ry: 230, fill: "#3B8CEB", opacity: 0.45 }, fl);
+    const g = sv("g", { "clip-path": `url(#${cid})`, stroke: "#9FCBFF", "stroke-width": 2, opacity: 0.5 }, fl);
+    for (let x = 400; x <= 1520; x += 40) sv("line", { x1: x, y1: 600, x2: 960 + (x - 960) * 1.4, y2: 900 }, g);
+    for (let y = 640; y <= 880; y += 22) sv("line", { x1: 300, y1: y, x2: 1620, y2: y }, g);
+    sv("ellipse", { cx: 960, cy: 760, rx: 560, ry: 120, fill: "none", stroke: "#BFE0FF", "stroke-width": 3, opacity: 0.7 }, fl);
+    cam.appendChild(fl);
+    if (s.prop) {
+      const p = s.prop; let d, h;
+      if (p.img) { d = mk("ca-art ca-img", `<img src="${p.img}" style="width:${p.w}px">`); h = p.h || p.w * 0.7; } else [d, h] = art(p.art, p.w);
+      Object.assign(d.style, { left: 960 - p.w / 2 + (p.dx || 0) + "px", top: 770 - h + (p.dy || 0) + "px" }); cam.appendChild(d);
+      gsap.set(d, { transformOrigin: "50% 100%" }); tl.fromTo(d, { opacity: 0, scaleY: 0.3, scaleX: 0.8 }, Object.assign({ opacity: 1, scaleY: 1, scaleX: 1, duration: 0.45, ease: "back.out(1.8)" }, ir), p.at == null ? s.t : p.at);
+    }
+    (s.nums || []).forEach((n) => {
+      const d = mk("ca-stat", `<b>${n.big}</b>${n.small ? `<i>${n.small}</i>` : ""}`); Object.assign(d.style, { left: n.x + "px", top: n.y + "px" }); cam.appendChild(d);
+      popIn(d, n.at, n.rot || 0); hide(d, n.out, s);
+      if (n.count) count(d.querySelector("b"), n.count[0], n.count[1], n.at, n.count[2] || 1.2, (v) => fmt(v, n.count[3]) + (n.count[4] || ""));
+    });
+    if (s.aim) {  // four sketch arrows pointing at the prop
+      const a = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: "ca-floor" });
+      [[620, 330, 760, 470], [1300, 330, 1160, 470], [600, 900, 760, 780], [1320, 900, 1160, 780]].forEach(([x0, y0, x1, y1], i) => {
+        const ang = Math.atan2(y1 - y0, x1 - x0);
+        const p = sv("path", { d: `M ${x0} ${y0} L ${x1} ${y1} M ${x1 - Math.cos(ang - 0.5) * 34} ${y1 - Math.sin(ang - 0.5) * 34} L ${x1} ${y1} L ${x1 - Math.cos(ang + 0.5) * 34} ${y1 - Math.sin(ang + 0.5) * 34}`, fill: "none", stroke: "#fff", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }, a);
+        drawOn(p, (s.aim.at || s.t + 0.4) + i * 0.08, 0.35);
+      });
+      cam.appendChild(a);
+    }
+  }
+
+  // ---- news card over a dimmed photo
+  function news(cam, s) {
+    defaults(s, [1, 1.05]);
+    cam.classList.add("ca-news");
+    if (s.bg) { const b = mk("bgimg", `<img src="${s.bg}">`); cam.appendChild(b); } else cam.classList.add("ca-grid");
+    const c = mk("card", `${s.cat ? `<em>${s.cat}</em>` : ""}<h1>${s.head.replace(/<b>/g, '<b class="hlw">')}</h1>${s.sub ? `<h2>${s.sub}</h2>` : ""}${s.by ? `<p>${s.by}</p>` : ""}`);
+    cam.appendChild(c);
+    if (s.srcl) cam.appendChild(mk("nsrc", "Source: " + s.srcl));
+    const at = s.at == null ? s.t + 0.1 : s.at;
+    tl.fromTo(c, { opacity: 0, y: 70, rotate: -1.5 }, Object.assign({ opacity: 1, y: 0, rotate: -0.6, duration: 0.42, ease: "back.out(1.4)" }, ir), at);
+    c.querySelectorAll(".hlw").forEach((h, i) => tl.fromTo(h, { backgroundSize: "0% 100%" }, Object.assign({ backgroundSize: "100% 100%", duration: 0.45, ease: "power2.inOut" }, ir), (s.hlAt || at + 0.55) + i * 0.3));
+  }
+
+  // ---- paper desk with teal-framed windows
+  function paper(cam, s) {
+    defaults(s, [1, 1.03]);
+    cam.classList.add("ca-paper");
+    cam.appendChild(mk("dots", "<i></i><i></i>"));
+    (s.wins || []).forEach((w) => {
+      const d = mk("win", `<img src="${w.img}">`); Object.assign(d.style, px({ left: w.x, top: w.y, width: w.w, height: w.h })); cam.appendChild(d);
+      if (w.at != null) tl.fromTo(d, { opacity: 0, scale: 0.94 }, Object.assign({ opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, ir), w.at);
+      if (w.pos) d.querySelector("img").style.objectPosition = w.pos;
+    });
+    if (s.quote) {
+      const q = s.quote, d = mk("quote", `<p>${q.text.replace(/<b>/g, '<b class="hlw">')}</p>${q.src ? `<em>${q.src}</em>` : ""}`); cam.appendChild(d);
+      const at = q.at == null ? s.t + 0.15 : q.at;
+      tl.fromTo(d, { opacity: 0, y: 30 }, Object.assign({ opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ir), at);
+      d.querySelectorAll(".hlw").forEach((h, i) => tl.fromTo(h, { backgroundSize: "0% 100%" }, Object.assign({ backgroundSize: "100% 100%", duration: 0.6, ease: "power2.inOut" }, ir), (q.hlAt || at + 0.6) + i * 0.4));
+    }
+    if (s.pill) { const p = mk("pill", s.pill.text); Object.assign(p.style, { left: s.pill.x + "px", top: s.pill.y + "px" }); cam.appendChild(p); tl.fromTo(p, { opacity: 0, y: 20 }, Object.assign({ opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, ir), s.pill.at == null ? s.t + 0.3 : s.pill.at); }
+  }
+
+  // ---- bars on charcoal (line-art chart look)
+  function cbars(cam, s) {
+    defaults(s, [1, 1.03]);
+    cam.classList.add("ca-chart");
+    if (s.title) cam.appendChild(mk("cb-ttl", s.title));
+    const max = s.max || Math.max(...s.items.map((i) => i.v)), n = s.items.length, rowH = Math.min(150, 700 / n), y0 = 540 - (rowH * n) / 2 + 40;
+    s.items.forEach((it, i) => {
+      const row = mk("cb-row" + (it.hi ? " hi" : ""), `<span class="cb-lab">${it.lab}</span><span class="cb-bar"><i></i></span><b class="cb-val"></b>`);
+      Object.assign(row.style, { top: y0 + i * rowH + "px", height: rowH * 0.62 + "px" }); cam.appendChild(row);
+      if (s.labW) row.querySelector(".cb-lab").style.width = s.labW + "px";
+      const bar = row.querySelector(".cb-bar i"), val = row.querySelector(".cb-val"), at = it.at == null ? s.t + 0.3 + i * 0.25 : it.at;
+      bar.style.background = it.c || (it.hi ? LIME : "#9AA3AD");
+      gsap.set(bar, { scaleX: 0, transformOrigin: "0 50%" }); gsap.set(row, { opacity: 0 });
+      tl.to(row, { opacity: 1, duration: 0.2 }, at);
+      tl.to(bar, Object.assign({ scaleX: it.v / max, duration: 0.8, ease: "power3.out" }, ir), at);
+      count(val, 0, it.v, at, 0.8, (v) => (s.pre || "") + fmt(v, it.dec) + (s.unit || ""));
+    });
+  }
+
+  // ---- binary (ORC) power loop on the blue stage: hot brine up, heat exchanger, vapour, turbine, generator, cooling, back down
+  function loop(cam, s) {
+    defaults(s, [1, 1.03]);
+    cam.classList.add("ca-blue");
+    const svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: "ca-floor" });
+    cam.appendChild(svg);
+    const T0 = s.t + 0.2, boil = s.boil == null ? s.t + 1 : s.boil, spin = s.spin == null ? boil + 1 : s.spin, boom = s.boom == null ? spin + 1 : s.boom, back = s.back == null ? boom + 0.8 : s.back;
+    // ground strip with the two wells
+    const gy = 860, gpath = smooth(wave(gy, 10, 4, 40)) + ` L ${W + 700} ${H + 40} L -700 ${H + 40} Z`;
+    sv("path", { d: gpath, fill: "#874336" }, svg); sv("path", { d: smooth(wave(gy + 90, 14, 6, 40)) + ` L ${W + 700} ${H + 40} L -700 ${H + 40} Z`, fill: "#BD7042" }, svg);
+    sv("path", { d: smooth(wave(gy + 170, 10, 8, 40)) + ` L ${W + 700} ${H + 40} L -700 ${H + 40} Z`, fill: "#E2502A" }, svg);
+    sv("path", { d: smooth(wave(gy - 8, 5, 2, 30)), fill: "none", stroke: "#E7C38C", "stroke-width": 18 }, svg);
+    const pipe = (d, w) => { sv("path", { d, fill: "none", stroke: INK, "stroke-width": (w || 34) + 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg); return sv("path", { d, fill: "none", stroke: "#8C99A7", "stroke-width": w || 34, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg); };
+    const hotP = pipe("M 360 1120 V 700 H 420"), coldP = pipe("M 560 640 H 600 Q 640 640 640 680 V 1120");
+    const vapP = pipe("M 620 560 H 760 Q 820 560 820 500 V 470 H 860", 26), liqP = pipe("M 1300 720 V 800 H 700 Q 660 800 660 760 V 740 H 640", 26);
+    const outP = pipe("M 960 590 V 640 Q 960 680 1000 680 H 1180", 26);
+    // heat exchanger
+    const hx = sv("g", {}, svg);
+    sv("rect", { x: 400, y: 520, width: 240, height: 260, rx: 26, fill: "#DDE4EB", stroke: INK, "stroke-width": 7 }, hx);
+    sv("path", { d: "M 430 560 H 610 L 430 610 H 610 L 430 660 H 610 L 430 710 H 610 L 430 750", fill: "none", stroke: "#FF8A1E", "stroke-width": 10, "stroke-linejoin": "round" }, hx);
+    // turbine + generator
+    const tb = sv("g", {}, svg);
+    sv("circle", { cx: 960, cy: 470, r: 120, fill: "#DDE4EB", stroke: INK, "stroke-width": 7 }, tb);
+    const bl = sv("g", { transform: "translate(960 470)" }, tb), rot = sv("g", {}, bl);
+    for (let k = 0; k < 8; k++) sv("path", { d: "M0 0 C 30 -22 84 -30 98 -8 C 70 -4 30 4 0 0 Z", fill: "#8C99A7", stroke: INK, "stroke-width": 4, transform: `rotate(${k * 45})` }, rot);
+    sv("circle", { r: 18, fill: "#5182F9", stroke: INK, "stroke-width": 5 }, bl);
+    sv("rect", { x: 1080, y: 420, width: 130, height: 100, rx: 14, fill: "#5182F9", stroke: INK, "stroke-width": 7 }, tb);
+    // cooling fans (air-cooled condenser)
+    const cf = sv("g", {}, svg);
+    sv("rect", { x: 1180, y: 640, width: 380, height: 80, rx: 10, fill: "#DDE4EB", stroke: INK, "stroke-width": 7 }, cf);
+    const fans = [0, 1, 2].map((k) => { const g = sv("g", { transform: `translate(${1250 + k * 120} 680)` }, cf), r = sv("g", {}, g); for (let j = 0; j < 3; j++) sv("path", { d: "M0 0 L 30 -8 L 30 8 Z", fill: "#8C99A7", stroke: INK, "stroke-width": 3, transform: `rotate(${j * 120})` }, r); sv("circle", { r: 7, fill: INK }, g); return r; });
+    // data center at the end of the power line
+    const [dc, dh] = art("datacenter", 380); Object.assign(dc.style, { left: "1460px", top: 470 - dh + 150 + "px" }); cam.appendChild(dc);
+    const wire = sv("path", { d: "M 1210 450 H 1440", fill: "none", stroke: "#FFE24A", "stroke-width": 9, "stroke-linecap": "round" }, svg);
+    drawOn(wire, boom, 0.4, "power2.out");
+    const bolt = mk("ca-bolt", `<svg viewBox="0 0 80 120" width="80" height="120"><path d="M50 0 L10 66 H40 L26 120 L76 46 H46 L62 0 Z" fill="#FFE24A" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></svg>`);
+    Object.assign(bolt.style, { left: "1290px", top: "300px" }); cam.appendChild(bolt); popIn(bolt, boom + 0.1, 8);
+    // flows: hot brine up, cold brine down, vapour to the turbine, liquid back
+    const ride = (path, c, n, a, loops, r) => {
+      const at = sample(path, 300), dots = []; const g = sv("g", { class: "ca-flow" }, svg);
+      for (let k = 0; k < n; k++) dots.push(sv("circle", { r: r || 9, fill: c, stroke: INK, "stroke-width": 3, opacity: 0 }, g));
+      const pr = { u: 0 }, place = () => dots.forEach((d, k) => { const f = (pr.u + k / n) % 1, q = at(f); d.setAttribute("cx", q.x); d.setAttribute("cy", q.y); d.setAttribute("opacity", pr.u > 1e-4 ? Math.min(1, f * 10, (1 - f) * 10) : 0); });
+      place(); tl.to(pr, Object.assign({ u: loops, duration: Math.max(0.1, s.end - a), ease: "none", onUpdate: place }, ir), a);
+    };
+    const len = (s.end - T0);
+    ride(hotP, "#FF8A1E", 10, T0, len / 2.4); ride(coldP, "#4FC3FF", 10, T0 + 0.3, len / 2.4);
+    ride(vapP, "#FFFFFF", 9, boil, (s.end - boil) / 1.4, 8); ride(outP, "#C9FF0B", 8, spin, (s.end - spin) / 1.8, 7); ride(liqP, "#C9FF0B", 12, spin + 0.3, (s.end - spin) / 2.2, 7);
+    tl.fromTo(rot, { rotation: 0 }, Object.assign({ rotation: 360 * Math.max(1, (s.end - spin) * 1.6), duration: Math.max(0.1, s.end - spin), ease: "power2.in", svgOrigin: "0 0" }, ir), spin);
+    fans.forEach((f) => tl.fromTo(f, { rotation: 0 }, Object.assign({ rotation: 360 * Math.max(1, (s.end - back) * 1.2), duration: Math.max(0.1, s.end - back), ease: "none", svgOrigin: "0 0" }, ir), back));
+    // labels on cue
+    const L = s.labels || {};
+    [[L.hot || "Hot water up", 50, 560, T0 + 0.2], [L.hx || "Heat exchanger", 330, 440, boil - 0.5], [L.tb || "Turbine", 880, 270, spin], [L.out || "Electricity", 1260, 230, boom + 0.2], [L.back || "Cooled · back down", 1300, 740, back]]
+      .forEach(([t, x, y, at]) => { const d = mk("ca-big sm xs", t); Object.assign(d.style, { left: x + "px", top: y + "px" }); cam.appendChild(d); popIn(d, at, -1.5); });
+  }
+
+  // ---- flat cartoon world map (window.GEO_WORLD = assets/img/world.json, inlined by assemble.py when a map shot exists)
+  function map(cam, s) {
+    defaults(s, [1, 1]);
+    cam.classList.add("ca-map");
+    const G = window.GEO_WORLD, wrap = mk("ca-mw"); cam.appendChild(wrap); wrap.setAttribute("data-layout-allow-overflow", "");
+    const P = (lon, lat) => [((lon + 180) / 360) * G.w, ((G.lat[1] - lat) / (G.lat[1] - G.lat[0])) * G.h];
+    const svg = sv("svg", { width: G.w, height: G.h, viewBox: `0 0 ${G.w} ${G.h}`, overflow: "visible" }); wrap.appendChild(svg);
+    const land = sv("g", { fill: "#EDEBDE", stroke: "#1d4f6e", "stroke-width": 1.6, "stroke-linejoin": "round" }, svg), byIso = {};
+    for (const iso in G.c) byIso[iso] = sv("path", { d: G.c[iso], "vector-effect": "non-scaling-stroke" }, land);
+    const ck = s.cam || [{ at: s.t, z: 1 }], zAt = (t) => { let z = ck[0].z || 1; ck.forEach((k) => { if (k.at <= t + 0.01) z = k.z || 1; }); return z; };
+    (s.hi || []).forEach((h) => {  // a country fills with colour on cue
+      const p = byIso[h.iso]; if (!p) return;
+      const c = sv("path", { d: p.getAttribute("d"), fill: h.c || "#FF8A1E", stroke: INK, "stroke-width": 2.5, opacity: 0 }, svg);
+      tl.to(c, Object.assign({ opacity: 1, duration: 0.3, ease: "power1.out" }, ir), h.at);
+    });
+    (s.pins || []).forEach((p) => {  // a lime dot with a ring pulse + a number stack
+      const [x, y] = P(p.lon, p.lat), g = sv("g", {}, svg), k = 1 / zAt(p.at);
+      const ring = sv("circle", { cx: x, cy: y, r: 14 * k, fill: "none", stroke: LIME, "stroke-width": 4 * k, opacity: 0 }, g);
+      const dot = sv("circle", { cx: x, cy: y, r: 11 * k, fill: LIME, stroke: INK, "stroke-width": 4 * k }, g);
+      gsap.set(dot, { scale: 0, svgOrigin: `${x} ${y}` }); tl.to(dot, Object.assign({ scale: 1, duration: 0.3, ease: "back.out(3)" }, ir), p.at);
+      tl.fromTo(ring, { attr: { r: 12 * k }, opacity: 1 }, Object.assign({ attr: { r: 46 * k }, opacity: 0, duration: 0.9, ease: "power2.out" }, ir), p.at);
+      if (p.big || p.name) {
+        const d = mk("ca-num map", `${p.big ? `<b>${p.big}</b>` : ""}${p.small ? ` <i>${p.small}</i>` : ""}${p.name ? `<u>${p.name}</u>` : ""}`);
+        Object.assign(d.style, { left: x + (p.dx == null ? 22 : p.dx) * k + "px", top: y + (p.dy == null ? -30 : p.dy) * k + "px", transformOrigin: "0 0" }); wrap.appendChild(d);
+        gsap.set(d, { scale: k });
+        tl.fromTo(d, { opacity: 0, x: -16 * k }, Object.assign({ opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)" }, ir), p.at + 0.1);
+        hide(d, p.out, s);
+      }
+    });
+    if (s.total) { const t = s.total, d = mk("ca-stat", `<b>${t.big}</b>${t.small ? `<i>${t.small}</i>` : ""}`); Object.assign(d.style, { left: (t.x || 80) + "px", top: (t.y || 720) + "px" }); cam.appendChild(d); popIn(d, t.at, -2); hide(d, t.out, s); }
+    // camera in lon/lat + zoom
+    const keys = (s.cam || [{ at: s.t, lon: 10, lat: 15, z: 1 }]).map((k) => { const [x, y] = P(k.lon, k.lat); return { at: k.at, x, y, z: k.z || 1, dur: k.dur, ease: k.ease }; });
+    const pos = (k) => ({ x: W / 2 - k.x * k.z, y: H / 2 - k.y * k.z, scale: k.z });
+    gsap.set(wrap, Object.assign({ transformOrigin: "0 0" }, pos(keys[0])));
+    for (let i = 1; i < keys.length; i++) tl.fromTo(wrap, pos(keys[i - 1]), Object.assign(pos(keys[i]), { duration: keys[i].dur || 2, ease: keys[i].ease || "power2.inOut" }, ir), keys[i].at);
+  }
+
+  // ---- graph paper (the ref's Newton page): a real photo card on one side, a hand-drawn diagram on the other
+  function graph(cam, s) {
+    defaults(s, [1, 1.04]);
+    cam.classList.add("ca-graph");
+    if (s.photo) {
+      const p = s.photo, d = mk("gp-photo", `<img src="${p.img}">${p.cap ? `<span>${p.cap}</span>` : ""}`);
+      Object.assign(d.style, px({ left: p.x == null ? 110 : p.x, top: p.y == null ? 110 : p.y, width: p.w || 640, height: p.h || 760 }));
+      if (p.pos) d.querySelector("img").style.objectPosition = p.pos;
+      cam.appendChild(d);
+      tl.fromTo(d, { opacity: 0, x: -40 }, Object.assign({ opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, ir), p.at == null ? s.t + 0.05 : p.at);
+    }
+    const X0 = s.photo ? 860 : 260, X1 = 1800;
+    if (s.title) { const d = mk("gp-hand", s.title.text); Object.assign(d.style, { left: (s.title.x || X0 + 60) + "px", top: (s.title.y || 90) + "px" }); cam.appendChild(d); popIn(d, s.title.at == null ? s.t + 0.3 : s.title.at, -1.5); }
+    const svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: "gp-svg" }); cam.appendChild(svg);
+    if (s.chart) {  // hand-drawn line chart: axes, a rising line that draws itself, dots + handwritten values on cue
+      const c = s.chart, pts = c.pts, max = c.max || Math.max(...pts.map((q) => q[1])) * 1.15;
+      const bx = c.x || X0 + 80, by = c.y || 900, bw = c.w || X1 - bx - 40, bh = c.h || 580;
+      const ax = sv("path", { d: `M ${bx} ${by - bh} V ${by} H ${bx + bw}`, fill: "none", stroke: "#2a2a2a", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+      drawOn(ax, c.at, 0.5);
+      const P = pts.map((q, i) => [bx + 60 + (i * (bw - 120)) / Math.max(1, pts.length - 1), by - (q[1] / max) * bh]);
+      const ln = sv("path", { d: "M " + P.map((q) => q.join(" ")).join(" L "), fill: "none", stroke: c.c || "#E2502A", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+      drawOn(ln, c.at + 0.4, c.dur || 1.6, "power1.inOut");
+      P.forEach((q, i) => {
+        const t = (pts[i][2] != null ? pts[i][2] : c.at + 0.4 + ((c.dur || 1.6) * i) / Math.max(1, P.length - 1));
+        const dot = sv("circle", { cx: q[0], cy: q[1], r: 13, fill: c.c || "#E2502A", stroke: "#2a2a2a", "stroke-width": 5 }, svg);
+        gsap.set(dot, { scale: 0, svgOrigin: `${q[0]} ${q[1]}` }); tl.to(dot, Object.assign({ scale: 1, duration: 0.25, ease: "back.out(3)" }, ir), t);
+        const v = mk("gp-hand sm", `${pts[i][1]}${c.unit || ""}`); Object.assign(v.style, { left: q[0] - 40 + "px", top: q[1] - 92 + "px" }); cam.appendChild(v); popIn(v, t + 0.05, -2);
+        const l = mk("gp-hand xs", pts[i][0]); Object.assign(l.style, { left: q[0] - 40 + "px", top: by + 14 + "px" }); cam.appendChild(l); popIn(l, c.at + 0.3, 0);
+      });
+    }
+    (s.notes || []).forEach((n) => { const d = mk("gp-hand " + (n.cls || ""), n.text); Object.assign(d.style, { left: n.x + "px", top: n.y + "px" }); cam.appendChild(d); popIn(d, n.at, n.rot || -2); hide(d, n.out, s); });
+    (s.circles || []).forEach((c) => {  // a hand-drawn ring around something
+      const p = sv("path", { d: `M ${c.x + c.r} ${c.y} C ${c.x + c.r} ${c.y - c.r * 0.9}, ${c.x - c.r * 1.05} ${c.y - c.r}, ${c.x - c.r} ${c.y + c.r * 0.05} C ${c.x - c.r * 0.95} ${c.y + c.r}, ${c.x + c.r * 1.1} ${c.y + c.r * 0.95}, ${c.x + c.r * 0.92} ${c.y - c.r * 0.25}`, fill: "none", stroke: c.c || "#E2502A", "stroke-width": 7, "stroke-linecap": "round" }, svg);
+      drawOn(p, c.at, 0.5);
+    });
+  }
+
+  // ---- layer stack on a dark grid (the ref's CRUST / UPPER MANTLE / ... board): slabs with brackets and lime labels
+  function stack(cam, s) {
+    defaults(s, [1, 1.03]);
+    cam.classList.add("ca-chart", "ca-grid");
+    const x = s.x || 440, w = s.w || 560, gap = s.gap == null ? 30 : s.gap, Ls = s.layers;
+    const tot = Ls.reduce((a, l) => a + l.h, 0) + gap * (Ls.length - 1);
+    let y = (H - tot) / 2;
+    Ls.forEach((l, i) => {
+      const at = l.at == null ? s.t + 0.2 + i * 0.25 : l.at;
+      const slab = mk("st-slab", null, px({ left: x, top: y, width: w, height: l.h }));
+      slab.style.background = l.bg || `linear-gradient(${l.c1 || "#874336"}, ${l.c2 || l.c1 || "#874336"})`;
+      if (l.glow) slab.style.boxShadow = `0 0 40px ${l.glow}`;
+      cam.appendChild(slab);
+      tl.fromTo(slab, { opacity: 0, y: -24 }, Object.assign({ opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ir), at);
+      const br = mk("st-brk", null, px({ left: x + w + 22, top: y + 6, height: l.h - 12 })); cam.appendChild(br);
+      const lab = mk("st-lab", l.label + (l.sub ? `<i>${l.sub}</i>` : ""), px({ left: x + w + 64, top: y + l.h / 2 - 36 })); cam.appendChild(lab);
+      gsap.set([br, lab], { opacity: 0 }); tl.to(br, Object.assign({ opacity: 1, duration: 0.2 }, ir), at + 0.15); popIn(lab, at + 0.2, 0);
+      y += l.h + gap;
+    });
+    if (s.title) { const d = mk("cb-ttl", s.title); cam.appendChild(d); }
+  }
+
+  // ---- end card (the ref's HUGE* outro: sage panel with the mark + SUBSCRIBE, teal panel with credits)
+  function endcard(cam, s) {
+    defaults(s, [1, 1]);
+    cam.classList.add("ca-end");
+    const L = mk("ec-l", `<b>CODE;</b><i>// nik</i><em>Subscribe ;)</em>`), R = mk("ec-r", (s.credits || []).map((c) => `<u>${c[0]}</u><s>${c[1]}</s>`).join(""));
+    cam.appendChild(L); cam.appendChild(R);
+    tl.fromTo(R, { x: 700 }, Object.assign({ x: 0, duration: 0.6, ease: "power3.out" }, ir), s.t + 0.1);
+    tl.fromTo(L.querySelector("b"), { opacity: 0, scale: 0.7 }, Object.assign({ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, ir), s.t + 0.2);
+    tl.fromTo(L.querySelector("em"), { opacity: 0, y: 30 }, Object.assign({ opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, ir), s.t + 0.7);
+  }
+
+  // ---- memes and logo cards on ANY shot (story.js calls this from extras): meme [{img, x, y, w, rot, at, out, cap, from}]
+  function memes(cam, s) {
+    (s.pics || []).forEach((p) => {  // a real photo as a clean rounded card, screen space, any shot: pics [{img, x, y, w, h, at, out, rot, cap, pos}]
+      const d = mk("ca-pcard scr", `<img src="${p.img}">${p.cap ? `<span>${p.cap}</span>` : ""}`); Object.assign(d.style, px({ left: p.x, top: p.y, width: p.w, height: p.h || Math.round(p.w * 0.66) }));
+      if (p.pos) d.querySelector("img").style.objectPosition = p.pos;
+      d.setAttribute("data-layout-allow-overlap", ""); cam.appendChild(d);
+      popIn(d, p.at == null ? s.t + 0.15 : p.at, p.rot || 0); hide(d, p.out, s);
+      if (p.zoom) tl.fromTo(d.querySelector("img"), { scale: 1 }, Object.assign({ scale: p.zoom, duration: Math.max(0.1, s.end - s.t), ease: "none" }, ir), s.t);
+    });
+    (s.meme || []).forEach((m) => {
+      const d = mk("ca-meme" + (m.logo ? " logo" : ""), `<img src="${m.img}">${m.cap ? `<b>${m.cap}</b>` : ""}`);
+      Object.assign(d.style, { left: (m.x == null ? 1260 : m.x) + "px", top: (m.y == null ? 140 : m.y) + "px", width: (m.w || 520) + "px" });
+      d.setAttribute("data-layout-allow-overlap", ""); cam.appendChild(d);
+      const at = m.at == null ? s.t + 0.2 : m.at, f = m.from || "pop";
+      gsap.set(d, { opacity: 0 });
+      if (f === "pop") tl.fromTo(d, { opacity: 0, scale: 0.4, rotate: (m.rot || 0) - 10 }, Object.assign({ opacity: 1, scale: 1, rotate: m.rot || 0, duration: 0.38, ease: "back.out(1.8)" }, ir), at);
+      else tl.fromTo(d, { opacity: 1, x: f === "l" ? -900 : 900, rotate: m.rot || 0 }, Object.assign({ x: 0, duration: 0.42, ease: "power3.out" }, ir), at);
+      if (m.out != null && m.out < s.end) tl.to(d, { opacity: 0, scale: 0.9, duration: 0.18, ease: "power1.in" }, m.out);
+    });
+  }
+
+  return { xsec, planet, lava, blue, news, paper, cbars, loop, map, graph, stack, endcard, __extra: memes };
+};
+
+        (function () {
+          const D = 45.333, VO = 1.6;
+          const WORDS = [{"text":"A","start":0.0,"end":0.16},{"text":"data","start":0.16,"end":0.48},{"text":"center","start":0.48,"end":0.88},{"text":"is","start":0.88,"end":1.04},{"text":"basically","start":1.04,"end":1.44},{"text":"a","start":1.44,"end":1.52},{"text":"giant","start":1.52,"end":1.84},{"text":"warehouse","start":1.84,"end":2.4},{"text":"full","start":2.4,"end":2.64},{"text":"of","start":2.64,"end":2.8},{"text":"computers,","start":2.8,"end":3.44},{"text":"and","start":3.44,"end":3.6},{"text":"it","start":3.6,"end":3.76},{"text":"never","start":3.76,"end":4.08},{"text":"sleeps.","start":4.08,"end":4.96},{"text":"It","start":4.96,"end":5.12},{"text":"runs","start":5.12,"end":5.44},{"text":"at","start":5.44,"end":5.6},{"text":"3","start":5.6,"end":6.0},{"text":"in","start":6.0,"end":6.16},{"text":"the","start":6.16,"end":6.24},{"text":"afternoon","start":6.24,"end":6.72},{"text":"and","start":6.72,"end":6.88},{"text":"at","start":6.88,"end":7.04},{"text":"3","start":7.04,"end":7.36},{"text":"in","start":7.36,"end":7.44},{"text":"the","start":7.44,"end":7.52},{"text":"morning,","start":7.52,"end":8.0},{"text":"on","start":8.0,"end":8.16},{"text":"sunny","start":8.16,"end":8.56},{"text":"days","start":8.56,"end":8.88},{"text":"and","start":8.88,"end":9.04},{"text":"on","start":9.04,"end":9.2},{"text":"calm","start":9.2,"end":9.6},{"text":"ones.","start":9.6,"end":10.16},{"text":"Google","start":10.16,"end":10.64},{"text":"has","start":10.64,"end":10.8},{"text":"a","start":10.8,"end":10.88},{"text":"goal","start":10.88,"end":11.2},{"text":"for","start":11.2,"end":11.28},{"text":"this.","start":11.28,"end":11.68},{"text":"By","start":11.68,"end":11.92},{"text":"2030,","start":11.92,"end":12.8},{"text":"it","start":12.8,"end":12.96},{"text":"wants","start":12.96,"end":13.28},{"text":"every","start":13.28,"end":13.52},{"text":"data","start":13.52,"end":13.76},{"text":"center","start":13.76,"end":14.08},{"text":"to","start":14.08,"end":14.24},{"text":"run","start":14.24,"end":14.4},{"text":"on","start":14.4,"end":14.48},{"text":"clean","start":14.48,"end":14.8},{"text":"energy","start":14.8,"end":15.2},{"text":"every","start":15.2,"end":15.44},{"text":"single","start":15.44,"end":15.68},{"text":"hour,","start":15.68,"end":16.16},{"text":"not","start":16.16,"end":16.4},{"text":"just","start":16.4,"end":16.56},{"text":"on","start":16.56,"end":16.72},{"text":"average","start":16.72,"end":17.12},{"text":"across","start":17.12,"end":17.52},{"text":"the","start":17.52,"end":17.68},{"text":"year.","start":17.68,"end":18.32},{"text":"Right","start":18.32,"end":18.56},{"text":"now","start":18.56,"end":18.72},{"text":"it's","start":18.8,"end":19.04},{"text":"at","start":19.04,"end":19.2},{"text":"about","start":19.2,"end":19.44},{"text":"65%.","start":19.44,"end":20.64},{"text":"That","start":20.64,"end":20.88},{"text":"last","start":20.88,"end":21.2},{"text":"third","start":21.2,"end":21.52},{"text":"is","start":21.52,"end":21.6},{"text":"the","start":21.6,"end":21.68},{"text":"hard","start":21.68,"end":22.0},{"text":"part.","start":22.0,"end":22.32},{"text":"Solar","start":22.32,"end":22.72},{"text":"panels","start":22.72,"end":23.2},{"text":"stop","start":23.2,"end":23.44},{"text":"working","start":23.44,"end":23.68},{"text":"when","start":23.68,"end":23.84},{"text":"the","start":23.84,"end":23.92},{"text":"sun","start":23.92,"end":24.08},{"text":"goes","start":24.24,"end":24.48},{"text":"down,","start":24.48,"end":24.8},{"text":"and","start":24.8,"end":24.96},{"text":"wind","start":24.96,"end":25.28},{"text":"turbines","start":25.28,"end":25.84},{"text":"stop","start":25.84,"end":26.08},{"text":"when","start":26.08,"end":26.24},{"text":"the","start":26.24,"end":26.32},{"text":"wind","start":26.32,"end":26.64},{"text":"does.","start":26.64,"end":27.2},{"text":"Batteries","start":27.2,"end":27.76},{"text":"can","start":27.76,"end":27.92},{"text":"cover","start":27.92,"end":28.16},{"text":"a","start":28.16,"end":28.24},{"text":"few","start":28.24,"end":28.48},{"text":"hours,","start":28.48,"end":28.96},{"text":"but","start":28.96,"end":29.12},{"text":"not","start":29.12,"end":29.28},{"text":"a","start":29.28,"end":29.36},{"text":"cloud","start":29.36,"end":29.84},{"text":"week","start":29.84,"end":30.08},{"text":"in","start":30.08,"end":30.16},{"text":"the","start":30.16,"end":30.24},{"text":"middle","start":30.24,"end":30.48},{"text":"of","start":30.48,"end":30.56},{"text":"winter.","start":30.56,"end":30.96},{"text":"Google's","start":30.96,"end":31.52},{"text":"own","start":31.52,"end":31.76},{"text":"report","start":31.76,"end":32.08},{"text":"puts","start":32.08,"end":32.32},{"text":"it","start":32.32,"end":32.48},{"text":"plainly,","start":32.48,"end":33.12},{"text":"getting","start":33.12,"end":33.44},{"text":"their","start":33.44,"end":33.6},{"text":"needs","start":33.6,"end":33.92},{"text":"firm","start":33.92,"end":34.16},{"text":"power,","start":34.32,"end":34.8},{"text":"the","start":34.8,"end":34.96},{"text":"kind","start":34.96,"end":35.2},{"text":"that's","start":35.2,"end":35.44},{"text":"available","start":35.44,"end":35.84},{"text":"every","start":35.84,"end":36.24},{"text":"hour.","start":36.24,"end":36.88},{"text":"Nuclear","start":36.88,"end":37.52},{"text":"is","start":37.52,"end":37.68},{"text":"one","start":37.68,"end":37.92},{"text":"answer,","start":37.92,"end":38.32},{"text":"but","start":38.32,"end":38.56},{"text":"new","start":38.56,"end":38.8},{"text":"reactors","start":38.8,"end":39.36},{"text":"take","start":39.36,"end":39.52},{"text":"a","start":39.52,"end":39.6},{"text":"long","start":39.6,"end":39.84},{"text":"time","start":39.84,"end":40.0},{"text":"to","start":40.0,"end":40.16},{"text":"build.","start":40.16,"end":40.56},{"text":"The","start":40.56,"end":40.72},{"text":"other","start":40.72,"end":40.96},{"text":"answer","start":40.96,"end":41.28},{"text":"has","start":41.28,"end":41.52},{"text":"been","start":41.52,"end":41.68},{"text":"sitting","start":41.68,"end":41.92},{"text":"under","start":41.92,"end":42.08},{"text":"our","start":42.08,"end":42.24},{"text":"feet","start":42.24,"end":42.56},{"text":"the","start":42.56,"end":42.72},{"text":"whole","start":42.72,"end":42.88},{"text":"time.","start":42.88,"end":43.12}];
+          const root = document.getElementById("s2-power-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run([{"text": "The\nproblem", "t": 0.0, "type": "lava", "end": 1.54}, {"prop": {"art": "datacenter", "w": 640}, "aim": {"at": 3.44}, "nums": [{"big": "24/7", "small": "it never sleeps", "x": 130, "y": 150, "at": 5.36, "rot": -3}], "pics": [{"img": "assets/img/real/google-dc-inside.jpg", "x": 1250, "y": 130, "w": 560, "h": 360, "cap": "Google TPU racks", "at": 4.4}], "t": 1.54, "type": "blue", "end": 6.5}, {"desert": true, "seed": 9, "clouds": 3, "objs": [{"art": "datacenter", "x": 960, "w": 620}], "night": {"at": 8.46, "dur": 0.8}, "cam": [{"at": 6.45, "km": -0.3, "z": 1.1}], "tags": [{"text": "3 PM", "cls": "callout md", "x": 200, "y": 140, "rot": -3, "at": 7.84, "out": 8.46}, {"text": "3 AM", "cls": "callout md w", "x": 200, "y": 140, "rot": 3, "at": 8.96}], "t": 6.5, "type": "xsec", "end": 11.7}, {"quote": {"text": "We aim to run on <b>24/7 carbon-free energy</b> on every grid where we operate <b>by 2030</b>.", "src": "Google 2026 Environmental Report", "at": 11.749999999999998, "hlAt": 16.8}, "t": 11.7, "type": "paper", "end": 19.86}, {"title": "Clean power, hour by hour", "unit": "%", "labW": 420, "items": [{"lab": "Google, 2025", "v": 65, "hi": true, "at": 19.910000000000004}, {"lab": "Goal, 2030", "v": 100, "at": 23.28}], "src": "Google 2026 Environmental Report", "t": 19.86, "type": "cbars", "end": 23.86}, {"seed": 11, "scenery": 3, "clouds": 2, "objs": [{"art": "solar", "x": 460, "w": 240}, {"art": "solar", "x": 740, "w": 240}, {"art": "windmill", "x": 1240, "w": 170}, {"art": "windmill", "x": 1500, "w": 150}], "night": {"at": 25.84, "dur": 0.8}, "cam": [{"at": 23.810000000000002, "km": -0.3, "z": 1.05}], "tags": [{"text": "Solar: off", "cls": "chip", "x": 470, "y": 250, "at": 26.14}, {"text": "Wind: off", "cls": "chip", "x": 1250, "y": 250, "at": 27.92}], "pics": [{"img": "assets/img/real/solar-farm.jpg", "x": 1260, "y": 520, "w": 540, "h": 340, "cap": "Solar farm", "at": 26.44, "out": 26.56}, {"img": "assets/img/real/wind-farm.jpg", "x": 1260, "y": 520, "w": 540, "h": 340, "cap": "Wind farm", "at": 27.92}], "t": 23.86, "type": "xsec", "end": 28.74}, {"prop": {"art": "battery", "w": 380}, "nums": [{"big": "Hours", "small": "what a battery covers", "x": 130, "y": 170, "at": 29.84, "rot": -3}, {"big": "A week?", "small": "cloudy, in winter", "x": 1150, "y": 170, "at": 31.44, "rot": 3}], "t": 28.74, "type": "blue", "end": 32.5}, {"quote": {"text": "Achieving 24/7 CFE requires <b>'firm' power that's available every hour</b>.", "src": "Google 2026 Environmental Report", "at": 32.550000000000004, "hlAt": 35.52}, "t": 32.5, "type": "paper", "end": 38.42}, {"prop": {"art": "tower", "w": 360}, "tags": [{"text": "Years to build", "cls": "chip", "x": 1240, "y": 300, "at": 41.2}], "pics": [{"img": "assets/img/real/vogtle.jpg", "x": 120, "y": 160, "w": 620, "h": 400, "cap": "Vogtle, Georgia", "at": 40.4}], "gv": {"src": "mr-bean-waiting", "x": 1180, "y": 420, "w": 560, "at": 41.2, "dur": 2.2, "rot": 3, "cap": "WAITING FOR A REACTOR"}, "t": 38.42, "type": "blue", "end": 42.1}, {"seed": 12, "scenery": 5, "cam": [{"at": 42.05, "km": -0.2, "z": 1.0}, {"at": 43.28, "km": 2.4, "dur": 1.4}], "glow": [{"x": 960, "km": 2.9, "rx": 1000, "ry": 300, "at": 43.28, "to": 0.9}], "fl": [{"side": "l", "at": 44.32}, {"side": "r", "at": 44.32}], "t": 42.1, "type": "xsec", "end": 45.333}]);
+          window.__timelines["s2-power"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

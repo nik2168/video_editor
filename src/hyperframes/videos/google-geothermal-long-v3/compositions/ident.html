@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <template>
+      <!-- Generic ident for news / motion-graphics explainers: no channel name, just the words
+           INFORMATION -> EXPLORE -> what's inside, and the chevron as the mark. Rapid flat-colour cuts
+           and 3D extruded type in the style of the HUGE* ident, on the same measured beat
+           (assets/ident/beat.wav, 6.4 s, placed in index.html). Hand-written: assemble.py never touches it. -->
+      <style>
+@font-face{font-family:Archivo;src:url(assets/ident/archivo-var-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:InterX;src:url(assets/ident/inter-700-latin.woff2) format("woff2");font-weight:100 900}
+#id-root{position:absolute;inset:0;overflow:hidden;background:#EDE8DC;
+ --ice:#1FD1FF;--off:#EDE8DC;--navy:#0A1A2F;--deep:#123047;--orange:#FF8A1E;--ink:#06121F}
+#id-root .sc{position:absolute;inset:0;overflow:hidden;perspective:1600px;perspective-origin:var(--po,0% 130%)}
+#id-root .wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+/* 3D type: build3d() turns the text into per-letter stacks (face <b> + extrusion layers <i> at translateZ) */
+#id-root .x3d{position:relative;white-space:nowrap;line-height:.78;font-family:Archivo;font-weight:900;font-stretch:108%;letter-spacing:-.01em;
+ transform-style:preserve-3d;--face:var(--ice);--ex:var(--deep);--ol:var(--ink)}
+#id-root .ch{position:relative;display:inline-block;transform-style:preserve-3d}
+#id-root .ch.st{font-size:1.15em;top:.04em}
+#id-root .ast{--face:inherit;--ex:inherit;--ol:inherit}
+#id-root .ch>i{position:absolute;left:0;top:0;font-style:normal;color:var(--ex)}
+#id-root .ch>i.back{-webkit-text-stroke:.02em var(--ol);paint-order:stroke fill}
+#id-root .ch>b{position:relative;display:inline-block;font-weight:inherit;color:var(--face);-webkit-text-stroke:.022em var(--ol);paint-order:stroke fill}
+#id-root .tag{font-family:InterX;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+#id-root .ast{position:absolute;left:0;top:0;transform-style:preserve-3d}
+#id-root .lk{position:relative;transform-style:preserve-3d}
+#id-root .lk .tag{position:absolute;left:.6%;top:100%;margin-top:14px;font-size:46px;color:var(--deep)}
+#id-root .lk .tag span{visibility:hidden}
+#id-root .lk .rule{position:absolute;left:.6%;top:100%;margin-top:92px;width:99%;height:12px;background:var(--orange);border:3px solid var(--ink);box-sizing:border-box}
+#id-root .grain{position:absolute;inset:-60px;background:url(assets/img/grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+      </style>
+
+      <div id="id-root" data-composition-id="ident" data-width="1920" data-height="1080" data-duration="6.4">
+        <!-- 1 · giant condensed crop on ice -->
+        <div id="id-s1" class="sc clip" data-start="0" data-duration="0.125" data-track-index="2" style="background:var(--ice);--po:140% 40%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap"><div id="id-s1w" class="x3d" data-d=".1" data-n="24" style="font-size:1300px;font-stretch:62%;--face:var(--off)">INFO</div></div>
+        </div>
+        <!-- 2 · tiny on navy -->
+        <div id="id-s2" class="sc clip" data-start="0.125" data-duration="0.125" data-track-index="3" style="background:var(--navy);--po:20% 90%">
+          <div class="wrap" style="top:-36px"><div class="x3d" data-d=".12" data-n="8" style="font-size:96px;font-stretch:72%">INFORMATION</div></div>
+        </div>
+        <!-- 3 · dark on orange -->
+        <div id="id-s3" class="sc clip" data-start="0.25" data-duration="0.125" data-track-index="2" style="background:var(--orange);--po:40% 120%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap" style="top:-70px"><div id="id-s3w" class="x3d" data-d=".1" data-n="10" style="font-size:230px;font-stretch:72%;--face:#7a3c04;--ex:#ffc98a;--ol:#2a1402">INFORMATION</div></div>
+        </div>
+        <!-- 4 · repeating row on deep, letters grow unevenly -->
+        <div id="id-s4" class="sc clip" data-start="0.375" data-duration="0.501" data-track-index="3" style="background:var(--deep);--po:-10% 140%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap" style="justify-content:flex-start"><div id="id-s4w" class="x3d" data-d=".1" data-n="16" style="font-size:560px;font-stretch:95%;margin-left:-60px;--face:#2b5f80;--ex:#0b2335;--ol:#06121F">INFORMATION INFORMATION INFORMATION</div></div>
+        </div>
+        <!-- 5 · letters stretch upward from a fixed bottom edge, then drop back, on off-white -->
+        <div id="id-s5" class="sc clip" data-start="0.876" data-duration="0.959" data-track-index="2" style="background:var(--off);--po:-40% 85%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div id="id-s5r" class="wrap" style="justify-content:flex-start;align-items:flex-end;padding-bottom:250px"><div id="id-s5w" class="x3d" data-d=".06" data-n="14" style="font-size:430px;font-stretch:100%;margin-left:-60px">INFORMATION INFORMATION</div></div>
+        </div>
+        <!-- 6 · EXPLORE on navy, the chevron lands, then stays alone -->
+        <div id="id-s6" class="sc clip" data-start="1.835" data-duration="0.459" data-track-index="3" style="background:var(--navy);--po:-20% 160%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap" style="top:-40px">
+            <div id="id-s6w" class="x3d" data-d=".12" data-n="12" style="font-size:280px;font-stretch:95%;--face:var(--off);--ex:var(--ice)">EXPLORE</div>
+            <div id="id-s6a" class="x3d" data-d=".12" data-n="12" style="font-size:280px;font-stretch:95%;--face:var(--off);--ex:var(--ice)">»</div>
+          </div>
+          <div class="wrap" style="top:120px"><div id="id-s6big" class="x3d" data-d=".06" data-n="16" style="font-size:1100px;--face:var(--off);--ex:var(--ice);visibility:hidden">»</div></div>
+        </div>
+        <!-- 7 · big chevron field on orange -->
+        <div id="id-s7" class="sc clip" data-start="2.294" data-duration="0.167" data-track-index="2" style="background:var(--orange);--po:-120% 260%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div id="id-f7" class="wrap" data-field="10" data-size="560" data-seed="7" style="display:block;--face:var(--off);--ex:#7a3c04;--ol:#2a1402"></div>
+        </div>
+        <!-- 8 · small chevron field on ice -->
+        <div id="id-s8" class="sc clip" data-start="2.461" data-duration="0.459" data-track-index="3" style="background:var(--ice);--po:-120% 260%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div id="id-f8" class="wrap" data-field="24" data-size="300" data-seed="3" style="display:block;--face:var(--navy);--ex:#9fe9ff;--ol:#06121F"></div>
+        </div>
+        <!-- 9-11 · the line, alone -->
+        <div id="id-s9" class="sc clip" data-start="2.92" data-duration="0.542" data-track-index="2" style="background:var(--off)">
+          <div class="wrap"><div class="tag" style="font-size:48px;color:var(--deep)">what's inside</div></div>
+        </div>
+        <div id="id-s10" class="sc clip" data-start="3.462" data-duration="0.125" data-track-index="3" style="background:var(--deep)">
+          <div class="wrap"><div class="tag" style="font-size:28px;color:#7fb6d4">what's inside</div></div>
+        </div>
+        <div id="id-s11" class="sc clip" data-start="3.587" data-duration="0.125" data-track-index="2" style="background:var(--orange)">
+          <div class="wrap"><div class="tag" style="font-size:66px;color:#6d3503">what's inside</div></div>
+        </div>
+        <!-- 12 · lockup slam, the line types on, a rule wipes under it -->
+        <div id="id-s12" class="sc clip" data-start="3.712" data-duration="2.688" data-track-index="3" style="background:var(--off);--po:10% 135%;perspective:1200px" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap" style="top:10px">
+            <div id="id-lk" class="lk">
+              <div id="id-lkw" class="x3d" data-d=".1" data-n="30" style="font-size:230px;font-stretch:90%">INFORMATION»</div>
+              <div id="id-lkt" class="tag">what's inside</div>
+              <div id="id-rule" class="rule"></div>
+            </div>
+          </div>
+        </div>
+        <div id="id-grain" class="grain"></div>
+      </div>
+
+      <script>
+        (function () {
+          const root = document.getElementById("id-root");
+          // per-letter 3D stacks: n extrusion layers spread over d em behind each face
+          function build3d(el) {
+            const n = +el.dataset.n || 14, d = +el.dataset.d || 0.1, txt = el.textContent.trim();
+            el.textContent = "";
+            for (const c of txt) {
+              const ch = document.createElement("span"); ch.className = "ch";
+              for (let i = n; i >= 1; i--) {
+                const L = document.createElement("i"); L.textContent = c;
+                L.style.transform = "translateZ(" + (-d * i / n).toFixed(4) + "em)";
+                if (i === n) L.className = "back";
+                ch.appendChild(L);
+              }
+              const f = document.createElement("b"); f.textContent = c; ch.appendChild(f);
+              if (c === "»") ch.classList.add("st");
+              el.appendChild(ch);
+            }
+          }
+          // chevron fields: seeded so every render is identical
+          function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+          root.querySelectorAll("[data-field]").forEach(f => {
+            const r = rnd(+f.dataset.seed), n = +f.dataset.field, size = +f.dataset.size;
+            const cols = Math.ceil(Math.sqrt(n * 16 / 9)), rows = Math.ceil(n / cols);
+            for (let k = 0; k < n; k++) {
+              const a = document.createElement("div"); a.className = "x3d ast"; a.textContent = "»";
+              a.dataset.d = ".035"; a.dataset.n = "8"; a.style.fontSize = size + "px";
+              const cx = ((k % cols) + 0.15 + r() * 0.7) / cols * 2040 - 60, cy = (Math.floor(k / cols) + 0.1 + r() * 0.8) / rows * 1240 - 80;
+              a.style.left = (cx - size * 0.25).toFixed(0) + "px"; a.style.top = (cy - size * 0.2).toFixed(0) + "px";
+              a.dataset.rot = ((r() - 0.5) * 50).toFixed(1);
+              f.appendChild(a);
+            }
+          });
+          root.querySelectorAll(".x3d").forEach(build3d);
+          const t = document.getElementById("id-lkt"), tt = t.textContent; t.textContent = "";
+          for (const c of tt) { const s = document.createElement("span"); s.textContent = c; t.appendChild(s); }
+
+          const tl = gsap.timeline({ paused: true });
+          const $ = s => root.querySelectorAll(s);
+
+          // 1 · crop slides left
+          tl.fromTo("#id-s1w", { x: 260, scaleY: 1.25 }, { x: 60, scaleY: 1.25, duration: 0.125, ease: "none" }, 0);
+          // 3 · small nudge
+          tl.fromTo("#id-s3w", { x: 0 }, { x: -26, duration: 0.125, ease: "steps(2)" }, 0.25);
+          // 4 · row scrolls, then letters grow taller on a wave
+          tl.fromTo("#id-s4w", { x: 0 }, { x: -420, duration: 0.501, ease: "none" }, 0.375);
+          const g4 = [1.55, 1.28, 1.0, 1.0];
+          $("#id-s4w .ch").forEach((c, k) => {
+            gsap.set(c, { transformOrigin: "50% 100%" });
+            tl.fromTo(c, { scaleY: 1 }, { scaleY: g4[k % 4], duration: 0.29, ease: "power2.in" }, 0.584);
+          });
+          // 5 · letters grow upward off the top (bottom edge pinned) and narrow, then drop back, right-hand first
+          tl.fromTo("#id-s5w", { x: -40 }, { x: -300, duration: 0.959, ease: "none" }, 0.876);
+          const c5 = $("#id-s5w .ch"), N5 = c5.length;
+          const up = [[1.7, 3.3], [1.5, 3.1], [0.85, 2.0], [0.7, 0.85]];
+          c5.forEach((c, k) => {
+            const [a, b] = up[k % 4];
+            gsap.set(c, { transformOrigin: "50% 100%" });
+            tl.fromTo(c, { scaleX: 0.8, scaleY: a }, { scaleX: 0.5, scaleY: b, duration: 0.5, ease: "power2.out" }, 0.876 + (k % 4) * 0.025);
+            tl.to(c, { scaleX: 1, scaleY: 1, duration: 0.2, ease: "power3.inOut" }, 1.36 + Math.max(0, 6 - k) * 0.03);
+          });
+          tl.fromTo("#id-s5r", { y: 330 }, { y: 330, duration: 0.01 }, 0.876);
+          tl.to("#id-s5r", { y: 0, duration: 0.34, ease: "power3.inOut" }, 1.36);
+          // 6 · chevron lands, word drops out, big chevron shrinks
+          tl.fromTo("#id-s6a", { scale: 4, rotation: -28, x: 60 }, { scale: 1, rotation: 0, x: 0, duration: 0.04, ease: "power2.out" }, 1.862);
+          tl.set(["#id-s6w", "#id-s6a"], { visibility: "hidden" }, 2.17);
+          tl.set("#id-s6big", { visibility: "visible" }, 2.17);
+          tl.fromTo("#id-s6big", { scale: 1, rotation: 12 }, { scale: 0.66, rotation: 0, duration: 0.124, ease: "power2.out" }, 2.17);
+          // 7-8 · fields drift
+          [["#id-f7", 2.294, 0.167], ["#id-f8", 2.461, 0.459]].forEach(([f, t0, d]) => {
+            $(f + " .ast").forEach((a, k) => {
+              const rot = +a.dataset.rot;
+              tl.fromTo(a, { rotation: rot, y: 0 }, { rotation: rot + (k % 2 ? 8 : -8), y: -18, duration: d, ease: "none" }, t0);
+            });
+          });
+          // 12 · lockup slams out of the camera, slow push back, the line types on, a rule wipes under it
+          tl.fromTo("#id-lk", { z: 450 }, { z: 0, duration: 0.3, ease: "expo.out" }, 3.712);
+          tl.fromTo("#id-lk", { scale: 1 }, { scale: 0.965, duration: 2.4, ease: "none" }, 4.0);
+          $("#id-lkt span").forEach((s, k) => tl.set(s, { visibility: "visible" }, 4.05 + k * 0.05));
+          tl.fromTo("#id-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 4.84);
+          gsap.set("#id-rule", { transformOrigin: "0% 50%" });
+          // grain boils every other frame
+          tl.fromTo("#id-grain", { x: 0, y: 0 }, { x: 47, y: -31, duration: 6.4, ease: "steps(96)" }, 0);
+          window.__timelines["ident"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

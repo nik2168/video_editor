@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Launch-film theme (sonnet-5-5-launch), thumbnail 2: the price bubbles from 30–33.7 s on paper.
+         Bubble areas follow the price ($10 · $10 vs $2), black "⅕ the price" pill. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f3f0ee; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Inter, sans-serif; color: #141413;
+        background: radial-gradient(55% 32% at 88% 42%, rgba(217, 119, 87, 0.2) 0%, rgba(217, 119, 87, 0) 100%),
+                    radial-gradient(50% 30% at 8% 88%, rgba(242, 183, 154, 0.26) 0%, rgba(242, 183, 154, 0) 100%), #f3f0ee; }
+      #lines { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #lines path { fill: none; stroke: #d3cdc8; stroke-width: 3; }
+
+      #brand { position: absolute; left: 78px; top: 104px; display: flex; align-items: center; gap: 20px; }
+      #brand img { width: 74px; height: 74px; }
+      #brand span { font-size: 72px; font-weight: 700; letter-spacing: -0.03em; }
+      #title { position: absolute; left: 70px; top: 196px; display: flex; align-items: center; font-size: 176px; font-weight: 700;
+        letter-spacing: -0.05em; line-height: 1; white-space: pre; }
+      #title .v { font-weight: 400; color: #c4633f; }
+      #title .cur { width: 9px; height: 150px; margin-left: 14px; background: #d9a48f; }
+
+      .bub { position: absolute; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .bub .n { font-size: 46px; white-space: nowrap; }
+      .bub .v { font-size: 170px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.02; }
+      .bub .u { font-size: 30px; opacity: 0.85; white-space: nowrap; }
+      .bub .bi { width: 84px; height: 84px; border-radius: 20px; overflow: hidden; margin-bottom: 14px; }
+      .bub .bi img { width: 108%; height: 108%; margin: -4%; display: block; }
+      .bub .bo { width: 80px; height: 80px; margin-bottom: 14px; filter: brightness(0) invert(1); }
+      #b-f { left: 40px; top: 520px; width: 520px; height: 520px; background: #d97757; color: #ffffff; box-shadow: 0 24px 50px rgba(150, 70, 40, 0.18); }
+      #b-a { left: 530px; top: 700px; width: 520px; height: 520px; background: #9c4a2e; color: #ffffff; box-shadow: 0 24px 50px rgba(110, 45, 26, 0.2); }
+      #b-s { left: 170px; top: 1130px; width: 250px; height: 250px; background: #ffffff; box-shadow: 0 22px 44px rgba(90, 55, 35, 0.16); }
+      #b-s .n { font-size: 34px; }
+      #b-s .v { font-size: 116px; }
+      #ring { position: absolute; left: 150px; top: 1110px; width: 290px; height: 290px; border-radius: 50%; border: 5px solid #d97757; }
+
+      #fifth { position: absolute; left: 480px; top: 1196px; height: 124px; padding: 0 46px; border-radius: 30px; background: #0b0b0b; color: #ffffff;
+        display: flex; align-items: center; font-size: 64px; letter-spacing: -0.02em; white-space: nowrap; }
+      #fifth b { font-weight: 700; color: #f2b79a; margin-right: 18px; font-size: 80px; }
+      #src { position: absolute; left: 0; right: 0; top: 1470px; text-align: center; font-size: 28px; color: #5a5450; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <svg id="lines" viewBox="0 0 1080 1920"><path d="M295 1040 C295 1080 295 1100 295 1110" /><path d="M440 1255 L480 1258" /></svg>
+      <div id="brand"><img src="assets/claude-orange.svg" alt="Claude" /><span>Claude</span></div>
+      <div id="title"><span>Sonnet</span><span class="v"> 5.5</span><span class="cur"></span></div>
+
+      <div class="bub" id="b-f"><div class="bi"><img src="assets/hi-fable.png" alt="" /></div><div class="n">Fable 5.1</div><div class="v">$10</div><div class="u">per 1M input tokens</div></div>
+      <div class="bub" id="b-a"><img class="bo" src="assets/openai.svg" alt="" /><div class="n">GPT-6 Astra</div><div class="v">$10</div><div class="u">per 1M input tokens</div></div>
+      <div id="ring"></div>
+      <div class="bub" id="b-s"><div class="n">Sonnet 5.5</div><div class="v">$2</div></div>
+      <div id="fifth"><b>⅕</b>the price</div>
+      <div id="src">Input price per 1M tokens · Claude and OpenAI pricing pages</div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

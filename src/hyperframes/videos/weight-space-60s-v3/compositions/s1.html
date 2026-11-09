@@ -1,0 +1,838 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>/* Weight-Space Short: dark/paper stage, word-synced captions with a Figma-style selection box, blur-morph scenes. */
+@font-face { font-family: "ISerif"; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+#s1-root { position: absolute; inset: 0; overflow: hidden; background: #08080a; color: #f2f2f4; font-family: "Inter", sans-serif; }
+.bg { position: absolute; inset: 0; }
+#bgd { background:
+  radial-gradient(ellipse 72% 52% at 46% 46%, rgba(255,255,255,.045), transparent 70%),
+  linear-gradient(rgba(255,255,255,.016) 1px, transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg, rgba(255,255,255,.016) 1px, transparent 1px) 0 0/48px 48px, #08080a; }
+#bgp { background: radial-gradient(ellipse 80% 55% at 46% 40%, #faf9f5 0%, #eeede8 58%, #e2e1da 100%); opacity: 0; }
+.sc { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform-origin: 490px 900px; }
+.sc canvas { position: absolute; left: 0; top: 0; }
+
+/* captions */
+#caps { position: absolute; left: 60px; top: 290px; width: 860px; z-index: 50; }
+.cap { position: absolute; left: 0; top: 0; width: 860px; text-align: center; font: 500 54px/1.2 "Inter", sans-serif; letter-spacing: -.022em; display: none; color: rgba(255,255,255,.6); }
+.cap.big { top: 600px; font-size: 76px; }
+.w { display: inline-block; margin: 0 .12em; }
+.w.b { color: #fff; font-weight: 700; }
+.w.i { font: italic 400 1.24em/1 "ISerif", serif; letter-spacing: -.012em; color: #fff; }
+.w.on { color: #fff; }
+#caps.paper .cap { color: rgba(20,20,22,.52); }
+#caps.paper .w.b, #caps.paper .w.i, #caps.paper .w.on { color: #111114; }
+.sel { position: relative; display: inline-block; margin: 0 .12em; padding: 0 .14em; }
+.sel .w { position: relative; margin: 0 .06em; color: #fff; font-weight: 700; }
+.sel .w.i { font-weight: 400; }
+#caps.paper .sel .w { color: #111114; }
+.box { position: absolute; inset: 2px 0 0 0; background: rgba(82,134,255,.26); border: 3px solid #5b8cff; border-radius: 6px; opacity: 0; transform-origin: left center; }
+.box::before, .box::after { content: ""; position: absolute; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid #5b8cff; }
+.box::before { left: -9px; top: -9px; } .box::after { right: -9px; bottom: -9px; }
+
+/* shared props */
+.card { position: absolute; background: #0e0e12; border: 1px solid rgba(255,255,255,.09); border-radius: 30px; }
+.pill { position: absolute; left: 490px; transform: translateX(-50%); white-space: nowrap; opacity: 0; display: flex; align-items: center; gap: 12px;
+  padding: 16px 28px; border-radius: 40px; font: 600 30px "Inter", sans-serif; background: #16161b; color: #f2f2f4; border: 1px solid rgba(255,255,255,.1); }
+.pill b { color: #7ea6ff; font-weight: 700; } .pill.white { background: #fff; color: #111; border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+.pill.blue { background: #3f77f5; border: 0; color: #fff; } .pill.green { background: #2fbf57; border: 0; color: #06230f; font-weight: 700; }
+.pill.red { background: #2a1214; border-color: #6d2a2e; color: #ff8d86; }
+.pill.ink { background: #fff; color: #333; border: 1px solid #dcdbd4; }
+.astra { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; pointer-events: none; z-index: 9; }
+.astra svg { width: 40px; height: 40px; margin: -4px 0 0 -4px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.astra span { margin: 26px 0 0 -4px; display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; background: linear-gradient(135deg, #8a4dff, #6a2ff0);
+  color: #fff; font: 600 28px "Inter", sans-serif; white-space: nowrap; box-shadow: 0 8px 26px rgba(116,60,255,.5); }
+.astra img { width: 26px; height: 26px; }
+
+/* net card */
+#net .card { left: 100px; top: 540px; width: 780px; height: 680px; }
+.hdr { position: absolute; left: 34px; right: 34px; top: 26px; display: flex; justify-content: space-between; font: 500 28px "Inter", sans-serif; color: #8f8f98; }
+.hdr b { color: #7ea6ff; font-weight: 600; }
+
+/* browser */
+.brw { position: absolute; left: 90px; top: 530px; width: 800px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12); }
+.bar { height: 54px; background: #1a1a1f; display: flex; align-items: center; gap: 9px; padding: 0 20px; }
+.bar i { width: 13px; height: 13px; border-radius: 50%; background: #4b4b53; }
+.bar span { margin-left: 14px; flex: 1; background: #0e0e12; color: #a9a9b2; font: 500 22px "Inter", sans-serif; padding: 7px 18px; border-radius: 16px; }
+.vp { position: relative; height: 590px; overflow: hidden; background: #fff; }
+.pg { position: absolute; left: 0; top: 0; width: 800px; }
+.pg img { display: block; width: 800px; }
+.hl { position: absolute; background: #ffe34d; mix-blend-mode: multiply; transform-origin: left center; transform: scaleX(0); border-radius: 4px; }
+
+/* orb */
+#orb { position: absolute; left: 385px; top: 530px; width: 210px; height: 210px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 30%, #c3a4ff 0%, #8450f5 38%, #4d1fc4 72%, #2c0f85 100%); box-shadow: 0 0 90px rgba(126,70,255,.65), inset 0 -18px 40px rgba(18,0,70,.6); display: flex; align-items: center; justify-content: center; }
+#orb img { width: 96px; height: 96px; opacity: .95; }
+#astlbl { position: absolute; left: 490px; top: 768px; transform: translateX(-50%); font: 600 30px "Inter", sans-serif; color: #e6e0ff; white-space: nowrap; }
+.lbl { position: absolute; font: 500 28px "Inter", sans-serif; color: #8f8f98; white-space: nowrap; }
+
+/* qwen */
+.qw { position: absolute; left: 490px; top: 800px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font: 600 32px "Inter", sans-serif; color: #f2f2f4; white-space: nowrap; }
+.tile { width: 62px; height: 62px; border-radius: 16px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.tile img { width: 44px; height: 44px; }
+.chipw { position: absolute; left: 0; top: 0; padding: 12px 22px; border-radius: 20px; background: #fff; color: #111; font: 600 28px "Inter", sans-serif; white-space: nowrap; opacity: 0; box-shadow: 0 8px 22px rgba(0,0,0,.4); }
+.tb { position: absolute; left: 130px; top: 1230px; width: 720px; }
+.tb .row { display: flex; justify-content: space-between; font: 500 28px "Inter", sans-serif; color: #8f8f98; margin-bottom: 12px; } .tb .row b { color: #f2f2f4; font-weight: 600; }
+.tb .tr { height: 14px; border-radius: 7px; background: #1d1d23; overflow: hidden; } .tb .tr i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #ffae3d, #f0473c); transform-origin: left center; }
+
+/* gauge */
+#gv { position: absolute; left: 90px; top: 760px; width: 800px; text-align: center; font: 800 170px/1 "Inter", sans-serif; letter-spacing: -.04em; color: #fff; }
+#gl { position: absolute; left: 90px; top: 700px; width: 800px; text-align: center; font: 600 30px "Inter", sans-serif; letter-spacing: .06em; color: #8f8f98; }
+#gq { position: absolute; left: 490px; top: 952px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font: 600 28px "Inter", sans-serif; color: #c9c9d1; white-space: nowrap; }
+#gq .tile { width: 42px; height: 42px; border-radius: 11px; } #gq .tile img { width: 30px; height: 30px; }
+
+/* game */
+#gpan { position: absolute; left: 130px; top: 880px; width: 720px; height: 500px; border-radius: 24px; background: #06060a; overflow: hidden; box-shadow: 0 26px 60px rgba(0,0,0,.35); }
+#gpan .top { position: absolute; left: 24px; right: 24px; top: 16px; display: flex; justify-content: space-between; align-items: center; color: #fff; font: 700 30px "Inter", sans-serif; z-index: 2; }
+#gpan .top small { font: 600 24px "Inter", sans-serif; letter-spacing: .14em; color: #8f8f98; margin-right: 12px; }
+#gpan .top em { font: 600 26px "Inter", sans-serif; font-style: normal; color: #d9ccff; background: rgba(122,70,255,.22); padding: 7px 14px; border-radius: 14px; display: flex; gap: 8px; align-items: center; }
+#gpan .top em img { width: 22px; height: 22px; }
+#b517 { position: absolute; left: 130px; top: 1030px; width: 720px; text-align: center; font: 800 210px/1 "Inter", sans-serif; letter-spacing: -.03em; color: #fff; opacity: 0; text-shadow: 0 0 34px #ffcf6a, 0 0 90px #ff9d2e; }
+#tagz { position: absolute; left: 0; top: 0; padding: 12px 24px; border-radius: 22px; background: #111; color: #fff; font: 600 28px "Inter", sans-serif; white-space: nowrap; opacity: 0; }
+
+/* bars */
+.barv { position: absolute; bottom: 650px; width: 260px; border-radius: 16px 16px 0 0; transform-origin: bottom center; }
+#ba { left: 150px; height: 620px; background: linear-gradient(#a06bff, #6a2ff0); }
+#bb { left: 570px; height: 30px; background: #55554f; transform: scaleY(0); }
+#bl { position: absolute; left: 100px; top: 1270px; width: 780px; height: 3px; background: #c9c8c0; }
+.cn { position: absolute; width: 360px; text-align: center; color: #1a1a1c; font: 700 30px "Inter", sans-serif; top: 1286px; } .cn small { display: block; font: 500 28px "Inter", sans-serif; color: #77776f; margin-top: 6px; }
+#na { position: absolute; left: 100px; top: 530px; width: 360px; text-align: center; font: 800 100px/1 "Inter", sans-serif; letter-spacing: -.03em; color: #6a2ff0; }
+#nb { position: absolute; left: 520px; top: 1130px; width: 360px; text-align: center; font: 800 100px/1 "Inter", sans-serif; letter-spacing: -.03em; color: #33332f; opacity: 0; }
+
+/* program */
+#prg .card { left: 100px; top: 560px; width: 780px; height: 640px; }
+.sw { position: absolute; left: 0; right: 0; top: 74px; display: flex; justify-content: center; align-items: center; gap: 26px; font: 500 58px "Inter", sans-serif; color: #8f8f98; }
+.sw .a { padding: 14px 40px; border-radius: 50px; background: #1d1d23; } .sw .c { padding: 10px 50px 16px; border-radius: 50px; background: #39e06a; color: #06230f; font: italic 400 76px/1 "ISerif", serif; box-shadow: 0 0 50px rgba(57,224,106,.4); }
+.rw { position: absolute; left: 0; right: 0; height: 110px; display: flex; align-items: center; gap: 20px; padding: 0 34px; font: 600 31px "Inter", sans-serif; color: #e6e6ea; border-top: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
+.rw u { text-decoration: none; font: 700 24px "Inter", sans-serif; padding: 7px 14px; border-radius: 12px; background: #24242b; color: #a9a9b2; }
+.rw.n { background: rgba(57,224,106,.1); } .rw.n u { background: #39e06a; color: #06230f; }
+.ft { position: absolute; left: 34px; bottom: 26px; font: 500 28px "Inter", sans-serif; color: #6f6f78; }
+
+/* cta */
+#cc { left: 100px; top: 560px; width: 780px; height: 640px; }
+#cc h4 { position: absolute; left: 36px; top: 30px; font: 700 36px "Inter", sans-serif; color: #fff; }
+.pin { position: absolute; left: 24px; right: 24px; top: 104px; height: 262px; border-radius: 20px; padding: 20px 20px; }
+.pinby { display: flex; gap: 10px; align-items: center; font: 500 28px "Inter", sans-serif; color: #a9a9b2; margin-left: 92px; }
+.pinby svg { width: 24px; height: 24px; }
+.av { position: absolute; left: 20px; top: 56px; width: 74px; height: 74px; border-radius: 50%; background: #fff; color: #0a0a0a; font: 800 44px/70px "Inter", sans-serif; text-align: center; }
+.cmt { margin: 10px 0 0 92px; font: 500 30px/1.34 "Inter", sans-serif; color: #f2f2f4; }
+.cmt b { display: block; font-weight: 600; color: #a9a9b2; font-size: 28px; margin-bottom: 4px; }
+.cmt a { color: #6ea8ff; display: block; font-size: 29px; font-weight: 600; }
+.sk { position: absolute; left: 44px; height: 22px; border-radius: 11px; background: #1d1d23; }
+#ring3 { position: absolute; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 4px solid #7ea6ff; opacity: 0; }
+
+/* v2: beats that follow the reference */
+#mark { position: absolute; left: 60px; top: 1660px; width: 860px; text-align: center; font: 500 34px "Inter", sans-serif; color: rgba(255,255,255,.42); z-index: 40; }
+#mark.paper { color: rgba(20,20,22,.5); }
+.cap { line-height: 1.16; }
+.hbox { position: absolute; background: rgba(82,134,255,.18); border: 3px solid #4f80f5; border-radius: 5px; opacity: 0; }
+.hbox::before, .hbox::after { content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid #4f80f5; }
+.hbox::before { left: -8px; top: -8px; } .hbox::after { right: -8px; bottom: -8px; }
+#orb .dash { width: 96px; height: 13px; border-radius: 7px; background: #fff; box-shadow: 0 0 22px rgba(255,255,255,.75); }
+#astlbl { display: flex; align-items: center; gap: 12px; } #astlbl i { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; } #astlbl img { width: 28px; height: 28px; }
+#bk { position: absolute; left: 240px; top: 846px; width: 500px; height: 118px; border-radius: 26px; background: #fff; color: #111; display: flex; align-items: center; gap: 20px; padding: 0 24px; opacity: 0; box-shadow: 0 16px 40px rgba(0,0,0,.5); z-index: 5; }
+#bk canvas { position: static; width: 84px; height: 84px; border-radius: 14px; }
+#bk div { flex: 1; font: 500 26px/1 "Inter", sans-serif; color: #66666e; } #bk div b { display: block; margin-top: 2px; font: italic 400 58px/1 "ISerif", serif; color: #111; }
+#bk em { font: 700 34px "Inter", sans-serif; font-style: normal; color: #1fae4a; }
+#six { position: absolute; left: 640px; top: 548px; padding: 12px 26px; border-radius: 34px; background: linear-gradient(135deg, #ffcf5c, #f4a92a); color: #2a1a00; font: 800 52px "Inter", sans-serif; opacity: 0; display: flex; align-items: baseline; gap: 8px; box-shadow: 0 0 44px rgba(255,190,70,.5); }
+#six small { font: 700 26px "Inter", sans-serif; }
+#ncov { position: absolute; left: 0; width: 800px; background: #fff; }
+.sw .a { position: relative; } .sw .a::after { content: ""; position: absolute; left: 22px; right: 22px; top: 50%; height: 6px; border-radius: 3px; background: #ff6b61; transform: scaleX(var(--k, 0)); transform-origin: left center; }
+.rw.st { color: #ff8d86; text-decoration: line-through; text-decoration-thickness: 3px; }
+#prof { position: absolute; left: 100px; top: 620px; width: 780px; height: 232px; }
+#prof .av { left: 28px; top: 26px; width: 104px; height: 104px; font: 800 62px/98px "Inter", sans-serif; }
+#prof h5 { position: absolute; left: 156px; top: 28px; font: 700 40px "Inter", sans-serif; color: #fff; } #prof p { position: absolute; left: 156px; top: 80px; font: 500 28px "Inter", sans-serif; color: #a9a9b2; white-space: nowrap; }
+#sub { position: absolute; left: 28px; right: 28px; top: 150px; height: 62px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font: 700 30px "Inter", sans-serif; background: #3f77f5; color: #fff; }
+#sub.done { background: #24242b; color: #d9d9df; }
+#cm { position: absolute; left: 100px; top: 870px; width: 780px; height: 450px; opacity: 0; }
+#cm h6 { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font: 700 30px "Inter", sans-serif; color: #fff; }
+#mine, #rep { position: absolute; left: 32px; right: 32px; opacity: 0; display: flex; gap: 16px; align-items: flex-start; color: #e6e6ea; font: 500 28px "Inter", sans-serif; }
+#mine { top: 196px; } #rep { top: 276px; } #mine u { text-decoration: none; padding: 4px 16px; border-radius: 10px; background: #fff; color: #111; font-weight: 800; } .sm { width: 46px; height: 46px; flex: none; border-radius: 50%; background: #2c2c34; color: #cfcfd6; text-align: center; font: 700 26px/46px "Inter", sans-serif; } .sm.me { background: #fff; color: #0a0a0a; font-weight: 800; }
+#inp { position: absolute; left: 24px; right: 24px; bottom: 22px; height: 70px; border-radius: 35px; background: #1b1b21; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; font: 600 30px "Inter", sans-serif; color: #fff; }
+#inp i { width: 46px; height: 46px; border-radius: 50%; background: #3f77f5; }
+#ban { position: absolute; left: 100px; top: 500px; width: 780px; height: 104px; opacity: 0; display: flex; align-items: center; gap: 18px; padding: 0 22px; }
+#ban .sm { width: 62px; height: 62px; font-size: 36px; line-height: 62px; } #ban p { font: 600 28px/1.25 "Inter", sans-serif; color: #fff; white-space: nowrap; overflow: hidden; } #ban p span { display: block; color: #6ea8ff; font-weight: 500; }
+</style>
+      <div id="s1-root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="45.9" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="bgd" class="bg"></div>
+        <div id="bgp" class="bg"></div>
+
+        <div id="net" class="sc"><div class="card"><div class="hdr"><span>neural network</span><b>weights = the lines</b></div></div><canvas id="cNet"></canvas><div class="astra" id="aNet"></div></div>
+
+        <div id="blog" class="sc"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>rikiyat.github.io/blog/weight-space-programming</span></div>
+          <div class="vp"><div class="pg" id="pg1"><img src="assets/img/blog-top.png" alt="" /><div class="hl" id="h1" style="left:168px;top:42px;width:419px;height:46px"></div><div class="hl" id="h2" style="left:468px;top:100px;width:302px;height:62px"></div></div></div></div></div>
+
+        <div id="tld" class="sc"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>rikiyat.github.io/blog/weight-space-programming</span></div>
+          <div class="vp"><div class="pg" id="pg3"><img src="assets/img/blog-tldr.png" alt="" /><div class="hbox" id="hq" style="left:296px;top:27px;width:152px;height:40px"></div><div class="hl" id="h5" style="left:225px;top:147px;width:236px;height:34px"></div><div class="hl" id="h6" style="left:597px;top:30px;width:80px;height:34px"></div><div class="hl" id="h7" style="left:53px;top:69px;width:96px;height:34px"></div></div></div></div></div>
+
+        <div id="val" class="sc"><canvas id="cVal"></canvas>
+          <div class="pill" id="pSteps" style="left:290px;top:530px">gradient steps <b id="nSteps">1</b></div>
+          <div class="pill" id="pRep" style="left:690px;top:530px">repeat millions of times</div>
+          <div class="pill green" id="pLow" style="top:1320px">lowest loss</div></div>
+
+        <div id="wts" class="sc"><canvas id="cW"></canvas><div id="orb"><div class="dash"></div></div><div id="astlbl"><i><img src="assets/img/openai-black.svg" alt="" /></i>GPT-6 Astra</div>
+          <div class="lbl" id="lRaw" style="left:130px;top:836px">raw weights · 17,253 numbers</div>
+          <div id="bk"><canvas id="cBk" width="84" height="84"></canvas><div>it plays<b>Breakout</b></div><em>99%</em></div>
+          <div class="astra" id="aW"></div></div>
+
+        <div id="rng" class="sc"><canvas id="cR"></canvas><div class="qw"><div class="tile"><img src="assets/img/qwen-color.svg" alt="" /></div>Qwen3.5-0.8B</div>
+          <div class="chipw" id="k0">Wait…</div><div class="chipw" id="k1">let me re-check</div><div class="chipw" id="k2">Wait…</div><div class="chipw" id="k3">check again…</div>
+          <div class="tb"><div class="row"><span>tokens used</span><b id="nTok">0 / 32,768</b></div><div class="tr"><i id="fTok"></i></div></div>
+          <div class="pill red" id="pLim" style="top:1320px">93% of answers hit the limit</div></div>
+
+        <div id="dot" class="sc"><canvas id="cD"></canvas>
+          <div class="pill" id="pD1" style="top:1300px"><b>0.016%</b> = 1.6 dots in every 10,000</div>
+          <div class="pill blue" id="pD2" style="top:1300px">131,072 of 0.8B weights changed</div></div>
+
+        <div id="gau" class="sc"><canvas id="cG"></canvas><div id="gl">MATH-500</div><div id="gv">0%</div>
+          <div id="gq"><div class="tile"><img src="assets/img/qwen-color.svg" alt="" /></div>Qwen3.5-0.8B</div>
+          <div id="six">6×<small>better</small></div></div>
+
+        <div id="zn" class="sc"><canvas id="cZ"></canvas><div id="tagz">every weight starts at 0</div><div class="astra" id="aZ"></div></div>
+
+        <div id="gam" class="sc">
+          <div class="pill ink" id="pNo" style="top:790px">✕ no data &nbsp; ✕ no training &nbsp; ✕ no practice games</div>
+          <div id="gpan"><div class="top"><span><small>SCORE</small><span id="nSc">0</span></span><em><img src="assets/img/openai.svg" alt="" />weights by GPT-6 Astra</em></div><canvas id="cB" width="720" height="500"></canvas></div>
+          <div id="b517">517</div></div>
+
+        <div id="bar" class="sc"><div id="ba" class="barv"></div><div id="bb" class="barv"></div><div id="bl"></div>
+          <div id="na">517</div><div id="nb">25</div>
+          <div class="cn" style="left:100px">written by GPT-6 Astra<small>0 training steps</small></div>
+          <div class="cn" style="left:520px">trained normally<small>PPO</small></div>
+          <div class="pill white" id="pStp" style="left:700px;top:1040px"><span id="nStp">0</span> steps</div></div>
+
+        <div id="nxt" class="sc"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>rikiyat.github.io/blog/weight-space-programming</span></div>
+          <div class="vp" style="height:450px"><div class="pg" id="pg2"><img src="assets/img/blog-next.png" alt="" /><div class="hl" id="h3" style="left:57px;top:172px;width:428px;height:36px"></div><div id="ncov" style="top:112px;height:340px"></div></div></div></div></div>
+
+        <div id="prg" class="sc"><div class="card"><div class="sw"><span class="a" id="swa">train</span><span id="arw">→</span><span class="c" id="swc">program</span></div>
+          <div class="rw" id="rToday" style="top:250px"><u>today</u>Train weights for millions of steps</div>
+          <div class="rw n" id="rNext" style="top:360px"><u>next</u>Write the weights directly</div>
+          <div class="ft">Weight-Space Programming · MIT CSAIL</div></div></div>
+
+        <div id="cta" class="sc">
+          <div id="ban" class="card"><div class="sm me">;</div><p>@codenik replied: here's the paper<span>rikiyat.github.io/blog/weight-space-pro…</span></p></div>
+          <div id="prof" class="card"><div class="av">;</div><h5>Code Nik</h5><p>@codenik · coding and AI, explained</p><div id="sub">Subscribe</div></div>
+          <div id="cm" class="card"><h6>Comments</h6>
+            <div class="sk" style="top:84px;width:300px"></div><div class="sk" style="top:124px;width:520px"></div>
+            <div id="mine"><div class="sm">Y</div><u>MIT</u></div>
+            <div id="rep"><div class="sm me">;</div><span>Sent! Check your replies</span></div>
+            <div id="inp"><span id="typed"></span><i></i></div></div>
+          <div class="astra" id="aC"></div><div id="ring3"></div></div>
+
+        <div id="mark">@codenik</div>
+        <div id="caps"></div>
+        <audio id="s1-vo" src="assets/voice/s1.wav" data-start="0.15" data-duration="44.236" data-track-index="10" data-volume="1" data-audio-group="voiceover"></audio>
+        <audio id="s1-sfx" src="assets/sfx/s1.wav" data-start="0" data-duration="45.900" data-track-index="12" data-volume="1" data-audio-group="sfx"></audio>
+      </div>
+
+      <script>
+        /* Rate Limiter explained: shared runtime helpers (inlined into every section by build/assemble.py).
+   Everything that changes every frame (particle titles, counters, buckets) is a pure function of the
+   section time t, drawn from one proxy "clock" tween, so seeking anywhere renders the same frame. */
+window.RL = window.RL || (function () {
+  const BLUE = "#0A84FF";
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const E = {
+    lin: (p) => p,
+    o2: (p) => 1 - (1 - p) * (1 - p),
+    o3: (p) => 1 - Math.pow(1 - p, 3),
+    o4: (p) => 1 - Math.pow(1 - p, 4),
+    io2: (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2),
+    io3: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+    i2: (p) => p * p,
+  };
+
+  function rng(seed) {
+    let s = (seed * 2654435761) >>> 0 || 1;
+    return () => {
+      s ^= s << 13; s >>>= 0;
+      s ^= s >> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  // keys: [[t, value, ease?], ...] -> value at time t (holds the ends)
+  function keys(ks, t) {
+    if (t <= ks[0][0]) return ks[0][1];
+    for (let i = 1; i < ks.length; i++) {
+      if (t < ks[i][0]) {
+        const [t0, v0] = ks[i - 1];
+        const [t1, v1, ease] = ks[i];
+        return lerp(v0, v1, (E[ease || "io2"])((t - t0) / (t1 - t0)));
+      }
+    }
+    return ks[ks.length - 1][1];
+  }
+
+  // ---- word cues from the section's whisper words -------------------------------------
+  const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9.']/g, "").replace(/\.$/, "");
+  function cues(words, offset) {
+    const toks = words.map((w) => ({ t: w.start + offset, e: w.end + offset, n: norm(w.text) }));
+    function find(phrase, after) {
+      const q = phrase.split(/\s+/).map(norm);
+      for (let i = 0; i < toks.length; i++) {
+        if (toks[i].t < (after || 0) - 0.001) continue;
+        if (q.every((x, k) => toks[i + k] && toks[i + k].n === x)) return [toks[i].t, toks[i + q.length - 1].e];
+      }
+      throw new Error("cue not found: '" + phrase + "' after " + after);
+    }
+    const at = (phrase, after) => find(phrase, after)[0];
+    at.end = (phrase, after) => find(phrase, after)[1];
+    return at;
+  }
+
+  // ---- icons (24x24, stroke) ---------------------------------------------------------
+  const P = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.8"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    server: '<rect x="4" y="4" width="16" height="7" rx="1.8"/><rect x="4" y="13" width="16" height="7" rx="1.8"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+    db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>',
+    x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4.2M12 17.2h.01"/>',
+    bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M15.5 7.5l2.5 2.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.7 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.7-3.8-9S9.4 5.6 12 3z"/>',
+    id: '<rect x="3" y="5" width="18" height="14" rx="2.2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10h4M14.5 13.5h3"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    code: '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/>',
+    ff: '<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>',
+    replay: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
+    drop: '<path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.2 5.5-9.8z"/>',
+    file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/>',
+    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+    question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8M12 17.2h.01"/>',
+    terminal: '<rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M7 9l3 3-3 3M12.5 15H17"/>',
+    queue: '<rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/>',
+  };
+  const svg = (name, sw) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round">${P[name] || ""}</svg>`;
+  function icons(root) {
+    root.querySelectorAll("[data-i]").forEach((el) => {
+      el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-i"), el.getAttribute("data-sw")));
+    });
+  }
+
+  // ---- particle (dot-matrix) titles ----------------------------------------------------
+  // add({ text, x, y, size, weight, step, r, seed, tIn, inDur, tOut, outDur, blue, align })
+  function sample(o) {
+    const c = document.createElement("canvas");
+    const g = c.getContext("2d");
+    const font = `${o.weight || 800} ${o.size}px ${o.font || "Inter"}`;
+    g.font = font;
+    if (o.ls != null) g.letterSpacing = o.ls + "px";
+    const w = Math.ceil(g.measureText(o.text).width) + 24;
+    const h = Math.ceil(o.size * 1.35);
+    c.width = w; c.height = h;
+    g.font = font;
+    if (o.ls != null) g.letterSpacing = o.ls + "px";
+    g.textBaseline = "middle";
+    g.fillStyle = "#fff";
+    g.fillText(o.text, 12, h / 2 + o.size * 0.04);
+    const data = g.getImageData(0, 0, w, h).data;
+    const pts = [];
+    const st = o.step;
+    for (let y = st / 2; y < h; y += st) {
+      for (let x = st / 2; x < w; x += st) {
+        if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 120) pts.push([x - w / 2, y - h / 2]);
+      }
+    }
+    return { pts, w, h };
+  }
+
+  function Particles(canvas) {
+    const ctx = canvas.getContext("2d");
+    canvas.width = 1080; canvas.height = 1920;
+    const titles = [];
+    const extra = [];
+    function add(o) {
+      o = Object.assign({ weight: 800, step: 8, r: 2.7, seed: 7, inDur: 1.1, outDur: 0.8, blue: 0.1, dim: 0.22, spread: 1, drift: 1 }, o);
+      const s = sample(o);
+      const R = rng(o.seed);
+      const ax = o.align === "left" ? o.x + s.w / 2 : o.x;
+      const sx = (s.w * 0.45 + 160) * o.spread, sy = (o.size * 0.9 + 60) * o.spread;
+      o.dots = s.pts.map(([px, py]) => {
+        const k = R();
+        return {
+          x: ax + px, y: o.y + py,
+          ox: (R() - 0.5) * 2 * sx, oy: (R() - 0.5) * 2 * sy,
+          d: R() * 0.55 + ((px + s.w / 2) / s.w) * 0.25,
+          vx: (110 + R() * 300) * o.drift, vy: (R() - 0.5) * 140,
+          od: R(),
+          c: k < o.blue ? BLUE : k < o.blue + o.dim ? "#6e6e6e" : "#dedede",
+          ph: R() * 6.283,
+          rr: o.r * (0.85 + R() * 0.3),
+        };
+      });
+      titles.push(o);
+      return o;
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const f of extra) f(ctx, t);
+      for (const o of titles) {
+        if (t < o.tIn) continue;
+        if (o.tOut != null && t > o.tOut + o.outDur) continue;
+        const ind = o.inDur;
+        for (const d of o.dots) {
+          const p = clamp01((t - o.tIn - d.d * ind * 0.45) / (ind * 0.55));
+          if (p <= 0) continue;
+          const e = E.o4(p);
+          let x = d.x + d.ox * (1 - e), y = d.y + d.oy * (1 - e);
+          let a = Math.min(1, p * 1.6) * (0.8 + 0.2 * Math.sin(t * 3.2 + d.ph));
+          let r = d.rr * (1 + (1 - e) * 0.9);
+          if (o.tOut != null && t > o.tOut) {
+            const q = clamp01((t - o.tOut - d.od * o.outDur * 0.4) / (o.outDur * 0.6));
+            const qe = q * q;
+            x += d.vx * qe; y += d.vy * qe;
+            a *= 1 - q;
+          }
+          if (a <= 0.01) continue;
+          ctx.globalAlpha = a;
+          ctx.fillStyle = d.c;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    return { add, draw, ctx, extra };
+  }
+
+  // ---- scene: one clock drives every per-frame binding ----------------------------------
+  function scene(D) {
+    const binds = [];
+    return {
+      bind(fn) { binds.push(fn); },
+      text(el, ks, fmt) { binds.push((t) => { el.textContent = fmt(keys(ks, t)); }); },
+      attach(tl) {
+        const clock = { t: 0 };
+        const run = () => { for (const f of binds) f(clock.t); };
+        tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: run, immediateRender: false }, 0);
+        run();
+      },
+    };
+  }
+
+  // a request dot travelling a straight hop: fades in at a, out at b
+  function hop(tl, el, a, b, t, dur, ease) {
+    tl.fromTo(el, { x: a[0], y: a[1], opacity: 0 }, { x: b[0], y: b[1], duration: dur, ease: ease || "power1.inOut", immediateRender: false }, t);
+    tl.to(el, { opacity: 1, duration: Math.min(0.08, dur / 4) }, t);
+    tl.to(el, { opacity: 0, duration: Math.min(0.1, dur / 4) }, t + dur - Math.min(0.1, dur / 4));
+  }
+
+  // tokens bucket on a canvas: outline + up to `cap` balls (fraction = pie)
+  function bucket(ctx, o, tokens, alpha) {
+    const { cx, top, wTop, wBot, h } = o;
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = "#e8e8e8";
+    ctx.lineWidth = 4;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - wTop / 2 - 10, top); ctx.lineTo(cx + wTop / 2 + 10, top);
+    ctx.stroke();
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - wTop / 2, top);
+    ctx.lineTo(cx - wBot / 2, top + h - 14);
+    ctx.quadraticCurveTo(cx - wBot / 2 + 1, top + h, cx - wBot / 2 + 16, top + h);
+    ctx.lineTo(cx + wBot / 2 - 16, top + h);
+    ctx.quadraticCurveTo(cx + wBot / 2 - 1, top + h, cx + wBot / 2, top + h - 14);
+    ctx.lineTo(cx + wTop / 2, top);
+    ctx.stroke();
+    if (o.handle !== false) {
+      ctx.setLineDash([2, 10]);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#5a5a5a";
+      ctx.beginPath();
+      ctx.ellipse(cx, top, wTop / 2 - 8, h * 0.33, 0, Math.PI, 2 * Math.PI);
+      ctx.stroke();
+    }
+    if (o.maxLine) {
+      ctx.setLineDash([7, 8]);
+      ctx.strokeStyle = "#8a8a8a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - wTop / 2 + 8, top + 22); ctx.lineTo(cx + wTop / 2 - 8, top + 22);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // balls, bottom-up rows
+    const br = o.ball || 12, pitch = br * 2 + 5;
+    const n = Math.max(0, tokens);
+    let left = n;
+    let row = 0;
+    ctx.fillStyle = o.ballColor || "#f2f2f2";
+    while (left > 0 && row < 40) {
+      const y = top + h - 12 - br - row * pitch;
+      const fr = (top + h - y) / h;
+      const wAt = wBot + (wTop - wBot) * fr - 30;
+      const per = Math.max(1, Math.floor(wAt / pitch));
+      const cnt = Math.min(per, Math.ceil(left));
+      const x0 = cx - ((per - 1) * pitch) / 2;
+      for (let i = 0; i < cnt; i++) {
+        const v = Math.min(1, left - i);
+        const x = x0 + i * pitch;
+        ctx.beginPath();
+        if (v >= 0.999) ctx.arc(x, y, br, 0, 6.2832);
+        else { ctx.moveTo(x, y); ctx.arc(x, y, br, -Math.PI / 2, -Math.PI / 2 + v * 6.2832); ctx.closePath(); }
+        ctx.fill();
+      }
+      left -= cnt;
+      row++;
+    }
+    ctx.restore();
+  }
+
+  // point on a parabola-like arc from a to b peaking `lift` px above the higher end
+  function arc(a, b, p, lift) {
+    const x = lerp(a[0], b[0], p);
+    const y = lerp(a[1], b[1], p) - Math.sin(Math.PI * p) * lift;
+    return [x, y];
+  }
+
+  // request dots flying straight hops on the canvas: [{ a:[x,y], b:[x,y], t, d, c? }]
+  function flights(list) {
+    return (ctx, t) => {
+      for (const f of list) {
+        const p = (t - f.t) / f.d;
+        if (p < 0 || p > 1) continue;
+        const e = f.ease ? E[f.ease](p) : p;
+        const x = lerp(f.a[0], f.b[0], e), y = lerp(f.a[1], f.b[1], e);
+        ctx.globalAlpha = Math.min(1, p * 8, (1 - p) * (f.hold ? 1e9 : 8));
+        ctx.fillStyle = f.c || BLUE;
+        ctx.shadowColor = f.c || BLUE;
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.arc(x, y, f.r || 8, 0, 6.2832);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      ctx.globalAlpha = 1;
+    };
+  }
+  // dotted connector on the canvas
+  function dotline(ctx, a, b, alpha, color, gap) {
+    if (alpha <= 0) return;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = Math.max(1, Math.floor(L / (gap || 13)));
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color || "#3c3c3c";
+    for (let i = 0; i <= n; i++) {
+      ctx.beginPath();
+      ctx.arc(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n), 1.9, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  // 0..1 visibility window with fades
+  const win = (t, a, b, fi, fo) => Math.min(clamp01((t - a) / (fi || 0.3)), clamp01((b - t) / (fo || 0.3)));
+
+  return { BLUE, E, rng, keys, cues, icons, svg, Particles, scene, hop, bucket, arc, clamp01, lerp, flights, dotline, win };
+})();
+
+        (function () {
+          const D = 45.9, VO = 0.15;
+          const WORDS = [{"text":"There's","start":0.0,"end":0.32},{"text":"a","start":0.32,"end":0.4},{"text":"new","start":0.4,"end":0.64},{"text":"MIT","start":0.64,"end":1.12},{"text":"research","start":1.36,"end":1.68},{"text":"paper","start":1.68,"end":1.92},{"text":"called","start":1.92,"end":2.24},{"text":"Weight","start":2.24,"end":2.56},{"text":"Space","start":2.72,"end":3.2},{"text":"Programming,","start":3.2,"end":3.76},{"text":"and","start":3.76,"end":3.92},{"text":"it","start":3.92,"end":4.08},{"text":"shows","start":4.08,"end":4.32},{"text":"an","start":4.32,"end":4.48},{"text":"AI","start":4.48,"end":4.88},{"text":"can","start":4.88,"end":5.04},{"text":"write","start":5.04,"end":5.2},{"text":"another","start":5.2,"end":5.52},{"text":"AI's","start":5.52,"end":6.0},{"text":"weights","start":6.0,"end":6.32},{"text":"without","start":6.4,"end":6.64},{"text":"any","start":6.64,"end":6.88},{"text":"training.","start":6.88,"end":7.36},{"text":"Normally","start":7.36,"end":7.84},{"text":"every","start":7.92,"end":8.16},{"text":"model","start":8.16,"end":8.48},{"text":"is","start":8.48,"end":8.56},{"text":"trained","start":8.56,"end":8.88},{"text":"with","start":8.88,"end":9.04},{"text":"gradient","start":9.04,"end":9.6},{"text":"descent,","start":9.6,"end":10.24},{"text":"but","start":10.24,"end":10.48},{"text":"here","start":10.48,"end":10.64},{"text":"an","start":10.8,"end":10.96},{"text":"LLM","start":10.96,"end":11.6},{"text":"just","start":11.6,"end":11.76},{"text":"reads","start":11.76,"end":12.08},{"text":"the","start":12.08,"end":12.16},{"text":"raw","start":12.16,"end":12.48},{"text":"numbers,","start":12.48,"end":12.96},{"text":"figures","start":13.12,"end":13.52},{"text":"out","start":13.52,"end":13.68},{"text":"what","start":13.68,"end":13.84},{"text":"they","start":13.84,"end":14.0},{"text":"do,","start":14.0,"end":14.24},{"text":"and","start":14.24,"end":14.48},{"text":"edits","start":14.48,"end":14.88},{"text":"them","start":14.88,"end":15.04},{"text":"directly.","start":15.04,"end":15.68},{"text":"They","start":15.68,"end":15.92},{"text":"gave","start":15.92,"end":16.08},{"text":"it","start":16.08,"end":16.24},{"text":"a","start":16.24,"end":16.32},{"text":"small","start":16.32,"end":16.56},{"text":"Quen","start":16.56,"end":17.04},{"text":"model","start":17.12,"end":17.44},{"text":"stuck","start":17.44,"end":17.68},{"text":"in","start":17.68,"end":17.76},{"text":"reasoning","start":17.76,"end":18.24},{"text":"loops.","start":18.24,"end":18.8},{"text":"And","start":18.8,"end":18.96},{"text":"by","start":18.96,"end":19.12},{"text":"changing","start":19.12,"end":19.6},{"text":"just","start":19.6,"end":19.84},{"text":"0.016%","start":19.84,"end":21.44},{"text":"of","start":21.6,"end":21.68},{"text":"its","start":21.68,"end":21.92},{"text":"weights,","start":21.92,"end":22.48},{"text":"its","start":22.48,"end":22.64},{"text":"math","start":22.8,"end":23.12},{"text":"score","start":23.12,"end":23.44},{"text":"jumped","start":23.44,"end":23.84},{"text":"from","start":23.84,"end":24.0},{"text":"8%","start":24.0,"end":24.48},{"text":"to","start":24.64,"end":24.8},{"text":"48%.","start":24.8,"end":25.84},{"text":"But","start":25.84,"end":26.0},{"text":"here's","start":26.0,"end":26.32},{"text":"the","start":26.32,"end":26.4},{"text":"wild","start":26.4,"end":26.72},{"text":"part.","start":26.72,"end":27.2},{"text":"Starting","start":27.2,"end":27.52},{"text":"from","start":27.52,"end":27.68},{"text":"all","start":27.68,"end":27.92},{"text":"zeros,","start":27.92,"end":28.48},{"text":"it","start":28.48,"end":28.56},{"text":"wrote","start":28.56,"end":28.8},{"text":"a","start":28.8,"end":28.88},{"text":"breakout","start":28.88,"end":29.2},{"text":"playing","start":29.36,"end":29.68},{"text":"network","start":29.68,"end":30.08},{"text":"from","start":30.08,"end":30.24},{"text":"scratch","start":30.24,"end":30.64},{"text":"that","start":30.64,"end":30.8},{"text":"scored","start":30.8,"end":31.12},{"text":"517,","start":31.12,"end":32.4},{"text":"while","start":32.4,"end":32.64},{"text":"a","start":32.64,"end":32.8},{"text":"normally","start":32.8,"end":33.28},{"text":"trained","start":33.28,"end":33.68},{"text":"model,","start":33.68,"end":34.16},{"text":"after","start":34.16,"end":34.48},{"text":"500","start":34.48,"end":34.96},{"text":"million","start":34.96,"end":35.28},{"text":"steps,","start":35.28,"end":35.76},{"text":"scored","start":35.76,"end":36.24},{"text":"25.","start":36.24,"end":37.12},{"text":"It's","start":37.12,"end":37.36},{"text":"still","start":37.44,"end":37.68},{"text":"early,","start":37.68,"end":38.08},{"text":"but","start":38.08,"end":38.24},{"text":"we","start":38.24,"end":38.4},{"text":"might","start":38.4,"end":38.56},{"text":"soon","start":38.56,"end":38.8},{"text":"program","start":38.8,"end":39.04},{"text":"models","start":39.2,"end":39.6},{"text":"instead","start":39.6,"end":39.84},{"text":"of","start":39.84,"end":40.0},{"text":"training","start":40.0,"end":40.4},{"text":"them.","start":40.4,"end":40.8},{"text":"So","start":40.8,"end":41.12},{"text":"comment","start":41.28,"end":41.84},{"text":"MIT","start":41.84,"end":42.32},{"text":"and","start":42.56,"end":42.72},{"text":"I'll","start":42.72,"end":42.88},{"text":"send","start":42.88,"end":43.04},{"text":"you","start":43.04,"end":43.2},{"text":"the","start":43.2,"end":43.28},{"text":"research","start":43.28,"end":43.6},{"text":"paper","start":43.6,"end":43.84},{"text":"link.","start":43.84,"end":44.08}];
+          const root = document.getElementById("s1-root");
+          const $ = (s) => root.querySelector(s);
+          const at = RL.cues(WORDS, VO), { keys, win, lerp, clamp01, E, rng } = RL;
+          const tl = gsap.timeline({ paused: true });
+          const S = RL.scene(D);
+
+          // ---- cues (whisper spellings; "seventeen" = the end of "five seventeen") -------------
+          const tRes = at("mit"), tWS = at("weight space"), tAnd = at("and it"), tAnoth = at("another"), tWo = at("without"), tNorm = at("normally"), tGrad = at("gradient"),
+            tBut = at("but here"), tReads = at("reads"), tFig = at("figures"), tEdits = at("edits"), tGave = at("they gave"), tStuck = at("stuck"), tLoops = at("loops"),
+            tAst = at("and by"), tPct = at("0.016"), tOf = at("of its"), tMath = at("its math"), t8 = at("8"), t48 = at("48"), tP = at("but here's"), tStart = at("starting"),
+            tZero = at("zeros"), tWrote = at("it wrote"), tBrk = at("breakout"), tScr = at("from scratch"), tNet = at("that scored"), t517 = at("scored", tScr) + 0.42,
+            tN2 = at("while"), tAft = at("after"), tMil2 = at("million", tAft), t25 = at("25"), tD = at("it's still"), tBw = at("but we"), tPrg = at("program"), tIns = at("instead"),
+            tTrn = at("training", tIns), tSo = at("so comment"), tCm = at("comment"), tMit = at("mit", tSo), tIll = at("and i'll"), tRp = at("research", tIll), tLnk = at("link");
+
+          // ---- helpers ------------------------------------------------------------------------
+          const fade = (el, p, b) => { el.style.opacity = p; el.style.filter = p < 0.995 && p > 0 ? `blur(${(1 - p) * (b || 12)}px)` : "none"; };
+          function scene(id, a, b, fi, fo, draw) {
+            const el = $("#" + id);
+            S.bind((t) => {
+              const p = win(t, a, b, fi || 0.26, fo || 0.22);
+              el.style.visibility = p > 0 ? "visible" : "hidden";
+              if (p <= 0) return;
+              el.style.opacity = p;
+              el.style.filter = p < 0.995 ? `blur(${(1 - p) * 24}px)` : "none";
+              el.style.transform = `scale(${(0.97 + 0.03 * E.o3(p)) * (1 + 0.025 * clamp01((t - a) / (b - a)))})`;
+              if (draw) draw(t);
+            });
+          }
+          function pop(id, a, b, base) {
+            const el = $("#" + id), B = base === undefined ? "translateX(-50%)" : base;
+            S.bind((t) => { const p = win(t, a, b, 0.24, 0.2); el.style.opacity = p; el.style.filter = p > 0 && p < 0.995 ? `blur(${(1 - p) * 10}px)` : "none";
+              el.style.transform = `${B} scale(${0.9 + 0.1 * E.o3(p)})`; });
+          }
+          const cv = (id, w, h) => { const c = $("#" + id); if (!c.width || c.width === 300) { c.width = w || 1080; c.height = h || 1920; } return c.getContext("2d"); };
+          const CUR = '<svg viewBox="0 0 24 24"><path d="M4 2l15 12-7 .8-4 6.700z" fill="#a78bff" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg>';
+          ["aNet", "aW", "aZ", "aC"].forEach((id) => { $("#" + id).innerHTML = CUR + '<span><img src="assets/img/openai.svg" alt="" />GPT-6 Astra</span>'; });
+          $("#aC").innerHTML = CUR;
+          const place = (el, x, y, p) => { el.style.transform = `translate(${x}px,${y}px)`; el.style.opacity = p === undefined ? 1 : p; };
+          const fmt = (n) => Math.round(n).toLocaleString("en-US");
+
+          // ---- captions -----------------------------------------------------------------------
+          // ^bold  _italic serif_  [selection box]; one token per whisper word, asserted below
+          const LINES = ["There's a ^new", "^MIT ^research _paper_ called", "[_Weight_ _Space_ _Programming,_]", "and it shows an ^AI", "can _write_ another [^AI's ^weights]", "without any [_training._]",
+            "_Normally,_ every ^model", "is trained with [_gradient_ descent.]", "But here, an [^LLM]", "just _reads_ the [^raw ^numbers,]", "^figures out what they _do,_", "and [^edits] them _directly._",
+            "They gave it a small [^Qwen] model", "stuck in [_reasoning_ ^loops.]", "And by changing _just_", "[^0.016%]", "of its _weights,_", "its _math_ score ^jumped", "from ^8% to [^48%.]",
+            "!But here's the [_wild_] ^part.", "Starting from [_all_ ^zeros,]", "it _wrote_ a [^Breakout ^playing]", "^network from _scratch_", "that scored [^517,]", "while a normally _trained_ ^model,", "after [^500 ^million] _steps,_", "scored [^25.]",
+            "It's still _early,_", "but we might _soon_", "[_program_] ^models", "instead of _training_ them,", "So ^comment [^“MIT”]", "and I'll ^send you", "the research paper [_link._]"];
+          const caps = $("#caps"); const phrases = []; let wi = 0;
+          LINES.forEach((src) => {
+            const big = src[0] === "!"; const el = document.createElement("div"); el.className = "cap" + (big ? " big" : "");
+            const ph = { el, words: [], sels: [] }; let host = el, sel = null;
+            src.replace(/^!/, "").split(" ").forEach((raw) => {
+              let tk = raw;
+              if (tk[0] === "[") { tk = tk.slice(1); sel = document.createElement("span"); sel.className = "sel"; const bx = document.createElement("i"); bx.className = "box"; sel.appendChild(bx); el.appendChild(sel); host = sel; ph.sels.push({ bx, sel, t: WORDS[wi].start + VO, ws: [] }); }
+              const close = tk.endsWith("]"); if (close) tk = tk.slice(0, -1);
+              const w = document.createElement("span"); w.className = "w";
+              if (tk[0] === "^") { tk = tk.slice(1); w.classList.add("b"); }
+              if (tk[0] === "_") { tk = tk.replace(/_/g, ""); w.classList.add("i"); }
+              w.textContent = tk; host.appendChild(w);
+              if (!WORDS[wi]) throw new Error("caption has more words than whisper: " + tk);
+              ph.words.push({ w, s: WORDS[wi].start + VO, e: WORDS[wi].end + VO }); if (sel) ph.sels[ph.sels.length - 1].ws.push(ph.words[ph.words.length - 1]); wi++;
+              if (close) { host = el; sel = null; }
+            });
+            caps.appendChild(el); phrases.push(ph);
+          });
+          if (wi !== WORDS.length) throw new Error("caption words " + wi + " != whisper " + WORDS.length);
+          phrases.forEach((ph, i) => { ph.a = ph.words[0].s - 0.1; const nx = phrases[i + 1]; ph.b = nx ? nx.words[0].s - 0.1 : D + 1;
+            const last = ph.words[ph.words.length - 1].e; ph.b = Math.min(ph.b, last + 0.7); });
+          phrases[0].a = -1;
+          S.bind((t) => {
+            caps.classList.toggle("paper", t >= tP - 0.04 && t < tD - 0.04); $("#mark").classList.toggle("paper", t >= tP - 0.04 && t < tD - 0.04);
+            phrases.forEach((ph) => {
+              if (t < ph.a || t > ph.b + 0.2) { ph.el.style.display = "none"; return; }
+              ph.el.style.display = "block";
+              const out = clamp01((t - ph.b) / 0.2);
+              ph.el.style.opacity = 1 - out; ph.el.style.filter = out > 0 ? `blur(${out * 14}px)` : "none";
+              const right = (w) => w.offsetLeft + w.offsetWidth + (w.parentNode.classList.contains("sel") ? w.parentNode.offsetLeft + 12 : 0);
+              let edge = 0;
+              ph.words.forEach((o, k) => {
+                const p = ph === phrases[0] && k === 0 ? 1 : clamp01((t - o.s + 0.08) / 0.16);
+                const r = right(o.w); edge = lerp(edge, r, E.o3(p));
+                o.w.style.opacity = p; o.w.style.filter = p < 0.995 ? `blur(${(1 - p) * 9}px)` : "none";
+                o.w.classList.toggle("on", t >= o.s - 0.05 && t < o.e + 0.1);
+              });
+              const lastW = ph.words[ph.words.length - 1].w, wrapped = lastW.offsetTop !== ph.words[0].w.offsetTop && !lastW.parentNode.classList.contains("sel");
+              ph.el.style.transform = wrapped ? "none" : `translateX(${(right(lastW) - edge) / 2}px)`;
+              ph.sels.forEach((s) => { s.bx.style.opacity = clamp01((t - s.t + 0.02) / 0.1);
+                let r = 0; s.ws.forEach((o) => { r = lerp(r, o.w.offsetLeft + o.w.offsetWidth + 12, E.o3(clamp01((t - o.s + 0.08) / 0.16))); });
+                s.bx.style.right = Math.max(0, s.sel.offsetWidth - r) + "px"; });
+            });
+          });
+
+          // ---- backgrounds: the only hard cuts ------------------------------------------------
+          const bgp = $("#bgp");
+          S.bind((t) => { bgp.style.opacity = t >= tP - 0.04 && t < tD - 0.04 ? 1 : 0; });
+
+          // ---- 1. hook network ----------------------------------------------------------------
+          const LX = [190, 370, 590, 790], LN = [5, 7, 7, 4];
+          const nodes = LX.map((x, l) => Array.from({ length: LN[l] }, (_, i) => [x, 700 + (i + 0.5) * (480 / LN[l])]));
+          const r1 = rng(11), edges = [];
+          for (let l = 0; l < 3; l++) nodes[l].forEach((a) => nodes[l + 1].forEach((b) => { edges.push({ a, b, red: r1() < 0.45, w: 0.14 + r1() * 0.3, flip: l * 0.3 + r1() * 0.34 }); }));
+          const cN = cv("cNet"), aNet = $("#aNet");
+          scene("net", -1, tRes + 0.42, 0.2, 0.22, (t) => {
+            const pr = keys([[0, 0.25], [tRes + 0.1, 0.8]], t);
+            cN.clearRect(0, 0, 1080, 1920);
+            edges.forEach((e) => { const on = e.flip < pr; cN.strokeStyle = on ? "#3ddc68" : e.red ? "#ef5a5f" : "#5b8cff"; cN.globalAlpha = on ? 0.75 : e.w; cN.lineWidth = on ? 3 : 2;
+              cN.beginPath(); cN.moveTo(e.a[0], e.a[1]); cN.bezierCurveTo(e.a[0] + 70, e.a[1], e.b[0] - 70, e.b[1], e.b[0], e.b[1]); cN.stroke(); });
+            cN.globalAlpha = 1;
+            nodes.forEach((L, l) => L.forEach(([x, y]) => { const lit = l / 3 < pr + 0.1; cN.fillStyle = lit ? "#eafff0" : "#0e0e12"; cN.strokeStyle = lit ? "#3ddc68" : "#8fa9e8"; cN.lineWidth = 3; cN.beginPath(); cN.arc(x, y, 13, 0, 7); cN.fill(); cN.stroke(); }));
+            place(aNet, lerp(230, 620, pr) + Math.sin(t * 1.5) * 26, 860 + Math.sin(t * 2.3) * 120);
+          });
+
+          // ---- 2. real blog page --------------------------------------------------------------
+          const sx = (id, t, a, b) => { $(id).style.transform = `scaleX(${keys([[a, 0], [b, 1, "o3"]], t)})`; };
+          scene("blog", tRes + 0.32, tAnd - 0.05, 0, 0, (t) => { sx("#h1", t, tWS, tWS + 0.45); sx("#h2", t, tWS + 0.55, tWS + 0.85);
+            $("#pg1").style.transform = `translateY(${keys([[tRes, 0], [tAnd, -12, "lin"]], t)}px)`; });
+          scene("tld", tAnd - 0.1, tNorm - 0.05, 0, 0, (t) => {
+            $("#pg3").style.transform = `translateY(${keys([[tAnd, 0], [tNorm, -14, "lin"]], t)}px)`;
+            $("#hq").style.opacity = keys([[tAnoth - 0.1, 0], [tAnoth + 0.1, 1]], t); sx("#h5", t, tAnoth + 0.3, tAnoth + 0.7); sx("#h6", t, tWo - 0.05, tWo + 0.15); sx("#h7", t, tWo + 0.15, tWo + 0.4);
+          });
+
+          // ---- 3. gradient descent ------------------------------------------------------------
+          const lossY = (x) => 1230 - 580 * Math.exp(-Math.pow((x - 90) / 235, 2)) - (x > 620 ? 250 * Math.pow((x - 620) / 270, 2) : 0);
+          const cV = cv("cVal");
+          const ballX = (u) => 620 - 500 * Math.exp(-3.4 * u) * Math.cos(u * 9.5);
+          scene("val", tNorm - 0.1, tBut - 0.05, 0, 0, (t) => {
+            const u = clamp01((t - tNorm) / (tBut - tNorm - 0.15));
+            cV.clearRect(0, 0, 1080, 1920);
+            const g = cV.createLinearGradient(0, 640, 0, 1300); g.addColorStop(0, "rgba(70,110,230,.34)"); g.addColorStop(1, "rgba(70,110,230,0)");
+            cV.beginPath(); cV.moveTo(90, 1300); for (let x = 90; x <= 890; x += 6) cV.lineTo(x, lossY(x)); cV.lineTo(890, 1300); cV.closePath(); cV.fillStyle = g; cV.fill();
+            cV.beginPath(); for (let x = 90; x <= 890; x += 6) x === 90 ? cV.moveTo(x, lossY(x)) : cV.lineTo(x, lossY(x)); cV.strokeStyle = "#8db0ff"; cV.lineWidth = 5; cV.stroke();
+            for (let k = 8; k >= 0; k--) { const uu = Math.max(0, u - k * 0.022), x = ballX(uu), y = lossY(x) - 20; cV.globalAlpha = k ? 0.34 - k * 0.035 : 1; cV.fillStyle = "#ffc24a"; cV.shadowColor = "#ffb020"; cV.shadowBlur = k ? 0 : 36; cV.beginPath(); cV.arc(x, y, k ? 10 : 20, 0, 7); cV.fill(); }
+            cV.globalAlpha = 1; cV.shadowBlur = 0;
+            $("#nSteps").textContent = fmt(Math.pow(10, u * 6.4));
+          });
+          pop("pSteps", tNorm + 0.15, tBut - 0.1); pop("pRep", tGrad - 0.3, tBut - 0.1); pop("pLow", tGrad + 0.5, tBut - 0.1);
+
+          // ---- 4. Astra reads and edits the weights --------------------------------------------
+          const GC = 24, GR = 15, CS = 30, GX = 130, GY = 880, r2 = rng(5), cells = [];
+          for (let y = 0; y < GR; y++) for (let x = 0; x < GC; x++) { const b = 0.28 + r2() * r2() * 0.9, red = r2() < 0.5; cells.push({ x, y, c: red ? [214, 62, 62] : [62, 104, 226], b }); }
+          let py = 11; const path = []; for (let x = 1; x < 23; x++) { path.push([x, py]); if (x % 2 === 0) { py += r2() < 0.78 ? -1 : 1; py = Math.max(2, Math.min(12, py)); path.push([x, py]); } }
+          const cW = cv("cW"), aW = $("#aW");
+          scene("wts", tBut - 0.1, tGave - 0.05, 0, 0, (t) => {
+            const ring = t * 2.1, sc = keys([[tReads, -1], [tFig, GR + 1, "lin"]], t), ga = win(t, tReads - 0.2, tGave + 1, 0.25, 0.2), ed = keys([[tEdits - 0.1, 0], [tGave - 0.3, 1, "io2"]], t);
+            cW.clearRect(0, 0, 1080, 1920);
+            cW.strokeStyle = "#8f7bff"; cW.lineWidth = 5; cW.lineCap = "round"; cW.beginPath(); cW.arc(490, 635, 124, ring, ring + 4.3); cW.stroke();
+            cW.globalAlpha = ga; $("#lRaw").style.opacity = ga;
+            cells.forEach((o) => { const near = t > tReads && t < tFig ? Math.max(0, 1 - Math.abs(o.y - sc) / 2.2) : 0, m = Math.min(1.5, o.b + near * 0.9);
+              cW.fillStyle = `rgb(${o.c.map((v) => Math.min(255, v * m + near * 40) | 0)})`; cW.fillRect(GX + o.x * CS, GY + o.y * CS, CS - 3, CS - 3); });
+            const n = Math.floor(ed * path.length);
+            cW.fillStyle = "#3ddc68"; for (let i = 0; i < n; i++) { const [x, y] = path[i]; cW.fillRect(GX + x * CS, GY + y * CS, CS - 3, CS - 3); }
+            cW.globalAlpha = 1;
+            const [hx, hy] = path[Math.min(path.length - 1, n)];
+            place(aW, Math.min(660, GX + hx * CS + 16), GY + hy * CS + 16, win(t, tEdits - 0.2, tGave + 1, 0.2, 0.2));
+            const op = 0.94 + Math.sin(t * 3) * 0.06; $("#orb").style.transform = `scale(${op})`;
+          });
+          pop("bk", tFig + 0.05, tEdits - 0.02, "");
+          { const c = $("#cBk").getContext("2d"); c.fillStyle = "#07070b"; c.fillRect(0, 0, 84, 84); ["#e5484d", "#f5803e", "#f5c33b", "#4cc38a"].forEach((col, r) => { c.fillStyle = col; for (let i = 0; i < 6; i++) c.fillRect(7 + i * 12, 12 + r * 9, 10, 7); }); c.fillStyle = "#fff"; c.fillRect(30, 70, 24, 4); c.fillRect(46, 54, 5, 5); }
+
+          // ---- 5. the loop ----------------------------------------------------------------------
+          function ring(c, t, cx, cy, R, fx) {
+            c.clearRect(0, 0, 1080, 1920);
+            const rot = t * (2.2 - fx * 2.0), gap = 0.5 + fx * 1.5;
+            c.lineWidth = 28; c.lineCap = "butt";
+            for (let k = 0; k < 2; k++) {
+              const a0 = rot + k * Math.PI + gap / 2, a1 = rot + (k + 1) * Math.PI - gap / 2;
+              const g = c.createConicGradient(a0, cx, cy); const A = fx > 0.5 ? "#39e06a" : "#ffb347", B = fx > 0.5 ? "#17a846" : "#ee3f37";
+              g.addColorStop(0, A); g.addColorStop(0.5, B); g.addColorStop(1, B);
+              c.strokeStyle = g; c.shadowColor = fx > 0.5 ? "rgba(57,224,106,.5)" : "rgba(240,80,50,.55)"; c.shadowBlur = 34;
+              c.beginPath(); c.arc(cx, cy, R, a0, a1); c.stroke(); c.shadowBlur = 0;
+              const hx = cx + Math.cos(a1) * R, hy = cy + Math.sin(a1) * R, d = a1 + Math.PI / 2;
+              c.fillStyle = B; c.beginPath(); c.moveTo(hx + Math.cos(d) * 40, hy + Math.sin(d) * 40); c.lineTo(hx + Math.cos(d + 2.2) * 34, hy + Math.sin(d + 2.2) * 34); c.lineTo(hx + Math.cos(d - 2.2) * 34, hy + Math.sin(d - 2.2) * 34); c.closePath(); c.fill();
+            }
+          }
+          const cR = cv("cR"), ks = [0, 1, 2, 3].map((i) => $("#k" + i));
+          const kA = [3.7, 0.3, 2.2, 5.1], kW = [120, 240, 120, 210];
+          scene("rng", tGave - 0.1, tAst - 0.05, 0, 0, (t) => {
+            ring(cR, t, 490, 850, 240, 0);
+            ks.forEach((el, i) => { const a0 = tGave + 0.5 + i * 0.42, p = win(t, a0, tAst - 0.12, 0.2, 0.2), a = kA[i] + t * 0.22;
+              el.style.opacity = p; el.style.transform = `translate(${Math.min(880 - kW[i], Math.max(100, 490 + Math.cos(a) * 262 - kW[i] / 2))}px,${850 + Math.sin(a) * 262 - 30}px) scale(${0.85 + 0.15 * E.o3(p)})`; });
+            const f = keys([[tGave + 0.2, 0.02], [tLoops + 0.3, 1, "i2"]], t);
+            $("#fTok").style.transform = `scaleX(${f})`; $("#nTok").textContent = fmt(32768 * f) + " / 32,768";
+          });
+          pop("pLim", tStuck, tAst - 0.05);
+
+          // ---- 6. 0.016% ------------------------------------------------------------------------
+          const cD = cv("cD"), DX = 130, DY = 530, DS = 720, N = 100, sp = DS / N, H1 = [62, 38], H2 = [27, 66];
+          scene("dot", tAst - 0.1, tMath - 0.05, 0, 0, (t) => {
+            const z = keys([[tOf - 0.1, 1], [tOf + 0.5, 5.2, "io3"]], t), fx = DX + H1[0] * sp, fy = DY + H1[1] * sp, cx = lerp(fx, DX + DS / 2, clamp01((z - 1) / 4.2)), cy = lerp(fy, DY + DS / 2, clamp01((z - 1) / 4.2));
+            const X = (i) => cx + (DX + i * sp - fx) * z, Y = (j) => cy + (DY + j * sp - fy) * z, q = Math.max(1.7, 1.7 * z);
+            cD.clearRect(0, 0, 1080, 1920); cD.save(); cD.beginPath(); cD.rect(DX - 6, DY - 6, DS + 12, DS + 12); cD.clip();
+            cD.fillStyle = "rgba(255,255,255,.3)";
+            for (let i = 0; i < N; i++) { const x = X(i); if (x < DX - 10 || x > DX + DS + 10) continue; for (let j = 0; j < N; j++) { const y = Y(j); if (y < DY - 10 || y > DY + DS + 10) continue; cD.fillRect(x, y, q, q); } }
+            const p = win(t, tPct - 0.15, tMath + 1, 0.25, 0.2);
+            [H1, H2].forEach(([i, j], k) => { const x = X(i), y = Y(j); cD.globalAlpha = p; cD.fillStyle = "#fff"; cD.fillRect(x - q, y - q, q * 3, q * 3);
+              for (let r = 0; r < 2; r++) { const ph = (t * 0.8 + r * 0.5 + k * 0.3) % 1; cD.globalAlpha = p * (1 - ph); cD.strokeStyle = "#6f9bff"; cD.lineWidth = 4; cD.beginPath(); cD.arc(x + q / 2, y + q / 2, (22 + ph * 44) * (0.7 + z * 0.3), 0, 7); cD.stroke(); }
+              cD.globalAlpha = p; cD.strokeStyle = "#6f9bff"; cD.lineWidth = 3; cD.beginPath(); cD.arc(x + q / 2, y + q / 2, 22 * (0.7 + z * 0.3), 0, 7); cD.stroke(); });
+            cD.restore(); cD.globalAlpha = 1;
+          });
+          pop("pD1", tPct - 0.1, tOf - 0.1); pop("pD2", tOf - 0.1, tMath - 0.05);
+
+          // ---- 7. gauge -------------------------------------------------------------------------
+          const cG = cv("cG"), A0 = Math.PI * 0.75, SW = Math.PI * 1.5;
+          scene("gau", tMath - 0.1, tP - 0.1, 0, 0.16, (t) => {
+            const v = keys([[tMath + 0.2, 0], [t8 + 0.1, 7.9, "o2"], [t48 - 0.1, 7.9], [t48 + 0.65, 48.1, "o3"]], t), hot = v > 12;
+            cG.clearRect(0, 0, 1080, 1920); cG.lineCap = "round"; cG.lineWidth = 34;
+            cG.strokeStyle = "#1d1d23"; cG.beginPath(); cG.arc(490, 860, 300, A0, A0 + SW); cG.stroke();
+            cG.strokeStyle = "#3ddc68"; cG.shadowColor = "rgba(61,220,104,.6)"; cG.shadowBlur = hot ? 38 : 12; cG.beginPath(); cG.arc(490, 860, 300, A0, A0 + SW * Math.max(0.005, v / 100)); cG.stroke(); cG.shadowBlur = 0;
+            const g = $("#gv"); g.textContent = Math.round(v) + "%"; g.style.color = hot ? "#3ddc68" : "#fff";
+          });
+          S.bind((t) => { const p = win(t, t48 + 0.55, tP - 0.14, 0.18, 0.15), el = $("#six"); el.style.opacity = p; el.style.transform = `rotate(-7deg) scale(${0.7 + 0.3 * E.o4(p)})`; });
+
+          // ---- 9. written from zeros (paper) ----------------------------------------------------
+          const ZX = [190, 370, 590, 790], ZN = [6, 8, 8, 4];
+          const zn = ZX.map((x, l) => Array.from({ length: ZN[l] }, (_, i) => [x, (i + 0.5) * (440 / ZN[l])]));
+          const r3 = rng(23), ze = []; for (let l = 0; l < 3; l++) zn[l].forEach((a) => zn[l + 1].forEach((b) => ze.push({ a, b, l, red: r3() < 0.4, d: r3() * 0.22 })));
+          const cZ = cv("cZ"), aZ = $("#aZ"), tagz = $("#tagz");
+          scene("zn", tStart - 0.1, tN2 - 0.05, 0, 0, (t) => {
+            const up = keys([[tBrk - 0.2, 0], [tBrk + 0.35, 1, "io3"]], t), sc = lerp(1, 0.72, up), oy = lerp(640, 440, up), ox = lerp(0, 137, up), W = keys([[tWrote, 0], [tScr + 0.2, 1, "io2"]], t);
+            const P = ([x, y]) => [x * sc + ox, y * sc + oy];
+            cZ.clearRect(0, 0, 1080, 1920);
+            ze.forEach((e) => { const p = clamp01((W * 3.4 - e.l - e.d) / 1); if (p <= 0) return; const [ax, ay] = P(e.a), [bx, by] = P(e.b);
+              cZ.globalAlpha = 0.5 * p; cZ.strokeStyle = e.red ? "#e0585e" : "#3a6df0"; cZ.lineWidth = 2; cZ.beginPath(); cZ.moveTo(ax, ay); cZ.bezierCurveTo(ax + 60 * sc, ay, bx - 60 * sc, by, lerp(ax, bx, p), lerp(ay, by, p)); cZ.stroke(); });
+            cZ.globalAlpha = 1;
+            zn.forEach((L, l) => L.forEach((n) => { const [x, y] = P(n), f = clamp01(W * 3.4 - l + 0.5), r = 18 * sc + 2;
+              cZ.fillStyle = f > 0.5 ? "#2f6bf0" : "#faf9f5"; cZ.strokeStyle = f > 0.5 ? "#2f6bf0" : "#9aa7bd"; cZ.lineWidth = 3; cZ.beginPath(); cZ.arc(x, y, r, 0, 7); cZ.fill(); cZ.stroke();
+              if (f <= 0.5) { cZ.fillStyle = "#6e7a90"; cZ.font = `600 ${Math.round(20 * sc + 2)}px Inter`; cZ.textAlign = "center"; cZ.textBaseline = "middle"; cZ.fillText("0", x, y + 1); } }));
+            const b = win(t, tZero - 0.05, tBrk - 0.1, 0.16, 0.2);
+            if (b > 0) { cZ.globalAlpha = b; cZ.fillStyle = "rgba(82,134,255,.16)"; cZ.strokeStyle = "#4f80f5"; cZ.lineWidth = 3; cZ.fillRect(130, 590, 720, 540); cZ.strokeRect(130, 590, 720, 540);
+              [[130, 590], [850, 1130]].forEach(([x, y]) => { cZ.fillStyle = "#fff"; cZ.beginPath(); cZ.arc(x, y, 9, 0, 7); cZ.fill(); cZ.stroke(); }); cZ.globalAlpha = 1; }
+            tagz.style.opacity = b; tagz.style.transform = `translate(300px,1150px) rotate(-3deg) scale(${0.9 + 0.1 * b})`;
+            const h = Math.min(3, W * 3.4);
+            place(aZ, Math.min(660, lerp(ZX[0], ZX[3], h / 3) * sc + ox - 20), oy + (220 + Math.sin(t * 5) * 130) * sc, win(t, tWrote - 0.1, tScr + 0.3, 0.16, 0.2));
+          });
+
+          // ---- 10. Breakout ---------------------------------------------------------------------
+          const cB = cv("cB", 720, 500), RC = ["#e5484d", "#f5803e", "#f5c33b", "#4cc38a", "#3e8ef7", "#8e5bf5"], r4 = rng(9), order = Array.from({ length: 72 }, (_, i) => i);
+          for (let i = 71; i > 0; i--) { const j = Math.floor(r4() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+          const tri = (x) => 1 - Math.abs(((x % 2) + 2) % 2 - 1) * 2;
+          scene("gam", tBrk - 0.15, tN2 - 0.05, 0, 0, (t) => {
+            const play = t >= tNet - 0.1, sc = keys([[tNet, 0], [t517 + 0.05, 517, "o2"]], t), gone = new Set(order.slice(0, Math.floor(sc / 517 * 34)));
+            cB.clearRect(0, 0, 720, 500);
+            for (let r = 0; r < 6; r++) for (let c = 0; c < 12; c++) { if (gone.has(r * 12 + c)) continue; cB.fillStyle = RC[r]; cB.fillRect(26 + c * 56, 86 + r * 26, 52, 22); }
+            const u = play ? t - tNet : 0, bx = 360 + tri(u * 0.9 + 0.13) * 320, by = 330 + tri(u * 1.9 + 0.4) * 110;
+            cB.fillStyle = "#fff"; cB.fillRect(Math.max(10, Math.min(590, bx - 60)), 462, 120, 12);
+            for (let k = play ? 4 : 0; k >= 0; k--) { const uu = u - k * 0.02; cB.globalAlpha = k ? 0.3 - k * 0.05 : 1; cB.beginPath(); cB.arc(360 + tri(uu * 0.9 + 0.13) * 320, 330 + tri(uu * 1.9 + 0.4) * 110, 9, 0, 7); cB.fill(); } cB.globalAlpha = 1;
+            $("#nSc").textContent = Math.round(sc);
+            const dim = play ? 1 : 0.42; $("#cB").style.opacity = dim;
+          });
+          pop("pNo", tScr, tN2 - 0.1);
+          S.bind((t) => { const el = $("#b517"), p = win(t, t517 - 0.02, tN2 - 0.1, 0.14, 0.28); el.style.opacity = p; el.style.transform = `scale(${0.8 + 0.2 * E.o4(clamp01((t - t517) / 0.3))})`; });
+
+          // ---- 11. 517 vs 25 --------------------------------------------------------------------
+          scene("bar", tN2 - 0.1, tD - 0.04, 0, 0.01, (t) => {
+            const s = keys([[tAft, 0], [tMil2 + 0.45, 5e8, "o2"]], t), b = keys([[t25 - 0.03, 0], [t25 + 0.2, 1, "o3"]], t);
+            $("#nStp").textContent = fmt(s); $("#bb").style.transform = `scaleY(${b})`; fade($("#nb"), b); 
+          });
+          pop("pStp", tAft - 0.05, tD + 1);
+
+          // ---- 12. what's next ------------------------------------------------------------------
+          scene("nxt", tD - 0.04, tPrg - 0.05, 0.01, 0, (t) => {
+            $("#ncov").style.transform = `translateY(${keys([[tD + 0.05, 0], [tD + 0.9, 340, "io2"]], t)}px)`;
+            sx("#h3", t, tBw, tBw + 0.4);
+          });
+
+          // ---- 13. train -> program -------------------------------------------------------------
+          scene("prg", tPrg - 0.1, tSo - 0.05, 0, 0, (t) => {
+            const p = win(t, tPrg - 0.05, tSo + 1, 0.22, 0.2); fade($("#swc"), p); fade($("#arw"), p); fade($("#rNext"), win(t, tPrg + 0.35, tSo + 1, 0.22, 0.2));
+            const k = keys([[tTrn - 0.05, 0], [tTrn + 0.3, 1, "o3"]], t); $("#swa").style.setProperty("--k", k); $("#rToday").classList.toggle("st", k > 0.5);
+          });
+
+          // ---- 14. subscribe, comment, reply -----------------------------------------------------
+          const aC = $("#aC"), r3el = $("#ring3"), tType = tMit - 0.1, tSend = tMit + 0.5;
+          scene("cta", tSo - 0.1, D + 1, 0, 0, (t) => {
+            const m1 = keys([[tSo, 0], [tCm - 0.02, 1, "io3"]], t), m2 = keys([[tCm + 0.15, 0], [tSend - 0.1, 1, "io3"]], t);
+            place(aC, lerp(lerp(800, 490, m1), 816, m2), lerp(lerp(1000, 800, m1), 1262, m2), win(t, tSo - 0.1, tIll + 0.35, 0.15, 0.2));
+            $("#sub").classList.toggle("done", t >= tCm); $("#sub").textContent = t >= tCm ? "Subscribed" : "Subscribe";
+            fade($("#cm"), keys([[tCm, 0], [tCm + 0.25, 1, "o3"]], t));
+            const n = Math.round(keys([[tType, 0], [tType + 0.36, 3, "lin"]], t)); $("#typed").textContent = t >= tSend ? "" : "MIT".slice(0, n);
+            const clicks = [[tCm, 490, 800], [tSend, 816, 1262]]; const on = clicks.find((c) => t >= c[0] && t < c[0] + 0.5);
+            if (on) { const c = (t - on[0]) / 0.5; r3el.style.opacity = 1 - c; r3el.style.transform = `translate(${on[1]}px,${on[2]}px) scale(${0.4 + c * 0.9})`; } else r3el.style.opacity = 0;
+            fade($("#mine"), keys([[tSend, 0], [tSend + 0.2, 1, "o3"]], t)); fade($("#rep"), keys([[tSend + 0.45, 0], [tSend + 0.65, 1, "o3"]], t));
+            const bp = keys([[tRp - 0.15, 0], [tRp + 0.15, 1, "o3"]], t); fade($("#ban"), bp); $("#ban").style.transform = `translateY(${(1 - bp) * -24}px)`;
+          });
+
+          S.attach(tl);
+          window.__timelines["s1"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

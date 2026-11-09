@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <template>
+      <style>
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo-var-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:InterX;src:url(assets/fonts/inter-700-latin.woff2) format("woff2");font-weight:100 900}
+#id-root{position:absolute;inset:0;overflow:hidden;background:#b3bdb2;
+ --lime:#c6ff01;--sage:#b3bdb2;--blue:#0665fe;--mauve:#816a70;--plum:#693b56;--teal:#1b3f42;--ink:#0b1a1a}
+#id-root .sc{position:absolute;inset:0;overflow:hidden;perspective:1600px;perspective-origin:var(--po,0% 130%)}
+#id-root .wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+/* 3D type: build3d() turns the text into per-letter stacks (face <b> + extrusion layers <i> at translateZ) */
+#id-root .x3d{position:relative;white-space:nowrap;line-height:.78;font-family:Archivo;font-weight:900;font-stretch:108%;letter-spacing:-.01em;
+ transform-style:preserve-3d;--face:var(--lime);--ex:var(--teal);--ol:var(--ink)}
+#id-root .ch{position:relative;display:inline-block;transform-style:preserve-3d}
+#id-root .ch.st{font-size:1.3em;top:.02em}
+#id-root .ast{--face:inherit;--ex:inherit;--ol:inherit}
+#id-root .ch>i{position:absolute;left:0;top:0;font-style:normal;color:var(--ex)}
+#id-root .ch>i.back{-webkit-text-stroke:.02em var(--ol);paint-order:stroke fill}
+#id-root .ch>b{position:relative;display:inline-block;font-weight:inherit;color:var(--face);-webkit-text-stroke:.022em var(--ol);paint-order:stroke fill}
+#id-root .tag{font-family:InterX;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+#id-root .ast{position:absolute;left:0;top:0;transform-style:preserve-3d}
+#id-root .lk{position:relative;transform-style:preserve-3d}
+#id-root .lk .tag{position:absolute;left:.4%;top:100%;margin-top:12px;font-size:44px;color:var(--teal)}
+#id-root .lk .tag span{visibility:hidden}
+#id-root .pill{position:absolute;left:960px;top:846px;font:800 46px/1 InterX;letter-spacing:.01em;color:var(--teal);background:var(--lime);
+ padding:16px 30px 15px;border:4px solid var(--teal);border-radius:12px;box-shadow:5px 6px 0 var(--teal)}
+#id-root .cursor{position:absolute;left:0;top:0;width:58px;height:66px}
+#id-root .spark{position:absolute;width:32px;height:9px;border-radius:5px;background:var(--lime);border:2px solid var(--teal);transform-origin:calc(100% + 12px) 50%}
+#id-root .grain{position:absolute;inset:-60px;background:url(assets/img/grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+      </style>
+
+      <div id="id-root" data-composition-id="ident" data-width="1920" data-height="1080" data-duration="6.4">
+        <!-- 1 · giant condensed crop on lime -->
+        <div id="id-s1" class="sc clip" data-start="0" data-duration="0.125" data-track-index="2" style="background:var(--lime);--po:140% 40%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap"><div id="id-s1w" class="x3d" data-d=".1" data-n="24" style="font-size:1500px;font-stretch:62%;--face:var(--sage)" data-var-text="word">CODE</div></div>
+        </div>
+        <!-- 2 · tiny on blue -->
+        <div id="id-s2" class="sc clip" data-start="0.125" data-duration="0.125" data-track-index="3" style="background:var(--blue);--po:20% 90%">
+          <div class="wrap" style="top:-36px"><div class="x3d" data-d=".12" data-n="8" style="font-size:110px;font-stretch:72%">CODE</div></div>
+        </div>
+        <!-- 3 · dark on mauve -->
+        <div id="id-s3" class="sc clip" data-start="0.25" data-duration="0.125" data-track-index="2" style="background:var(--mauve);--po:40% 120%">
+          <div class="wrap" style="top:-70px"><div id="id-s3w" class="x3d" data-d=".1" data-n="10" style="font-size:340px;font-stretch:72%;--face:#3a2d36;--ex:#b0687a;--ol:#21171e">CODE</div></div>
+        </div>
+        <!-- 4 · repeating row on plum, letters grow unevenly -->
+        <div id="id-s4" class="sc clip" data-start="0.375" data-duration="0.501" data-track-index="3" style="background:var(--plum);--po:-10% 140%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap" style="justify-content:flex-start"><div id="id-s4w" class="x3d" data-d=".1" data-n="16" style="font-size:740px;font-stretch:95%;margin-left:-60px;--face:var(--mauve);--ex:#3f303a;--ol:#1e161c">CODECODECODECODECODE</div></div>
+        </div>
+        <!-- 5 · letters stretch upward from a fixed bottom edge (C,O tall, D mid, E short), then drop back, on sage -->
+        <div id="id-s5" class="sc clip" data-start="0.876" data-duration="0.959" data-track-index="2" style="background:var(--sage);--po:-40% 85%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div id="id-s5r" class="wrap" style="justify-content:flex-start;align-items:flex-end;padding-bottom:250px"><div id="id-s5w" class="x3d" data-d=".06" data-n="14" style="font-size:600px;font-stretch:100%;margin-left:-60px">CODECODECODECODE</div></div>
+        </div>
+        <!-- 6 · CODE^ on teal, the caret lands, then stays alone -->
+        <div id="id-s6" class="sc clip" data-start="1.835" data-duration="0.459" data-track-index="3" style="background:var(--teal);--po:-20% 160%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap" style="top:-40px">
+            <div id="id-s6w" class="x3d" data-d=".12" data-n="12" style="font-size:300px;font-stretch:95%;--face:var(--sage);--ex:var(--lime)">CODE</div>
+            <div id="id-s6a" class="x3d" data-d=".12" data-n="12" style="font-size:300px;font-stretch:95%;--face:var(--sage);--ex:var(--lime)">^</div>
+          </div>
+          <div class="wrap" style="top:120px"><div id="id-s6big" class="x3d" data-d=".06" data-n="16" style="font-size:1300px;--face:var(--sage);--ex:var(--lime);visibility:hidden">^</div></div>
+        </div>
+        <!-- 7 · big asterisk field on mauve -->
+        <div id="id-s7" class="sc clip" data-start="2.294" data-duration="0.167" data-track-index="2" style="background:var(--mauve);--po:-120% 260%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div id="id-f7" class="wrap" data-field="10" data-size="600" data-seed="7" style="display:block;--face:var(--sage);--ex:var(--lime)"></div>
+        </div>
+        <!-- 8 · small asterisk field on blue -->
+        <div id="id-s8" class="sc clip" data-start="2.461" data-duration="0.459" data-track-index="3" style="background:var(--blue);--po:-120% 260%" data-layout-allow-overflow data-layout-allow-overlap>
+          <div id="id-f8" class="wrap" data-field="24" data-size="330" data-seed="3" style="display:block;--face:var(--lime);--ex:#5a2418;--ol:#2a0d08"></div>
+        </div>
+        <!-- 9-11 · the footnote, alone -->
+        <div id="id-s9" class="sc clip" data-start="2.92" data-duration="0.542" data-track-index="2" style="background:var(--sage)">
+          <div class="wrap"><div class="tag" style="font-size:46px;color:var(--teal)" data-var-text="tagline">^explained</div></div>
+        </div>
+        <div id="id-s10" class="sc clip" data-start="3.462" data-duration="0.125" data-track-index="3" style="background:var(--plum)">
+          <div class="wrap"><div class="tag" style="font-size:28px;color:#b49aa6">^explained</div></div>
+        </div>
+        <div id="id-s11" class="sc clip" data-start="3.587" data-duration="0.125" data-track-index="2" style="background:var(--blue)">
+          <div class="wrap"><div class="tag" style="font-size:64px;color:#10306a">^explained</div></div>
+        </div>
+        <!-- 12 · lockup slam, footnote types on, subscribe + click -->
+        <div id="id-s12" class="sc clip" data-start="3.712" data-duration="2.688" data-track-index="3" style="background:var(--sage);--po:10% 135%;perspective:1200px" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="wrap" style="top:10px">
+            <div id="id-lk" class="lk">
+              <div id="id-lkw" class="x3d" data-d=".1" data-n="30" style="font-size:500px;font-stretch:90%">CODE^</div>
+              <div id="id-lkt" class="tag">^explained</div>
+            </div>
+          </div>
+          <div id="id-pill" class="pill">SUBSCRIBE</div>
+          <div id="id-sparks" style="position:absolute;left:790px;top:842px">
+            <div class="spark" style="left:-44px;top:-5px"></div>
+            <div class="spark" style="left:-44px;top:-5px"></div>
+            <div class="spark" style="left:-44px;top:-5px"></div>
+          </div>
+          <svg id="id-cur" class="cursor" viewBox="0 0 29 33"><path d="M9.5 2.2c1.5 0 2.6 1.1 2.6 2.6v8.4l1.4-.3c1.2-.2 2.3.4 2.7 1.4l.5-.1c1.2-.2 2.3.4 2.7 1.4l.4-.1c1.4-.2 2.7.7 2.9 2.1l.9 5.6c.5 3.4-1.4 6.6-4.5 7.8l-.9.3c-2.9 1.1-6.2.3-8.2-2.1l-5.4-6.3c-.9-1.1-.8-2.7.3-3.6 1-.8 2.4-.8 3.4 0l.5.4V4.8c0-1.5 1.1-2.6 2.6-2.6z" fill="#fff" stroke="#1b3f42" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.1 14v5M16.6 15v4.6M20.2 16.4v4" stroke="#1b3f42" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div id="id-grain" class="grain"></div>
+      </div>
+
+      <script>
+        (function () {
+          const root = document.getElementById("id-root");
+          // per-letter 3D stacks: n extrusion layers spread over d em behind each face
+          function build3d(el) {
+            const n = +el.dataset.n || 14, d = +el.dataset.d || 0.1, txt = el.textContent.trim();
+            el.textContent = "";
+            for (const c of txt) {
+              const ch = document.createElement("span"); ch.className = "ch";
+              for (let i = n; i >= 1; i--) {
+                const L = document.createElement("i"); L.textContent = c;
+                L.style.transform = "translateZ(" + (-d * i / n).toFixed(4) + "em)";
+                if (i === n) L.className = "back";
+                ch.appendChild(L);
+              }
+              const f = document.createElement("b"); f.textContent = c; ch.appendChild(f);
+              if (c === "^") ch.classList.add("st");
+              el.appendChild(ch);
+            }
+          }
+          // asterisk fields: seeded so every render is identical
+          function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+          root.querySelectorAll("[data-field]").forEach(f => {
+            const r = rnd(+f.dataset.seed), n = +f.dataset.field, size = +f.dataset.size;
+            const cols = Math.ceil(Math.sqrt(n * 16 / 9)), rows = Math.ceil(n / cols);
+            for (let k = 0; k < n; k++) {
+              const a = document.createElement("div"); a.className = "x3d ast"; a.textContent = "^";
+              a.dataset.d = ".035"; a.dataset.n = "8"; a.style.fontSize = size + "px";
+              const cx = ((k % cols) + 0.15 + r() * 0.7) / cols * 2040 - 60, cy = (Math.floor(k / cols) + 0.1 + r() * 0.8) / rows * 1240 - 80;
+              a.style.left = (cx - size * 0.25).toFixed(0) + "px"; a.style.top = (cy - size * 0.2).toFixed(0) + "px";
+              a.dataset.rot = ((r() - 0.5) * 50).toFixed(1);
+              f.appendChild(a);
+            }
+          });
+          root.querySelectorAll(".x3d").forEach(build3d);
+          const t = document.getElementById("id-lkt"), tt = t.textContent; t.textContent = "";
+          for (const c of tt) { const s = document.createElement("span"); s.textContent = c; t.appendChild(s); }
+
+          const tl = gsap.timeline({ paused: true });
+          const $ = s => root.querySelectorAll(s);
+
+          // 1 · crop slides left
+          tl.fromTo("#id-s1w", { x: 260, scaleY: 1.25 }, { x: 60, scaleY: 1.25, duration: 0.125, ease: "none" }, 0);
+          // 3 · small nudge
+          tl.fromTo("#id-s3w", { x: 0 }, { x: -26, duration: 0.125, ease: "steps(2)" }, 0.25);
+          // 4 · row scrolls, then C and O grow taller on a wave
+          tl.fromTo("#id-s4w", { x: 0 }, { x: -420, duration: 0.501, ease: "none" }, 0.375);
+          const g4 = [1.55, 1.28, 1.0, 1.0];
+          $("#id-s4w .ch").forEach((c, k) => {
+            gsap.set(c, { transformOrigin: "50% 100%" });
+            tl.fromTo(c, { scaleY: 1 }, { scaleY: g4[k % 4], duration: 0.29, ease: "power2.in" }, 0.584);
+          });
+          // 5 · letters grow upward off the top (bottom edge pinned) and narrow, C and O tallest, D mid, E stays short
+          //     like H-U-G-E in the ref; then they drop back to normal, right-hand letters first
+          tl.fromTo("#id-s5w", { x: -40 }, { x: -300, duration: 0.959, ease: "none" }, 0.876);
+          const c5 = $("#id-s5w .ch"), N5 = c5.length;
+          const up = [[1.7, 3.3], [1.5, 3.1], [0.85, 2.0], [0.7, 0.85]];  // per letter of CODE: [first beat, peak] scaleY
+          c5.forEach((c, k) => {
+            const [a, b] = up[k % 4];
+            gsap.set(c, { transformOrigin: "50% 100%" });
+            tl.fromTo(c, { scaleX: 0.8, scaleY: a }, { scaleX: 0.5, scaleY: b, duration: 0.5, ease: "power2.out" }, 0.876 + (k % 4) * 0.025);
+            tl.to(c, { scaleX: 1, scaleY: 1, duration: 0.2, ease: "power3.inOut" }, 1.36 + Math.max(0, 6 - k) * 0.03);  // on-screen letters, right to left
+          });
+          // the row sits low (bars run off the bottom too), then rises into place as the letters drop back
+          tl.fromTo("#id-s5r", { y: 330 }, { y: 330, duration: 0.01 }, 0.876);
+          tl.to("#id-s5r", { y: 0, duration: 0.34, ease: "power3.inOut" }, 1.36);
+          // 6 · asterisk lands, word drops out, big asterisk shrinks
+          tl.fromTo("#id-s6a", { scale: 4, rotation: -28, x: 60 }, { scale: 1, rotation: 0, x: 0, duration: 0.04, ease: "power2.out" }, 1.862);
+          tl.set(["#id-s6w", "#id-s6a"], { visibility: "hidden" }, 2.17);
+          tl.set("#id-s6big", { visibility: "visible" }, 2.17);
+          tl.fromTo("#id-s6big", { scale: 1, rotation: 12 }, { scale: 0.66, rotation: 0, duration: 0.124, ease: "power2.out" }, 2.17);
+          // 7-8 · fields drift
+          [["#id-f7", 2.294, 0.167], ["#id-f8", 2.461, 0.459]].forEach(([f, t0, d]) => {
+            $(f + " .ast").forEach((a, k) => {
+              const rot = +a.dataset.rot;
+              tl.fromTo(a, { rotation: rot, y: 0 }, { rotation: rot + (k % 2 ? 8 : -8), y: -18, duration: d, ease: "none" }, t0);
+            });
+          });
+          // 12 · lockup slam from the camera, slow push back
+          tl.fromTo("#id-lk", { z: 450 }, { z: 0, duration: 0.3, ease: "expo.out" }, 3.712);
+          tl.fromTo("#id-lk", { scale: 1 }, { scale: 0.965, duration: 2.4, ease: "none" }, 4.0);
+          $("#id-lkt span").forEach((s, k) => tl.set(s, { visibility: "visible" }, 4.05 + k * 0.05));
+          tl.fromTo("#id-pill", { xPercent: -50, scale: 0, rotation: -6 }, { xPercent: -50, scale: 1, rotation: 0, duration: 0.24, ease: "back.out(2.4)" }, 4.84);
+          tl.fromTo("#id-cur", { x: 1300, y: 1010, opacity: 0 }, { x: 1104, y: 908, opacity: 1, duration: 0.3, ease: "power3.out" }, 5.58);
+          tl.to("#id-cur", { scale: 0.84, duration: 0.07, ease: "power2.in" }, 5.93);
+          tl.to("#id-pill", { y: 5, boxShadow: "1px 1px 0 #1b3f42", duration: 0.07, ease: "power2.in" }, 5.93);
+          tl.to("#id-cur", { scale: 1, duration: 0.16, ease: "back.out(2)" }, 6.0);
+          tl.to("#id-pill", { y: 0, boxShadow: "5px 6px 0 #1b3f42", duration: 0.16, ease: "back.out(2)" }, 6.0);
+          $("#id-sparks .spark").forEach((s, k) => gsap.set(s, { rotation: [8, 45, 82][k] }));
+          tl.fromTo("#id-sparks .spark", { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.12, ease: "power2.out", stagger: 0.02 }, 6.0);
+          tl.to("#id-sparks .spark", { opacity: 0, duration: 0.12, stagger: 0.02 }, 6.18);
+          // grain boils every other frame
+          tl.fromTo("#id-grain", { x: 0, y: 0 }, { x: 47, y: -31, duration: 6.4, ease: "steps(96)" }, 0);
+          window.__timelines["ident"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

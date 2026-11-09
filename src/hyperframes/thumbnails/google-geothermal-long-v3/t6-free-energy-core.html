@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- #6 (user, 11-06): the clean core thumbnail reworked - brighter Pichai cutout from v2's #21, the Earth
+     shrunk and dropped so plain white Anton "FREE ENERGY" sits above it, and a white arrow running from the
+     words into the glowing core. Crisper grade: higher contrast on the face, harder black outline on the
+     sphere, tighter core glow. Screenshot: node shot.cjs out.png t6-free-energy-core.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #03050a; }
+.glow { position: absolute; right: -210px; bottom: -330px; width: 1020px; height: 1020px;
+        background: radial-gradient(circle, rgba(255,124,20,.46) 0%, rgba(255,80,8,.15) 40%, rgba(0,0,0,0) 66%); }
+.face { position: absolute; left: -116px; bottom: -22px; height: 742px; z-index: 4;
+        filter: drop-shadow(16px 12px 30px rgba(0,0,0,.85)) contrast(1.1) saturate(1.08) brightness(1.03); }
+.txt { position: absolute; right: 54px; top: 42px; z-index: 6; text-align: right;
+       font: 400 114px/.9 Anton, sans-serif; color: #fff; letter-spacing: 2px;
+       text-shadow: 0 8px 0 rgba(0,0,0,.6), 0 0 44px rgba(0,0,0,.75); }
+svg.art { position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 3; }
+svg.arrow { position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 7; }
+</style></head><body>
+<div class="glow"></div>
+<svg class="art" viewBox="0 0 1280 720">
+  <defs>
+    <clipPath id="sphere"><circle cx="940" cy="490" r="218"/></clipPath>
+    <clipPath id="lefthalf"><rect x="700" y="260" width="240" height="470"/></clipPath>
+    <clipPath id="righthalf"><rect x="940" y="260" width="240" height="470"/></clipPath>
+    <radialGradient id="mantle" cx="50%" cy="50%"><stop offset="55%" stop-color="#C4440A"/><stop offset="100%" stop-color="#6E2404"/></radialGradient>
+    <filter id="coreglow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="17" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g clip-path="url(#sphere)">
+    <g clip-path="url(#lefthalf)">
+      <image href="earth.jpg" x="722" y="272" width="436" height="436" preserveAspectRatio="xMidYMid slice"/>
+      <circle cx="940" cy="490" r="218" fill="#03050a" opacity=".2"/>
+    </g>
+    <g clip-path="url(#righthalf)">
+      <circle cx="940" cy="490" r="218" fill="url(#mantle)"/>
+      <circle cx="940" cy="490" r="212" fill="none" stroke="#56230E" stroke-width="10"/>
+      <g filter="url(#coreglow)">
+        <circle cx="940" cy="490" r="131" fill="#FF8A1E"/>
+        <circle cx="940" cy="490" r="73"  fill="#FFD45E"/>
+        <circle cx="940" cy="490" r="31"  fill="#FFF6DC"/>
+      </g>
+      <g fill="none" stroke="rgba(0,0,0,.4)" stroke-width="3"><circle cx="940" cy="490" r="131"/><circle cx="940" cy="490" r="73"/></g>
+    </g>
+  </g>
+  <line x1="940" y1="266" x2="940" y2="716" stroke="#05070c" stroke-width="7"/>
+  <line x1="940" y1="266" x2="940" y2="716" stroke="rgba(255,190,90,.45)" stroke-width="2"/>
+  <circle cx="940" cy="490" r="218" fill="none" stroke="#05070c" stroke-width="9"/>
+  <circle cx="940" cy="490" r="218" fill="none" stroke="rgba(255,178,72,.72)" stroke-width="3"/>
+</svg>
+<div class="txt">FREE<br>ENERGY</div>
+<svg class="arrow" viewBox="0 0 1280 720">
+  <g filter="drop-shadow(0 5px 11px rgba(0,0,0,.9))">
+    <path d="M1178 296 Q1154 416 1029 467" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+    <polygon points="995,478 1023,449 1035,485" fill="#fff"/>
+  </g>
+</svg>
+<img class="face" src="pichai-bright.png">
+</body></html>

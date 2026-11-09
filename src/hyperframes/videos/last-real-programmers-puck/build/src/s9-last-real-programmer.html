@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [0, "blank", {"em": true}],
+ ["They write every", "blank", {"bh": [{"rig": "torvalds", "x": 1150, "y": 280, "w": 620, "at": 0.05, "from": "r", "bob": [{"at": "themselves", "a": 8}]}], "tags": [{"text": "\"TALK IS CHEAP. SHOW ME THE CODE.\"", "cls": "lab", "x": 120, "y": 300, "rot": -2, "at": 0.3}, {"text": "— LINUS TORVALDS", "cls": "px", "x": 160, "y": 470, "rot": 0, "at": 0.6}]}],
+ ["They read the", "blank", {"bv": "reading-library", "push": [1.0, 1.08], "bh": [{"rig": "bjarne", "x": 980, "y": 420, "w": 400, "at": "documentation", "from": "b", "nod": [{"at": "slow", "a": 8}]}, {"rig": "guido", "x": 1440, "y": 420, "w": 400, "at": "slow", "from": "r", "nod": [{"at": "slow|+0.3", "a": 8}]}], "tags": [{"text": "READS THE DOCS", "cls": "lab", "x": 140, "y": 140, "rot": -2, "at": "documentation"}, {"text": "THE OLD GUARD APPROVES", "cls": "lab r", "x": 140, "y": 300, "rot": -2, "at": "slow"}]}],
+ ["and they can find", "blank", {"bh": [{"rig": "carmack", "x": 1150, "y": 280, "w": 620, "at": 0.05, "from": "r", "nod": [{"at": "bug", "a": 8}]}], "tags": [{"text": "JOHN CARMACK", "cls": "ntag", "x": 160, "y": 300, "rot": 0, "at": 0.2}, {"text": "FINDS THE BUG HIMSELF", "cls": "lab", "x": 160, "y": 420, "rot": -2, "at": "bug"}]}],
+ ["In the 2025", "stat", {"v": "16.2%", "cls": "y", "y": 200, "lab": "1 IN 6 DEVELOPERS", "labAt": "one in six", "src": "Stack Overflow Developer Survey 2025 · all respondents"}],
+ ["said they", "blank", {"co": [{"img": "assets/img/memes/gigachad.png", "x": 900, "y": 220, "w": 1020, "at": 0.0, "from": "r"}], "tags": [{"text": "\"USE AI?\"", "cls": "lab", "x": 120, "y": 300, "rot": -2, "at": 0.1}, {"text": "\"NO, AND I DON'T", "cls": "lab", "x": 120, "y": 460, "rot": -2, "at": "don't"}, {"text": "PLAN TO.\"", "cls": "lab r", "x": 120, "y": 590, "rot": -2, "at": "plan"}]}],
+ ["That's not a big", "blank", {"em": true}],
+ ["Someone has to", "blank", {"tags": [{"text": "THE PERSON WHO CAN FIX IT", "cls": "lab", "x": 110, "y": 420, "rot": -2, "at": "fix"}, {"text": "LINUS TORVALDS · THE REAL GOAT", "cls": "lab r", "x": 110, "y": 130, "rot": -2, "at": 0.4}], "bh": [{"rig": "torvalds", "x": 1320, "y": 300, "w": 600, "at": 0.1, "from": "r", "boing": 8, "bob": [{"at": "fix", "a": 9}]}]}]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+      </style>
+
+      <div id="s9-last-real-programmer-root" data-composition-id="s9-last-real-programmer" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div><div class="tchip" data-layout-ignore style="position:absolute;left:40px;bottom:34px;z-index:45;opacity:0;display:flex;align-items:center;gap:14px;padding:10px 20px 8px;border-radius:999px;background:rgba(15,13,14,.88);border:1px solid rgba(247,241,215,.18);font:400 40px/1 'Lilita One',sans-serif;color:#F7F1D7;letter-spacing:.02em">TYPE <b style="color:#F7C12D;font-weight:400">7</b>/7<span style="display:flex;gap:7px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><style>.tchip i{width:16px;height:16px;border-radius:50%;background:rgba(247,241,215,.22);display:block}.tchip i.on{background:#F7C12D}</style></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s9-last-real-programmer-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          tl.fromTo(root.querySelector(".tchip"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, 2.6);
+          window.__timelines["s9-last-real-programmer"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

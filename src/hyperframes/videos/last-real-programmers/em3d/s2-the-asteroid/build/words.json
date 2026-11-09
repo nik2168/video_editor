@@ -1,0 +1,1077 @@
+[
+{
+"text": "This",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "didn't",
+"start": 0.24,
+"end": 0.48
+},
+{
+"text": "happen",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "overnight,",
+"start": 0.8,
+"end": 1.28
+},
+{
+"text": "it",
+"start": 1.28,
+"end": 1.44
+},
+{
+"text": "happened",
+"start": 1.44,
+"end": 1.68
+},
+{
+"text": "in",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "steps",
+"start": 1.84,
+"end": 2.32
+},
+{
+"text": "over",
+"start": 2.4,
+"end": 2.64
+},
+{
+"text": "about",
+"start": 2.64,
+"end": 2.88
+},
+{
+"text": "five",
+"start": 2.88,
+"end": 3.2
+},
+{
+"text": "years.",
+"start": 3.2,
+"end": 3.76
+},
+{
+"text": "It",
+"start": 3.76,
+"end": 3.92
+},
+{
+"text": "started",
+"start": 3.92,
+"end": 4.32
+},
+{
+"text": "in",
+"start": 4.32,
+"end": 4.48
+},
+{
+"text": "June",
+"start": 4.48,
+"end": 4.8
+},
+{
+"text": "2021",
+"start": 4.8,
+"end": 5.44
+},
+{
+"text": "when",
+"start": 5.52,
+"end": 5.68
+},
+{
+"text": "GitHub",
+"start": 5.68,
+"end": 6.16
+},
+{
+"text": "opened",
+"start": 6.16,
+"end": 6.4
+},
+{
+"text": "a",
+"start": 6.4,
+"end": 6.48
+},
+{
+"text": "preview",
+"start": 6.48,
+"end": 6.8
+},
+{
+"text": "of",
+"start": 6.8,
+"end": 6.88
+},
+{
+"text": "Copilot.",
+"start": 6.88,
+"end": 7.6
+},
+{
+"text": "It",
+"start": 7.6,
+"end": 7.76
+},
+{
+"text": "was",
+"start": 7.76,
+"end": 7.84
+},
+{
+"text": "an",
+"start": 7.84,
+"end": 7.92
+},
+{
+"text": "autocomplete",
+"start": 7.92,
+"end": 8.72
+},
+{
+"text": "that",
+"start": 8.72,
+"end": 8.8
+},
+{
+"text": "could",
+"start": 8.8,
+"end": 8.96
+},
+{
+"text": "suggest",
+"start": 8.96,
+"end": 9.28
+},
+{
+"text": "whole",
+"start": 9.28,
+"end": 9.6
+},
+{
+"text": "functions",
+"start": 9.6,
+"end": 9.92
+},
+{
+"text": "while",
+"start": 10.0,
+"end": 10.16
+},
+{
+"text": "you",
+"start": 10.16,
+"end": 10.4
+},
+{
+"text": "typed.",
+"start": 10.4,
+"end": 10.96
+},
+{
+"text": "Then",
+"start": 10.96,
+"end": 11.2
+},
+{
+"text": "in",
+"start": 11.2,
+"end": 11.36
+},
+{
+"text": "November",
+"start": 11.36,
+"end": 11.76
+},
+{
+"text": "2022,",
+"start": 11.76,
+"end": 12.4
+},
+{
+"text": "Sam",
+"start": 12.4,
+"end": 12.72
+},
+{
+"text": "Altman",
+"start": 12.72,
+"end": 13.2
+},
+{
+"text": "posted",
+"start": 13.28,
+"end": 13.52
+},
+{
+"text": "a",
+"start": 13.52,
+"end": 13.6
+},
+{
+"text": "short",
+"start": 13.6,
+"end": 13.92
+},
+{
+"text": "tweet.",
+"start": 13.92,
+"end": 14.4
+},
+{
+"text": "Today",
+"start": 14.4,
+"end": 14.64
+},
+{
+"text": "we",
+"start": 14.72,
+"end": 14.88
+},
+{
+"text": "launched",
+"start": 14.88,
+"end": 15.2
+},
+{
+"text": "ChatGPT,",
+"start": 15.2,
+"end": 16.08
+},
+{
+"text": "try",
+"start": 16.08,
+"end": 16.24
+},
+{
+"text": "talking",
+"start": 16.24,
+"end": 16.64
+},
+{
+"text": "with",
+"start": 16.64,
+"end": 16.72
+},
+{
+"text": "it",
+"start": 16.72,
+"end": 16.8
+},
+{
+"text": "here.",
+"start": 16.88,
+"end": 17.2
+},
+{
+"text": "A",
+"start": 17.2,
+"end": 17.28
+},
+{
+"text": "lot",
+"start": 17.28,
+"end": 17.44
+},
+{
+"text": "of",
+"start": 17.44,
+"end": 17.52
+},
+{
+"text": "developers",
+"start": 17.52,
+"end": 18.0
+},
+{
+"text": "tried",
+"start": 18.0,
+"end": 18.24
+},
+{
+"text": "it,",
+"start": 18.24,
+"end": 18.48
+},
+{
+"text": "found",
+"start": 18.48,
+"end": 18.8
+},
+{
+"text": "the",
+"start": 18.8,
+"end": 18.88
+},
+{
+"text": "code",
+"start": 18.88,
+"end": 19.12
+},
+{
+"text": "a",
+"start": 19.12,
+"end": 19.2
+},
+{
+"text": "bit",
+"start": 19.2,
+"end": 19.36
+},
+{
+"text": "rough,",
+"start": 19.36,
+"end": 19.92
+},
+{
+"text": "and",
+"start": 19.92,
+"end": 20.08
+},
+{
+"text": "went",
+"start": 20.08,
+"end": 20.32
+},
+{
+"text": "back",
+"start": 20.32,
+"end": 20.48
+},
+{
+"text": "to",
+"start": 20.48,
+"end": 20.64
+},
+{
+"text": "work.",
+"start": 20.64,
+"end": 21.12
+},
+{
+"text": "Four",
+"start": 21.12,
+"end": 21.36
+},
+{
+"text": "months",
+"start": 21.36,
+"end": 21.6
+},
+{
+"text": "later,",
+"start": 21.6,
+"end": 21.92
+},
+{
+"text": "GPT",
+"start": 21.92,
+"end": 22.4
+},
+{
+"text": "4",
+"start": 22.4,
+"end": 22.72
+},
+{
+"text": "came",
+"start": 22.72,
+"end": 22.88
+},
+{
+"text": "out",
+"start": 22.88,
+"end": 23.04
+},
+{
+"text": "and",
+"start": 23.12,
+"end": 23.28
+},
+{
+"text": "it",
+"start": 23.28,
+"end": 23.36
+},
+{
+"text": "was",
+"start": 23.36,
+"end": 23.52
+},
+{
+"text": "a",
+"start": 23.52,
+"end": 23.6
+},
+{
+"text": "big",
+"start": 23.6,
+"end": 23.76
+},
+{
+"text": "step",
+"start": 23.76,
+"end": 24.08
+},
+{
+"text": "up.",
+"start": 24.08,
+"end": 24.4
+},
+{
+"text": "In",
+"start": 24.4,
+"end": 24.56
+},
+{
+"text": "March",
+"start": 24.56,
+"end": 24.88
+},
+{
+"text": "2024,",
+"start": 24.88,
+"end": 25.52
+},
+{
+"text": "a",
+"start": 25.52,
+"end": 25.6
+},
+{
+"text": "startup",
+"start": 25.6,
+"end": 25.92
+},
+{
+"text": "called",
+"start": 25.92,
+"end": 26.16
+},
+{
+"text": "Cognition",
+"start": 26.16,
+"end": 26.64
+},
+{
+"text": "showed",
+"start": 26.8,
+"end": 27.04
+},
+{
+"text": "Devin,",
+"start": 27.04,
+"end": 27.68
+},
+{
+"text": "which",
+"start": 27.68,
+"end": 27.84
+},
+{
+"text": "it",
+"start": 27.84,
+"end": 28.0
+},
+{
+"text": "called",
+"start": 28.0,
+"end": 28.32
+},
+{
+"text": "the",
+"start": 28.32,
+"end": 28.4
+},
+{
+"text": "first",
+"start": 28.4,
+"end": 28.48
+},
+{
+"text": "AI",
+"start": 28.64,
+"end": 29.12
+},
+{
+"text": "software",
+"start": 29.12,
+"end": 29.52
+},
+{
+"text": "engineer.",
+"start": 29.52,
+"end": 30.16
+},
+{
+"text": "On",
+"start": 30.16,
+"end": 30.32
+},
+{
+"text": "their",
+"start": 30.32,
+"end": 30.48
+},
+{
+"text": "own",
+"start": 30.48,
+"end": 30.72
+},
+{
+"text": "test,",
+"start": 30.72,
+"end": 31.04
+},
+{
+"text": "it",
+"start": 31.04,
+"end": 31.28
+},
+{
+"text": "solved",
+"start": 31.28,
+"end": 31.6
+},
+{
+"text": "about",
+"start": 31.6,
+"end": 31.76
+},
+{
+"text": "14%",
+"start": 31.76,
+"end": 32.24
+},
+{
+"text": "of",
+"start": 32.4,
+"end": 32.56
+},
+{
+"text": "real",
+"start": 32.56,
+"end": 32.8
+},
+{
+"text": "GitHub",
+"start": 32.8,
+"end": 33.44
+},
+{
+"text": "issues.",
+"start": 33.44,
+"end": 33.84
+},
+{
+"text": "That's",
+"start": 33.84,
+"end": 34.08
+},
+{
+"text": "a",
+"start": 34.08,
+"end": 34.16
+},
+{
+"text": "low",
+"start": 34.16,
+"end": 34.4
+},
+{
+"text": "score",
+"start": 34.4,
+"end": 34.8
+},
+{
+"text": "for",
+"start": 34.8,
+"end": 34.88
+},
+{
+"text": "an",
+"start": 34.88,
+"end": 35.04
+},
+{
+"text": "engineer,",
+"start": 35.04,
+"end": 35.44
+},
+{
+"text": "but",
+"start": 35.44,
+"end": 35.6
+},
+{
+"text": "it",
+"start": 35.6,
+"end": 35.76
+},
+{
+"text": "showed",
+"start": 35.76,
+"end": 36.0
+},
+{
+"text": "where",
+"start": 36.0,
+"end": 36.24
+},
+{
+"text": "things",
+"start": 36.24,
+"end": 36.48
+},
+{
+"text": "were",
+"start": 36.48,
+"end": 36.64
+},
+{
+"text": "heading.",
+"start": 36.64,
+"end": 37.2
+},
+{
+"text": "In",
+"start": 37.2,
+"end": 37.44
+},
+{
+"text": "2025,",
+"start": 37.44,
+"end": 38.24
+},
+{
+"text": "the",
+"start": 38.24,
+"end": 38.32
+},
+{
+"text": "tools",
+"start": 38.32,
+"end": 38.64
+},
+{
+"text": "moved",
+"start": 38.64,
+"end": 38.96
+},
+{
+"text": "into",
+"start": 38.96,
+"end": 39.12
+},
+{
+"text": "the",
+"start": 39.12,
+"end": 39.2
+},
+{
+"text": "terminal.",
+"start": 39.2,
+"end": 39.92
+},
+{
+"text": "Clowed",
+"start": 39.92,
+"end": 40.56
+},
+{
+"text": "code,",
+"start": 40.56,
+"end": 41.12
+},
+{
+"text": "code",
+"start": 41.12,
+"end": 41.52
+},
+{
+"text": "XCLI,",
+"start": 41.52,
+"end": 42.24
+},
+{
+"text": "and",
+"start": 42.24,
+"end": 42.32
+},
+{
+"text": "Gemini",
+"start": 42.32,
+"end": 42.72
+},
+{
+"text": "CLI",
+"start": 42.96,
+"end": 43.36
+},
+{
+"text": "all",
+"start": 43.44,
+"end": 43.6
+},
+{
+"text": "came",
+"start": 43.6,
+"end": 43.76
+},
+{
+"text": "out",
+"start": 43.76,
+"end": 43.92
+},
+{
+"text": "within",
+"start": 43.92,
+"end": 44.24
+},
+{
+"text": "a",
+"start": 44.24,
+"end": 44.32
+},
+{
+"text": "few",
+"start": 44.32,
+"end": 44.48
+},
+{
+"text": "months",
+"start": 44.48,
+"end": 44.64
+},
+{
+"text": "of",
+"start": 44.72,
+"end": 44.8
+},
+{
+"text": "each",
+"start": 44.8,
+"end": 44.96
+},
+{
+"text": "other,",
+"start": 44.96,
+"end": 45.2
+},
+{
+"text": "and",
+"start": 45.2,
+"end": 45.44
+},
+{
+"text": "company",
+"start": 45.44,
+"end": 45.76
+},
+{
+"text": "leaders",
+"start": 45.76,
+"end": 46.16
+},
+{
+"text": "started",
+"start": 46.16,
+"end": 46.4
+},
+{
+"text": "making",
+"start": 46.4,
+"end": 46.64
+},
+{
+"text": "big",
+"start": 46.64,
+"end": 46.88
+},
+{
+"text": "predictions.",
+"start": 46.88,
+"end": 47.44
+},
+{
+"text": "That",
+"start": 53.404,
+"end": 53.644
+},
+{
+"text": "was",
+"start": 53.644,
+"end": 53.804
+},
+{
+"text": "March",
+"start": 53.804,
+"end": 54.124
+},
+{
+"text": "2025.",
+"start": 54.124,
+"end": 55.004
+},
+{
+"text": "It",
+"start": 55.004,
+"end": 55.164
+},
+{
+"text": "took",
+"start": 55.164,
+"end": 55.404
+},
+{
+"text": "longer",
+"start": 55.404,
+"end": 55.644
+},
+{
+"text": "than",
+"start": 55.644,
+"end": 55.804
+},
+{
+"text": "three",
+"start": 55.804,
+"end": 56.124
+},
+{
+"text": "to",
+"start": 56.124,
+"end": 56.284
+},
+{
+"text": "six",
+"start": 56.284,
+"end": 56.524
+},
+{
+"text": "months",
+"start": 56.524,
+"end": 56.844
+},
+{
+"text": "and",
+"start": 56.924,
+"end": 57.164
+},
+{
+"text": "Google's",
+"start": 57.164,
+"end": 57.644
+},
+{
+"text": "number",
+"start": 57.644,
+"end": 57.884
+},
+{
+"text": "is",
+"start": 57.884,
+"end": 58.044
+},
+{
+"text": "for",
+"start": 58.044,
+"end": 58.284
+},
+{
+"text": "one",
+"start": 58.284,
+"end": 58.444
+},
+{
+"text": "company,",
+"start": 58.444,
+"end": 59.084
+},
+{
+"text": "not",
+"start": 59.084,
+"end": 59.324
+},
+{
+"text": "the",
+"start": 59.324,
+"end": 59.404
+},
+{
+"text": "whole",
+"start": 59.404,
+"end": 59.644
+},
+{
+"text": "industry,",
+"start": 59.644,
+"end": 60.124
+},
+{
+"text": "but",
+"start": 60.124,
+"end": 60.284
+},
+{
+"text": "the",
+"start": 60.284,
+"end": 60.444
+},
+{
+"text": "direction",
+"start": 60.444,
+"end": 60.844
+},
+{
+"text": "was",
+"start": 60.844,
+"end": 60.924
+},
+{
+"text": "clear.",
+"start": 60.924,
+"end": 61.404
+},
+{
+"text": "By",
+"start": 61.404,
+"end": 61.564
+},
+{
+"text": "November",
+"start": 61.564,
+"end": 61.884
+},
+{
+"text": "the",
+"start": 61.964,
+"end": 62.044
+},
+{
+"text": "phrase",
+"start": 62.044,
+"end": 62.444
+},
+{
+"text": "vibe",
+"start": 62.444,
+"end": 62.764
+},
+{
+"text": "coding",
+"start": 62.844,
+"end": 63.084
+},
+{
+"text": "was",
+"start": 63.164,
+"end": 63.324
+},
+{
+"text": "Colin's",
+"start": 63.324,
+"end": 63.964
+},
+{
+"text": "Dictionary's",
+"start": 63.964,
+"end": 64.524
+},
+{
+"text": "word",
+"start": 64.524,
+"end": 64.604
+},
+{
+"text": "of",
+"start": 64.764,
+"end": 64.844
+},
+{
+"text": "the",
+"start": 64.844,
+"end": 64.924
+},
+{
+"text": "year.",
+"start": 64.924,
+"end": 65.324
+},
+{
+"text": "So",
+"start": 65.324,
+"end": 65.564
+},
+{
+"text": "let's",
+"start": 65.564,
+"end": 65.804
+},
+{
+"text": "look",
+"start": 65.804,
+"end": 65.964
+},
+{
+"text": "at",
+"start": 65.964,
+"end": 66.044
+},
+{
+"text": "the",
+"start": 66.044,
+"end": 66.124
+},
+{
+"text": "kinds",
+"start": 66.124,
+"end": 66.444
+},
+{
+"text": "of",
+"start": 66.444,
+"end": 66.524
+},
+{
+"text": "developers",
+"start": 66.524,
+"end": 67.084
+},
+{
+"text": "all",
+"start": 67.084,
+"end": 67.324
+},
+{
+"text": "of",
+"start": 67.324,
+"end": 67.404
+},
+{
+"text": "this",
+"start": 67.404,
+"end": 67.564
+},
+{
+"text": "has",
+"start": 67.564,
+"end": 67.724
+},
+{
+"text": "created.",
+"start": 67.724,
+"end": 68.204
+}
+]

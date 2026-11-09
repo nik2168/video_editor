@@ -1,0 +1,647 @@
+[
+{
+"text": "The",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "fifth",
+"start": 0.16,
+"end": 0.48
+},
+{
+"text": "type",
+"start": 0.48,
+"end": 0.72
+},
+{
+"text": "is",
+"start": 0.72,
+"end": 0.8
+},
+{
+"text": "the",
+"start": 0.8,
+"end": 0.88
+},
+{
+"text": "one",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "nobody",
+"start": 1.12,
+"end": 1.52
+},
+{
+"text": "thanks.",
+"start": 1.52,
+"end": 2.0
+},
+{
+"text": "The",
+"start": 2.0,
+"end": 2.16
+},
+{
+"text": "reviewer.",
+"start": 2.16,
+"end": 2.88
+},
+{
+"text": "This",
+"start": 2.88,
+"end": 3.12
+},
+{
+"text": "is",
+"start": 3.12,
+"end": 3.28
+},
+{
+"text": "the",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "person",
+"start": 3.44,
+"end": 3.68
+},
+{
+"text": "who",
+"start": 3.68,
+"end": 3.92
+},
+{
+"text": "has",
+"start": 3.92,
+"end": 4.08
+},
+{
+"text": "to",
+"start": 4.08,
+"end": 4.24
+},
+{
+"text": "check",
+"start": 4.24,
+"end": 4.48
+},
+{
+"text": "everyone",
+"start": 4.48,
+"end": 4.8
+},
+{
+"text": "else's",
+"start": 4.8,
+"end": 5.36
+},
+{
+"text": "AI",
+"start": 5.36,
+"end": 5.76
+},
+{
+"text": "code.",
+"start": 5.76,
+"end": 6.32
+},
+{
+"text": "Very",
+"start": 6.32,
+"end": 6.56
+},
+{
+"text": "often",
+"start": 6.56,
+"end": 6.88
+},
+{
+"text": "it's",
+"start": 6.96,
+"end": 7.2
+},
+{
+"text": "an",
+"start": 7.2,
+"end": 7.36
+},
+{
+"text": "open",
+"start": 7.36,
+"end": 7.68
+},
+{
+"text": "source",
+"start": 7.68,
+"end": 8.08
+},
+{
+"text": "maintainer,",
+"start": 8.08,
+"end": 8.64
+},
+{
+"text": "and",
+"start": 8.64,
+"end": 8.8
+},
+{
+"text": "according",
+"start": 8.8,
+"end": 9.04
+},
+{
+"text": "to",
+"start": 9.04,
+"end": 9.2
+},
+{
+"text": "Tide",
+"start": 9.28,
+"end": 9.6
+},
+{
+"text": "Lift",
+"start": 9.68,
+"end": 10.0
+},
+{
+"text": "survey,",
+"start": 10.16,
+"end": 10.64
+},
+{
+"text": "60%",
+"start": 10.64,
+"end": 11.04
+},
+{
+"text": "of",
+"start": 11.2,
+"end": 11.36
+},
+{
+"text": "maintainers",
+"start": 11.36,
+"end": 12.0
+},
+{
+"text": "aren't",
+"start": 12.0,
+"end": 12.24
+},
+{
+"text": "paid",
+"start": 12.24,
+"end": 12.64
+},
+{
+"text": "for",
+"start": 12.64,
+"end": 12.72
+},
+{
+"text": "that",
+"start": 12.72,
+"end": 12.96
+},
+{
+"text": "work",
+"start": 12.96,
+"end": 13.2
+},
+{
+"text": "at",
+"start": 13.2,
+"end": 13.52
+},
+{
+"text": "all.",
+"start": 13.52,
+"end": 14.0
+},
+{
+"text": "A",
+"start": 14.0,
+"end": 14.16
+},
+{
+"text": "well-known",
+"start": 14.16,
+"end": 14.72
+},
+{
+"text": "example",
+"start": 14.72,
+"end": 15.04
+},
+{
+"text": "is",
+"start": 15.04,
+"end": 15.2
+},
+{
+"text": "Daniel",
+"start": 15.2,
+"end": 15.68
+},
+{
+"text": "Stenberg,",
+"start": 15.68,
+"end": 16.64
+},
+{
+"text": "who",
+"start": 16.64,
+"end": 16.72
+},
+{
+"text": "runs",
+"start": 16.72,
+"end": 16.96
+},
+{
+"text": "Curl.",
+"start": 16.96,
+"end": 17.68
+},
+{
+"text": "It's",
+"start": 17.68,
+"end": 17.92
+},
+{
+"text": "a",
+"start": 17.92,
+"end": 18.0
+},
+{
+"text": "small",
+"start": 18.0,
+"end": 18.32
+},
+{
+"text": "tool",
+"start": 18.32,
+"end": 18.64
+},
+{
+"text": "for",
+"start": 18.64,
+"end": 18.88
+},
+{
+"text": "moving",
+"start": 18.88,
+"end": 19.2
+},
+{
+"text": "data",
+"start": 19.2,
+"end": 19.6
+},
+{
+"text": "over",
+"start": 19.6,
+"end": 19.76
+},
+{
+"text": "the",
+"start": 19.76,
+"end": 19.92
+},
+{
+"text": "internet,",
+"start": 19.92,
+"end": 20.4
+},
+{
+"text": "and",
+"start": 20.4,
+"end": 20.56
+},
+{
+"text": "it's",
+"start": 20.56,
+"end": 20.88
+},
+{
+"text": "probably",
+"start": 20.88,
+"end": 21.2
+},
+{
+"text": "running",
+"start": 21.2,
+"end": 21.6
+},
+{
+"text": "somewhere",
+"start": 21.6,
+"end": 22.0
+},
+{
+"text": "on",
+"start": 22.0,
+"end": 22.16
+},
+{
+"text": "the",
+"start": 22.16,
+"end": 22.24
+},
+{
+"text": "device",
+"start": 22.24,
+"end": 22.72
+},
+{
+"text": "you're",
+"start": 22.72,
+"end": 22.96
+},
+{
+"text": "watching",
+"start": 22.96,
+"end": 23.36
+},
+{
+"text": "this",
+"start": 23.36,
+"end": 23.6
+},
+{
+"text": "on.",
+"start": 23.6,
+"end": 24.16
+},
+{
+"text": "In",
+"start": 24.16,
+"end": 24.4
+},
+{
+"text": "2025,",
+"start": 24.4,
+"end": 25.44
+},
+{
+"text": "about",
+"start": 25.44,
+"end": 25.68
+},
+{
+"text": "one",
+"start": 25.68,
+"end": 25.84
+},
+{
+"text": "in",
+"start": 25.92,
+"end": 26.16
+},
+{
+"text": "five",
+"start": 26.16,
+"end": 26.48
+},
+{
+"text": "security",
+"start": 26.48,
+"end": 26.96
+},
+{
+"text": "reports",
+"start": 26.96,
+"end": 27.44
+},
+{
+"text": "Curl",
+"start": 27.44,
+"end": 28.08
+},
+{
+"text": "received",
+"start": 28.08,
+"end": 28.56
+},
+{
+"text": "was",
+"start": 28.56,
+"end": 28.8
+},
+{
+"text": "low-quality",
+"start": 28.8,
+"end": 29.6
+},
+{
+"text": "AI-generated",
+"start": 29.6,
+"end": 30.72
+},
+{
+"text": "text,",
+"start": 30.72,
+"end": 31.2
+},
+{
+"text": "and",
+"start": 31.2,
+"end": 31.44
+},
+{
+"text": "only",
+"start": 31.44,
+"end": 31.76
+},
+{
+"text": "about",
+"start": 31.76,
+"end": 32.0
+},
+{
+"text": "one",
+"start": 32.0,
+"end": 32.16
+},
+{
+"text": "in",
+"start": 32.32,
+"end": 32.48
+},
+{
+"text": "20",
+"start": 32.48,
+"end": 32.88
+},
+{
+"text": "reports",
+"start": 32.88,
+"end": 33.44
+},
+{
+"text": "turned",
+"start": 33.44,
+"end": 33.76
+},
+{
+"text": "out",
+"start": 33.76,
+"end": 33.92
+},
+{
+"text": "to",
+"start": 33.92,
+"end": 34.08
+},
+{
+"text": "be",
+"start": 34.08,
+"end": 34.24
+},
+{
+"text": "real",
+"start": 34.24,
+"end": 34.56
+},
+{
+"text": "problems.",
+"start": 34.56,
+"end": 35.28
+},
+{
+"text": "So",
+"start": 35.28,
+"end": 35.44
+},
+{
+"text": "at",
+"start": 35.44,
+"end": 35.6
+},
+{
+"text": "the",
+"start": 35.6,
+"end": 35.68
+},
+{
+"text": "end",
+"start": 35.68,
+"end": 35.84
+},
+{
+"text": "of",
+"start": 35.84,
+"end": 36.0
+},
+{
+"text": "January",
+"start": 36.0,
+"end": 36.48
+},
+{
+"text": "this",
+"start": 36.48,
+"end": 36.64
+},
+{
+"text": "year,",
+"start": 36.64,
+"end": 36.96
+},
+{
+"text": "Curl",
+"start": 36.96,
+"end": 37.6
+},
+{
+"text": "shut",
+"start": 37.6,
+"end": 37.84
+},
+{
+"text": "down",
+"start": 37.84,
+"end": 38.0
+},
+{
+"text": "its",
+"start": 38.0,
+"end": 38.16
+},
+{
+"text": "bug",
+"start": 38.16,
+"end": 38.48
+},
+{
+"text": "bounty",
+"start": 38.48,
+"end": 39.04
+},
+{
+"text": "after",
+"start": 39.04,
+"end": 39.36
+},
+{
+"text": "paying",
+"start": 39.36,
+"end": 39.68
+},
+{
+"text": "out",
+"start": 39.68,
+"end": 39.92
+},
+{
+"text": "more",
+"start": 39.92,
+"end": 40.08
+},
+{
+"text": "than",
+"start": 40.08,
+"end": 40.24
+},
+{
+"text": "$100,000",
+"start": 40.24,
+"end": 41.28
+},
+{
+"text": "for",
+"start": 41.6,
+"end": 41.84
+},
+{
+"text": "real",
+"start": 41.84,
+"end": 42.08
+},
+{
+"text": "bugs",
+"start": 42.08,
+"end": 42.64
+},
+{
+"text": "over",
+"start": 42.64,
+"end": 42.8
+},
+{
+"text": "the",
+"start": 42.8,
+"end": 42.96
+},
+{
+"text": "years.",
+"start": 42.96,
+"end": 43.68
+}
+]

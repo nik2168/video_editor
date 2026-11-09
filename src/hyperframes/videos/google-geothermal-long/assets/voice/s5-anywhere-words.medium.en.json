@@ -1,0 +1,847 @@
+[
+{
+"text": "Because",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "old",
+"start": 0.24,
+"end": 0.48
+},
+{
+"text": "school",
+"start": 0.56,
+"end": 0.8
+},
+{
+"text": "geothermal",
+"start": 0.8,
+"end": 1.52
+},
+{
+"text": "needs",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "three",
+"start": 1.76,
+"end": 1.92
+},
+{
+"text": "things",
+"start": 1.92,
+"end": 2.16
+},
+{
+"text": "in",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "the",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "same",
+"start": 2.4,
+"end": 2.8
+},
+{
+"text": "place.",
+"start": 2.8,
+"end": 3.52
+},
+{
+"text": "It",
+"start": 3.52,
+"end": 3.68
+},
+{
+"text": "needs",
+"start": 3.68,
+"end": 4.08
+},
+{
+"text": "heat,",
+"start": 4.08,
+"end": 4.64
+},
+{
+"text": "it",
+"start": 4.64,
+"end": 4.88
+},
+{
+"text": "needs",
+"start": 4.88,
+"end": 5.12
+},
+{
+"text": "water,",
+"start": 5.12,
+"end": 5.6
+},
+{
+"text": "and",
+"start": 5.6,
+"end": 5.76
+},
+{
+"text": "it",
+"start": 5.76,
+"end": 5.84
+},
+{
+"text": "needs",
+"start": 5.84,
+"end": 6.08
+},
+{
+"text": "cracks",
+"start": 6.08,
+"end": 6.48
+},
+{
+"text": "in",
+"start": 6.48,
+"end": 6.64
+},
+{
+"text": "the",
+"start": 6.64,
+"end": 6.72
+},
+{
+"text": "rock,",
+"start": 6.72,
+"end": 7.12
+},
+{
+"text": "so",
+"start": 7.12,
+"end": 7.36
+},
+{
+"text": "the",
+"start": 7.36,
+"end": 7.44
+},
+{
+"text": "water",
+"start": 7.44,
+"end": 7.68
+},
+{
+"text": "can",
+"start": 7.68,
+"end": 7.84
+},
+{
+"text": "flow",
+"start": 7.84,
+"end": 8.16
+},
+{
+"text": "through",
+"start": 8.16,
+"end": 8.4
+},
+{
+"text": "and",
+"start": 8.4,
+"end": 8.48
+},
+{
+"text": "carry",
+"start": 8.48,
+"end": 8.8
+},
+{
+"text": "that",
+"start": 8.8,
+"end": 8.96
+},
+{
+"text": "heat",
+"start": 8.96,
+"end": 9.28
+},
+{
+"text": "up",
+"start": 9.28,
+"end": 9.44
+},
+{
+"text": "to",
+"start": 9.44,
+"end": 9.52
+},
+{
+"text": "the",
+"start": 9.52,
+"end": 9.6
+},
+{
+"text": "surface.",
+"start": 9.6,
+"end": 10.16
+},
+{
+"text": "You",
+"start": 10.16,
+"end": 10.4
+},
+{
+"text": "only",
+"start": 10.4,
+"end": 10.56
+},
+{
+"text": "get",
+"start": 10.56,
+"end": 10.72
+},
+{
+"text": "all",
+"start": 10.72,
+"end": 10.88
+},
+{
+"text": "three",
+"start": 10.88,
+"end": 11.2
+},
+{
+"text": "together",
+"start": 11.2,
+"end": 11.52
+},
+{
+"text": "in",
+"start": 11.52,
+"end": 11.6
+},
+{
+"text": "a",
+"start": 11.6,
+"end": 11.68
+},
+{
+"text": "few",
+"start": 11.68,
+"end": 11.92
+},
+{
+"text": "places,",
+"start": 11.92,
+"end": 12.56
+},
+{
+"text": "mostly",
+"start": 12.56,
+"end": 12.88
+},
+{
+"text": "near",
+"start": 12.88,
+"end": 13.2
+},
+{
+"text": "volcanoes",
+"start": 13.2,
+"end": 13.84
+},
+{
+"text": "and",
+"start": 13.84,
+"end": 13.92
+},
+{
+"text": "the",
+"start": 13.92,
+"end": 14.0
+},
+{
+"text": "edges",
+"start": 14.0,
+"end": 14.24
+},
+{
+"text": "of",
+"start": 14.24,
+"end": 14.4
+},
+{
+"text": "tectonic",
+"start": 14.4,
+"end": 14.96
+},
+{
+"text": "plates.",
+"start": 14.96,
+"end": 15.6
+},
+{
+"text": "Everywhere",
+"start": 15.6,
+"end": 16.08
+},
+{
+"text": "else,",
+"start": 16.08,
+"end": 16.48
+},
+{
+"text": "the",
+"start": 16.48,
+"end": 16.64
+},
+{
+"text": "rock",
+"start": 16.64,
+"end": 16.96
+},
+{
+"text": "is",
+"start": 16.96,
+"end": 17.12
+},
+{
+"text": "hot,",
+"start": 17.12,
+"end": 17.52
+},
+{
+"text": "but",
+"start": 17.52,
+"end": 17.76
+},
+{
+"text": "it's",
+"start": 17.76,
+"end": 18.0
+},
+{
+"text": "dry",
+"start": 18.0,
+"end": 18.32
+},
+{
+"text": "and",
+"start": 18.32,
+"end": 18.48
+},
+{
+"text": "solid.",
+"start": 18.48,
+"end": 19.28
+},
+{
+"text": "Scientists",
+"start": 19.28,
+"end": 20.0
+},
+{
+"text": "asked",
+"start": 20.0,
+"end": 20.24
+},
+{
+"text": "the",
+"start": 20.24,
+"end": 20.4
+},
+{
+"text": "obvious,",
+"start": 20.4,
+"end": 21.28
+},
+{
+"text": "What",
+"start": 21.28,
+"end": 21.6
+},
+{
+"text": "if",
+"start": 21.6,
+"end": 21.76
+},
+{
+"text": "we",
+"start": 21.76,
+"end": 21.84
+},
+{
+"text": "just",
+"start": 21.84,
+"end": 22.0
+},
+{
+"text": "make",
+"start": 22.0,
+"end": 22.16
+},
+{
+"text": "the",
+"start": 22.16,
+"end": 22.32
+},
+{
+"text": "cracks",
+"start": 22.32,
+"end": 22.72
+},
+{
+"text": "ourselves?",
+"start": 22.72,
+"end": 23.52
+},
+{
+"text": "In",
+"start": 23.52,
+"end": 23.68
+},
+{
+"text": "the",
+"start": 23.68,
+"end": 23.84
+},
+{
+"text": "1970s,",
+"start": 23.84,
+"end": 24.72
+},
+{
+"text": "the",
+"start": 24.72,
+"end": 24.88
+},
+{
+"text": "Los",
+"start": 24.88,
+"end": 25.12
+},
+{
+"text": "Alamos",
+"start": 25.12,
+"end": 25.6
+},
+{
+"text": "lab",
+"start": 25.76,
+"end": 25.84
+},
+{
+"text": "in",
+"start": 26.0,
+"end": 26.08
+},
+{
+"text": "New",
+"start": 26.08,
+"end": 26.24
+},
+{
+"text": "Mexico",
+"start": 26.24,
+"end": 26.72
+},
+{
+"text": "tried",
+"start": 26.72,
+"end": 27.04
+},
+{
+"text": "exactly",
+"start": 27.04,
+"end": 27.6
+},
+{
+"text": "that.",
+"start": 27.6,
+"end": 28.16
+},
+{
+"text": "It",
+"start": 28.16,
+"end": 28.4
+},
+{
+"text": "worked,",
+"start": 28.4,
+"end": 29.04
+},
+{
+"text": "but",
+"start": 29.04,
+"end": 29.2
+},
+{
+"text": "the",
+"start": 29.2,
+"end": 29.36
+},
+{
+"text": "water",
+"start": 29.36,
+"end": 29.6
+},
+{
+"text": "didn't",
+"start": 29.6,
+"end": 29.92
+},
+{
+"text": "flow",
+"start": 29.92,
+"end": 30.24
+},
+{
+"text": "fast",
+"start": 30.24,
+"end": 30.4
+},
+{
+"text": "enough",
+"start": 30.4,
+"end": 30.64
+},
+{
+"text": "to",
+"start": 30.64,
+"end": 30.72
+},
+{
+"text": "pay",
+"start": 30.72,
+"end": 30.96
+},
+{
+"text": "for",
+"start": 30.96,
+"end": 31.12
+},
+{
+"text": "the",
+"start": 31.12,
+"end": 31.2
+},
+{
+"text": "wells.",
+"start": 31.2,
+"end": 31.76
+},
+{
+"text": "Later,",
+"start": 31.76,
+"end": 32.4
+},
+{
+"text": "a",
+"start": 32.4,
+"end": 32.48
+},
+{
+"text": "project",
+"start": 32.48,
+"end": 32.8
+},
+{
+"text": "in",
+"start": 32.8,
+"end": 32.96
+},
+{
+"text": "Basel,",
+"start": 32.96,
+"end": 33.76
+},
+{
+"text": "Switzerland",
+"start": 33.76,
+"end": 34.24
+},
+{
+"text": "pumped",
+"start": 34.4,
+"end": 34.72
+},
+{
+"text": "water",
+"start": 34.72,
+"end": 34.96
+},
+{
+"text": "into",
+"start": 34.96,
+"end": 35.2
+},
+{
+"text": "hot",
+"start": 35.2,
+"end": 35.44
+},
+{
+"text": "rock",
+"start": 35.44,
+"end": 35.76
+},
+{
+"text": "and",
+"start": 35.76,
+"end": 35.84
+},
+{
+"text": "set",
+"start": 35.84,
+"end": 36.08
+},
+{
+"text": "off",
+"start": 36.08,
+"end": 36.24
+},
+{
+"text": "an",
+"start": 36.24,
+"end": 36.32
+},
+{
+"text": "earthquake",
+"start": 36.32,
+"end": 36.8
+},
+{
+"text": "that",
+"start": 36.8,
+"end": 36.96
+},
+{
+"text": "people",
+"start": 36.96,
+"end": 37.12
+},
+{
+"text": "felt",
+"start": 37.12,
+"end": 37.44
+},
+{
+"text": "across",
+"start": 37.44,
+"end": 37.76
+},
+{
+"text": "the",
+"start": 37.76,
+"end": 37.84
+},
+{
+"text": "city,",
+"start": 37.84,
+"end": 38.24
+},
+{
+"text": "and",
+"start": 38.24,
+"end": 38.48
+},
+{
+"text": "it",
+"start": 38.48,
+"end": 38.56
+},
+{
+"text": "was",
+"start": 38.56,
+"end": 38.72
+},
+{
+"text": "shut",
+"start": 38.72,
+"end": 38.96
+},
+{
+"text": "down.",
+"start": 38.96,
+"end": 39.36
+},
+{
+"text": "And",
+"start": 39.36,
+"end": 39.52
+},
+{
+"text": "in",
+"start": 39.52,
+"end": 39.68
+},
+{
+"text": "2017,",
+"start": 39.68,
+"end": 40.64
+},
+{
+"text": "a",
+"start": 40.64,
+"end": 40.8
+},
+{
+"text": "similar",
+"start": 40.8,
+"end": 41.12
+},
+{
+"text": "project",
+"start": 41.12,
+"end": 41.44
+},
+{
+"text": "in",
+"start": 41.44,
+"end": 41.6
+},
+{
+"text": "Po",
+"start": 41.6,
+"end": 41.76
+},
+{
+"text": "Hang,",
+"start": 42.08,
+"end": 42.72
+},
+{
+"text": "South",
+"start": 42.72,
+"end": 42.96
+},
+{
+"text": "Korea",
+"start": 42.96,
+"end": 43.2
+},
+{
+"text": "was",
+"start": 43.36,
+"end": 43.52
+},
+{
+"text": "blamed",
+"start": 43.52,
+"end": 43.84
+},
+{
+"text": "for",
+"start": 43.84,
+"end": 43.92
+},
+{
+"text": "a",
+"start": 43.92,
+"end": 44.0
+},
+{
+"text": "magnitude",
+"start": 44.0,
+"end": 44.48
+},
+{
+"text": "5.4",
+"start": 44.64,
+"end": 45.36
+},
+{
+"text": "earthquake",
+"start": 45.36,
+"end": 45.84
+},
+{
+"text": "that",
+"start": 45.84,
+"end": 45.92
+},
+{
+"text": "injured",
+"start": 45.92,
+"end": 46.32
+},
+{
+"text": "more",
+"start": 46.32,
+"end": 46.48
+},
+{
+"text": "than",
+"start": 46.48,
+"end": 46.64
+},
+{
+"text": "10",
+"start": 46.64,
+"end": 47.04
+},
+{
+"text": "people.",
+"start": 47.04,
+"end": 47.44
+},
+{
+"text": "For",
+"start": 47.44,
+"end": 47.68
+},
+{
+"text": "decades,",
+"start": 47.68,
+"end": 48.32
+},
+{
+"text": "making",
+"start": 48.32,
+"end": 48.64
+},
+{
+"text": "your",
+"start": 48.64,
+"end": 48.8
+},
+{
+"text": "own",
+"start": 48.8,
+"end": 48.96
+},
+{
+"text": "geothermal",
+"start": 48.96,
+"end": 49.68
+},
+{
+"text": "look",
+"start": 49.68,
+"end": 49.84
+},
+{
+"text": "like",
+"start": 49.84,
+"end": 49.92
+},
+{
+"text": "a",
+"start": 49.92,
+"end": 50.0
+},
+{
+"text": "dead",
+"start": 50.0,
+"end": 50.24
+},
+{
+"text": "end.",
+"start": 50.24,
+"end": 50.48
+}
+]

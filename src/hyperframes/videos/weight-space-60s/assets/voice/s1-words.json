@@ -1,0 +1,782 @@
+[
+{
+"text": "MIT",
+"start": 0.0,
+"end": 0.56
+},
+{
+"text": "researchers",
+"start": 0.8,
+"end": 1.44
+},
+{
+"text": "just",
+"start": 1.44,
+"end": 1.6
+},
+{
+"text": "got",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "an",
+"start": 1.76,
+"end": 1.92
+},
+{
+"text": "AI",
+"start": 1.92,
+"end": 2.32
+},
+{
+"text": "to",
+"start": 2.32,
+"end": 2.48
+},
+{
+"text": "rewrite",
+"start": 2.48,
+"end": 3.04
+},
+{
+"text": "another",
+"start": 3.04,
+"end": 3.36
+},
+{
+"text": "AI's",
+"start": 3.36,
+"end": 4.08
+},
+{
+"text": "brain,",
+"start": 4.08,
+"end": 4.56
+},
+{
+"text": "and",
+"start": 4.56,
+"end": 4.72
+},
+{
+"text": "they",
+"start": 4.72,
+"end": 4.88
+},
+{
+"text": "did",
+"start": 4.88,
+"end": 5.12
+},
+{
+"text": "it",
+"start": 5.12,
+"end": 5.28
+},
+{
+"text": "without",
+"start": 5.28,
+"end": 5.6
+},
+{
+"text": "any",
+"start": 5.6,
+"end": 5.84
+},
+{
+"text": "training.",
+"start": 5.84,
+"end": 6.72
+},
+{
+"text": "Normally",
+"start": 6.72,
+"end": 7.28
+},
+{
+"text": "every",
+"start": 7.36,
+"end": 7.68
+},
+{
+"text": "model",
+"start": 7.68,
+"end": 7.92
+},
+{
+"text": "learns",
+"start": 8.08,
+"end": 8.4
+},
+{
+"text": "through",
+"start": 8.4,
+"end": 8.72
+},
+{
+"text": "gradient",
+"start": 8.72,
+"end": 9.28
+},
+{
+"text": "descent,",
+"start": 9.28,
+"end": 9.84
+},
+{
+"text": "which",
+"start": 9.84,
+"end": 10.0
+},
+{
+"text": "means",
+"start": 10.0,
+"end": 10.32
+},
+{
+"text": "millions",
+"start": 10.32,
+"end": 10.72
+},
+{
+"text": "of",
+"start": 10.72,
+"end": 10.88
+},
+{
+"text": "tiny",
+"start": 10.88,
+"end": 11.28
+},
+{
+"text": "steps.",
+"start": 11.28,
+"end": 12.08
+},
+{
+"text": "But",
+"start": 12.08,
+"end": 12.32
+},
+{
+"text": "here,",
+"start": 12.32,
+"end": 12.72
+},
+{
+"text": "GPT6",
+"start": 12.72,
+"end": 13.68
+},
+{
+"text": "Astra",
+"start": 13.84,
+"end": 14.32
+},
+{
+"text": "just",
+"start": 14.48,
+"end": 14.72
+},
+{
+"text": "reads",
+"start": 14.72,
+"end": 14.96
+},
+{
+"text": "the",
+"start": 14.96,
+"end": 15.12
+},
+{
+"text": "raw",
+"start": 15.12,
+"end": 15.44
+},
+{
+"text": "numbers,",
+"start": 15.44,
+"end": 16.0
+},
+{
+"text": "works",
+"start": 16.0,
+"end": 16.24
+},
+{
+"text": "out",
+"start": 16.24,
+"end": 16.4
+},
+{
+"text": "what",
+"start": 16.4,
+"end": 16.64
+},
+{
+"text": "they",
+"start": 16.64,
+"end": 16.8
+},
+{
+"text": "do,",
+"start": 16.8,
+"end": 17.04
+},
+{
+"text": "and",
+"start": 17.04,
+"end": 17.2
+},
+{
+"text": "edits",
+"start": 17.2,
+"end": 17.68
+},
+{
+"text": "them",
+"start": 17.68,
+"end": 17.92
+},
+{
+"text": "directly.",
+"start": 17.92,
+"end": 18.8
+},
+{
+"text": "They",
+"start": 18.8,
+"end": 19.04
+},
+{
+"text": "gave",
+"start": 19.04,
+"end": 19.28
+},
+{
+"text": "it",
+"start": 19.28,
+"end": 19.44
+},
+{
+"text": "a",
+"start": 19.44,
+"end": 19.52
+},
+{
+"text": "small",
+"start": 19.52,
+"end": 19.84
+},
+{
+"text": "Quen",
+"start": 19.84,
+"end": 20.32
+},
+{
+"text": "model",
+"start": 20.48,
+"end": 20.8
+},
+{
+"text": "that",
+"start": 20.8,
+"end": 20.96
+},
+{
+"text": "kept",
+"start": 20.96,
+"end": 21.2
+},
+{
+"text": "getting",
+"start": 21.2,
+"end": 21.44
+},
+{
+"text": "stuck",
+"start": 21.44,
+"end": 21.76
+},
+{
+"text": "in",
+"start": 21.76,
+"end": 21.92
+},
+{
+"text": "reasoning",
+"start": 21.92,
+"end": 22.48
+},
+{
+"text": "loops.",
+"start": 22.48,
+"end": 23.12
+},
+{
+"text": "Astra",
+"start": 23.12,
+"end": 23.84
+},
+{
+"text": "changed",
+"start": 23.84,
+"end": 24.32
+},
+{
+"text": "only",
+"start": 24.32,
+"end": 24.64
+},
+{
+"text": "0.016%",
+"start": 24.64,
+"end": 26.64
+},
+{
+"text": "of",
+"start": 26.72,
+"end": 26.88
+},
+{
+"text": "its",
+"start": 26.88,
+"end": 27.04
+},
+{
+"text": "weights,",
+"start": 27.04,
+"end": 27.52
+},
+{
+"text": "and",
+"start": 27.52,
+"end": 27.68
+},
+{
+"text": "its",
+"start": 27.68,
+"end": 27.84
+},
+{
+"text": "math",
+"start": 27.84,
+"end": 28.16
+},
+{
+"text": "score",
+"start": 28.16,
+"end": 28.48
+},
+{
+"text": "went",
+"start": 28.48,
+"end": 28.64
+},
+{
+"text": "from",
+"start": 28.64,
+"end": 28.88
+},
+{
+"text": "8%",
+"start": 28.88,
+"end": 29.44
+},
+{
+"text": "to",
+"start": 29.52,
+"end": 29.76
+},
+{
+"text": "48%.",
+"start": 29.76,
+"end": 30.48
+},
+{
+"text": "Quen",
+"start": 30.48,
+"end": 30.96
+},
+{
+"text": "didn't",
+"start": 31.04,
+"end": 31.2
+},
+{
+"text": "learn",
+"start": 31.2,
+"end": 31.44
+},
+{
+"text": "any",
+"start": 31.44,
+"end": 31.6
+},
+{
+"text": "new",
+"start": 31.6,
+"end": 31.84
+},
+{
+"text": "math,",
+"start": 31.84,
+"end": 32.16
+},
+{
+"text": "it",
+"start": 32.16,
+"end": 32.32
+},
+{
+"text": "just",
+"start": 32.32,
+"end": 32.48
+},
+{
+"text": "stopped",
+"start": 32.48,
+"end": 32.8
+},
+{
+"text": "getting",
+"start": 32.8,
+"end": 33.12
+},
+{
+"text": "stuck.",
+"start": 33.12,
+"end": 34.0
+},
+{
+"text": "But",
+"start": 34.0,
+"end": 34.24
+},
+{
+"text": "here's",
+"start": 34.24,
+"end": 34.56
+},
+{
+"text": "the",
+"start": 34.56,
+"end": 34.72
+},
+{
+"text": "crazy",
+"start": 34.72,
+"end": 35.2
+},
+{
+"text": "part.",
+"start": 35.2,
+"end": 35.68
+},
+{
+"text": "They",
+"start": 35.68,
+"end": 35.92
+},
+{
+"text": "started",
+"start": 35.92,
+"end": 36.24
+},
+{
+"text": "a",
+"start": 36.24,
+"end": 36.4
+},
+{
+"text": "network",
+"start": 36.4,
+"end": 36.8
+},
+{
+"text": "at",
+"start": 36.8,
+"end": 36.96
+},
+{
+"text": "all",
+"start": 36.96,
+"end": 37.2
+},
+{
+"text": "zeros,",
+"start": 37.2,
+"end": 37.76
+},
+{
+"text": "and",
+"start": 37.76,
+"end": 37.92
+},
+{
+"text": "Astra",
+"start": 37.92,
+"end": 38.4
+},
+{
+"text": "wrote",
+"start": 38.56,
+"end": 38.8
+},
+{
+"text": "every",
+"start": 38.8,
+"end": 39.04
+},
+{
+"text": "weight",
+"start": 39.04,
+"end": 39.44
+},
+{
+"text": "itself",
+"start": 39.44,
+"end": 39.84
+},
+{
+"text": "without",
+"start": 39.84,
+"end": 40.24
+},
+{
+"text": "ever",
+"start": 40.24,
+"end": 40.48
+},
+{
+"text": "playing",
+"start": 40.48,
+"end": 40.88
+},
+{
+"text": "the",
+"start": 40.88,
+"end": 41.04
+},
+{
+"text": "game.",
+"start": 41.04,
+"end": 41.68
+},
+{
+"text": "The",
+"start": 41.68,
+"end": 41.84
+},
+{
+"text": "network",
+"start": 41.84,
+"end": 42.24
+},
+{
+"text": "scored",
+"start": 42.24,
+"end": 42.64
+},
+{
+"text": "517",
+"start": 42.64,
+"end": 43.52
+},
+{
+"text": "at",
+"start": 43.52,
+"end": 43.68
+},
+{
+"text": "breakout.",
+"start": 43.68,
+"end": 44.4
+},
+{
+"text": "A",
+"start": 44.4,
+"end": 44.64
+},
+{
+"text": "normally",
+"start": 44.64,
+"end": 45.12
+},
+{
+"text": "trained",
+"start": 45.12,
+"end": 45.52
+},
+{
+"text": "model",
+"start": 45.52,
+"end": 45.84
+},
+{
+"text": "after",
+"start": 45.92,
+"end": 46.24
+},
+{
+"text": "500",
+"start": 46.24,
+"end": 46.8
+},
+{
+"text": "million",
+"start": 46.8,
+"end": 47.2
+},
+{
+"text": "steps",
+"start": 47.2,
+"end": 47.52
+},
+{
+"text": "scoring",
+"start": 47.68,
+"end": 48.4
+},
+{
+"text": "5.",
+"start": 48.4,
+"end": 49.12
+},
+{
+"text": "It's",
+"start": 49.12,
+"end": 49.44
+},
+{
+"text": "still",
+"start": 49.44,
+"end": 49.68
+},
+{
+"text": "early",
+"start": 49.68,
+"end": 50.0
+},
+{
+"text": "and",
+"start": 50.08,
+"end": 50.24
+},
+{
+"text": "it",
+"start": 50.24,
+"end": 50.4
+},
+{
+"text": "failed",
+"start": 50.4,
+"end": 50.8
+},
+{
+"text": "on",
+"start": 50.8,
+"end": 50.96
+},
+{
+"text": "an",
+"start": 50.96,
+"end": 51.04
+},
+{
+"text": "even",
+"start": 51.04,
+"end": 51.28
+},
+{
+"text": "smaller",
+"start": 51.28,
+"end": 51.84
+},
+{
+"text": "model.",
+"start": 51.84,
+"end": 52.48
+},
+{
+"text": "But",
+"start": 52.48,
+"end": 52.72
+},
+{
+"text": "we",
+"start": 52.72,
+"end": 52.88
+},
+{
+"text": "might",
+"start": 52.88,
+"end": 53.12
+},
+{
+"text": "soon",
+"start": 53.12,
+"end": 53.44
+},
+{
+"text": "program",
+"start": 53.44,
+"end": 53.76
+},
+{
+"text": "models",
+"start": 53.92,
+"end": 54.4
+},
+{
+"text": "instead",
+"start": 54.4,
+"end": 54.64
+},
+{
+"text": "of",
+"start": 54.64,
+"end": 54.8
+},
+{
+"text": "training",
+"start": 54.8,
+"end": 55.2
+},
+{
+"text": "them.",
+"start": 55.2,
+"end": 55.68
+},
+{
+"text": "The",
+"start": 55.68,
+"end": 55.84
+},
+{
+"text": "link's",
+"start": 55.84,
+"end": 56.24
+},
+{
+"text": "in",
+"start": 56.24,
+"end": 56.32
+},
+{
+"text": "the",
+"start": 56.32,
+"end": 56.4
+},
+{
+"text": "pin",
+"start": 56.4,
+"end": 56.56
+},
+{
+"text": "comment.",
+"start": 56.72,
+"end": 57.2
+}
+]

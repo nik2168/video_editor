@@ -1,0 +1,18 @@
+@font-face{font-family:K;src:url(kanit-latin-900-italic.woff2);font-weight:900;font-style:italic}
+*{margin:0;box-sizing:border-box}
+/* 1080x1920. YouTube overlays the Shorts title + view count over the bottom ~380px: keep it empty. */
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#06090f;color:#fff;font-family:K}
+.bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+/* Scrim so white type holds over the pale morning sky. Checked at 200px wide. */
+.scrim{position:absolute;left:0;right:0;top:0;height:820px;
+  background:linear-gradient(180deg,rgba(5,9,15,.93) 0%,rgba(5,9,15,.80) 38%,rgba(5,9,15,.34) 72%,transparent 100%)}
+/* The backgrounds are real frames, so they carry burnt-in captions. This also beds the YouTube
+   overlay, which is why a bottom scrim is standard on a Shorts thumbnail anyway. */
+.scrimb{position:absolute;left:0;right:0;bottom:0;height:700px;
+  background:linear-gradient(0deg,rgba(5,9,15,.96) 0%,rgba(5,9,15,.86) 30%,rgba(5,9,15,.42) 66%,transparent 100%)}
+h1{position:absolute;left:54px;width:972px;font:900 italic 178px/.88 K;letter-spacing:-.03em;text-align:center;
+  text-shadow:0 10px 44px rgba(0,0,0,.75)}
+h1 .ice{color:#1FD1FF;text-shadow:0 0 56px rgba(31,209,255,.55),0 10px 44px rgba(0,0,0,.7)}
+/* Ring on the exit wound: positions are the projected 3D hit point, not eyeballed. */
+.ring{position:absolute;border:11px solid #1FD1FF;border-radius:50%;
+  box-shadow:0 0 44px rgba(31,209,255,.85),inset 0 0 34px rgba(31,209,255,.45);transform:translate(-50%,-50%)}

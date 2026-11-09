@@ -1,0 +1,25 @@
+{
+ "body": [
+  959,
+  1379
+ ],
+ "head": [
+  597,
+  844
+ ],
+ "head_at": [
+  153.0,
+  34.0
+ ],
+ "pivot_in_head": [
+  339.8,
+  799.1
+ ],
+ "face": [
+  159,
+  261,
+  583,
+  673
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/pichai.png"
+}

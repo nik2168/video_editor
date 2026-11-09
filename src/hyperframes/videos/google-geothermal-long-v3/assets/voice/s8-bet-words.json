@@ -1,0 +1,747 @@
+[
+{
+"text": "Google",
+"start": 0.0,
+"end": 0.4
+},
+{
+"text": "didn't",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "jump",
+"start": 0.56,
+"end": 0.8
+},
+{
+"text": "straight",
+"start": 0.8,
+"end": 1.04
+},
+{
+"text": "to",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "three",
+"start": 1.2,
+"end": 1.44
+},
+{
+"text": "hundred",
+"start": 1.44,
+"end": 1.6
+},
+{
+"text": "and",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "ninety-six",
+"start": 1.68,
+"end": 2.08
+},
+{
+"text": "megawatts.",
+"start": 2.08,
+"end": 2.88
+},
+{
+"text": "It",
+"start": 2.88,
+"end": 3.12
+},
+{
+"text": "first",
+"start": 3.12,
+"end": 3.28
+},
+{
+"text": "partnered",
+"start": 3.28,
+"end": 3.68
+},
+{
+"text": "with",
+"start": 3.68,
+"end": 3.76
+},
+{
+"text": "Fervo",
+"start": 3.76,
+"end": 4.24
+},
+{
+"text": "back",
+"start": 4.48,
+"end": 4.64
+},
+{
+"text": "in",
+"start": 4.64,
+"end": 4.72
+},
+{
+"text": "twenty",
+"start": 4.72,
+"end": 4.88
+},
+{
+"text": "twenty",
+"start": 5.04,
+"end": 5.2
+},
+{
+"text": "one,",
+"start": 5.2,
+"end": 5.52
+},
+{
+"text": "and",
+"start": 5.52,
+"end": 5.76
+},
+{
+"text": "that",
+"start": 5.76,
+"end": 5.92
+},
+{
+"text": "first",
+"start": 5.92,
+"end": 6.16
+},
+{
+"text": "Nevada",
+"start": 6.16,
+"end": 6.72
+},
+{
+"text": "project",
+"start": 6.72,
+"end": 7.04
+},
+{
+"text": "now",
+"start": 7.04,
+"end": 7.28
+},
+{
+"text": "feeds",
+"start": 7.28,
+"end": 7.6
+},
+{
+"text": "the",
+"start": 7.6,
+"end": 7.68
+},
+{
+"text": "grid",
+"start": 7.68,
+"end": 8.0
+},
+{
+"text": "serving",
+"start": 8.08,
+"end": 8.4
+},
+{
+"text": "Google's",
+"start": 8.4,
+"end": 8.8
+},
+{
+"text": "data",
+"start": 8.8,
+"end": 9.12
+},
+{
+"text": "centers",
+"start": 9.12,
+"end": 9.52
+},
+{
+"text": "there.",
+"start": 9.52,
+"end": 9.92
+},
+{
+"text": "Then",
+"start": 9.92,
+"end": 10.16
+},
+{
+"text": "came",
+"start": 10.16,
+"end": 10.4
+},
+{
+"text": "approval",
+"start": 10.4,
+"end": 10.88
+},
+{
+"text": "for",
+"start": 10.88,
+"end": 11.04
+},
+{
+"text": "a",
+"start": 11.04,
+"end": 11.2
+},
+{
+"text": "one",
+"start": 11.2,
+"end": 11.36
+},
+{
+"text": "hundred",
+"start": 11.36,
+"end": 11.44
+},
+{
+"text": "fifteen",
+"start": 11.52,
+"end": 11.76
+},
+{
+"text": "megawatt",
+"start": 11.92,
+"end": 12.56
+},
+{
+"text": "project.",
+"start": 12.56,
+"end": 13.2
+},
+{
+"text": "Then",
+"start": 13.2,
+"end": 13.44
+},
+{
+"text": "this",
+"start": 13.52,
+"end": 13.76
+},
+{
+"text": "year",
+"start": 13.76,
+"end": 13.92
+},
+{
+"text": "the",
+"start": 14.08,
+"end": 14.16
+},
+{
+"text": "big",
+"start": 14.16,
+"end": 14.4
+},
+{
+"text": "one.",
+"start": 14.4,
+"end": 14.64
+},
+{
+"text": "Three",
+"start": 14.8,
+"end": 15.04
+},
+{
+"text": "hundred",
+"start": 15.04,
+"end": 15.2
+},
+{
+"text": "ninety",
+"start": 15.28,
+"end": 15.52
+},
+{
+"text": "six",
+"start": 15.52,
+"end": 15.76
+},
+{
+"text": "megawatts",
+"start": 15.76,
+"end": 16.32
+},
+{
+"text": "from",
+"start": 16.32,
+"end": 16.4
+},
+{
+"text": "Fervo's",
+"start": 16.4,
+"end": 17.12
+},
+{
+"text": "Cape",
+"start": 17.12,
+"end": 17.36
+},
+{
+"text": "Station",
+"start": 17.36,
+"end": 17.68
+},
+{
+"text": "in",
+"start": 17.68,
+"end": 17.84
+},
+{
+"text": "Utah",
+"start": 17.84,
+"end": 18.48
+},
+{
+"text": "starting",
+"start": 18.48,
+"end": 18.96
+},
+{
+"text": "in",
+"start": 18.96,
+"end": 19.12
+},
+{
+"text": "twenty",
+"start": 19.12,
+"end": 19.28
+},
+{
+"text": "twenty",
+"start": 19.36,
+"end": 19.6
+},
+{
+"text": "eight.",
+"start": 19.6,
+"end": 19.92
+},
+{
+"text": "Fervo",
+"start": 19.92,
+"end": 20.4
+},
+{
+"text": "calls",
+"start": 20.64,
+"end": 20.88
+},
+{
+"text": "it",
+"start": 20.88,
+"end": 21.04
+},
+{
+"text": "the",
+"start": 21.04,
+"end": 21.12
+},
+{
+"text": "largest",
+"start": 21.12,
+"end": 21.6
+},
+{
+"text": "deal",
+"start": 21.6,
+"end": 21.84
+},
+{
+"text": "of",
+"start": 21.84,
+"end": 22.0
+},
+{
+"text": "its",
+"start": 22.0,
+"end": 22.16
+},
+{
+"text": "kind",
+"start": 22.16,
+"end": 22.4
+},
+{
+"text": "in",
+"start": 22.4,
+"end": 22.56
+},
+{
+"text": "the",
+"start": 22.56,
+"end": 22.64
+},
+{
+"text": "world.",
+"start": 22.64,
+"end": 23.04
+},
+{
+"text": "Part",
+"start": 25.818,
+"end": 26.058
+},
+{
+"text": "of",
+"start": 26.058,
+"end": 26.138
+},
+{
+"text": "Cape",
+"start": 26.138,
+"end": 26.458
+},
+{
+"text": "Station",
+"start": 26.618,
+"end": 27.018
+},
+{
+"text": "is",
+"start": 27.018,
+"end": 27.258
+},
+{
+"text": "already",
+"start": 27.258,
+"end": 27.658
+},
+{
+"text": "running.",
+"start": 27.658,
+"end": 28.298
+},
+{
+"text": "Its",
+"start": 28.298,
+"end": 28.618
+},
+{
+"text": "first",
+"start": 28.618,
+"end": 28.858
+},
+{
+"text": "thirty",
+"start": 28.858,
+"end": 29.178
+},
+{
+"text": "three",
+"start": 29.258,
+"end": 29.498
+},
+{
+"text": "megawatt",
+"start": 29.498,
+"end": 30.138
+},
+{
+"text": "units",
+"start": 30.138,
+"end": 30.538
+},
+{
+"text": "started",
+"start": 30.538,
+"end": 30.858
+},
+{
+"text": "selling",
+"start": 30.858,
+"end": 31.178
+},
+{
+"text": "power",
+"start": 31.178,
+"end": 31.498
+},
+{
+"text": "at",
+"start": 31.498,
+"end": 31.658
+},
+{
+"text": "the",
+"start": 31.658,
+"end": 31.738
+},
+{
+"text": "end",
+"start": 31.738,
+"end": 31.898
+},
+{
+"text": "of",
+"start": 31.898,
+"end": 32.058
+},
+{
+"text": "September,",
+"start": 32.058,
+"end": 32.698
+},
+{
+"text": "and",
+"start": 32.698,
+"end": 32.938
+},
+{
+"text": "another",
+"start": 32.938,
+"end": 33.178
+},
+{
+"text": "five",
+"start": 33.178,
+"end": 33.498
+},
+{
+"text": "hundred",
+"start": 33.498,
+"end": 33.818
+},
+{
+"text": "megawatts",
+"start": 33.818,
+"end": 34.458
+},
+{
+"text": "are",
+"start": 34.458,
+"end": 34.618
+},
+{
+"text": "under",
+"start": 34.618,
+"end": 34.858
+},
+{
+"text": "construction.",
+"start": 34.858,
+"end": 35.578
+},
+{
+"text": "On",
+"start": 35.578,
+"end": 35.818
+},
+{
+"text": "top",
+"start": 35.818,
+"end": 36.138
+},
+{
+"text": "of",
+"start": 36.138,
+"end": 36.298
+},
+{
+"text": "that,",
+"start": 36.298,
+"end": 36.618
+},
+{
+"text": "the",
+"start": 36.618,
+"end": 36.858
+},
+{
+"text": "two",
+"start": 36.858,
+"end": 37.098
+},
+{
+"text": "companies",
+"start": 37.098,
+"end": 37.498
+},
+{
+"text": "have",
+"start": 37.498,
+"end": 37.658
+},
+{
+"text": "a",
+"start": 37.658,
+"end": 37.738
+},
+{
+"text": "framework",
+"start": 37.738,
+"end": 38.138
+},
+{
+"text": "for",
+"start": 38.138,
+"end": 38.298
+},
+{
+"text": "up",
+"start": 38.298,
+"end": 38.458
+},
+{
+"text": "to",
+"start": 38.458,
+"end": 38.538
+},
+{
+"text": "three",
+"start": 38.538,
+"end": 38.778
+},
+{
+"text": "gigawatts",
+"start": 38.778,
+"end": 39.498
+},
+{
+"text": "by",
+"start": 39.498,
+"end": 39.658
+},
+{
+"text": "twenty",
+"start": 39.658,
+"end": 39.818
+},
+{
+"text": "thirty",
+"start": 39.978,
+"end": 40.218
+},
+{
+"text": "three,",
+"start": 40.218,
+"end": 40.618
+},
+{
+"text": "though",
+"start": 40.618,
+"end": 40.858
+},
+{
+"text": "that",
+"start": 40.858,
+"end": 41.018
+},
+{
+"text": "part",
+"start": 41.018,
+"end": 41.178
+},
+{
+"text": "is",
+"start": 41.178,
+"end": 41.338
+},
+{
+"text": "not",
+"start": 41.338,
+"end": 41.498
+},
+{
+"text": "a",
+"start": 41.498,
+"end": 41.578
+},
+{
+"text": "firm",
+"start": 41.578,
+"end": 41.898
+},
+{
+"text": "contract",
+"start": 41.898,
+"end": 42.218
+},
+{
+"text": "yet.",
+"start": 42.298,
+"end": 42.698
+},
+{
+"text": "And",
+"start": 42.698,
+"end": 42.858
+},
+{
+"text": "it",
+"start": 42.858,
+"end": 43.018
+},
+{
+"text": "is",
+"start": 43.018,
+"end": 43.178
+},
+{
+"text": "not",
+"start": 43.178,
+"end": 43.338
+},
+{
+"text": "only",
+"start": 43.338,
+"end": 43.578
+},
+{
+"text": "Google,",
+"start": 43.578,
+"end": 44.218
+},
+{
+"text": "Meta",
+"start": 44.218,
+"end": 44.698
+},
+{
+"text": "has",
+"start": 44.778,
+"end": 44.938
+},
+{
+"text": "signed",
+"start": 44.938,
+"end": 45.258
+},
+{
+"text": "two",
+"start": 45.258,
+"end": 45.498
+},
+{
+"text": "geothermal",
+"start": 45.498,
+"end": 46.298
+},
+{
+"text": "deals,",
+"start": 46.298,
+"end": 46.778
+},
+{
+"text": "Amazon",
+"start": 46.778,
+"end": 47.178
+},
+{
+"text": "1,",
+"start": 47.258,
+"end": 47.578
+}
+]

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- #22 (user 11-04) = #21 on the Fervo rig photo from #20's right half (fervo-blanford-rig.jpg, same grade), FREE ENERGY moved into the sky, label + arrow onto the rig.
+     #21 (user 11-04): #20 with the coal half removed. Pichai on the far left over a sharp, blue-lit server-rack photo
+     (NOIRLab HQ Server Racks, CC BY 4.0), with plain white FREE ENERGY. Screenshot: node shot.cjs out.png t21-dc-free-energy.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #02040c; }
+.bg { position: absolute; inset: 0; background: url(fervo-blanford-rig.jpg) -95px -200px / 1500px auto no-repeat; filter: saturate(1.35) brightness(1.08) contrast(1.1); }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,110,255,.42) 0%, rgba(30,110,255,0) 48%); mix-blend-mode: multiply; }
+.bg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0) 75%, rgba(60,200,80,.5) 84%, rgba(50,190,70,.6) 100%); mix-blend-mode: color; }
+/* darken behind the face (left) and the words (right) so both stay clean */
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.35) 0, rgba(0,0,0,0) 40%); }
+.face { position: absolute; left: -220px; bottom: -20px; height: 760px; filter: drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
+.txt { position: absolute; left: 590px; top: 60px; text-align: left;
+  font: 400 150px/.92 Anton, sans-serif; color: #fff; letter-spacing: 2px; text-shadow: 0 8px 0 rgba(0,0,0,.55), 0 0 40px rgba(0,0,0,.6); }
+.lbl { position: absolute; left: 1010px; top: 70px; font: 400 36px/1 Anton, sans-serif; color: #fff; letter-spacing: 1.5px;
+  text-shadow: 0 3px 0 #000, 0 0 12px rgba(0,0,0,.9), 0 0 4px #000; white-space: nowrap; }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+</style></head><body>
+<div class="bg"></div>
+<div class="shade"></div>
+<img class="face" src="pichai-bright.png" alt="">
+<div class="lbl">AI DATA CENTER</div>
+<svg viewBox="0 0 1280 720"><defs><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".9"/></filter></defs>
+<g filter="url(#sh)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1120 120 Q 1160 170, 1146 228"/><path d="M1128 208 L 1146 228 L 1162 204"/></g></svg>
+<div class="txt">FREE<br>ENERGY</div>
+</body></html>

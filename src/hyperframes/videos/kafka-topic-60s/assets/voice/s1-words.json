@@ -1,0 +1,837 @@
+[
+{
+"text": "Kafka",
+"start": 0.0,
+"end": 0.48
+},
+{
+"text": "never",
+"start": 0.56,
+"end": 0.72
+},
+{
+"text": "loses",
+"start": 0.72,
+"end": 1.04
+},
+{
+"text": "your",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "messages.",
+"start": 1.2,
+"end": 1.92
+},
+{
+"text": "Your",
+"start": 1.92,
+"end": 2.16
+},
+{
+"text": "consumer",
+"start": 2.16,
+"end": 2.72
+},
+{
+"text": "does.",
+"start": 2.72,
+"end": 3.12
+},
+{
+"text": "Here",
+"start": 3.12,
+"end": 3.44
+},
+{
+"text": "are",
+"start": 3.44,
+"end": 3.6
+},
+{
+"text": "the",
+"start": 3.6,
+"end": 3.68
+},
+{
+"text": "two",
+"start": 3.68,
+"end": 3.92
+},
+{
+"text": "mistakes",
+"start": 3.92,
+"end": 4.32
+},
+{
+"text": "everyone",
+"start": 4.4,
+"end": 4.8
+},
+{
+"text": "makes.",
+"start": 4.8,
+"end": 5.6
+},
+{
+"text": "A",
+"start": 5.6,
+"end": 5.76
+},
+{
+"text": "producer",
+"start": 5.76,
+"end": 6.32
+},
+{
+"text": "appends",
+"start": 6.32,
+"end": 6.88
+},
+{
+"text": "events",
+"start": 6.88,
+"end": 7.2
+},
+{
+"text": "to",
+"start": 7.2,
+"end": 7.36
+},
+{
+"text": "a",
+"start": 7.36,
+"end": 7.44
+},
+{
+"text": "topic",
+"start": 7.44,
+"end": 7.76
+},
+{
+"text": "and",
+"start": 7.84,
+"end": 8.08
+},
+{
+"text": "append",
+"start": 8.08,
+"end": 8.48
+},
+{
+"text": "only",
+"start": 8.64,
+"end": 8.88
+},
+{
+"text": "logs",
+"start": 8.88,
+"end": 9.28
+},
+{
+"text": "split",
+"start": 9.28,
+"end": 9.6
+},
+{
+"text": "into",
+"start": 9.6,
+"end": 9.84
+},
+{
+"text": "partitions.",
+"start": 9.84,
+"end": 10.8
+},
+{
+"text": "Every",
+"start": 10.8,
+"end": 11.12
+},
+{
+"text": "event",
+"start": 11.12,
+"end": 11.44
+},
+{
+"text": "lands",
+"start": 11.44,
+"end": 11.76
+},
+{
+"text": "at",
+"start": 11.76,
+"end": 11.84
+},
+{
+"text": "an",
+"start": 11.84,
+"end": 12.0
+},
+{
+"text": "offset,",
+"start": 12.0,
+"end": 12.56
+},
+{
+"text": "its",
+"start": 12.56,
+"end": 12.64
+},
+{
+"text": "position",
+"start": 12.8,
+"end": 13.12
+},
+{
+"text": "in",
+"start": 13.2,
+"end": 13.36
+},
+{
+"text": "that",
+"start": 13.36,
+"end": 13.52
+},
+{
+"text": "partition,",
+"start": 13.52,
+"end": 14.24
+},
+{
+"text": "012.",
+"start": 14.24,
+"end": 15.76
+},
+{
+"text": "A",
+"start": 15.76,
+"end": 15.92
+},
+{
+"text": "consumer",
+"start": 15.92,
+"end": 16.48
+},
+{
+"text": "reads",
+"start": 16.48,
+"end": 16.88
+},
+{
+"text": "a",
+"start": 16.88,
+"end": 16.96
+},
+{
+"text": "partition",
+"start": 16.96,
+"end": 17.44
+},
+{
+"text": "and",
+"start": 17.44,
+"end": 17.6
+},
+{
+"text": "commits",
+"start": 17.6,
+"end": 18.0
+},
+{
+"text": "its",
+"start": 18.0,
+"end": 18.16
+},
+{
+"text": "offset,",
+"start": 18.16,
+"end": 18.72
+},
+{
+"text": "so",
+"start": 18.72,
+"end": 18.96
+},
+{
+"text": "the",
+"start": 18.96,
+"end": 19.04
+},
+{
+"text": "group",
+"start": 19.04,
+"end": 19.36
+},
+{
+"text": "knows",
+"start": 19.36,
+"end": 19.6
+},
+{
+"text": "where",
+"start": 19.6,
+"end": 19.84
+},
+{
+"text": "it",
+"start": 19.84,
+"end": 20.08
+},
+{
+"text": "is.",
+"start": 20.08,
+"end": 20.56
+},
+{
+"text": "Reading",
+"start": 20.56,
+"end": 21.04
+},
+{
+"text": "an",
+"start": 21.04,
+"end": 21.2
+},
+{
+"text": "event",
+"start": 21.2,
+"end": 21.52
+},
+{
+"text": "and",
+"start": 21.52,
+"end": 21.68
+},
+{
+"text": "committing",
+"start": 21.68,
+"end": 22.16
+},
+{
+"text": "it",
+"start": 22.16,
+"end": 22.4
+},
+{
+"text": "are",
+"start": 22.4,
+"end": 22.56
+},
+{
+"text": "two",
+"start": 22.56,
+"end": 22.8
+},
+{
+"text": "different",
+"start": 22.8,
+"end": 23.12
+},
+{
+"text": "things.",
+"start": 23.12,
+"end": 23.76
+},
+{
+"text": "Mistake",
+"start": 23.76,
+"end": 24.32
+},
+{
+"text": "1,",
+"start": 24.32,
+"end": 24.64
+},
+{
+"text": "auto-commit.",
+"start": 24.64,
+"end": 25.6
+},
+{
+"text": "It",
+"start": 25.6,
+"end": 25.76
+},
+{
+"text": "runs",
+"start": 25.76,
+"end": 26.0
+},
+{
+"text": "on",
+"start": 26.0,
+"end": 26.16
+},
+{
+"text": "a",
+"start": 26.16,
+"end": 26.24
+},
+{
+"text": "timer",
+"start": 26.24,
+"end": 26.72
+},
+{
+"text": "every",
+"start": 26.72,
+"end": 26.96
+},
+{
+"text": "five",
+"start": 26.96,
+"end": 27.28
+},
+{
+"text": "seconds.",
+"start": 27.28,
+"end": 27.92
+},
+{
+"text": "If",
+"start": 27.92,
+"end": 28.16
+},
+{
+"text": "the",
+"start": 28.16,
+"end": 28.24
+},
+{
+"text": "consumer",
+"start": 28.24,
+"end": 28.8
+},
+{
+"text": "crashes",
+"start": 28.8,
+"end": 29.28
+},
+{
+"text": "before",
+"start": 29.28,
+"end": 29.52
+},
+{
+"text": "the",
+"start": 29.52,
+"end": 29.6
+},
+{
+"text": "next",
+"start": 29.6,
+"end": 29.92
+},
+{
+"text": "tick,",
+"start": 29.92,
+"end": 30.4
+},
+{
+"text": "the",
+"start": 30.4,
+"end": 30.48
+},
+{
+"text": "partition",
+"start": 30.48,
+"end": 31.04
+},
+{
+"text": "moves",
+"start": 31.04,
+"end": 31.44
+},
+{
+"text": "to",
+"start": 31.44,
+"end": 31.6
+},
+{
+"text": "another",
+"start": 31.6,
+"end": 31.92
+},
+{
+"text": "consumer,",
+"start": 31.92,
+"end": 32.56
+},
+{
+"text": "and",
+"start": 32.56,
+"end": 32.72
+},
+{
+"text": "it",
+"start": 32.72,
+"end": 32.88
+},
+{
+"text": "resumes",
+"start": 32.88,
+"end": 33.6
+},
+{
+"text": "the",
+"start": 33.6,
+"end": 33.76
+},
+{
+"text": "last",
+"start": 33.76,
+"end": 34.0
+},
+{
+"text": "committed",
+"start": 34.0,
+"end": 34.64
+},
+{
+"text": "offset.",
+"start": 34.64,
+"end": 35.2
+},
+{
+"text": "Those",
+"start": 35.2,
+"end": 35.44
+},
+{
+"text": "events",
+"start": 35.44,
+"end": 35.84
+},
+{
+"text": "get",
+"start": 35.84,
+"end": 36.0
+},
+{
+"text": "processed",
+"start": 36.0,
+"end": 36.48
+},
+{
+"text": "twice.",
+"start": 36.48,
+"end": 36.96
+},
+{
+"text": "Mistake",
+"start": 36.96,
+"end": 37.44
+},
+{
+"text": "2,",
+"start": 37.44,
+"end": 37.84
+},
+{
+"text": "commit",
+"start": 37.84,
+"end": 38.16
+},
+{
+"text": "before",
+"start": 38.16,
+"end": 38.32
+},
+{
+"text": "you",
+"start": 38.32,
+"end": 38.48
+},
+{
+"text": "process.",
+"start": 38.48,
+"end": 39.2
+},
+{
+"text": "Crash",
+"start": 39.2,
+"end": 39.6
+},
+{
+"text": "before",
+"start": 39.6,
+"end": 39.92
+},
+{
+"text": "the",
+"start": 39.92,
+"end": 40.0
+},
+{
+"text": "work",
+"start": 40.0,
+"end": 40.24
+},
+{
+"text": "happens,",
+"start": 40.24,
+"end": 40.72
+},
+{
+"text": "the",
+"start": 40.72,
+"end": 40.88
+},
+{
+"text": "offset",
+"start": 40.88,
+"end": 41.36
+},
+{
+"text": "says",
+"start": 41.36,
+"end": 41.68
+},
+{
+"text": "done,",
+"start": 41.68,
+"end": 42.0
+},
+{
+"text": "but",
+"start": 42.0,
+"end": 42.16
+},
+{
+"text": "nothing",
+"start": 42.16,
+"end": 42.48
+},
+{
+"text": "was",
+"start": 42.48,
+"end": 42.64
+},
+{
+"text": "done.",
+"start": 42.64,
+"end": 43.28
+},
+{
+"text": "Data",
+"start": 43.28,
+"end": 43.68
+},
+{
+"text": "lost.",
+"start": 43.68,
+"end": 44.24
+},
+{
+"text": "The",
+"start": 44.24,
+"end": 44.4
+},
+{
+"text": "fix",
+"start": 44.4,
+"end": 44.8
+},
+{
+"text": "is",
+"start": 44.8,
+"end": 45.04
+},
+{
+"text": "simple,",
+"start": 45.04,
+"end": 45.52
+},
+{
+"text": "process",
+"start": 45.52,
+"end": 45.92
+},
+{
+"text": "the",
+"start": 45.92,
+"end": 46.0
+},
+{
+"text": "work",
+"start": 46.0,
+"end": 46.24
+},
+{
+"text": "first,",
+"start": 46.24,
+"end": 46.56
+},
+{
+"text": "then",
+"start": 46.56,
+"end": 46.8
+},
+{
+"text": "commit",
+"start": 46.8,
+"end": 47.12
+},
+{
+"text": "the",
+"start": 47.12,
+"end": 47.28
+},
+{
+"text": "offset.",
+"start": 47.28,
+"end": 48.24
+},
+{
+"text": "And",
+"start": 48.24,
+"end": 48.48
+},
+{
+"text": "because",
+"start": 48.48,
+"end": 48.8
+},
+{
+"text": "the",
+"start": 48.8,
+"end": 49.04
+},
+{
+"text": "log",
+"start": 49.04,
+"end": 49.36
+},
+{
+"text": "keeps",
+"start": 49.36,
+"end": 49.68
+},
+{
+"text": "events",
+"start": 49.68,
+"end": 50.0
+},
+{
+"text": "for",
+"start": 50.0,
+"end": 50.16
+},
+{
+"text": "days,",
+"start": 50.16,
+"end": 50.64
+},
+{
+"text": "you",
+"start": 50.64,
+"end": 50.8
+},
+{
+"text": "can",
+"start": 50.8,
+"end": 50.96
+},
+{
+"text": "always",
+"start": 50.96,
+"end": 51.2
+},
+{
+"text": "rewind",
+"start": 51.2,
+"end": 51.84
+},
+{
+"text": "an",
+"start": 51.84,
+"end": 52.0
+},
+{
+"text": "offset",
+"start": 52.0,
+"end": 52.48
+},
+{
+"text": "and",
+"start": 52.48,
+"end": 52.64
+},
+{
+"text": "replay",
+"start": 52.64,
+"end": 53.12
+},
+{
+"text": "history.",
+"start": 53.12,
+"end": 53.84
+},
+{
+"text": "Kafka",
+"start": 53.84,
+"end": 54.56
+},
+{
+"text": "keeps",
+"start": 54.56,
+"end": 54.8
+},
+{
+"text": "the",
+"start": 54.8,
+"end": 54.88
+},
+{
+"text": "messages.",
+"start": 54.88,
+"end": 55.6
+},
+{
+"text": "You",
+"start": 55.6,
+"end": 55.84
+},
+{
+"text": "just",
+"start": 55.84,
+"end": 56.0
+},
+{
+"text": "have",
+"start": 56.0,
+"end": 56.08
+},
+{
+"text": "to",
+"start": 56.08,
+"end": 56.24
+},
+{
+"text": "tell",
+"start": 56.24,
+"end": 56.4
+},
+{
+"text": "it",
+"start": 56.4,
+"end": 56.56
+},
+{
+"text": "where",
+"start": 56.56,
+"end": 56.72
+},
+{
+"text": "you",
+"start": 56.72,
+"end": 56.96
+},
+{
+"text": "are.",
+"start": 56.96,
+"end": 57.2
+}
+]

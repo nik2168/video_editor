@@ -1,0 +1,277 @@
+[
+ [
+  0,
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "The name comes",
+  "ev",
+  {
+   "img": "ev-karpathy",
+   "x": 120,
+   "w": 980,
+   "rot": -1,
+   "hl": [],
+   "src": "@karpathy on X · <b>2 Feb 2025</b>",
+   "bh": [
+    {
+     "rig": "karpathy",
+     "x": 1240,
+     "y": 320,
+     "w": 600,
+     "at": "post by",
+     "bob": [
+      {
+       "at": "vibes",
+       "a": 10
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ANDREJ KARPATHY",
+     "cls": "ntag",
+     "x": 1310,
+     "y": 980,
+     "rot": 0,
+     "at": "post by"
+    }
+   ]
+  }
+ ],
+ [
+  "He described",
+  "ev",
+  {
+   "img": "ev-karpathy",
+   "x": 120,
+   "w": 1180,
+   "rot": 1,
+   "push": [
+    1.05,
+    1.2
+   ],
+   "hl": [
+    {
+     "p": "forget that the code even exists",
+     "at": "forget"
+    }
+   ],
+   "src": "@karpathy on X · <b>2 Feb 2025</b>"
+  }
+ ],
+ [
+  "He also said",
+  "ev",
+  {
+   "img": "ev-karpathy",
+   "x": 120,
+   "w": 980,
+   "rot": 1,
+   "hl": [
+    {
+     "p": "forget that the code even exists",
+     "at": 0.1
+    }
+   ],
+   "src": "@karpathy on X · <b>2 Feb 2025</b>",
+   "bh": [
+    {
+     "rig": "karpathy",
+     "x": 1240,
+     "y": 320,
+     "w": 600,
+     "at": 0.0,
+     "boing": 3,
+     "nod": [
+      {
+       "at": "clear",
+       "a": 8
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "\"I 'ACCEPT ALL' ALWAYS\"",
+     "cls": "stamp",
+     "x": 960,
+     "y": 150,
+     "rot": -8,
+     "at": "accepts"
+    },
+    {
+     "text": "\"THROWAWAY WEEKEND PROJECTS\"",
+     "cls": "lab",
+     "x": 150,
+     "y": 860,
+     "rot": -2,
+     "at": "weekend"
+    }
+   ]
+  }
+ ],
+ [
+  "The Vibe Coder takes",
+  "blank",
+  {
+   "bv": "dev-night",
+   "push": [
+    1.0,
+    1.1
+   ],
+   "tags": [
+    {
+     "text": "WEEKEND IDEA → REAL PRODUCT",
+     "cls": "lab",
+     "x": 140,
+     "y": 780,
+     "rot": -2,
+     "at": "real products"
+    }
+   ]
+  }
+ ],
+ [
+  "They describe",
+  "code",
+  {
+   "x": 260,
+   "y": 260,
+   "html": "<span class=c>you:</span> make the login page work\n<span class=c>ai:</span> Done! ✨\n<span class=c>you:</span> it's still broken. fix it properly\n<span class=c>ai:</span> You're absolutely right! ✨"
+  }
+ ],
+ [
+  "That can get",
+  "blank",
+  {
+   "em": true
+  }
+ ],
+ [
+  "The problem is",
+  "blank",
+  {
+   "gv": {
+    "src": "sweating-peele",
+    "full": true,
+    "dur": 2.4,
+    "cap": "THE CODE NOBODY READ:"
+   }
+  }
+ ],
+ [
+  "In March",
+  "ev",
+  {
+   "img": "ev-palmer",
+   "w": 1300,
+   "rot": -1,
+   "hl": [
+    {
+     "p": "170 projects",
+     "at": "170"
+    },
+    {
+     "p": "1645 analyzed",
+     "at": "1645"
+    }
+   ],
+   "src": "Matt Palmer · CVE-2025-48757 · <b>Mar–May 2025</b>"
+  }
+ ],
+ [
+  "and found that",
+  "stat",
+  {
+   "v": "170 / 1,645",
+   "cls": "r",
+   "y": 200,
+   "lab": "LOVABLE APPS WITH OPEN DATABASES",
+   "labAt": "databases",
+   "src": "Matt Palmer · scan of 21 Mar 2025"
+  }
+ ],
+ [
+  "open to anyone",
+  "blank",
+  {
+   "gv": {
+    "src": "hackerman",
+    "full": true,
+    "dur": 2.2,
+    "cap": "ANYONE WHO KNEW WHERE TO LOOK:"
+   }
+  }
+ ],
+ [
+  "Lovable disputes",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "LOVABLE DISPUTES THE REPORT",
+     "cls": "stamp",
+     "x": 360,
+     "y": 360,
+     "rot": -6,
+     "at": 0.1
+    },
+    {
+     "text": "(their side, on the CVE record)",
+     "cls": "px",
+     "x": 560,
+     "y": 560,
+     "rot": 0,
+     "at": 0.5
+    }
+   ]
+  }
+ ],
+ [
+  "Still, it shows",
+  "blank",
+  {
+   "tags": [
+    {
+     "text": "WORKING CODE",
+     "cls": "lab",
+     "x": 220,
+     "y": 380,
+     "rot": -2,
+     "at": "working"
+    },
+    {
+     "text": "≠",
+     "cls": "lab r xl",
+     "x": 900,
+     "y": 340,
+     "rot": 0,
+     "at": "safe"
+    },
+    {
+     "text": "SAFE CODE",
+     "cls": "lab",
+     "x": 1100,
+     "y": 380,
+     "rot": -2,
+     "at": "safe"
+    }
+   ],
+   "co": [
+    {
+     "img": "assets/img/memes/co-third-world-skeptical-kid.png",
+     "x": 1400,
+     "y": 560,
+     "w": 440,
+     "at": "same",
+     "from": "r"
+    }
+   ]
+  }
+ ]
+]

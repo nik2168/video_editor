@@ -55,6 +55,10 @@ def repo_dir(repo: str) -> Path:
 
 
 def repo_bytes(repo: str) -> int | None:
+    if repo == "kokoro-onnx":  # file-based weights, not in the HF cache
+        from engines import kokoro_engine
+
+        return kokoro_engine.files_bytes()
     snaps = repo_dir(repo) / "snapshots"
     if not snaps.is_dir():
         return None
@@ -258,6 +262,15 @@ def load(key: str, repos: list[str], report: Report, warmup: bool = True):
             f"`hf download {repos[0]}` (the playground runs offline)."
         )
 
+    if key == "kokoro":
+        from engines import kokoro_engine
+
+        model, total_s = _timed(report, "weights", INIT_END, 99.5, prev.get("total_s"), kokoro_engine.load)
+        S.model, S.key, S.repo = model, key, repos[0]
+        _save_stats(key, {"bytes": total, "total_s": round(total_s, 2), "at": time.time()})
+        report("ready", 100, {"load_s": total_s, "bytes": total, "active": active_bytes()})
+        return model
+
     if key == "ming":  # PyTorch worker in its own venv, see ming_engine
         from engines import ming_engine
 
@@ -321,6 +334,10 @@ def generate(
     cancelled: Callable[[], bool],
 ) -> int:
     """Stream every segment through the model. Returns the sample rate."""
+    if key == "kokoro":
+        from engines import kokoro_engine
+
+        return kokoro_engine.generate(model, segments, p, on_chunk, on_segment, cancelled, Cancelled)
     if key == "ming":
         from engines import ming_engine
 

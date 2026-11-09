@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- #23b (user 11-04) = #23 with 24b's cartoon crust as the full background, Pichai at #23's left position, no FREE ENERGY. Screenshot: node shot.cjs out.png t23b-cutaway-bg.html
+     #24 (user 11-04): three-panel layout of the ref video's thumbnail (input/google-geothermal-long/ref/video.jpg), all art redrawn: real data center photo left, Pichai centre,
+     cartoon crust section right, brush arrow from photo to shaft. Racks by default; ?ext swaps in the building exterior (#24b).
+     Screenshot: node shot.cjs out.png t24-ref-3panel.html[?ext] -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #02040c; }
+.photo { position: absolute; left: 0; top: 0; width: 580px; height: 720px; background: url(dc-racks.jpg) 62% 50% / cover; filter: saturate(1.25) contrast(1.08) brightness(1.1); }
+.ext .photo { background: url(google-dc-douglas.jpg) -420px -340px / 1600px auto; filter: saturate(1.3) brightness(.8) contrast(1.15); }
+.face { position: absolute; left: -220px; bottom: -36px; height: 760px; filter: drop-shadow(0 8px 26px rgba(0,0,0,.65)); }
+.km { position: absolute; left: 1030px; transform: translateX(-50%); white-space: nowrap; top: 452px; font: 500 46px/1 Rubik, sans-serif; color: #fff; -webkit-text-stroke: 3px #000; text-shadow: 0 4px 10px rgba(0,0,0,.85); paint-order: stroke fill; letter-spacing: .5px; }
+.lbl { position: absolute; font: 500 46px/1.08 Rubik, sans-serif; color: #fff; -webkit-text-stroke: 5px #000; paint-order: stroke fill; letter-spacing: .5px; }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+#earth { transform: translateY(110px); overflow: visible; }
+</style></head><body>
+<script>if (location.search.includes("ext")) document.body.className = "ext";</script>
+<svg id="earth" viewBox="0 0 1280 720"><defs>
+  <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7FE0F0"/><stop offset="1" stop-color="#C8F5EE"/></linearGradient>
+  <linearGradient id="land" x1="0" x2="1"><stop offset="0" stop-color="#8FD63A"/><stop offset="1" stop-color="#F2F03A"/></linearGradient>
+  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#14141a"/><stop offset=".5" stop-color="#3a3a44"/><stop offset="1" stop-color="#14141a"/></linearGradient>
+  <linearGradient id="bit" x1="0" x2="1"><stop offset="0" stop-color="#0d3fd6"/><stop offset=".5" stop-color="#2f8bff"/><stop offset="1" stop-color="#0d3fd6"/></linearGradient>
+  <radialGradient id="heat"><stop offset="0" stop-color="#FFB02E" stop-opacity=".8"/><stop offset="1" stop-color="#FF4A1A" stop-opacity="0"/></radialGradient>
+  <filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="11"/></filter>
+  <filter id="ash" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#000" flood-opacity="1"/><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".75"/></filter>
+</defs></svg>
+<svg viewBox="0 0 1280 720"><g filter="url(#ash)"><g filter="url(#brush)" fill="none" stroke="#fff" stroke-width="21" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M735 232 Q 755 408, 902 466"/><path d="M854 416 L 908 468 L 832 488"/></g></g></svg>
+<img class="face" src="pichai-bright.png" alt="">
+<div class="km">13.2 KM</div>
+<script>
+// static crust section; seeded so every shot is identical
+let s = 11; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const svg = document.getElementById("earth"), NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+const shade = (c, f) => "#" + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(c.slice(i, i + 2), 16) * (1 + f))))).map((v) => v.toString(16).padStart(2, "0")).join("");
+const X0 = -20, wave = (y, a, p) => { let d = `M ${X0} ${y}`; for (let x = X0; x <= 1300; x += 20) d += ` L ${x} ${(y + Math.sin(x / 170 + p) * a + Math.sin(x / 61 + p * 2) * a * .3).toFixed(1)}`; return d; };
+el("rect", { x: X0, y: -130, width: 1320, height: 240, fill: "url(#sky)" });
+el("ellipse", { cx: 1215, cy: 12, rx: 70, ry: 9, fill: "#fff" });
+const tree = (x, y, k) => { el("path", { d: `M ${x - 5 * k} ${y} L ${x - 3 * k} ${y - 38 * k} H ${x + 3 * k} L ${x + 5 * k} ${y} Z`, fill: "#6B4A2A" });
+  [[-22, -42, 22], [20, -44, 24], [0, -60, 28], [0, -36, 20]].forEach(([dx, dy, r], i) => el("circle", { cx: x + dx * k, cy: y + dy * k, r: r * k, fill: i % 2 ? "#3FA535" : "#2E8C2C" })); };
+tree(470, 88, .9); tree(545, 86, 1.1); tree(975, 80, 1.05); tree(1062, 74, .85); tree(1176, 62, .5); tree(1262, 58, .85);
+el("path", { d: `M ${X0} 96 Q 860 66, 1050 76 T 1300 44 V 112 H ${X0} Z`, fill: "url(#land)" });
+// the data center on the land: long low hall in slight perspective, roof cooling units, sign band, lit server windows, Google's coloured pipes on the side wall
+{ const bx = 580, top = -26, bw = 290, base = 94, d = 42, rise = 16, INK = "#232B38";
+  const R2 = (x, y, w, h, a = {}) => el("rect", { x, y, width: w, height: h, ...a });
+  R2(bx - 12, base - 2, bw + d + 24, 7, { fill: "#8D97A6" });
+  el("path", { d: `M ${bx} ${top} L ${bx + d} ${top - rise} H ${bx + bw + d} L ${bx + bw} ${top} Z`, fill: "#CBD3DE", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" });
+  [0, 1, 2, 3].forEach((i) => { const x = bx + 62 + i * 62, y = top - rise - 15;
+    R2(x, y, 46, 22, { rx: 2, fill: "#AEB8C6", stroke: INK, "stroke-width": 2.5 });
+    [13, 33].forEach((c) => { el("circle", { cx: x + c, cy: y + 10, r: 7, fill: "#566274", stroke: INK, "stroke-width": 1.5 }); el("line", { x1: x + c - 6, y1: y + 10, x2: x + c + 6, y2: y + 10, stroke: "#CBD3DE", "stroke-width": 1.5 }); el("line", { x1: x + c, y1: y + 4, x2: x + c, y2: y + 16, stroke: "#CBD3DE", "stroke-width": 1.5 }); }); });
+  el("path", { d: `M ${bx + bw} ${top} L ${bx + bw + d} ${top - rise} V ${base - rise} L ${bx + bw} ${base} Z`, fill: "#AAB5C4", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" });
+  ["#4285F4", "#EA4335", "#FBBC05", "#34A853"].forEach((c, i) => { const x = bx + bw + 8 + i * 9, k = rise / d * (x - bx - bw); el("line", { x1: x, y1: top - k + 3, x2: x, y2: base - k - 3, stroke: c, "stroke-width": 5 }); });
+  R2(bx, top, bw, base - top, { fill: "#E3E8EF", stroke: INK, "stroke-width": 3 });
+  for (let x = bx + 14; x < bx + bw; x += 14) el("line", { x1: x, y1: top + 44, x2: x, y2: base, stroke: "#CBD3DE", "stroke-width": 1.5 });
+  // sign band: logo and name share one centre line
+  R2(bx, top, bw, 44, { fill: "#fff", stroke: INK, "stroke-width": 3 });
+  el("image", { href: "google-logo.png", x: bx + 12, y: top + 8, width: 84, height: 28.4, preserveAspectRatio: "xMidYMid meet" });
+  el("line", { x1: bx + 104, y1: top + 10, x2: bx + 104, y2: top + 34, stroke: "#C2CAD6", "stroke-width": 2 });
+  const t = el("text", { x: bx + 114, y: top + 22, "dominant-baseline": "central", "font-family": "Rubik", "font-weight": 500, "font-size": 24, fill: "#1E2530", "letter-spacing": .6 }); t.textContent = "DATA CENTER";
+  // server windows either side of the entrance
+  [[bx + 14, 108], [bx + bw - 122, 108]].forEach(([x, w]) => { R2(x, top + 54, w, 30, { rx: 2, fill: "#101A28", stroke: INK, "stroke-width": 2 });
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 12; c++) el("circle", { cx: x + 8 + c * 8.3, cy: top + 60 + r * 9, r: 1.9, fill: (r * 5 + c * 3) % 7 === 0 ? "#34E07A" : "#4FB2FF" }); });
+  R2(bx + bw / 2 - 19, top + 62, 38, base - top - 62, { fill: "#8FD3F5", stroke: INK, "stroke-width": 2.5 });
+  el("line", { x1: bx + bw / 2, y1: top + 62, x2: bx + bw / 2, y2: base, stroke: INK, "stroke-width": 2 });
+}
+const L = [[104, "#5E2416", 0], [138, "#A8381C", 0], [212, "#C98A3C", 1], [268, "#C47428", 2], [428, "#8A4A1C", 0], [520, "#A8622A", 0], [590, "#6A3A16", 0], [660, "#4A2810", 0]];
+L.forEach(([y, c, tex], i) => {
+  const d = wave(y, i < 2 ? 0 : 7 + i * 3, i * 1.3), y1 = (L[i + 1] || [740])[0];
+  el("path", { d: d + " L 1300 740 L " + X0 + " 740 Z", fill: c });
+  if (i > 1) el("path", { d, fill: "none", stroke: shade(c, -.35), "stroke-width": 4 });
+  for (let k = 0; k < (tex ? 84 : 0); k++) { const x = X0 + R() * 1320, yy = y + 14 + R() * (y1 - y - 24);
+    if (tex === 2) el("line", { x1: x, y1: yy, x2: x + 16 + R() * 30, y2: yy + (R() - .5) * 3, stroke: "#E8A65A", "stroke-width": 3, "stroke-linecap": "round", opacity: .8 });
+    else el("ellipse", { cx: x, cy: yy, rx: 8 + R() * 14, ry: 4 + R() * 5, fill: shade(c, -.14) }); }
+});
+el("rect", { x: X0, y: 100, width: 1320, height: 6, fill: "#147A8C" });
+el("ellipse", { transform: "translate(0 -110)", cx: 1210, cy: 690, rx: 260, ry: 240, fill: "url(#heat)" });
+// lava: orange tongue, yellow core, red spits
+el("path", { transform: "translate(0 -110)", d: "M1072 730 C1090 668 1130 668 1160 640 C1186 616 1176 560 1196 520 C1206 498 1228 500 1222 462 C1216 428 1228 404 1232 384 C1240 418 1252 436 1262 470 C1270 498 1290 520 1290 730 Z", fill: "#FF8A12" });
+el("path", { transform: "translate(0 -110)", d: "M1132 730 C1146 690 1190 680 1208 640 C1222 606 1216 566 1236 536 C1254 566 1268 590 1270 640 L 1290 730 Z", fill: "#FFD62E" });
+el("path", { transform: "translate(0 -110)", d: "M1186 730 C1200 700 1232 696 1240 660 C1258 680 1266 700 1270 730 Z", fill: "#FFF3A0" });
+el("path", { transform: "translate(0 -110)", d: "M1244 400 C1250 380 1252 372 1254 358 C1262 382 1262 404 1252 416 Z M1062 690 C1056 660 1064 636 1072 618 C1082 640 1078 668 1070 690 Z", fill: "#F05A1A" });
+// shaft, drill string, bit, bracket
+const X = 1030;
+el("rect", { x: X - 28, y: 104, width: 56, height: 226, fill: "url(#sh)" });
+el("rect", { x: X - 4, y: 104, width: 8, height: 176, fill: "#b9bcc6" });
+el("path", { d: `M ${X - 8} 278 H ${X + 8} L ${X + 24} 304 L ${X + 12} 326 H ${X - 12} L ${X - 24} 304 Z`, fill: "url(#bit)", stroke: "#06185c", "stroke-width": 2 });
+for (let i = -2; i <= 2; i++) el("line", { x1: X + i * 4, y1: 312, x2: X + i * 7, y2: 328, stroke: "#22242c", "stroke-width": 3 });
+el("path", { d: "M959 104 V332 H991", fill: "none", stroke: "#fff", "stroke-width": 5 });
+</script>
+</body></html>

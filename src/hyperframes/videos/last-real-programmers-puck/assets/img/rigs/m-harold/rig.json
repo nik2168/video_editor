@@ -1,0 +1,26 @@
+{
+ "body": [
+  926,
+  1204
+ ],
+ "head": [
+  270,
+  332
+ ],
+ "head_at": [
+  343.0,
+  420.0
+ ],
+ "pivot_in_head": [
+  128.0,
+  307.7
+ ],
+ "face": [
+  412,
+  464,
+  259,
+  282
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers-puck/assets/people/cut/m-harold.png",
+ "pad_top": 404
+}

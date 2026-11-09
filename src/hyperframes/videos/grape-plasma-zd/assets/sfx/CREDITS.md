@@ -1,0 +1,2 @@
+- microwave-hum.wav: from "Microwave oven.ogg", Wikimedia Commons, public domain. https://commons.wikimedia.org/wiki/File:Microwave_oven.ogg
+- arc-crackle.wav: from "1-eaf teliz.wav" (electric arc furnace), Wikimedia Commons, CC0. https://commons.wikimedia.org/wiki/File:1-eaf_teliz.wav

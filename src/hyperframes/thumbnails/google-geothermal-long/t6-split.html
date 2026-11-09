@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- #6, Business Insider layout ("How AI Data Centers Are Making Everything More Expensive"): two aerials split by a thin white line,
+     a blue box on each half, a white label + arrow, cyan blueprint marks on the "after" side, one bold line at the bottom.
+     Ours: a coal plant (COAL) vs a binary geothermal plant (HEAT), NO SMOKE.
+     Pairs with: "How AI Data Centers Could Run Without Burning Anything". Screenshot: node shot.cjs out.png t6-split.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&display=block" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #111; font-family: Inter, sans-serif; }
+.half { position: absolute; top: 0; width: 640px; height: 720px; overflow: hidden; }
+.l { left: 0; background: url(belchatow.jpg) -560px -60px / 1900px auto no-repeat; filter: saturate(.7) contrast(1.12) brightness(.86); }
+.l::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,40,50,.15), rgba(0,0,0,.35)); }
+.r { left: 640px; background: url(binary-plant.jpg) -520px -200px / 1640px auto no-repeat; filter: saturate(1.15) contrast(1.08) brightness(1.02); }
+.div { position: absolute; left: 637px; top: 0; width: 6px; height: 720px; background: #fff; box-shadow: 0 0 12px rgba(0,0,0,.4); }
+.box { position: absolute; top: 46px; background: #2448F0; color: #fff; font: 900 84px/1 Inter; padding: 12px 26px 14px; letter-spacing: -1px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.bottom { position: absolute; left: 676px; bottom: 34px; display: flex; align-items: center; gap: 22px; color: #fff; font: 900 92px/1 Inter; letter-spacing: -2px; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+.bottom::before { content: ""; width: 7px; height: 92px; background: #fff; }
+.lab { position: absolute; color: #fff; font: 900 40px/1 Inter; letter-spacing: 0; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+svg { position: absolute; inset: 0; width: 1280px; height: 720px; }
+</style></head><body>
+<div class="half l"></div><div class="half r"></div>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <!-- blueprint marks on the geothermal half -->
+  <g stroke="#7FE9FF" stroke-width="2" fill="none" opacity=".75">
+    <path d="M660 170 H1260 M1236 150 V600"/><path d="M1226 170 h20 M1226 600 h20"/>
+  </g>
+  <!-- white label + arrow, as Business Insider labels the site -->
+  <path d="M748 226 C 712 290, 736 356, 820 380" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M792 352 L 826 382 L 786 404" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="lab" style="left:672px;top:172px">GEOTHERMAL</div>
+<div class="div"></div>
+<div class="box" style="left:196px">COAL</div>
+<div class="box" style="left:856px">HEAT</div>
+<div class="bottom">NO SMOKE</div>
+</body></html>

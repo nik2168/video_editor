@@ -1,0 +1,323 @@
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\nproblem"
+  }
+ ],
+ [
+  "A data center",
+  "blue",
+  {
+   "prop": {
+    "art": "datacenter",
+    "w": 640
+   },
+   "aim": {
+    "at": "warehouse"
+   },
+   "nums": [
+    {
+     "big": "24/7",
+     "small": "it never sleeps",
+     "x": 130,
+     "y": 150,
+     "at": "never sleeps",
+     "rot": -3
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/google-dc-inside.jpg",
+     "x": 1250,
+     "y": 130,
+     "w": 560,
+     "h": 360,
+     "cap": "Google TPU racks",
+     "at": "computers"
+    }
+   ]
+  }
+ ],
+ [
+  "It runs at",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 9,
+   "clouds": 3,
+   "objs": [
+    {
+     "art": "datacenter",
+     "x": 960,
+     "w": 620
+    }
+   ],
+   "night": {
+    "at": "in the morning|-0.5",
+    "dur": 0.8
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.1
+    }
+   ],
+   "tags": [
+    {
+     "text": "3 PM",
+     "cls": "callout md",
+     "x": 200,
+     "y": 140,
+     "rot": -3,
+     "at": "afternoon",
+     "out": "in the morning|-0.5"
+    },
+    {
+     "text": "3 AM",
+     "cls": "callout md w",
+     "x": 200,
+     "y": 140,
+     "rot": 3,
+     "at": "in the morning"
+    }
+   ]
+  }
+ ],
+ [
+  "Google has a goal",
+  "paper",
+  {
+   "quote": {
+    "text": "We aim to run on <b>24/7 carbon-free energy</b> on every grid where we operate <b>by 2030</b>.",
+    "src": "Google 2026 Environmental Report",
+    "at": 0.1,
+    "hlAt": "every single hour"
+   }
+  }
+ ],
+ [
+  "Right now",
+  "cbars",
+  {
+   "title": "Clean power, hour by hour",
+   "unit": "%",
+   "labW": 420,
+   "items": [
+    {
+     "lab": "Google, 2025",
+     "v": 65,
+     "hi": true,
+     "at": 0.1
+    },
+    {
+     "lab": "Goal, 2030",
+     "v": 100,
+     "at": "hard part"
+    }
+   ],
+   "src": "Google 2026 Environmental Report"
+  }
+ ],
+ [
+  "Solar panels",
+  "xsec",
+  {
+   "seed": 11,
+   "scenery": 3,
+   "clouds": 2,
+   "objs": [
+    {
+     "art": "solar",
+     "x": 460,
+     "w": 240
+    },
+    {
+     "art": "solar",
+     "x": 740,
+     "w": 240
+    },
+    {
+     "art": "windmill",
+     "x": 1240,
+     "w": 170
+    },
+    {
+     "art": "windmill",
+     "x": 1500,
+     "w": 150
+    }
+   ],
+   "night": {
+    "at": "goes down",
+    "dur": 0.8
+   },
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.05
+    }
+   ],
+   "tags": [
+    {
+     "text": "Solar: off",
+     "cls": "chip",
+     "x": 470,
+     "y": 250,
+     "at": "goes down|+0.3"
+    },
+    {
+     "text": "Wind: off",
+     "cls": "chip",
+     "x": 1250,
+     "y": 250,
+     "at": "wind does"
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/solar-farm.jpg",
+     "x": 1260,
+     "y": 520,
+     "w": 540,
+     "h": 340,
+     "cap": "Solar farm",
+     "at": "goes down|+0.6",
+     "out": "wind turbines"
+    },
+    {
+     "img": "assets/img/real/wind-farm.jpg",
+     "x": 1260,
+     "y": 520,
+     "w": 540,
+     "h": 340,
+     "cap": "Wind farm",
+     "at": "wind does"
+    }
+   ]
+  }
+ ],
+ [
+  "Batteries",
+  "blue",
+  {
+   "prop": {
+    "art": "battery",
+    "w": 380
+   },
+   "nums": [
+    {
+     "big": "Hours",
+     "small": "what a battery covers",
+     "x": 130,
+     "y": 170,
+     "at": "few hours",
+     "rot": -3
+    },
+    {
+     "big": "A week?",
+     "small": "cloudy, in winter",
+     "x": 1150,
+     "y": 170,
+     "at": "week",
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ [
+  "Google's own report",
+  "paper",
+  {
+   "quote": {
+    "text": "Achieving 24/7 CFE requires <b>'firm' power that's available every hour</b>.",
+    "src": "Google 2026 Environmental Report",
+    "at": 0.1,
+    "hlAt": "firm"
+   }
+  }
+ ],
+ [
+  "Nuclear is one",
+  "blue",
+  {
+   "prop": {
+    "art": "tower",
+    "w": 360
+   },
+   "tags": [
+    {
+     "text": "Years to build",
+     "cls": "chip",
+     "x": 1240,
+     "y": 300,
+     "at": "long time"
+    }
+   ],
+   "pics": [
+    {
+     "img": "assets/img/real/vogtle.jpg",
+     "x": 120,
+     "y": 160,
+     "w": 620,
+     "h": 400,
+     "cap": "Vogtle, Georgia",
+     "at": "reactors"
+    }
+   ],
+   "gv": {
+    "src": "mr-bean-waiting",
+    "x": 1180,
+    "y": 420,
+    "w": 560,
+    "at": "long time",
+    "dur": 2.2,
+    "rot": 3,
+    "cap": "WAITING FOR A REACTOR"
+   }
+  }
+ ],
+ [
+  "The other answer",
+  "xsec",
+  {
+   "seed": 12,
+   "scenery": 5,
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.2,
+     "z": 1.0
+    },
+    {
+     "at": "sitting",
+     "km": 2.4,
+     "dur": 1.4
+    }
+   ],
+   "glow": [
+    {
+     "x": 960,
+     "km": 2.9,
+     "rx": 1000,
+     "ry": 300,
+     "at": "sitting",
+     "to": 0.9
+    }
+   ],
+   "fl": [
+    {
+     "side": "l",
+     "at": "whole time"
+    },
+    {
+     "side": "r",
+     "at": "whole time"
+    }
+   ]
+  }
+ ]
+]

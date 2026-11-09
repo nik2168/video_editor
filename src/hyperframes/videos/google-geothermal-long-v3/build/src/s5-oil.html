@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+[
+0,
+"lava",
+{
+"text": "The\ntrick"
+}
+],
+[
+"But while geothermal",
+"paper",
+{
+"wins": [
+{
+"img": "assets/img/real/shale-rig.jpg",
+"x": 260,
+"y": 190,
+"w": 1400,
+"h": 650,
+"at": 0.05
+}
+],
+"pill": {
+"text": "A shale drilling rig",
+"x": 300,
+"y": 810
+},
+"tags": [
+{
+"text": "The oil industry got good",
+"cls": "callout md",
+"x": 300,
+"y": 50,
+"rot": -2,
+"at": "very good"
+}
+]
+}
+],
+[
+"During the shale",
+"xsec",
+{
+"desert": true,
+"seed": 51,
+"objs": [
+{
+"art": "rig",
+"x": 520,
+"w": 150
+}
+],
+"bores": [
+{
+"id": "o",
+"x": 520,
+"to": 2.0,
+"turn": {
+"dir": 1,
+"len": 1.5,
+"r": 140
+},
+"w": 36,
+"at": "drill down|-0.2",
+"dur": 2.2,
+"pod": "bit"
+}
+],
+"flow": [
+{
+"bore": "o",
+"dir": "out",
+"c": "#2A1C10",
+"at": "flow out|-0.6",
+"n": 18
+}
+],
+"cam": [
+{
+"at": 0,
+"km": 0.5,
+"x": 900,
+"z": 0.72
+},
+{
+"at": "turn sideways",
+"km": 1.6,
+"x": 1000,
+"z": 0.8,
+"dur": 1.4
+}
+],
+"labs": [
+{
+"x": 820,
+"km": 1.75,
+"big": "Sideways",
+"name": "for kilometers",
+"at": "kilometers|-0.3"
+}
+],
+"tags": [
+{
+"text": "Crack it in stages",
+"cls": "chip",
+"x": 140,
+"y": 120,
+"at": "stages"
+}
+],
+"gv": {
+"src": "milkshake",
+"at": "flow out|+0.3",
+"dur": 2.2,
+"cap": "Oil companies, drilling sideways:",
+"x": 1150,
+"y": 170,
+"w": 720,
+"rot": 2
+}
+}
+],
+[
+"The person who noticed",
+"blank",
+{
+"bv": "latimer-cnbc",
+"src": "Footage: <b>CNBC</b>",
+"tags": [
+{
+"text": "Tim Latimer · Fervo CEO",
+"cls": "chip",
+"x": 120,
+"y": 120,
+"at": "Tim Latimer|-0.1"
+},
+{
+"text": "Spent his career drilling for oil",
+"cls": "chip",
+"x": 120,
+"y": 190,
+"at": "drilling for oil"
+}
+],
+"gv": {
+"src": "roll-safe",
+"at": "heat instead|-0.6",
+"dur": 2.2,
+"x": 1000,
+"y": 300,
+"w": 860,
+"rot": 2,
+"cap": "Same drill. Different treasure."
+}
+}
+],
+[
+"A sideways well",
+"xsec",
+{
+"desert": true,
+"seed": 55,
+"pxkm": 700,
+"bores": [
+{
+"id": "s",
+"x": 520,
+"to": 2.3,
+"w": 34,
+"pod": "none"
+},
+{
+"id": "h",
+"x": 900,
+"to": 2.3,
+"turn": {
+"dir": 1,
+"len": 1.15,
+"r": 110
+},
+"w": 34,
+"pod": "none"
+}
+],
+"glow": [
+{
+"x": 520,
+"km": 2.3,
+"rx": 120,
+"ry": 90,
+"at": 0.3,
+"to": 1
+},
+{
+"x": 1300,
+"km": 2.3,
+"rx": 520,
+"ry": 110,
+"at": "far more",
+"to": 1
+}
+],
+"cam": [
+{
+"at": 0,
+"km": 1.6,
+"x": 950,
+"z": 0.8
+}
+],
+"labs": [
+{
+"x": 380,
+"km": 1.85,
+"big": "Straight",
+"name": "a little hot rock",
+"at": "straight one",
+"dot": false
+},
+{
+"x": 1120,
+"km": 1.85,
+"big": "Sideways",
+"name": "far more hot rock",
+"at": "far more",
+"dot": false
+}
+]
+}
+],
+[
+"So at its first project",
+"xsec",
+{
+"desert": true,
+"seed": 53,
+"pxkm": 760,
+"objs": [
+{
+"art": "rig",
+"x": 600,
+"w": 150
+},
+{
+"art": "rig",
+"x": 760,
+"w": 150,
+"at": "second"
+}
+],
+"bores": [
+{
+"id": "a",
+"x": 600,
+"to": 2.35,
+"turn": {
+"dir": 1,
+"len": 1.0,
+"r": 120
+},
+"w": 34,
+"at": "drilled one",
+"dur": 2.6,
+"pod": "pill",
+"until": "second"
+},
+{
+"id": "b",
+"x": 760,
+"to": 2.05,
+"turn": {
+"dir": 1,
+"len": 0.9,
+"r": 120
+},
+"w": 34,
+"at": "second",
+"dur": 2.0,
+"pod": "pill",
+"until": "cracked"
+}
+],
+"cracks": {
+"a": "a",
+"b": "b",
+"n": 7,
+"at": "cracked"
+},
+"gauge": {
+"max": 3,
+"temp": true,
+"at": "drilled one",
+"keys": [
+{
+"at": 0,
+"d": 0,
+"temp": 15
+},
+{
+"at": "drilled one",
+"d": 2.35,
+"temp": 191,
+"dur": 2.6
+}
+]
+},
+"cam": [
+{
+"at": 0,
+"km": -0.05,
+"x": 800,
+"z": 0.9
+},
+{
+"at": "drilled one|+0.4",
+"km": 1.3,
+"x": 900,
+"z": 0.8,
+"dur": 1.8
+},
+{
+"at": "between them|-0.3",
+"km": 2.1,
+"x": 1050,
+"z": 0.95,
+"dur": 1.4
+}
+]
+}
+],
+[
+"Cold water goes down",
+"xsec",
+{
+"desert": true,
+"seed": 53,
+"pxkm": 760,
+"bores": [
+{
+"id": "a",
+"x": 600,
+"to": 2.35,
+"turn": {
+"dir": 1,
+"len": 1.0,
+"r": 120
+},
+"w": 34,
+"at": 0,
+"dur": 0.05,
+"pod": "none"
+},
+{
+"id": "b",
+"x": 760,
+"to": 2.05,
+"turn": {
+"dir": 1,
+"len": 0.9,
+"r": 120
+},
+"w": 34,
+"at": 0,
+"dur": 0.05,
+"pod": "none"
+}
+],
+"cracks": {
+"a": "a",
+"b": "b",
+"n": 7,
+"at": 0,
+"dur": 0.05
+},
+"flow": [
+{
+"bore": "a",
+"dir": "in",
+"at": 0.05
+},
+{
+"bore": "b",
+"dir": "out",
+"at": "comes back"
+}
+],
+"xflow": {
+"a": "a",
+"b": "b",
+"at": "squeezes"
+},
+"glow": [
+{
+"x": 1000,
+"km": 2.2,
+"rx": 620,
+"ry": 180,
+"at": 0,
+"to": 0.85
+}
+],
+"cam": [
+{
+"at": 0,
+"km": 2.0,
+"x": 1000,
+"z": 1.25
+},
+{
+"at": "comes back",
+"km": 1.8,
+"x": 1000,
+"z": 1.05,
+"dur": 1.6
+}
+],
+"labs": [
+{
+"x": 1240,
+"km": 1.75,
+"big": "Cold in",
+"at": 0.05,
+"out": "comes back"
+},
+{
+"x": 1240,
+"km": 1.75,
+"big": "Hot out",
+"at": "comes back",
+"dot": false
+}
+]
+}
+],
+[
+"test in 2023",
+"blank",
+{
+"bv": "broll-01",
+"src": "Footage: <b>Fervo Energy</b>",
+"tags": [
+{
+"text": "3.5 MW",
+"cls": "callout",
+"x": 120,
+"y": 90,
+"rot": -3,
+"at": "produced"
+},
+{
+"text": "30-day test · 2023",
+"cls": "chip",
+"x": 140,
+"y": 290,
+"at": "produced|+0.2"
+}
+],
+"bh": [
+{
+"rig": "latimer",
+"x": 1200,
+"y": 300,
+"w": 560,
+"at": "megawatts|+0.1",
+"bob": [
+{
+"at": "got fast",
+"a": 8
+}
+]
+}
+]
+}
+],
+[
+"The first horizontal",
+"cbars",
+{
+"title": "Days to drill one well",
+"unit": " days",
+"labW": 560,
+"items": [
+{
+"lab": "First well · 2022",
+"v": 72,
+"at": "72"
+},
+{
+"lab": "Cape well · 2024",
+"v": 21,
+"hi": true,
+"at": "took twenty"
+}
+],
+"src": "Fervo Energy, 2024",
+"gv": {
+"src": "sonic-fast",
+"at": "took twenty|+0.5",
+"dur": 1.6,
+"cap": "Fervo's drill crews:",
+"x": 1200,
+"y": 150,
+"w": 680,
+"rot": 2
+}
+}
+],
+[
+"and the cost per well",
+"blue",
+{
+"nums": [
+{
+"big": "$9.4M",
+"small": "per well, before",
+"x": 130,
+"y": 180,
+"at": 0.05,
+"rot": -3
+},
+{
+"big": "$4.8M",
+"small": "per well, 2024",
+"x": 130,
+"y": 520,
+"at": "half|-0.3",
+"rot": 2
+}
+],
+"pics": [
+{
+"img": "assets/img/real/cash-stack.jpg",
+"x": 980,
+"y": 230,
+"w": 820,
+"h": 560,
+"cap": "Nearly half the cost",
+"at": "half|-0.2",
+"rot": 2
+}
+]
+}
+]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+        /*@CUT_CSS*/
+      </style>
+
+      <div id="s5-oil-root" data-composition-id="s5-oil" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm ca" style="--accent: #1FD1FF"><div class="bg"></div><div class="mark" data-layout-ignore>@itsrushborn</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        window.CUT_ACCENT = "#1FD1FF"; window.CUT_COLD = "#2C7EE1";
+        /*@STORY_JS*/
+        /*@CUT_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s5-oil-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s5-oil"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

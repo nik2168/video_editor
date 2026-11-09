@@ -1,0 +1,6 @@
+- bezos-laugh.png: "Jeff Bezos' iconic laugh crop.jpg", Wikimedia Commons, CC BY 2.0 (flipped)
+- perkins-1.png: "M Perkins.jpg", Wikimedia Commons, CC BY-SA 2.0
+- harold.png: Hide the Pain Harold meme
+- gb200-rack.jpg / rack.png: "Nvidia DGX GB200.jpg" by Pokiiri, Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg), cropped + graded
+- zuck-2025.png: "Mark Zuckerberg (2025).jpg" by Jeff Sainlar (Meta), Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025).jpg), cut out with src/tools/cutout.swift
+- mike.png: the user's still (Mike Ehrmantraut, Breaking Bad; ~/Downloads/maxresdefault.jpg, a YouTube clip thumbnail), cut out with src/tools/cutout.swift; meme/commentary use

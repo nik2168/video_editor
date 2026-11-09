@@ -1,0 +1,25 @@
+{
+ "body": [
+  1057,
+  616
+ ],
+ "head": [
+  188,
+  249
+ ],
+ "head_at": [
+  361.0,
+  7.0
+ ],
+ "pivot_in_head": [
+  117.7,
+  230.8
+ ],
+ "face": [
+  413,
+  45,
+  175,
+  205
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/karpathy.png"
+}

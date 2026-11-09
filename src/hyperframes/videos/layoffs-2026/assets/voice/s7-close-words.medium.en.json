@@ -1,0 +1,367 @@
+[
+{
+"text": "So",
+"start": 0.1,
+"end": 0.13
+},
+{
+"text": "the",
+"start": 0.13,
+"end": 0.33
+},
+{
+"text": "question",
+"start": 0.33,
+"end": 0.84
+},
+{
+"text": "isn't",
+"start": 0.86,
+"end": 1.18
+},
+{
+"text": "just",
+"start": 1.19,
+"end": 1.42
+},
+{
+"text": "how",
+"start": 1.49,
+"end": 1.65
+},
+{
+"text": "many",
+"start": 1.65,
+"end": 1.87
+},
+{
+"text": "jobs",
+"start": 1.91,
+"end": 2.15
+},
+{
+"text": "AI",
+"start": 2.17,
+"end": 2.3
+},
+{
+"text": "could",
+"start": 2.3,
+"end": 2.61
+},
+{
+"text": "replace",
+"start": 2.69,
+"end": 3.1
+},
+{
+"text": "anymore.",
+"start": 3.1,
+"end": 3.65
+},
+{
+"text": "As",
+"start": 3.98,
+"end": 4.16
+},
+{
+"text": "AI",
+"start": 4.29,
+"end": 4.56
+},
+{
+"text": "starts",
+"start": 4.56,
+"end": 4.8
+},
+{
+"text": "working",
+"start": 4.8,
+"end": 5.2
+},
+{
+"text": "and",
+"start": 5.2,
+"end": 5.28
+},
+{
+"text": "making",
+"start": 5.28,
+"end": 5.48
+},
+{
+"text": "decisions",
+"start": 5.62,
+"end": 6.05
+},
+{
+"text": "more",
+"start": 6.13,
+"end": 6.31
+},
+{
+"text": "on",
+"start": 6.34,
+"end": 6.44
+},
+{
+"text": "its",
+"start": 6.44,
+"end": 6.62
+},
+{
+"text": "own,",
+"start": 6.62,
+"end": 6.9
+},
+{
+"text": "are",
+"start": 6.93,
+"end": 7.1
+},
+{
+"text": "companies",
+"start": 7.1,
+"end": 7.66
+},
+{
+"text": "moving",
+"start": 7.66,
+"end": 8.03
+},
+{
+"text": "too",
+"start": 8.03,
+"end": 8.12
+},
+{
+"text": "fast,",
+"start": 8.21,
+"end": 8.57
+},
+{
+"text": "and",
+"start": 8.57,
+"end": 8.75
+},
+{
+"text": "will",
+"start": 8.75,
+"end": 8.99
+},
+{
+"text": "we",
+"start": 8.99,
+"end": 9.1
+},
+{
+"text": "still",
+"start": 9.1,
+"end": 9.16
+},
+{
+"text": "be",
+"start": 9.5,
+"end": 9.54
+},
+{
+"text": "in",
+"start": 9.54,
+"end": 9.69
+},
+{
+"text": "control",
+"start": 9.81,
+"end": 10.13
+},
+{
+"text": "of",
+"start": 10.13,
+"end": 10.19
+},
+{
+"text": "the",
+"start": 10.25,
+"end": 10.4
+},
+{
+"text": "technology",
+"start": 10.5,
+"end": 10.93
+},
+{
+"text": "that's",
+"start": 11.01,
+"end": 11.33
+},
+{
+"text": "reshaping",
+"start": 11.33,
+"end": 11.82
+},
+{
+"text": "our",
+"start": 11.89,
+"end": 12.02
+},
+{
+"text": "jobs?",
+"start": 12.02,
+"end": 12.42
+},
+{
+"text": "Let",
+"start": 12.42,
+"end": 12.59
+},
+{
+"text": "me",
+"start": 12.59,
+"end": 12.7
+},
+{
+"text": "know",
+"start": 12.7,
+"end": 12.93
+},
+{
+"text": "in",
+"start": 12.93,
+"end": 13.0
+},
+{
+"text": "the",
+"start": 13.05,
+"end": 13.21
+},
+{
+"text": "comments",
+"start": 13.21,
+"end": 13.67
+},
+{
+"text": "if",
+"start": 13.68,
+"end": 13.78
+},
+{
+"text": "your",
+"start": 13.78,
+"end": 14.04
+},
+{
+"text": "company",
+"start": 14.38,
+"end": 14.48
+},
+{
+"text": "has",
+"start": 14.48,
+"end": 14.56
+},
+{
+"text": "gone",
+"start": 14.69,
+"end": 14.8
+},
+{
+"text": "through",
+"start": 14.8,
+"end": 15.02
+},
+{
+"text": "layoffs",
+"start": 15.14,
+"end": 15.39
+},
+{
+"text": "this",
+"start": 15.39,
+"end": 15.57
+},
+{
+"text": "year.",
+"start": 15.63,
+"end": 15.94
+},
+{
+"text": "So",
+"start": 15.94,
+"end": 16.04
+},
+{
+"text": "that's",
+"start": 16.04,
+"end": 16.34
+},
+{
+"text": "what",
+"start": 16.34,
+"end": 16.54
+},
+{
+"text": "actually",
+"start": 16.54,
+"end": 16.91
+},
+{
+"text": "happened.",
+"start": 16.94,
+"end": 17.49
+},
+{
+"text": "Thanks",
+"start": 17.49,
+"end": 17.77
+},
+{
+"text": "for",
+"start": 17.8,
+"end": 17.9
+},
+{
+"text": "watching,",
+"start": 18.03,
+"end": 18.44
+},
+{
+"text": "and",
+"start": 18.44,
+"end": 18.59
+},
+{
+"text": "I'll",
+"start": 18.59,
+"end": 18.69
+},
+{
+"text": "see",
+"start": 18.69,
+"end": 19.02
+},
+{
+"text": "you",
+"start": 19.02,
+"end": 19.07
+},
+{
+"text": "in",
+"start": 19.07,
+"end": 19.15
+},
+{
+"text": "the",
+"start": 19.15,
+"end": 19.2
+},
+{
+"text": "next",
+"start": 19.33,
+"end": 19.52
+},
+{
+"text": "one.",
+"start": 19.52,
+"end": 19.92
+}
+]

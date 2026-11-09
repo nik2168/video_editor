@@ -1,0 +1,25 @@
+{
+ "body": [
+  632,
+  909
+ ],
+ "head": [
+  403,
+  509
+ ],
+ "head_at": [
+  161.0,
+  15.0
+ ],
+ "pivot_in_head": [
+  170.0,
+  485.0
+ ],
+ "face": [
+  159,
+  200,
+  344,
+  344
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/bjarne.png"
+}

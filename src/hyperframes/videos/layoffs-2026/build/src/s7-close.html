@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <!--@SHOTS
+[
+ [0, "blank", {"bv": "night-office", "push": [1.0, 1.12], "tags": [{"text": "<b style=\"font-size:30px;color:#666\">From: HR</b><br>Subject: An update on your role", "cls": "bub", "x": 1100, "y": 200, "rot": 0, "at": 0.1}, {"text": "HOW MANY JOBS CAN A.I. REPLACE?", "cls": "lab", "x": 150, "y": 820, "rot": -2, "at": "replace"}]}],
+ ["As AI starts", "blank", {"bv": "robot-line", "push": [1.0, 1.12], "tags": [{"text": "TOO FAST?", "cls": "lab xl r", "x": 160, "y": 420, "rot": -2, "at": "fast"}]}],
+ ["And will we", "blank", {"bv": "data-center", "push": [1.0, 1.12], "tags": [{"text": "STILL IN CONTROL?", "cls": "lab xl", "x": 160, "y": 420, "rot": -2, "at": "control"}]}],
+ ["Let me know", "blank", {"bv": "keyboard", "push": [1.0, 1.06], "tags": [{"text": "HAS YOUR COMPANY CUT JOBS THIS YEAR? 👇", "cls": "box", "x": 200, "y": 440, "rot": -1, "at": "comments"}]}],
+ ["So that's what", "blank", {"bv": "commuters", "push": [1.0, 1.12]}],
+ ["^next one|+0.4", "end", {"p": "👇 Sources & data in the description"}]
+]
+    -->
+    <template>
+      <style>
+        /*@STORY_CSS*/
+      </style>
+
+      <div id="s7-close-root" data-composition-id="s7-close" data-width="1920" data-height="1080" data-duration="@D@">
+        <div class="st sm"><div class="bg"></div><div class="mark" data-layout-ignore>@codenik</div></div>
+        <!--@AUDIO-->
+      </div>
+
+      <script>
+        /*@STORY_JS*/
+        (function () {
+          /*@DATA*/
+          const root = document.getElementById("s7-close-root");
+          const tl = gsap.timeline({ paused: true });
+          STORY(root, tl, D, WORDS, VO).run(/*@SHOTS*/[]);
+          window.__timelines["s7-close"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

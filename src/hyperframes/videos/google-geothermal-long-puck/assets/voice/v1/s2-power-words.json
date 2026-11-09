@@ -1,0 +1,757 @@
+[
+{
+"text": "A",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "data",
+"start": 0.24,
+"end": 0.56
+},
+{
+"text": "center",
+"start": 0.56,
+"end": 0.96
+},
+{
+"text": "is",
+"start": 0.96,
+"end": 1.12
+},
+{
+"text": "basically",
+"start": 1.12,
+"end": 1.6
+},
+{
+"text": "a",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "giant",
+"start": 1.76,
+"end": 2.08
+},
+{
+"text": "warehouse",
+"start": 2.08,
+"end": 2.72
+},
+{
+"text": "full",
+"start": 2.72,
+"end": 2.96
+},
+{
+"text": "of",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "computers",
+"start": 3.12,
+"end": 3.68
+},
+{
+"text": "and",
+"start": 3.68,
+"end": 3.84
+},
+{
+"text": "it",
+"start": 3.84,
+"end": 4.0
+},
+{
+"text": "never",
+"start": 4.0,
+"end": 4.32
+},
+{
+"text": "sleeps.",
+"start": 4.32,
+"end": 5.04
+},
+{
+"text": "It",
+"start": 5.04,
+"end": 5.28
+},
+{
+"text": "runs",
+"start": 5.28,
+"end": 5.52
+},
+{
+"text": "at",
+"start": 5.52,
+"end": 5.68
+},
+{
+"text": "3",
+"start": 5.68,
+"end": 6.16
+},
+{
+"text": "in",
+"start": 6.16,
+"end": 6.32
+},
+{
+"text": "the",
+"start": 6.32,
+"end": 6.4
+},
+{
+"text": "afternoon",
+"start": 6.4,
+"end": 6.96
+},
+{
+"text": "and",
+"start": 6.96,
+"end": 7.12
+},
+{
+"text": "at",
+"start": 7.12,
+"end": 7.28
+},
+{
+"text": "3",
+"start": 7.28,
+"end": 7.68
+},
+{
+"text": "in",
+"start": 7.68,
+"end": 7.84
+},
+{
+"text": "the",
+"start": 7.84,
+"end": 7.92
+},
+{
+"text": "morning",
+"start": 7.92,
+"end": 8.32
+},
+{
+"text": "on",
+"start": 8.32,
+"end": 8.48
+},
+{
+"text": "sunny",
+"start": 8.48,
+"end": 8.96
+},
+{
+"text": "days",
+"start": 8.96,
+"end": 9.28
+},
+{
+"text": "and",
+"start": 9.28,
+"end": 9.44
+},
+{
+"text": "on",
+"start": 9.44,
+"end": 9.6
+},
+{
+"text": "calm",
+"start": 9.6,
+"end": 10.0
+},
+{
+"text": "ones.",
+"start": 10.0,
+"end": 10.56
+},
+{
+"text": "Google",
+"start": 10.56,
+"end": 11.12
+},
+{
+"text": "has",
+"start": 11.12,
+"end": 11.28
+},
+{
+"text": "a",
+"start": 11.28,
+"end": 11.36
+},
+{
+"text": "goal",
+"start": 11.36,
+"end": 11.76
+},
+{
+"text": "for",
+"start": 11.76,
+"end": 12.08
+},
+{
+"text": "this.",
+"start": 12.08,
+"end": 12.72
+},
+{
+"text": "By",
+"start": 12.72,
+"end": 12.96
+},
+{
+"text": "2030,",
+"start": 12.96,
+"end": 13.84
+},
+{
+"text": "it",
+"start": 13.84,
+"end": 14.0
+},
+{
+"text": "wants",
+"start": 14.0,
+"end": 14.32
+},
+{
+"text": "every",
+"start": 14.32,
+"end": 14.56
+},
+{
+"text": "data",
+"start": 14.56,
+"end": 14.96
+},
+{
+"text": "center",
+"start": 14.96,
+"end": 15.28
+},
+{
+"text": "to",
+"start": 15.28,
+"end": 15.44
+},
+{
+"text": "run",
+"start": 15.44,
+"end": 15.68
+},
+{
+"text": "on",
+"start": 15.68,
+"end": 15.84
+},
+{
+"text": "clean",
+"start": 15.84,
+"end": 16.32
+},
+{
+"text": "energy",
+"start": 16.32,
+"end": 16.88
+},
+{
+"text": "every",
+"start": 16.88,
+"end": 17.2
+},
+{
+"text": "single",
+"start": 17.2,
+"end": 17.6
+},
+{
+"text": "hour,",
+"start": 17.6,
+"end": 18.08
+},
+{
+"text": "not",
+"start": 18.08,
+"end": 18.32
+},
+{
+"text": "just",
+"start": 18.32,
+"end": 18.56
+},
+{
+"text": "on",
+"start": 18.56,
+"end": 18.72
+},
+{
+"text": "average",
+"start": 18.72,
+"end": 19.2
+},
+{
+"text": "across",
+"start": 19.2,
+"end": 19.6
+},
+{
+"text": "the",
+"start": 19.6,
+"end": 19.76
+},
+{
+"text": "year.",
+"start": 19.76,
+"end": 20.4
+},
+{
+"text": "Right",
+"start": 20.4,
+"end": 20.64
+},
+{
+"text": "now",
+"start": 20.64,
+"end": 20.8
+},
+{
+"text": "it's",
+"start": 20.88,
+"end": 21.2
+},
+{
+"text": "at",
+"start": 21.2,
+"end": 21.44
+},
+{
+"text": "about",
+"start": 21.44,
+"end": 21.68
+},
+{
+"text": "65%.",
+"start": 21.68,
+"end": 23.04
+},
+{
+"text": "That",
+"start": 23.04,
+"end": 23.36
+},
+{
+"text": "last",
+"start": 23.36,
+"end": 23.68
+},
+{
+"text": "third",
+"start": 23.68,
+"end": 24.08
+},
+{
+"text": "is",
+"start": 24.08,
+"end": 24.24
+},
+{
+"text": "the",
+"start": 24.24,
+"end": 24.4
+},
+{
+"text": "hard",
+"start": 24.4,
+"end": 24.96
+},
+{
+"text": "part.",
+"start": 24.96,
+"end": 25.44
+},
+{
+"text": "Solar",
+"start": 25.76,
+"end": 26.32
+},
+{
+"text": "panels",
+"start": 26.32,
+"end": 26.88
+},
+{
+"text": "stop",
+"start": 26.88,
+"end": 27.2
+},
+{
+"text": "working",
+"start": 27.2,
+"end": 27.52
+},
+{
+"text": "when",
+"start": 27.52,
+"end": 27.68
+},
+{
+"text": "the",
+"start": 27.68,
+"end": 27.84
+},
+{
+"text": "sun",
+"start": 27.84,
+"end": 28.0
+},
+{
+"text": "goes",
+"start": 28.16,
+"end": 28.4
+},
+{
+"text": "down",
+"start": 28.4,
+"end": 28.64
+},
+{
+"text": "and",
+"start": 28.72,
+"end": 28.96
+},
+{
+"text": "wind",
+"start": 28.96,
+"end": 29.36
+},
+{
+"text": "turbines",
+"start": 29.36,
+"end": 30.0
+},
+{
+"text": "stop",
+"start": 30.0,
+"end": 30.24
+},
+{
+"text": "when",
+"start": 30.4,
+"end": 30.56
+},
+{
+"text": "the",
+"start": 30.56,
+"end": 30.72
+},
+{
+"text": "wind",
+"start": 30.72,
+"end": 31.04
+},
+{
+"text": "does.",
+"start": 31.04,
+"end": 31.68
+},
+{
+"text": "Batteries",
+"start": 31.68,
+"end": 32.24
+},
+{
+"text": "can",
+"start": 32.24,
+"end": 32.48
+},
+{
+"text": "cover",
+"start": 32.48,
+"end": 32.8
+},
+{
+"text": "a",
+"start": 32.8,
+"end": 32.88
+},
+{
+"text": "few",
+"start": 32.88,
+"end": 33.12
+},
+{
+"text": "hours,",
+"start": 33.12,
+"end": 33.52
+},
+{
+"text": "but",
+"start": 33.52,
+"end": 33.68
+},
+{
+"text": "not",
+"start": 33.68,
+"end": 33.84
+},
+{
+"text": "a",
+"start": 33.84,
+"end": 34.0
+},
+{
+"text": "cloudy",
+"start": 34.0,
+"end": 34.48
+},
+{
+"text": "week",
+"start": 34.48,
+"end": 34.72
+},
+{
+"text": "in",
+"start": 34.72,
+"end": 34.88
+},
+{
+"text": "the",
+"start": 34.88,
+"end": 34.96
+},
+{
+"text": "middle",
+"start": 34.96,
+"end": 35.2
+},
+{
+"text": "of",
+"start": 35.2,
+"end": 35.36
+},
+{
+"text": "winter.",
+"start": 35.36,
+"end": 36.08
+},
+{
+"text": "Google's",
+"start": 36.32,
+"end": 37.04
+},
+{
+"text": "own",
+"start": 37.04,
+"end": 37.28
+},
+{
+"text": "report",
+"start": 37.28,
+"end": 37.68
+},
+{
+"text": "puts",
+"start": 37.68,
+"end": 37.92
+},
+{
+"text": "it",
+"start": 37.92,
+"end": 38.08
+},
+{
+"text": "plainly,",
+"start": 38.08,
+"end": 38.64
+},
+{
+"text": "getting",
+"start": 38.64,
+"end": 38.96
+},
+{
+"text": "their",
+"start": 38.96,
+"end": 39.2
+},
+{
+"text": "needs",
+"start": 39.2,
+"end": 39.6
+},
+{
+"text": "firm",
+"start": 39.6,
+"end": 39.84
+},
+{
+"text": "power,",
+"start": 40.08,
+"end": 40.56
+},
+{
+"text": "the",
+"start": 40.56,
+"end": 40.72
+},
+{
+"text": "kind",
+"start": 40.72,
+"end": 40.96
+},
+{
+"text": "that's",
+"start": 40.96,
+"end": 41.2
+},
+{
+"text": "available",
+"start": 41.2,
+"end": 41.76
+},
+{
+"text": "every",
+"start": 41.76,
+"end": 42.0
+},
+{
+"text": "hour.",
+"start": 42.0,
+"end": 42.64
+},
+{
+"text": "Nuclear",
+"start": 42.64,
+"end": 43.2
+},
+{
+"text": "is",
+"start": 43.2,
+"end": 43.36
+},
+{
+"text": "one",
+"start": 43.36,
+"end": 43.6
+},
+{
+"text": "answer,",
+"start": 43.6,
+"end": 44.0
+},
+{
+"text": "but",
+"start": 44.0,
+"end": 44.24
+},
+{
+"text": "new",
+"start": 44.24,
+"end": 44.48
+},
+{
+"text": "reactors",
+"start": 44.48,
+"end": 45.12
+},
+{
+"text": "take",
+"start": 45.12,
+"end": 45.36
+},
+{
+"text": "a",
+"start": 45.36,
+"end": 45.44
+},
+{
+"text": "long",
+"start": 45.44,
+"end": 45.68
+},
+{
+"text": "time",
+"start": 45.68,
+"end": 46.0
+},
+{
+"text": "to",
+"start": 46.0,
+"end": 46.24
+},
+{
+"text": "build.",
+"start": 46.24,
+"end": 47.12
+},
+{
+"text": "The",
+"start": 47.12,
+"end": 47.36
+},
+{
+"text": "other",
+"start": 47.36,
+"end": 47.68
+},
+{
+"text": "answer",
+"start": 47.68,
+"end": 48.16
+},
+{
+"text": "has",
+"start": 48.16,
+"end": 48.4
+},
+{
+"text": "been",
+"start": 48.4,
+"end": 48.56
+},
+{
+"text": "sitting",
+"start": 48.56,
+"end": 48.88
+},
+{
+"text": "under",
+"start": 48.88,
+"end": 49.12
+},
+{
+"text": "our",
+"start": 49.12,
+"end": 49.28
+},
+{
+"text": "feet",
+"start": 49.28,
+"end": 49.6
+},
+{
+"text": "the",
+"start": 49.6,
+"end": 49.76
+},
+{
+"text": "whole",
+"start": 49.76,
+"end": 50.08
+},
+{
+"text": "time.",
+"start": 50.08,
+"end": 50.48
+}
+]

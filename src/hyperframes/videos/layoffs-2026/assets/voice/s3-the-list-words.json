@@ -1,0 +1,757 @@
+[
+{
+"text": "Most",
+"start": 0.23,
+"end": 0.26
+},
+{
+"text": "layoffs",
+"start": 0.26,
+"end": 0.72
+},
+{
+"text": "don't",
+"start": 0.72,
+"end": 1.05
+},
+{
+"text": "come",
+"start": 1.05,
+"end": 1.26
+},
+{
+"text": "with",
+"start": 1.35,
+"end": 1.57
+},
+{
+"text": "a",
+"start": 1.57,
+"end": 1.62
+},
+{
+"text": "grant",
+"start": 1.63,
+"end": 1.91
+},
+{
+"text": "though,",
+"start": 2.05,
+"end": 2.49
+},
+{
+"text": "so",
+"start": 2.56,
+"end": 2.58
+},
+{
+"text": "let's",
+"start": 2.58,
+"end": 2.8
+},
+{
+"text": "look",
+"start": 2.85,
+"end": 2.98
+},
+{
+"text": "at",
+"start": 2.98,
+"end": 3.0
+},
+{
+"text": "the",
+"start": 3.07,
+"end": 3.2
+},
+{
+"text": "bigger",
+"start": 3.2,
+"end": 3.5
+},
+{
+"text": "names",
+"start": 3.5,
+"end": 3.84
+},
+{
+"text": "this",
+"start": 3.84,
+"end": 4.12
+},
+{
+"text": "year.",
+"start": 4.12,
+"end": 4.54
+},
+{
+"text": "UPS",
+"start": 4.54,
+"end": 4.77
+},
+{
+"text": "said",
+"start": 4.77,
+"end": 4.99
+},
+{
+"text": "it",
+"start": 4.99,
+"end": 5.12
+},
+{
+"text": "will",
+"start": 5.12,
+"end": 5.38
+},
+{
+"text": "cut",
+"start": 5.38,
+"end": 5.49
+},
+{
+"text": "up",
+"start": 5.57,
+"end": 5.7
+},
+{
+"text": "to",
+"start": 5.7,
+"end": 5.74
+},
+{
+"text": "30,000",
+"start": 5.89,
+"end": 6.76
+},
+{
+"text": "operational",
+"start": 7.11,
+"end": 7.64
+},
+{
+"text": "jobs,",
+"start": 7.64,
+"end": 8.04
+},
+{
+"text": "mostly",
+"start": 8.04,
+"end": 8.38
+},
+{
+"text": "because",
+"start": 8.38,
+"end": 8.64
+},
+{
+"text": "it's",
+"start": 8.64,
+"end": 8.82
+},
+{
+"text": "handling",
+"start": 8.84,
+"end": 8.88
+},
+{
+"text": "fewer",
+"start": 9.26,
+"end": 9.42
+},
+{
+"text": "packages",
+"start": 9.51,
+"end": 9.94
+},
+{
+"text": "for",
+"start": 9.94,
+"end": 10.13
+},
+{
+"text": "Amazon.",
+"start": 10.13,
+"end": 10.72
+},
+{
+"text": "Amazon",
+"start": 10.95,
+"end": 11.08
+},
+{
+"text": "cut",
+"start": 11.08,
+"end": 11.25
+},
+{
+"text": "around",
+"start": 11.25,
+"end": 11.56
+},
+{
+"text": "16,000",
+"start": 11.64,
+"end": 12.63
+},
+{
+"text": "corporate",
+"start": 12.67,
+"end": 12.94
+},
+{
+"text": "roles",
+"start": 13.29,
+"end": 13.48
+},
+{
+"text": "in",
+"start": 13.48,
+"end": 13.59
+},
+{
+"text": "January",
+"start": 13.59,
+"end": 14.08
+},
+{
+"text": "after",
+"start": 14.08,
+"end": 14.38
+},
+{
+"text": "14,000",
+"start": 14.38,
+"end": 15.06
+},
+{
+"text": "last",
+"start": 15.44,
+"end": 15.6
+},
+{
+"text": "October.",
+"start": 15.69,
+"end": 16.12
+},
+{
+"text": "That's",
+"start": 16.31,
+"end": 16.4
+},
+{
+"text": "about",
+"start": 16.4,
+"end": 16.58
+},
+{
+"text": "30,000",
+"start": 16.65,
+"end": 17.38
+},
+{
+"text": "in",
+"start": 17.47,
+"end": 17.54
+},
+{
+"text": "a",
+"start": 17.54,
+"end": 17.58
+},
+{
+"text": "few",
+"start": 17.58,
+"end": 17.72
+},
+{
+"text": "months.",
+"start": 17.72,
+"end": 18.2
+},
+{
+"text": "Omnicom,",
+"start": 18.24,
+"end": 18.66
+},
+{
+"text": "the",
+"start": 18.73,
+"end": 18.87
+},
+{
+"text": "advertising",
+"start": 18.87,
+"end": 19.4
+},
+{
+"text": "giant,",
+"start": 19.55,
+"end": 19.85
+},
+{
+"text": "is",
+"start": 19.92,
+"end": 20.03
+},
+{
+"text": "removing",
+"start": 20.03,
+"end": 20.42
+},
+{
+"text": "about",
+"start": 20.75,
+"end": 20.79
+},
+{
+"text": "15,000",
+"start": 20.79,
+"end": 21.77
+},
+{
+"text": "jobs",
+"start": 21.77,
+"end": 22.0
+},
+{
+"text": "after",
+"start": 22.0,
+"end": 22.3
+},
+{
+"text": "its",
+"start": 22.3,
+"end": 22.47
+},
+{
+"text": "big",
+"start": 22.47,
+"end": 22.59
+},
+{
+"text": "merger.",
+"start": 22.91,
+"end": 23.34
+},
+{
+"text": "Meta",
+"start": 23.57,
+"end": 23.59
+},
+{
+"text": "cut",
+"start": 23.59,
+"end": 23.77
+},
+{
+"text": "about",
+"start": 23.77,
+"end": 24.08
+},
+{
+"text": "8,000,",
+"start": 24.08,
+"end": 24.99
+},
+{
+"text": "roughly",
+"start": 25.06,
+"end": 25.49
+},
+{
+"text": "10%",
+"start": 25.49,
+"end": 25.92
+},
+{
+"text": "of",
+"start": 25.92,
+"end": 26.04
+},
+{
+"text": "the",
+"start": 26.04,
+"end": 26.21
+},
+{
+"text": "company.",
+"start": 26.21,
+"end": 26.9
+},
+{
+"text": "Microsoft",
+"start": 27.13,
+"end": 27.55
+},
+{
+"text": "cut",
+"start": 27.55,
+"end": 27.74
+},
+{
+"text": "around",
+"start": 27.83,
+"end": 28.1
+},
+{
+"text": "4,800,",
+"start": 28.25,
+"end": 29.36
+},
+{
+"text": "mostly",
+"start": 29.47,
+"end": 29.79
+},
+{
+"text": "in",
+"start": 29.8,
+"end": 29.9
+},
+{
+"text": "sales",
+"start": 29.97,
+"end": 30.29
+},
+{
+"text": "and",
+"start": 30.3,
+"end": 30.52
+},
+{
+"text": "Xbox.",
+"start": 30.52,
+"end": 31.08
+},
+{
+"text": "Oracle's",
+"start": 31.31,
+"end": 31.54
+},
+{
+"text": "own",
+"start": 31.61,
+"end": 31.77
+},
+{
+"text": "yearly",
+"start": 31.77,
+"end": 32.15
+},
+{
+"text": "filing",
+"start": 32.15,
+"end": 32.53
+},
+{
+"text": "shows",
+"start": 32.53,
+"end": 32.85
+},
+{
+"text": "about",
+"start": 32.85,
+"end": 33.17
+},
+{
+"text": "21,000",
+"start": 33.17,
+"end": 34.2
+},
+{
+"text": "fewer",
+"start": 34.25,
+"end": 34.56
+},
+{
+"text": "employees,",
+"start": 34.56,
+"end": 35.22
+},
+{
+"text": "and",
+"start": 35.22,
+"end": 35.45
+},
+{
+"text": "it",
+"start": 35.45,
+"end": 35.6
+},
+{
+"text": "points",
+"start": 35.6,
+"end": 36.06
+},
+{
+"text": "at",
+"start": 36.15,
+"end": 36.17
+},
+{
+"text": "AI",
+"start": 36.25,
+"end": 36.37
+},
+{
+"text": "and",
+"start": 36.37,
+"end": 36.6
+},
+{
+"text": "DAO,",
+"start": 36.6,
+"end": 36.97
+},
+{
+"text": "the",
+"start": 36.97,
+"end": 37.17
+},
+{
+"text": "chemical",
+"start": 37.27,
+"end": 37.82
+},
+{
+"text": "company",
+"start": 37.84,
+"end": 38.34
+},
+{
+"text": "said",
+"start": 38.39,
+"end": 38.68
+},
+{
+"text": "AI,",
+"start": 38.68,
+"end": 39.02
+},
+{
+"text": "and",
+"start": 39.02,
+"end": 39.2
+},
+{
+"text": "automation",
+"start": 39.2,
+"end": 39.6
+},
+{
+"text": "out",
+"start": 39.6,
+"end": 39.94
+},
+{
+"text": "loud",
+"start": 39.94,
+"end": 40.1
+},
+{
+"text": "when",
+"start": 40.19,
+"end": 40.4
+},
+{
+"text": "it",
+"start": 40.4,
+"end": 40.51
+},
+{
+"text": "cut",
+"start": 40.51,
+"end": 40.68
+},
+{
+"text": "4,500",
+"start": 40.68,
+"end": 41.47
+},
+{
+"text": "jobs.",
+"start": 41.47,
+"end": 41.92
+},
+{
+"text": "And",
+"start": 41.92,
+"end": 42.15
+},
+{
+"text": "just",
+"start": 42.15,
+"end": 42.38
+},
+{
+"text": "in",
+"start": 42.45,
+"end": 42.57
+},
+{
+"text": "the",
+"start": 42.57,
+"end": 42.76
+},
+{
+"text": "last",
+"start": 42.85,
+"end": 43.08
+},
+{
+"text": "few",
+"start": 43.08,
+"end": 43.3
+},
+{
+"text": "days,",
+"start": 43.3,
+"end": 43.76
+},
+{
+"text": "Squarespace,",
+"start": 43.76,
+"end": 44.7
+},
+{
+"text": "Fiserv,",
+"start": 44.7,
+"end": 45.27
+},
+{
+"text": "Block",
+"start": 45.27,
+"end": 45.62
+},
+{
+"text": "and",
+"start": 45.63,
+"end": 45.78
+},
+{
+"text": "Angie",
+"start": 45.86,
+"end": 46.26
+},
+{
+"text": "have",
+"start": 46.26,
+"end": 46.31
+},
+{
+"text": "announced",
+"start": 46.64,
+"end": 47.1
+},
+{
+"text": "cuts",
+"start": 47.1,
+"end": 47.36
+},
+{
+"text": "too,",
+"start": 47.36,
+"end": 47.65
+},
+{
+"text": "and",
+"start": 47.65,
+"end": 47.79
+},
+{
+"text": "Disney",
+"start": 47.79,
+"end": 47.97
+},
+{
+"text": "is",
+"start": 48.08,
+"end": 48.17
+},
+{
+"text": "reportedly",
+"start": 48.17,
+"end": 48.65
+},
+{
+"text": "thinking",
+"start": 48.65,
+"end": 49.04
+},
+{
+"text": "about",
+"start": 49.04,
+"end": 49.28
+},
+{
+"text": "it.",
+"start": 49.28,
+"end": 49.56
+},
+{
+"text": "So,",
+"start": 49.76,
+"end": 49.96
+},
+{
+"text": "the",
+"start": 49.96,
+"end": 50.26
+},
+{
+"text": "obvious",
+"start": 50.26,
+"end": 50.97
+},
+{
+"text": "question,",
+"start": 50.97,
+"end": 51.78
+},
+{
+"text": "why",
+"start": 52.12,
+"end": 52.15
+},
+{
+"text": "is",
+"start": 52.15,
+"end": 52.25
+},
+{
+"text": "everyone",
+"start": 52.25,
+"end": 52.67
+},
+{
+"text": "doing",
+"start": 52.67,
+"end": 52.93
+},
+{
+"text": "this",
+"start": 52.93,
+"end": 53.13
+},
+{
+"text": "at",
+"start": 53.14,
+"end": 53.24
+},
+{
+"text": "the",
+"start": 53.24,
+"end": 53.39
+},
+{
+"text": "same",
+"start": 53.39,
+"end": 53.58
+},
+{
+"text": "time?",
+"start": 53.58,
+"end": 53.95
+}
+]

@@ -64,8 +64,7 @@ The title and thumbnail are one unit, and they **never say the same words**:
   3. a movie or TV still face
 - **An optional prop meme** carrying the logo: a tombstone with the Adobe logo, logos on meme
   characters.
-- **Our badge**: "The Tech Report" in Inter 700 at about 30 px, cream, with a 4 px red underline,
-  at bottom-left about (56, 640). This is decision 4, not Fireship's boxed logo.
+- **No series badge** (user, 2026-11-07). Older thumbnails' badge is retired.
 - **Build:** an HTML page per variant in `src/hyperframes/thumbnails/<slug>/` (load the fonts from
   Google Fonts, or the bare Chrome falls back to serif), then a screenshot with that folder's
   `shot.cjs` (copy from `backup/php2shell/thumbnails/shot.cjs`).
@@ -75,7 +74,7 @@ The title and thumbnail are one unit, and they **never say the same words**:
 - **Don't reuse a face** from the previous story video. The used faces are logged in memory
   (`story-videos-log`).
 - Retired looks are in `.claude/old_skills/story-longform-v1/`: the paper statement card, dark
-  Anton, the awesome-coding `ac.css` navy. Don't use them for Tech Report videos.
+  Anton, the awesome-coding `ac.css` navy. Don't use them for story videos.
 
 ## 4. Description template (Fireship hook + Code Bear substance)
 ```
@@ -88,28 +87,27 @@ e.g. "A developer rebuilt seven Adobe apps in a month and gave them away... so i
 This video covers:
 - <4–6 bullets that read like search questions: "what is X", "why would anyone steal Y", "what to check tonight">
 
-<Honesty line, e.g. "All dollar amounts come from the victims' own posts." / "Benchmarks are the company's own numbers.">
+Honesty notes: <one bullet per caveat: "reported, not confirmed", "their own numbers", what a tracker counts, rounded numbers in the voice>
+
+<AI disclosure — ONLY when the narration is NOT the user's own voice clone (e.g. the Mark/Qwen clone, Kokoro, Brian;
+ user rule 2026-11-08). Default wording, keep it true to how the video was made:>
+AI disclosure: I want to be upfront about how these videos are made. The narration is an AI voice (a text-to-speech model reading my script), not a recording of me. Honestly, my own voice isn't great for narration yet, and I don't have a proper studio setup to record at the quality I want, so for now I use a TTS model, and I pick voices that sound as natural and expressive as possible, so the video is easy and enjoyable to listen to. I also use AI tools to help with research, scripting and editing. I pick every story, check every fact against the sources listed above, and approve every line and every edit. All the stock footage is real (Mixkit and Pixabay), never AI-generated. Thanks for supporting the channel!
 
 Sources:
 - <Publisher or person, what it is>: <url>
 - ...
 
-Chapters:
-0:00 <specific curiosity title: "$281 on a key, overnight", never "Intro">
-...
-
-#<topic> #<entity> #techreport
+#<topic> #<entity>
 ```
-- **Chapters:** run `/yt-chapters`. YouTube's rules: the first one at 0:00, at least 3, each at
-  least 10 s. Code Bear's chapter titles are specific and curious ("Who can read the silent
+- **Chapters: none by default** (SKILL.md decision 7). Only if the user asks, run `/yt-chapters`.
+  YouTube's rules: the first one at 0:00, at least 3, each at least 10 s. Code Bear's chapter titles are specific and curious ("Who can read the silent
   thoughts"). Fireship's "Intro / AI" style is the weak version.
-- **Tags:** 10–15 specific tags: the entities, the event, the concept, "the tech report" (Code Bear
+- **Tags:** 10–15 specific tags: the entities, the event, the concept (Code Bear
   uses 15). Fireship's generic `webdev, tutorial` tags don't help a small channel. Use `/yt-seo` for
   the search phrase.
 - **Upload kit** (`output/<slug>/<slug>.upload.txt`):
   - title, description, tags, thumbnail path
   - the CC captions SRT, built from `assets/voice/<id>-words.json` plus each section's start offset.
     Write the exporter in the project's `build/` on first use.
-  - playlist "The Tech Report"
   - "altered or synthetic content" left **off**
   - the end screen on the last 5 s

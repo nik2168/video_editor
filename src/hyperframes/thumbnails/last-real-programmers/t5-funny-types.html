@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Lilita One"; src: url("LilitaOne-latin.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #000; }
+.strip { position: absolute; top: 0; width: 183px; height: 720px; overflow: hidden; }
+.bg { position: absolute; inset: 0; }
+.n { position: absolute; top: 4px; width: 100%; text-align: center; font: 130px/1 Impact, "Anton", sans-serif; color: #0b0b0b; }
+.l { position: absolute; top: 132px; width: 100%; text-align: center; font: 36px/0.95 Impact, sans-serif; color: #0b0b0b; text-transform: uppercase; }
+.fig { position: absolute; }
+.fig img { display: block; height: 100%; }
+.fig.p img { filter: grayscale(1) contrast(1.2) brightness(1.15); }
+/* strip-colour wash, masked to the cutout */
+.fig.p::after { content: ""; position: absolute; inset: 0; background: var(--c); mix-blend-mode: color; opacity: .6;
+  -webkit-mask: var(--m) center / contain no-repeat; }
+.fig.s img { filter: brightness(0); }
+.q { position: absolute; font: 120px/1 "Lilita One", sans-serif; color: #FFD9EC; -webkit-text-stroke: 4px #0b0b0b; paint-order: stroke fill; }
+.cover { position: absolute; left: 0; right: 0; top: 0; height: 220px; } /* re-paints label area above figures */
+</style></head><body>
+<script>
+// [colour, number, label, cutout, silhouette?, fig height, head-centre x (fraction of image width), head top y (px)]
+const S = [
+  ["#E5262B", 1, "Tab<br>Presser",     "t5/bean",     0, 500, .40, 220, 1.189],
+  ["#F26B1F", 2, "Vibe<br>Coder",      "t5/rollsafe", 0, 470, .50, 250, 1.298, 1.5],
+  ["#F7A41C", 3, "Agent<br>Manager",   "t5/peele",    0, 500, .43, 220, 1.493, 1.6],
+  ["#FBE21D", 4, "Benchmark<br>Chaser","t4/sommelier", 1, 480,  .45, 250, .906],
+  ["#8BE01E", 5, "Reviewer",           "t4/stenberg",  0, 520,  .48, 225, .821],
+  ["#22C94A", 6, "New<br>Grad",        "t4/ghost",     1, 700,  .47, 215, .595],
+  ["#1E7BFF", 7, "Hand<br>Coder",      "t4/torvalds",  0, 1020, .47, 220, .714],
+];
+const html = [];
+S.forEach(([c, n, l, img, sil, h, fx, y, ar, br = 1.15], i) => {
+  const x = Math.round(91 - fx * h * ar);
+  const left = Math.round(i * 1280 / 7), src = `${img}.png`;
+  html.push(`<div class="strip" style="left:${left}px;z-index:${i}">
+    <div class="bg" style="background:${c}"></div>
+    <div class="fig ${sil ? "s" : "p"}" style="height:${h}px;left:${x}px;top:${y}px;--c:${c};--m:url(${src})"><img src="${src}" style="${sil ? "" : `filter:grayscale(1) contrast(1.2) brightness(${br})`}"></div>
+    ${sil ? `<div class="q" style="left:30px;top:${y + 30}px">?</div><div class="q" style="left:95px;top:${y + 70}px;font-size:90px">?</div><div class="q" style="left:45px;top:${y + 150}px;font-size:80px">?</div>` : ""}
+  </div>`);
+});
+// labels on top of everything so figures never cover them
+S.forEach(([c, n, l], i) => html.push(`<div class="strip" style="left:${Math.round(i * 1280 / 7)}px;z-index:20"><div class="n">${n}</div><div class="l">${l}</div></div>`));
+document.body.innerHTML = html.join("");
+</script>
+</body></html>

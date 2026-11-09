@@ -1,0 +1,25 @@
+{
+ "body": [
+  589,
+  1746
+ ],
+ "head": [
+  249,
+  304
+ ],
+ "head_at": [
+  164.0,
+  30.0
+ ],
+ "pivot_in_head": [
+  121.5,
+  285.0
+ ],
+ "face": [
+  162,
+  122,
+  247,
+  247
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/masad.png"
+}

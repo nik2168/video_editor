@@ -1,0 +1,31 @@
+{
+ "title": "Hook",
+ "scenes": [
+  {
+   "cue": 0,
+   "set": "stage",
+   "opts": {
+    "subject": "<name>",
+    "bob": [
+     "<word>"
+    ]
+   },
+   "text": [
+    {
+     "at": "<first words>",
+     "words": "EVERYONE THINKS",
+     "fx": "rise",
+     "slot": "top",
+     "size": 88
+    },
+    {
+     "at": "<name word>",
+     "words": "<NAME>",
+     "fx": "drop",
+     "slot": "head",
+     "size": 156
+    }
+   ]
+  }
+ ]
+}

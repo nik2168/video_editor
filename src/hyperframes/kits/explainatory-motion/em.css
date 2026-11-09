@@ -131,3 +131,52 @@
 .em .rail{position:absolute;height:10px;border-radius:5px;background:linear-gradient(90deg,#2d3561,#8fa2ff,#2d3561);box-shadow:0 0 30px rgba(140,160,255,.6)}
 .em .tick{position:absolute;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 0 30px rgba(255,255,255,.8)}
 .em .year{position:absolute;text-align:center;font-weight:900;color:#fff;text-shadow:0 6px 0 #4a5390,0 14px 26px rgba(0,0,0,.6);white-space:nowrap}
+
+/* ---------- real-asset 3D sets: map / block / globe / plant ---------- */
+.em .chiptag{display:inline-block;text-align:center;font-weight:800;letter-spacing:.03em;padding:.18em .5em;border-radius:14px;opacity:0;white-space:nowrap;
+ background:rgba(10,12,20,.78);box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.18)}
+.em .mote{border-radius:50%;background:#ffd9a0;box-shadow:0 0 8px 2px rgba(255,190,110,.6)}
+.em .mapedge{position:absolute;left:0;top:0;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 60px 160px rgba(0,0,0,.9);border-radius:6px}
+.em .mapz{overflow:hidden;border-radius:6px}
+.em .mapz img{display:block}
+.em .pin{position:absolute;filter:drop-shadow(0 14px 10px rgba(0,0,0,.55))}
+.em .pflag{position:absolute;padding:14px 22px;border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.6);opacity:0}
+.em .pshadow{position:absolute;width:68px;height:24px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.7),transparent 70%);opacity:0}
+.em .face{position:absolute;left:0;top:0;backface-visibility:hidden;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+.em .heatglow{position:absolute;left:-20%;right:-20%;bottom:-25%;height:65%;background:radial-gradient(50% 55% at 50% 70%,rgba(255,170,40,.95),rgba(255,70,0,.55) 45%,transparent 75%);mix-blend-mode:screen}
+.em .ovenglow{position:absolute;inset:0;opacity:0;background:radial-gradient(70% 45% at 50% 78%,rgba(255,200,80,.95),rgba(255,80,0,.6) 50%,rgba(120,20,0,.3) 80%);mix-blend-mode:screen}
+.em .coolglow{position:absolute;inset:0;opacity:0;background:linear-gradient(rgba(40,120,255,.12),rgba(60,160,255,.55));mix-blend-mode:color}
+.em .sparks{width:80px;height:60px;border-radius:50%;background:radial-gradient(#fff6c0,rgba(255,180,40,.8) 35%,transparent 70%);opacity:0}
+.em .steam{width:110px;height:110px;border-radius:50%;opacity:0;background:radial-gradient(rgba(255,255,255,.95),rgba(225,232,240,.55) 45%,transparent 72%)}
+.em .shadowpool{border-radius:50%;background:radial-gradient(rgba(0,0,0,.75),transparent 70%)}
+.em .roof{position:absolute;left:0;top:0;transform-origin:0 0;background:repeating-linear-gradient(0deg,#a5402d 0 14px,#8a3324 14px 18px);box-shadow:inset 0 0 0 3px #6e2618}
+.em .thermo{position:absolute;width:86px}
+.em .ttube{position:absolute;left:18px;top:0;width:50px;border-radius:25px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 40%,rgba(255,255,255,.35));
+ box-shadow:inset 0 0 0 4px rgba(255,255,255,.75),0 10px 30px rgba(0,0,0,.6)}
+.em .ttube i{position:absolute;left:-14px;width:16px;height:4px;background:#fff;opacity:.8}
+.em .tfill{position:absolute;left:12px;bottom:-10px;width:26px;border-radius:13px;background:linear-gradient(90deg,#ff3a1a,#ff7a3a 50%,#d9230f);box-shadow:0 0 18px rgba(255,60,20,.8)}
+.em .tbulb{position:absolute;left:0;bottom:-6px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a7a,#ff3a1a 45%,#b0170a);box-shadow:0 0 0 5px rgba(255,255,255,.75),0 0 34px rgba(255,60,20,.8)}
+.em .globe{border-radius:50%;background-size:cover;background-position:center;box-shadow:inset -60px -40px 120px rgba(0,0,0,.65)}
+.em .layers{border-radius:50%;background:radial-gradient(closest-side,#fff7c8 0,#ffd23a 17%,#ff9a1a 19%,#ff7a12 37%,#e2501c 39%,#a7301a 90%,#5e3a26 92%,#3b2a20 100%);
+ box-shadow:inset 0 0 0 3px rgba(0,0,0,.4)}
+.em .coreglow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(rgba(255,240,170,.9),rgba(255,150,30,.4) 45%,transparent 70%);mix-blend-mode:screen}
+.em .globehalo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(90,160,255,.35),rgba(40,90,200,.12) 70%,transparent)}
+.em .redhot{position:absolute;left:0;top:0;opacity:0;filter:sepia(1) saturate(9) hue-rotate(-28deg) brightness(1.15) contrast(1.15)}
+.em .hotbloom{position:absolute;inset:-12%;opacity:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,30,.55),transparent);mix-blend-mode:screen}
+/* ---------- exhibit: museum glass cases (last-real-programmers, 2026-11-01) ---------- */
+.em .cuboid{transform-style:preserve-3d}
+.em .xf{position:absolute;left:0;top:0;backface-visibility:visible}
+.em .marble{background:linear-gradient(160deg,#3b3733,#24211e 55%,#151311);box-shadow:inset 0 0 0 2px rgba(255,255,255,.05)}
+.em .marble.top{background:linear-gradient(#4a4540,#2b2825)}
+.em .marble.side{filter:brightness(.7)}
+.em .glass{background:linear-gradient(115deg,rgba(220,235,255,.10),rgba(220,235,255,.03) 40%,rgba(220,235,255,.08));border:3px solid rgba(225,235,255,.28);box-shadow:inset 0 0 40px rgba(180,210,255,.08)}
+.em .glass.back{background:rgba(10,12,16,.25);border-color:rgba(225,235,255,.12)}
+.em .glass.lid{background:rgba(220,235,255,.14)}
+.em .glass.front{border:4px solid rgba(235,242,255,.42);overflow:hidden}
+.em .glass .streak{position:absolute;left:-30%;top:-10%;width:30%;height:130%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
+.em .glass .dusty{position:absolute;inset:0;background:url(assets/img/em/grain.png);opacity:.10;mix-blend-mode:screen}
+.em .cutclip{position:absolute;display:none}
+.em .plaque{padding:14px 18px;background:linear-gradient(#d9b25f,#a67c2e);border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5);
+  font:italic 600 34px/1.1 Georgia,"Times New Roman",serif;color:#3a2808;text-align:center}
+.em .exstamp{display:inline-block;padding:10px 26px;border:9px solid #EC213F;border-radius:10px;color:#EC213F;font:900 92px/1 Inter,"Arial Black",sans-serif;letter-spacing:4px;background:rgba(15,13,14,.35)}
+.em .cone.warm{background:linear-gradient(rgba(255,226,170,.30),rgba(255,214,150,.09) 55%,rgba(255,200,140,0) 90%)}

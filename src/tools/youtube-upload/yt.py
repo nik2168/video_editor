@@ -29,6 +29,7 @@ OUTPUT = ROOT / "output"
 VIDEOS_SRC = ROOT / "src" / "hyperframes" / "videos"
 ENV = ROOT / ".env"
 CONFIG = HERE / "config.json"
+ACCOUNTS = ROOT / ".yt-accounts.json"  # every signed-in channel: {channelId: {title, thumb, refresh}}
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -113,9 +114,10 @@ def _thread_services() -> dict:
     return _local.services
 
 
-def credentials(interactive: bool = False):
+def credentials(interactive: bool = False, add: bool = False):
     """Saved credentials covering every scope, refreshed if needed. With interactive=True,
-    a missing or narrower token opens the browser for consent."""
+    a missing or narrower token opens the browser for consent. add=True always opens the
+    account chooser to sign in one more channel, which becomes the active one."""
     global _creds
     try:
         from google.auth.transport.requests import Request
@@ -125,9 +127,9 @@ def credentials(interactive: bool = False):
         raise YTError("Google libraries missing: start it with `make playground` / `uv run --group youtube`.")
 
     with _auth_lock:
-        creds = _creds
+        creds = None if add else _creds
         secret = client_secret()
-        refresh = read_env().get("GOOGLE_REFRESH_TOKEN")
+        refresh = None if add else read_env().get("GOOGLE_REFRESH_TOKEN")
         if creds is None and secret and refresh:
             c = secret["installed"]
             creds = Credentials(None, refresh_token=refresh, token_uri=c["token_uri"],
@@ -145,10 +147,12 @@ def credentials(interactive: bool = False):
         if not secret:
             raise YTError("No GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET in .env (see the README).")
         flow = InstalledAppFlow.from_client_config(secret, SCOPES)
-        creds = flow.run_local_server(port=0, prompt="consent", open_browser=True)
+        creds = flow.run_local_server(port=0, prompt="consent select_account", open_browser=True)
         set_env("GOOGLE_REFRESH_TOKEN", creds.refresh_token)
         _creds = creds
-        return creds
+    _cache.clear()
+    _remember()  # outside the lock: it calls the API, which calls credentials()
+    return creds
 
 
 def service(name: str = "youtube"):
@@ -165,12 +169,48 @@ def service(name: str = "youtube"):
     return services[name]
 
 
-def disconnect() -> None:
+def accounts() -> dict:
+    return json.loads(ACCOUNTS.read_text()) if ACCOUNTS.exists() else {}
+
+
+def _save_accounts(acc: dict) -> None:
+    ACCOUNTS.write_text(json.dumps(acc, indent=2) + "\n")
+    ACCOUNTS.chmod(0o600)
+
+
+def _remember() -> None:
+    """Save the active sign-in under its channel so it can be switched back to later."""
+    refresh = read_env().get("GOOGLE_REFRESH_TOKEN")
+    if not refresh:
+        return
+    ch = channel(fresh=True)
+    acc = {k: v for k, v in accounts().items() if v["refresh"] != refresh}
+    acc[ch["id"]] = {"title": ch["title"], "thumb": ch["thumb"], "refresh": refresh}
+    _save_accounts(acc)
+
+
+def _activate(refresh: str | None) -> None:
+    """Make this refresh token the active one (GOOGLE_REFRESH_TOKEN), dropping cached sign-in + reads."""
     global _creds
     with _auth_lock:
         _creds = None
-        set_env("GOOGLE_REFRESH_TOKEN", None)
+        set_env("GOOGLE_REFRESH_TOKEN", refresh)
     _cache.clear()
+
+
+def switch(channel_id: str) -> None:
+    acc = accounts()
+    if channel_id not in acc:
+        raise YTError("That channel isn't signed in here.")
+    _activate(acc[channel_id]["refresh"])
+
+
+def disconnect() -> None:
+    """Sign out the active channel only; the next signed-in one (if any) becomes active."""
+    refresh = read_env().get("GOOGLE_REFRESH_TOKEN")
+    acc = {k: v for k, v in accounts().items() if v["refresh"] != refresh}
+    _save_accounts(acc)
+    _activate(next(iter(acc.values()))["refresh"] if acc else None)
 
 
 def api_error(e) -> str:
@@ -206,11 +246,11 @@ def parse_kit(path: Path) -> dict[str, str]:
 
 
 def kit_titles(raw: str) -> list[str]:
-    """One title per line. Kit notes are dropped: a leading "1. ", anything after "  +" or "<-",
-    and "(...)" comment lines."""
+    """One title per line. Kit notes are dropped: a leading "1. ", anything after "  +", "  (" or
+    "<-", and "(...)" comment lines."""
     out = []
     for line in raw.splitlines():
-        t = re.split(r"\s{2,}\+|\s*<-", re.sub(r"^\d+[.)]\s+", "", line.strip()))[0].strip()
+        t = re.split(r"\s{2,}[+(]|\s*<-", re.sub(r"^\d+[.)]\s+", "", line.strip()))[0].strip()
         if t and not t.startswith("("):
             out.append(t)
     return out
@@ -693,10 +733,14 @@ def status() -> dict:
         if credentials():
             out["connected"] = True
             out["channel"] = channel()
+            refresh = read_env().get("GOOGLE_REFRESH_TOKEN")
+            if not any(a["refresh"] == refresh for a in accounts().values()):
+                _remember()  # a sign-in from before multi-account
     except YTError as e:
         out["error"] = str(e)
     except Exception as e:  # network, revoked token, ...
         out["error"] = api_error(e) if hasattr(e, "content") else str(e)
+    out["accounts"] = [{"id": k, "title": v["title"], "thumb": v["thumb"]} for k, v in accounts().items()]
     return out
 
 

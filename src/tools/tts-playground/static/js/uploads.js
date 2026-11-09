@@ -153,7 +153,7 @@ export class UploadsView {
 
   onEvent(ev) {
     if (ev.kind === "auth") {
-      if (ev.ok) { toast(`Connected to ${ev.status?.channel?.title || "YouTube"}`, "ok"); this.refresh(true); }
+      if (ev.ok) { toast(`Connected to ${ev.status?.channel?.title || "YouTube"}`, "ok"); this.channelVideos = this.playlists = this.analytics = null; this.refresh(true); }
       else { toast(`Sign-in failed: ${ev.error}`, "bad"); this.refresh(); }
       return;
     }
@@ -198,8 +198,9 @@ export class UploadsView {
       conn = h("div", { class: "up-chan" },
         st.channel.thumb ? h("img", { src: st.channel.thumb, alt: "" }) : null,
         h("div", {}, h("b", {}, st.channel.title), h("small", {}, `${compact(st.channel.subscribers)} subscribers · ${n0(st.channel.videos)} videos`)),
-        h("button", { class: "btn ghost sm icon-only", title: "Sign out of YouTube", onclick: async () => {
-          if (!confirm("Sign out of YouTube here? You can connect again any time.")) return;
+        this.accountPicker(st),
+        h("button", { class: "btn ghost sm icon-only", title: `Sign out of ${st.channel.title}`, onclick: async () => {
+          if (!confirm(`Sign out of ${st.channel.title} here? Other channels stay signed in.`)) return;
           await api("/api/yt/disconnect", { body: {} });
           this.channelVideos = this.playlists = this.analytics = null;
           this.refresh();
@@ -228,9 +229,25 @@ export class UploadsView {
     );
   }
 
-  async connect() {
+  // Every signed-in channel, switchable without signing in again, plus "Add account".
+  accountPicker(st) {
+    if (st.connecting) return h("span", { class: "dim" }, icon("loader", "spin"), "Waiting for the browser…");
+    const sel = h("select", { class: "input sm", title: "Switch YouTube channel", onchange: async () => {
+      if (sel.value === "+add") { sel.value = st.channel.id; return this.connect(true); }
+      try {
+        await api("/api/yt/switch", { body: { id: sel.value } });
+        this.channelVideos = this.playlists = this.analytics = null;
+        this.refresh(true);
+      } catch (e) { sel.value = st.channel.id; toast(e.message, "bad"); }
+    } },
+      (st.accounts || []).map((a) => h("option", { value: a.id, selected: a.id === st.channel.id }, a.title)),
+      h("option", { value: "+add" }, "+ Add account…"));
+    return sel;
+  }
+
+  async connect(add = false) {
     try {
-      const res = await api("/api/yt/connect", { body: {} });
+      const res = await api("/api/yt/connect", { body: { add } });
       if (res.connected) { this.refresh(true); return; }
       toast("Finish signing in in the browser tab that just opened.");
       this.status = { ...this.status, connecting: true };

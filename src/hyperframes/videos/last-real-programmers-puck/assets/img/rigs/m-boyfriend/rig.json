@@ -1,0 +1,25 @@
+{
+ "body": [
+  1042,
+  1441
+ ],
+ "head": [
+  542,
+  636
+ ],
+ "head_at": [
+  32.0,
+  32.0
+ ],
+ "pivot_in_head": [
+  296.4,
+  599.3
+ ],
+ "face": [
+  169,
+  225,
+  403,
+  467
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers-puck/assets/people/cut/m-boyfriend.png"
+}

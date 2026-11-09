@@ -1,0 +1,34 @@
+{
+ "title": "s4-vibe-founder 3D",
+ "aspect": "h",
+ "voice": "assets/voice/s4-vibe-founder.wav",
+ "lead": 0.07,
+ "tail": 0.5,
+ "silent": true,
+ "subjects": {
+  "tab": {
+   "rig": "assets/img/rigs/tab"
+  },
+  "vibe": {
+   "rig": "assets/img/rigs/vibe"
+  },
+  "herder": {
+   "rig": "assets/img/rigs/herder"
+  },
+  "sommelier": {
+   "rig": "assets/img/rigs/sommelier"
+  },
+  "janitor": {
+   "rig": "assets/img/rigs/janitor"
+  },
+  "ghost": {
+   "rig": "assets/img/rigs/ghost"
+  },
+  "purist": {
+   "rig": "assets/img/rigs/torvalds"
+  },
+  "pichai": {
+   "rig": "assets/img/rigs/pichai"
+  }
+ }
+}

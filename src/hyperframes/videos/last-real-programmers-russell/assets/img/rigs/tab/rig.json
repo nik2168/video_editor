@@ -1,0 +1,25 @@
+{
+ "body": [
+  588,
+  931
+ ],
+ "head": [
+  258,
+  324
+ ],
+ "head_at": [
+  199.0,
+  34.0
+ ],
+ "pivot_in_head": [
+  126.8,
+  302.3
+ ],
+ "face": [
+  206,
+  458,
+  234,
+  243
+ ],
+ "source": "src/hyperframes/videos/last-real-programmers/assets/people/cut/tab.png"
+}

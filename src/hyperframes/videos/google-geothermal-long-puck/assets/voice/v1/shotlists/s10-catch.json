@@ -1,0 +1,327 @@
+[
+ [
+  0,
+  "lava",
+  {
+   "text": "The\ncatch"
+  }
+ ],
+ [
+  "So what's",
+  "blue",
+  {
+   "meme": [
+    {
+     "img": "assets/memes/panik-kalm-panik.png",
+     "x": 660,
+     "y": 160,
+     "w": 600,
+     "rot": -2,
+     "at": 0.1
+    }
+   ]
+  }
+ ],
+ [
+  "The first one",
+  "paper",
+  {
+   "wins": [
+    {
+     "img": "assets/img/real/drill-bit.jpg",
+     "x": 260,
+     "y": 190,
+     "w": 1400,
+     "h": 650,
+     "at": 0.05
+    }
+   ],
+   "pill": {
+    "text": "Drilling into hard, hot rock is expensive",
+    "x": 300,
+    "y": 810
+   }
+  }
+ ],
+ [
+  "Furvo's first",
+  "cbars",
+  {
+   "title": "Cost per kilowatt (Cape Station)",
+   "pre": "$",
+   "labW": 560,
+   "items": [
+    {
+     "lab": "Phase I",
+     "v": 7000,
+     "c": "#FF8A1E",
+     "at": "7000"
+    },
+    {
+     "lab": "Phase II",
+     "v": 5500,
+     "c": "#FFC940",
+     "at": "goal"
+    },
+    {
+     "lab": "Goal",
+     "v": 3000,
+     "hi": true,
+     "at": "3000"
+    }
+   ],
+   "src": "Canary Media / Fervo Energy, 2026"
+  }
+ ],
+ [
+  "The second catch",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 101,
+   "pxkm": 760,
+   "bores": [
+    {
+     "id": "a",
+     "x": 600,
+     "to": 2.35,
+     "turn": {
+      "dir": 1,
+      "len": 1.0,
+      "r": 120
+     },
+     "w": 34,
+     "pod": "none"
+    },
+    {
+     "id": "b",
+     "x": 760,
+     "to": 2.05,
+     "turn": {
+      "dir": 1,
+      "len": 0.9,
+      "r": 120
+     },
+     "w": 34,
+     "pod": "none"
+    }
+   ],
+   "cracks": {
+    "a": "a",
+    "b": "b",
+    "n": 7,
+    "at": 0.1,
+    "dur": 0.3
+   },
+   "flow": [
+    {
+     "bore": "a",
+     "dir": "in",
+     "c": "#4FC3FF",
+     "at": 0.1
+    },
+    {
+     "bore": "b",
+     "dir": "out",
+     "at": 0.1
+    }
+   ],
+   "glow": [
+    {
+     "x": 1000,
+     "km": 2.2,
+     "rx": 620,
+     "ry": 180,
+     "to": 0.95
+    },
+    {
+     "x": 1000,
+     "km": 2.2,
+     "rx": 620,
+     "ry": 180,
+     "at": "slowly cools",
+     "to": 0.9,
+     "c": "#BFE8FF",
+     "c2": "#4FA3FF"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": 1.9,
+     "x": 1000,
+     "z": 0.95
+    }
+   ],
+   "tags": [
+    {
+     "text": "Rock slowly cools",
+     "cls": "callout md w",
+     "x": 260,
+     "y": 110,
+     "rot": -2,
+     "at": "slowly cools"
+    },
+    {
+     "text": "~70% of the water comes back",
+     "cls": "chip",
+     "x": 1180,
+     "y": 880,
+     "at": "lost underground"
+    }
+   ]
+  }
+ ],
+ [
+  "At Project Red",
+  "cbars",
+  {
+   "title": "Project Red output",
+   "unit": " MW",
+   "labW": 560,
+   "items": [
+    {
+     "lab": "30-day test, 2023",
+     "v": 3.5,
+     "dec": 1,
+     "at": 0.2
+    },
+    {
+     "lab": "614-day average",
+     "v": 1.4,
+     "dec": 1,
+     "hi": true,
+     "at": "1.4"
+    }
+   ],
+   "src": "Fervo Energy · ThinkGeoEnergy"
+  }
+ ],
+ [
+  "you have to keep",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 103,
+   "objs": [
+    {
+     "art": "rig",
+     "x": 600,
+     "w": 150,
+     "at": 0.05
+    },
+    {
+     "art": "rig",
+     "x": 960,
+     "w": 150,
+     "at": "drilling new"
+    },
+    {
+     "art": "rig",
+     "x": 1320,
+     "w": 150,
+     "at": "wells"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.25,
+     "z": 1.0
+    }
+   ]
+  }
+ ],
+ [
+  "The third catch",
+  "blue",
+  {
+   "prop": {
+    "art": "traffic",
+    "w": 220
+   },
+   "pics": [
+    {
+     "img": "assets/img/real/seismograph.jpg",
+     "x": 120,
+     "y": 160,
+     "w": 560,
+     "h": 360,
+     "cap": "Earthquakes",
+     "at": "earthquakes"
+    }
+   ],
+   "tags": [
+    {
+     "text": "Green: keep going",
+     "cls": "chip",
+     "x": 1220,
+     "y": 300,
+     "at": "traffic"
+    },
+    {
+     "text": "Amber (M2): slow down",
+     "cls": "chip",
+     "x": 1220,
+     "y": 400,
+     "at": "slows down"
+    },
+    {
+     "text": "Red (M3): stop",
+     "cls": "chip",
+     "x": 1220,
+     "y": 500,
+     "at": "stops pumping"
+    }
+   ],
+   "meme": [
+    {
+     "img": "assets/memes/third-world-skeptical-kid.jpg",
+     "x": 1240,
+     "y": 600,
+     "w": 420,
+     "rot": 3,
+     "at": "critics",
+     "cap": "Critics"
+    }
+   ]
+  }
+ ],
+ [
+  "The next few",
+  "xsec",
+  {
+   "desert": true,
+   "seed": 105,
+   "objs": [
+    {
+     "art": "plant",
+     "x": 640,
+     "w": 460
+    },
+    {
+     "art": "plant",
+     "x": 1220,
+     "w": 460
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "km": -0.3,
+     "z": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "Full scale?",
+     "cls": "callout",
+     "x": 560,
+     "y": 120,
+     "rot": -2,
+     "at": "full scale|-0.3"
+    }
+   ]
+  }
+ ]
+]

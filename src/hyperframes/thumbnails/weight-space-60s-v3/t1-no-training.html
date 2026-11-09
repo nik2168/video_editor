@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+h1{top:320px;font-size:196px}
+.strike{position:absolute;left:0;right:0;top:206px;text-align:center;font:italic 400 100px/1 S;color:#6f7487}
+.strike:after{content:"";position:absolute;left:236px;right:236px;top:60px;height:10px;background:#e0443f;border-radius:5px;transform:rotate(-2.4deg);box-shadow:0 0 34px rgba(224,68,63,.8)}
+.row{position:absolute;left:0;right:0;top:756px;display:flex;justify-content:center;gap:22px}
+canvas{top:900px}
+</style></head><body>
+<div class="strike">gradient descent</div>
+<h1>NO<br>TRAINING</h1>
+<div class="row"><span class="chip p"><img src="openai.svg">an LLM edits the weights</span></div>
+<canvas id="c" width="1080" height="700"></canvas>
+<script>
+let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const x=document.getElementById('c').getContext('2d'),C=62,GX=92,GY=40,NC=15,NR=9;
+for(let j=0;j<NR;j++)for(let i=0;i<NC;i++){
+ const fade=Math.min(1,(NR-j)/3.2),b=(.12+r()*r()*.42)*fade;
+ const hot=(i+j*3)%17===0;
+ x.shadowBlur=0;x.fillStyle=hot?'#3ddc68':(r()<.5?`rgba(214,62,62,${b})`:`rgba(62,104,226,${b})`);
+ if(hot){x.shadowColor='rgba(61,220,104,.85)';x.shadowBlur=30}
+ x.beginPath();x.roundRect(GX+i*C,GY+j*C,C-8,C-8,8);x.fill()}
+</script></body></html>
