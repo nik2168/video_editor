@@ -46,7 +46,7 @@ reusable lives in the kit **`src/hyperframes/kits/explainatory-motion/`**. A vid
    word-locked hits and a sound for every visible action.
 
 ## House rules (carried from the channel; still hold)
-- **Voice.** `personal_bold_voice` (Qwen clone) through `build/voice.py`, with GROUP 220, GAP 0.1 and atempo 1.1
+- **Voice.** `nikhils-personal-voice` (Qwen clone) through `build/voice.py`, with GROUP 220, GAP 0.1 and atempo 1.1
   (the faster long-form settings). Then `src/tools/voice/pro_voice.py --no-denoise --amount 0.8`. A.I. is spoken
   "A.I.", and new names go in the `SAY` table.
 - **Facts.** Every number lives in `input/<slug>/facts.md`, tagged [V] (verified at the source URL) or [S]

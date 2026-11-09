@@ -39,7 +39,7 @@ for f in ("grain.png", "velvet.jpg", "plank.jpg", "bill.jpg", "dollar1.jpg"):
     shutil.copy(KIT / "tex" / f, P / "assets/img/em" / f)
 (P / "assets/img/em/CREDITS.md").write_text((KIT / "tex/CREDITS.md").read_text())
 
-(P / "build/voice.py").write_text((KIT / "voice_template.py").read_text().replace("__SLUG__", a.slug))   # personal_bold_voice, v2 settings
+(P / "build/voice.py").write_text((KIT / "voice_template.py").read_text().replace("__SLUG__", a.slug))   # nikhils-personal-voice, v2 settings
 for f, txt in (("script.txt", "## vo\n<the whole spoken script, one section; see script.md>\n"), ("facts.md", f"# {a.title or a.slug}: facts\n\nEvery claim: the sentence, the number, the URL, [V] verified at the source or [S] secondary.\n")):
     if not (REPO / "input" / a.slug / f).exists():  # never clobber a script/facts written before scaffolding
         (REPO / "input" / a.slug / f).write_text(txt)

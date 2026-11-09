@@ -1,1 +1,0 @@
-Hello, this is a short audio sample for voice cloning calibration. We want to capture a balanced mix of speech sound, natural rhythm and clear articulation.

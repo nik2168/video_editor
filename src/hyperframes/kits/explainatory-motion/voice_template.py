@@ -1,4 +1,4 @@
-"""Voice for __SLUG__ (explainatory-motion): Qwen3-TTS Base clone of src/assets/voices/personal_bold_voice.
+"""Voice for __SLUG__ (explainatory-motion): Qwen3-TTS Base clone of src/assets/voices/nikhils-personal-voice.
 
 usage (from the workspace root, playground stopped - 8 GB RAM fits one model):
     .venv/bin/python src/hyperframes/videos/ai-bubble-pop/build/voice.py [section-id ...]
@@ -30,7 +30,7 @@ import soundfile as sf
 PROJ = Path(__file__).resolve().parents[1]
 REPO = PROJ.parents[3]
 SCRIPT = REPO / "input/__SLUG__/script.txt"
-VOICE = REPO / "src/assets/voices/personal_bold_voice"
+VOICE = REPO / "src/assets/voices/nikhils-personal-voice"
 PARTS = PROJ / "assets/voice/parts"
 SEEDS = PARTS / "seeds.json"
 MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
