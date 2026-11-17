@@ -16,7 +16,7 @@ import difflib, json, re, statistics, subprocess, sys
 from pathlib import Path
 
 P = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else ".").resolve()
-CFG = json.loads((P / "build/em.json").read_text())
+CFG = json.loads(next(f for f in (P / "build/em.json", P / "build/paper.json") if f.exists()).read_text())  # paper kit reuses this
 VOICE = P / CFG.get("voice", "assets/voice/vo.wav")
 
 if "--probe" in sys.argv:
@@ -48,7 +48,11 @@ def transcribe(model, engine="whisper"):
 norm = lambda s: re.sub(r"[^a-z0-9$%¢']", "", s.lower().replace("’", "'"))
 M = transcribe("medium.en")
 S = transcribe("small.en")
-K = transcribe("parakeet", "parakeet")
+try:
+    K = transcribe("parakeet", "parakeet")
+except subprocess.CalledProcessError:  # parakeet not installed: fall back to the two whisper passes
+    print("[align] parakeet unavailable, using small.en as the third pass", flush=True)
+    K = S
 base = [norm(w["text"]) for w in M]
 
 def mapping(other):

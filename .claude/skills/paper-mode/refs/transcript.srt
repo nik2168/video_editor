@@ -1,0 +1,380 @@
+1
+00:00:00,000 --> 00:00:03,280
+ So I think I just found the best Powertoys alternative for Mac.
+
+2
+00:00:03,280 --> 00:00:05,040
+ If you don't know what Microsoft Powertoys is,
+
+3
+00:00:05,040 --> 00:00:09,600
+ it's basically a bunch of useful utilities that fix annoying problems all in one app for Windows.
+
+4
+00:00:09,600 --> 00:00:13,280
+ The Mac equivalent of this is called Versant, not Croissant, Versant.
+
+5
+00:00:13,280 --> 00:00:15,280
+ The nice thing about it is that it's modular,
+
+6
+00:00:15,280 --> 00:00:19,360
+ so you can just install the tools you actually need and uninstall the ones you don't, and it's free.
+
+7
+00:00:19,360 --> 00:00:21,520
+ So about a month ago, I decided to give it a try,
+
+8
+00:00:21,520 --> 00:00:24,640
+ and after using it for quite a while, I think I have some thoughts.
+
+9
+00:00:24,640 --> 00:00:27,040
+ Let's start with the tool that I actually use the most.
+
+10
+00:00:27,040 --> 00:00:30,480
+ If you've seen my MacBook review, you'll know exactly what I'm talking about.
+
+11
+00:00:30,480 --> 00:00:32,160
+ If you haven't, here's the rundown.
+
+12
+00:00:32,160 --> 00:00:35,360
+ If you want to use your Mac with an external monitor in clamshell mode,
+
+13
+00:00:35,360 --> 00:00:38,160
+ so with the lid closed, you have to have it connected to the charger.
+
+14
+00:00:38,160 --> 00:00:40,560
+ And as soon as you unplug it, the Mac goes to sleep.
+
+15
+00:00:40,560 --> 00:00:41,680
+ Keep-A-Wake fixes that.
+
+16
+00:00:41,680 --> 00:00:42,720
+ You have two options.
+
+17
+00:00:42,720 --> 00:00:46,160
+ One to turn Keep-A-Wake on, and another to keep it going with the lid closed.
+
+18
+00:00:46,160 --> 00:00:47,920
+ That's the one I always have enabled.
+
+19
+00:00:47,920 --> 00:00:52,000
+ Though there is a built-in terminal command "Caffeinate" that can keep your Mac awake,
+
+20
+00:00:52,000 --> 00:00:56,080
+ but then when I close the lid, the external monitor also turns off, so Keep-A-Wake it is.
+
+21
+00:00:56,080 --> 00:00:59,840
+ It also lets you customize the icon, and lets you change how it behaves when you have it on.
+
+22
+00:01:00,480 --> 00:01:01,920
+ Then there's the volume mixer.
+
+23
+00:01:01,920 --> 00:01:02,720
+ For context.
+
+24
+00:01:02,720 --> 00:01:07,200
+ On Windows, you can go to the action center and change the volume for each app that you have open.
+
+25
+00:01:07,200 --> 00:01:09,440
+ On Mac, there is no such option. Until now.
+
+26
+00:01:09,440 --> 00:01:11,600
+ I've been using it quite a lot while editing.
+
+27
+00:01:11,600 --> 00:01:15,280
+ I have a Spotify playing through the built-in speakers and the sound from the editor in my
+
+28
+00:01:15,280 --> 00:01:18,480
+ headphones, so I can listen to music while also hearing the voiceover,
+
+29
+00:01:18,480 --> 00:01:22,880
+ instead of just sitting in complete silence while I'm importing files or creating animations.
+
+30
+00:01:23,760 --> 00:01:26,720
+ Mouse fixes and controls. Oh, this is a big one.
+
+31
+00:01:26,720 --> 00:01:30,800
+ By default, it feels like macOS is in a toxic relationship with external mice.
+
+32
+00:01:30,800 --> 00:01:33,200
+ If you come from Windows and plug a mouse into the Mac,
+
+33
+00:01:33,200 --> 00:01:35,920
+ you will know that something is completely wrong straight away.
+
+34
+00:01:35,920 --> 00:01:39,920
+ The scrolling will feel very choppy, and it will be in a completely opposite direction.
+
+35
+00:01:39,920 --> 00:01:41,120
+ Apple, hear me out.
+
+36
+00:01:41,120 --> 00:01:44,720
+ A mouse and a trackpad are two completely different input devices.
+
+37
+00:01:44,720 --> 00:01:46,000
+ They're not the same object.
+
+38
+00:01:46,000 --> 00:01:47,840
+ Why do two different settings do the same thing?
+
+39
+00:01:49,520 --> 00:01:54,480
+ Anyways, Resant fixes that. You can invert the scrolling just for the mouse, so scrolling down
+
+40
+00:01:54,480 --> 00:01:58,000
+ is down and scrolling up is up, like every other operating system.
+
+41
+00:01:58,000 --> 00:02:02,640
+ And it can even make it smooth, so external mice can finally be usable with macOS.
+
+42
+00:02:02,640 --> 00:02:07,440
+ The screenshot tool and the copy text from screen are also so much better than the built-in ones.
+
+43
+00:02:07,440 --> 00:02:11,040
+ The screenshot tool is great, it feels like something you would actually pay for,
+
+44
+00:02:11,040 --> 00:02:14,320
+ as it lets you do so much more stuff than the default preview app.
+
+45
+00:02:14,320 --> 00:02:18,000
+ And the text extractor tool is great, since I don't have to do a screenshot
+
+46
+00:02:18,000 --> 00:02:20,480
+ every time I can't copy a bunch of text from an image.
+
+47
+00:02:20,480 --> 00:02:24,000
+ Instead, I can just highlight what I want, and boom, it's in my clipboard.
+
+48
+00:02:24,720 --> 00:02:27,920
+ Find the cut and paste is something I didn't think I would actually use.
+
+49
+00:02:27,920 --> 00:02:31,600
+ For context, on Mac, if you want to move a file from one folder to another,
+
+50
+00:02:31,600 --> 00:02:36,480
+ you have to first copy it, and then in the final folder, press Command + Option + V to move it there.
+
+51
+00:02:36,480 --> 00:02:41,120
+ What Resant does is it brings back the normal Windows and Linux style file cut and paste
+
+52
+00:02:41,120 --> 00:02:43,840
+ shortcuts, so they can be Command + X and Command + V.
+
+53
+00:02:43,840 --> 00:02:46,080
+ And honestly, I didn't think I would use it much,
+
+54
+00:02:46,080 --> 00:02:49,040
+ but now that I have it, my brain just automatically presses it.
+
+55
+00:02:50,080 --> 00:02:50,960
+ Quit and close.
+
+56
+00:02:50,960 --> 00:02:53,840
+ This is another thing that I complained about in the previous video.
+
+57
+00:02:53,840 --> 00:02:59,280
+ Basically, some apps like Obsidian, Notes, and Chrome will stay open even if I close the only window.
+
+58
+00:02:59,280 --> 00:03:03,200
+ Quit and close fixes that, so now, instead of using Command + Q to quit apps,
+
+59
+00:03:03,200 --> 00:03:06,720
+ I can just click the red X on the last open window, and the app will quit.
+
+60
+00:03:06,720 --> 00:03:09,440
+ This is one thing that Windows does better in my opinion.
+
+61
+00:03:10,480 --> 00:03:12,240
+ Stats can also be very useful.
+
+62
+00:03:12,240 --> 00:03:16,320
+ They can either live in the menu bar like mine, or you can have yours be in a separate menu.
+
+63
+00:03:16,320 --> 00:03:20,560
+ They're very interesting to look at when you're launching heavy apps or have a lot of stuff open.
+
+64
+00:03:20,560 --> 00:03:24,960
+ The Network tab also shows you your bandwidth, and you can do a speed test right from the menu.
+
+65
+00:03:24,960 --> 00:03:28,720
+ There's also battery info with real-time power usage and battery health.
+
+66
+00:03:28,720 --> 00:03:33,360
+ There's also a separate menu that shows you the discs health, stats, and usage, right there.
+
+67
+00:03:33,360 --> 00:03:36,080
+ Plus, you have quick toggles for things like switching to light mode,
+
+68
+00:03:36,080 --> 00:03:40,400
+ turning off the keyboard backlight, emptying the trash, ejecting all discs, etc.
+
+69
+00:03:41,120 --> 00:03:42,400
+ Okay, lighting round.
+
+70
+00:03:42,400 --> 00:03:44,960
+ Cleaning mode basically locks the keyboard and trackpad,
+
+71
+00:03:44,960 --> 00:03:47,920
+ so you don't accidentally press anything while cleaning your Mac.
+
+72
+00:03:47,920 --> 00:03:52,640
+ It's great if you have a MacBook Pro with a black keyboard, that thing shows dust very quickly.
+
+73
+00:03:52,640 --> 00:03:57,040
+ Command bar is a spotlight alternative, with the ability to use for some tools right from it,
+
+74
+00:03:57,040 --> 00:04:01,280
+ though I prefer normal spotlights, as I haven't found it to do anything extra for my use.
+
+75
+00:04:01,280 --> 00:04:04,560
+ Quick panel is a floating panel with your favorite tools and shortcuts.
+
+76
+00:04:04,560 --> 00:04:06,480
+ Again, use it maybe once or twice.
+
+77
+00:04:06,480 --> 00:04:11,440
+ Unsoulet is literally what it sounds like, it installs the app with its cache, logs, and whatever
+
+78
+00:04:11,440 --> 00:04:13,360
+ leftovers it might leave behind.
+
+79
+00:04:13,360 --> 00:04:17,760
+ Cleaner deletes app leftovers, cache, and logs if you uninstall the app normally.
+
+80
+00:04:17,760 --> 00:04:21,760
+ Homebrew lets you install and update Homebrew packages without opening the terminal.
+
+81
+00:04:21,760 --> 00:04:24,640
+ Clean URL removes tracking from copied links.
+
+82
+00:04:24,640 --> 00:04:26,960
+ And there's so much more stuff that I haven't even mentioned,
+
+83
+00:04:26,960 --> 00:04:31,680
+ just because I either haven't tried it, or tried it, but didn't find much use of it for myself.
+
+84
+00:04:31,680 --> 00:04:36,000
+ Though, there is one thing that I miss from Powertoys, and that's always on top windows.
+
+85
+00:04:36,000 --> 00:04:39,600
+ You don't understand how annoying importing and saving files can be,
+
+86
+00:04:39,600 --> 00:04:41,840
+ until you start editing videos and coding.
+
+87
+00:04:41,840 --> 00:04:44,240
+ Versant fixes the file part of the equation,
+
+88
+00:04:44,240 --> 00:04:48,640
+ it has a floating shelf where I can drag files temporarily until I get to my desired app,
+
+89
+00:04:48,640 --> 00:04:50,160
+ and then drag them in from the panel.
+
+90
+00:04:51,040 --> 00:04:54,160
+ Anyways, Versant has replaced like three separate apps for me,
+
+91
+00:04:54,160 --> 00:04:58,160
+ so if you haven't tried it, and you have the same grabs with macOS as me, give it a go.
+
+92
+00:04:58,160 --> 00:04:58,720
+ It's free.
+
+93
+00:04:58,720 --> 00:05:01,920
+ I've had like three updates already that brought more features.
+
+94
+00:05:01,920 --> 00:05:03,600
+ But for now, like and subscribe.
+
+95
+00:05:03,600 --> 00:05:04,100
+ See ya!
+

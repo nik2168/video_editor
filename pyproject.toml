@@ -19,9 +19,3 @@ dependencies = [
 [tool.uv]
 package = false
 
-[dependency-groups]
-# src/tools/youtube-upload only: `uv run --group youtube ...` (kept apart from the pinned TTS stack)
-youtube = [
-    "google-api-python-client>=2.150",
-    "google-auth-oauthlib>=1.2",
-]

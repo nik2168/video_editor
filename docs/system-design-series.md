@@ -456,23 +456,14 @@ Fundamentals come first. The later "Design X" episodes are **capstones** that re
 10. Short scripts
 11. Shorts build
 12. Shorts thumbnails
-13. Upload (`make upload`, see §6) + Studio checklist
+13. Upload manually (see §6) + Studio checklist
 
 ---
 
 ## 6. Publishing
 
-Uploads are semi-automatic: the tool types everything in, and you still review each video and press publish. Use the playground's **Uploads** tab (`make playground` → Uploads); its **Insights** section shows each episode's retention marked with its sections, so the weak spots inform the next script. Setup and CLI details are in `src/tools/youtube-upload/README.md`.
+Uploads are manual (API upload removed 2026-11-16): paste the kit's title, description, chapters, tags and thumbnail into Studio, set the playlist, then publish.
 
-1. **Long video:** `make upload SLUG=<slug>`. It goes up private, with title option 1, the description and chapters, tags, `thumbnail-1`, the playlist, and the synthetic-voice flag.
-2. **Shorts:** `make upload SLUG=<slug>-...-short LONG=<slug> PUBLISH_AT=<date>`. The long video's link is filled in automatically, and the Short is scheduled.
-3. **In Studio, for each video:**
-   - Thumbnail → Test & compare (long video)
-   - Shorts → Related video
-   - end screen
-   - watch it once
-   - publish
-4. **Once public:** `make comment SLUG=<slug>`, then pin the comment in Studio.
 
 **Release cadence:**
 - The long video goes out first.

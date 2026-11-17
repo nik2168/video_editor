@@ -31,7 +31,6 @@ src/assets/voices/samples/
 
 # local secrets
 .env
-.yt-accounts.json
 
 # the denoise binary
 src/tools/deep-filter
