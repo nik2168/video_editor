@@ -1,4 +1,4 @@
-"""Kokoro (ONNX): 54 preset voices, runs in-process. Weights live in ~/.cache/kokoro-onnx."""
+"""Kokoro (ONNX): 54 preset voices, 28 English + 4 Hindi listed, runs in-process. Weights live in ~/.cache/kokoro-onnx."""
 from __future__ import annotations
 
 import time
@@ -24,9 +24,24 @@ def files_bytes() -> int | None:
 
 def voice_ids() -> list[str]:
     try:
-        return sorted(np.load(VOICES).files)
+        return sorted(v for v in np.load(VOICES).files if v[0] in "abh")  # English (US, UK) + Hindi
     except Exception:
         return ["am_puck"]  # weights missing: the model shows as "missing" anyway
+
+
+# Kokoro's own quality grades (hexgrad VOICES.md, from memory), best first
+GRADES = {"af_heart": "A", "af_bella": "A-", "af_nicole": "B-", "bf_emma": "B-",
+          "af_aoede": "C+", "af_kore": "C+", "af_sarah": "C+", "am_fenrir": "C+", "am_michael": "C+", "am_puck": "C+",
+          "af_alloy": "C", "af_nova": "C", "bf_isabella": "C", "bm_fable": "C", "bm_george": "C",
+          "hf_alpha": "C", "hf_beta": "C", "hm_omega": "C", "hm_psi": "C",
+          "af_sky": "C-", "bm_lewis": "D+",
+          "af_jessica": "D", "af_river": "D", "am_echo": "D", "am_eric": "D", "am_liam": "D", "am_onyx": "D",
+          "bf_alice": "D", "bf_lily": "D", "bm_daniel": "D", "am_santa": "D-", "am_adam": "F+"}
+_ORDER = ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F+"]
+
+
+def rank(vid: str) -> int:
+    return _ORDER.index(GRADES.get(vid, "F+"))
 
 
 def describe(vid: str) -> tuple[str, str, str]:

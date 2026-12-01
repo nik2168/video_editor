@@ -1,4 +1,4 @@
-// Uploads view: pick a finished video from output/, choose or edit its title, thumbnail,
+// Uploads view: pick a finished video from videos/, choose or edit its title, thumbnail,
 // description, tags, comment and caption (pre-filled from the upload kit), and send it to
 // YouTube, Facebook and Instagram. The Analytics section compares each video across the three.
 // Server side: uploads.py + youtube-upload/yt.py (YouTube) and meta.py (Facebook + Instagram).
@@ -90,6 +90,8 @@ const media = (slug, file) => `/yt-media/${encodeURIComponent(slug)}/${encodeURI
 
 export class UploadsView {
   constructor(root) {
+    // drafts saved before 2026-11-29 can hold another video's title/description (yt.draft.*): drop them
+    try { Object.keys(localStorage).filter((k) => k.includes("yt.draft.")).forEach((k) => localStorage.removeItem(k)); } catch {}
     this.root = root;
     this.section = persist("yt.section") || "publish";
     this.days = persist("yt.adays") ?? 0;  // analytics: videos published in the last N days, 0 = all
@@ -274,10 +276,12 @@ export class UploadsView {
 
   // Where this video lives on YouTube: our youtube.json record, or the channel video the
   // server matched it to (uploaded by hand in Studio) by title wording + exact length.
+  // Only this video's own upload record: a fuzzy title/length match (v.match) once pulled
+  // another video's title and target into a card.
   ytOf(v) {
-    const id = v.record?.videoId || v.match?.id;
+    const id = v.record?.videoId;
     if (!id) return null;
-    const remote = this.channelVideos?.find((c) => c.id === id) || v.match?.remote || null;
+    const remote = this.channelVideos?.find((c) => c.id === id) || null;
     return { id, url: v.record?.url || `https://youtu.be/${id}`, remote, how: v.record ? "record" : "matched" };
   }
 
@@ -319,7 +323,7 @@ export class UploadsView {
   renderListNow() {
     if (!this.listEl) return;
     if (!this.local.length) {
-      put(this.listEl, h("div", { class: "up-empty" }, "No finished videos yet. A video shows up here once output/<slug>/ has <slug>.mp4 and <slug>.upload.txt."));
+      put(this.listEl, h("div", { class: "up-empty" }, "No finished videos yet. A video shows up here once videos/<slug>/ has <slug>.mp4 and upload.txt."));
       return;
     }
     put(this.listEl, 
@@ -343,7 +347,9 @@ export class UploadsView {
   // ---------- drafts ----------
   defaultDraft(v) {
     const remoteDraft = this.channelVideos?.find((c) => c.title.trim().toLowerCase() === v.slug.toLowerCase());
-    const yt = this.ytOf(v);
+    // Fill in targets only this video's own upload record or a Studio draft titled like the file.
+    // A fuzzy title/length match (v.match) never picks the target: it once overwrote a live Short.
+    const yt = v.record ? this.ytOf(v) : null;
     const videoId = yt?.id || remoteDraft?.id || "";
     // Already on YouTube under a real title: start from that title, not the kit's first option
     const live = yt?.remote && yt.remote.title !== v.slug ? yt.remote : null;  // a Studio draft still titled like the file isn't "live" yet
@@ -362,37 +368,48 @@ export class UploadsView {
       publishAt: nextSlot(this.config.defaultPublishTime),
       playlist: this.config.playlist || "",
       synthetic: this.config.containsSyntheticMedia === true,
-      // Facebook + Instagram. Long-form skips Instagram (a 16:9 Reel looks tiny).
-      to: { youtube: true, facebook: !v.social?.facebook, instagram: v.portrait && v.social?.instagram?.state !== "live" },
+      // Every platform starts off, and the YouTube channel / Instagram account must be picked
+      // by hand each time a video is opened (the kit's suggestion is only shown next to the picker).
+      to: { youtube: false, facebook: false, instagram: false },
       fb: "scheduled",
       ig: "now",
-      caption: caption(liveTitle || v.titles[0] || "", v.description, v.tags),
+      ytChannel: "",
+      igAccount: "",
+      caption: v.igCaption || caption(liveTitle || v.titles[0] || "", v.description, v.tags),
     };
   }
 
   draftOf(v) {
-    const saved = persist(`yt.draft.${v.slug}`) || {};
+    const saved = persist(`yt.draft2.${v.slug}`) || {};
     const auto = this.defaultDraft(v);
+    // a saved title that's neither a kit option nor this video's own YouTube title came from another video
+    if (saved.title && !v.record && !v.titles.includes(saved.title)) delete saved.title;
     const d = { ...auto, ...saved };
     if (!saved.destSet) { d.mode = auto.mode; d.videoId = auto.videoId; }
     // A draft saved before the kit was filled in (or before a thumbnail moved) shouldn't blank it out
     for (const k of ["title", "description", "tags", "comment"]) if (!d[k] && auto[k]) d[k] = auto[k];
     if (!v.thumbnails.includes(d.thumbnail)) d.thumbnail = auto.thumbnail;
     // A video uploaded since the draft was saved: fill that one in from now on
-    const yt = this.ytOf(v);
+    const yt = v.record ? this.ytOf(v) : null;
     if (yt && d.mode === "insert") { d.mode = "update"; d.videoId = yt.id; }
     if (!saved.privacySet && d.privacy !== auto.privacy) d.privacy = auto.privacy; // scheduled unless picked by hand
     // the next 7:30 PM unless a time was typed by hand (and that one is still ahead)
     if (!saved.publishAtSet || !d.publishAt || new Date(d.publishAt) - Date.now() < 30 * 60000) { d.publishAt = auto.publishAt; d.publishAtSet = false; }
     if (d.mode === "update" && !d.videoId && auto.videoId) d.videoId = auto.videoId;
-    d.to = { ...auto.to, ...saved.to };
+    // platform toggles + channel/account picks live in memory only: off and unpicked after a page load
+    const picks = (this.picks ||= {})[v.slug] || {};
+    d.to = { ...auto.to, ...picks.to };
+    d.ytChannel = picks.ytChannel || auto.ytChannel;
+    d.igAccount = picks.igAccount || auto.igAccount;
     for (const p of ["facebook", "instagram"]) if (v.social?.[p] && v.social[p].state !== "missed") d.to[p] = false;  // already there
-    if (!saved.captionSet) d.caption = caption(d.title, d.description, splitTags(d.tags));
+    if (!saved.captionSet) d.caption = v.igCaption || caption(d.title, d.description, splitTags(d.tags));
     return d;
   }
 
   save() {
-    persist(`yt.draft.${this.v.slug}`, this.d);
+    const { to, ytChannel, igAccount, ...rest } = this.d;
+    (this.picks ||= {})[this.v.slug] = { to: { ...to }, ytChannel, igAccount };
+    persist(`yt.draft2.${this.v.slug}`, rest);
   }
 
   // ---------- editor ----------
@@ -599,6 +616,15 @@ export class UploadsView {
     return parts;
   }
 
+  // A required dropdown that starts on "Pick…", with the kit's suggestion beside it.
+  picker(label, options, value, onPick, hint, empty) {
+    const sel = h("select", { class: "input sm", onchange: () => onPick(sel.value) },
+      h("option", { value: "", selected: !value, disabled: true }, "Pick…"),
+      options.map(([id, name]) => h("option", { value: id, selected: id === value }, name)));
+    return h("div", { class: "row pslot" }, icon("user"), h("span", {}, label), empty ? h("span", { class: "up-warn" }, icon("alert"), empty) : sel,
+      hint ? h("span", { class: "dim" }, hint) : null);
+  }
+
   renderSettings() {
     const { v, d } = this;
     if (!this.settingsEl || !v) return;
@@ -636,6 +662,19 @@ export class UploadsView {
       row("youtube", d.mode === "insert" ? "New upload" : "Fill in", ytOptions, d.privacy, (x) => { d.privacy = x; d.privacySet = true; save(); }),
       row("facebook", v.reel ? "Reel" : "Video", [["scheduled", "Scheduled"], ["public", "Public now"], ["private", "Private draft"]], d.fb, (x) => { d.fb = x; save(); }),
       row("instagram", "Reel", [["now", "Post now"], ["scheduled", "Scheduled"], ["hold", "Hold"]], d.ig, (x) => { d.ig = x; save(); }),
+      d.to.youtube ? this.picker("YouTube channel", (this.status?.accounts || []).map((a) => [a.id, a.title]), d.ytChannel,
+        async (x) => {
+          d.ytChannel = x; save();
+          if (x === this.status?.channel?.id) return;
+          try {  // switch now, so "fill in a video" lists this channel's uploads
+            await api("/api/yt/switch", { body: { id: x } });
+            this.channelVideos = this.playlists = this.analytics = null;
+            this.refresh(true);
+          } catch (e) { toast(e.message, "bad"); }
+        }, v.channel && `kit says ${v.channel[0].toUpperCase() + v.channel.slice(1)} Nik`,
+        this.status?.accounts?.length ? null : "No channel signed in: Connect YouTube first.") : null,
+      d.to.instagram ? this.picker("Instagram account", [["tropical", "Tropical Nik"], ["otis", "Otis"]], d.igAccount,
+        (x) => { d.igAccount = x; save(); }, v.igAccount && `kit says ${v.igAccount === "otis" ? "Otis" : "Tropical Nik"}`) : null,
       usesSlot ? h("div", { class: "row pslot" }, icon("calendar"), h("span", {}, "Scheduled time"), schedInput, h("span", { class: "dim" }, "your local time, for every Scheduled above")) : null,
       hints.map(([ic, text, cls]) => h("div", { class: `up-hint ${cls || ""}` }, ic, text)),
       d.to.youtube ? h("details", { class: "up-more", open: d.mode === "update" && !d.videoId },
@@ -658,7 +697,9 @@ export class UploadsView {
       if (HAS_PLACEHOLDER.test(d.description)) problems.push("insert the long video link");
       if (d.mode === "update" && !d.videoId) problems.push("pick the video on the channel");
       if (!this.status?.connected) problems.push("connect YouTube");
+      else if (!d.ytChannel) problems.push("pick the YouTube channel");
     }
+    if (d.to.instagram && !d.igAccount) problems.push("pick the Instagram account");
     if (d.to.facebook || d.to.instagram) {
       if (!d.caption.trim() || d.caption.length > CAPTION_MAX) problems.push("fix the caption");
       if (HAS_PLACEHOLDER.test(d.caption)) problems.push("insert the link in the caption");
@@ -671,7 +712,7 @@ export class UploadsView {
       icon(running.length ? "loader" : "upload", running.length ? "spin" : ""), running.length ? "Working…" : label);
     const reset = h("button", { class: "btn ghost sm", type: "button", onclick: () => {
       if (!confirm("Throw away your edits? This goes back to what's on YouTube now (or the upload kit if it isn't uploaded yet).")) return;
-      persist(`yt.draft.${v.slug}`, null);
+      persist(`yt.draft2.${v.slug}`, null);
       this.renderEditor();
     } }, icon("rotate-ccw"), this.ytOf(v)?.remote && this.ytOf(v).remote.title !== v.slug ? "Reset to YouTube" : "Reset to kit");
 
@@ -736,8 +777,8 @@ export class UploadsView {
     };
     if (d.to.youtube && d.mode === "update") {
       const target = this.channelVideos?.find((c) => c.id === d.videoId);
-      if (target && target.title !== v.slug &&
-        !confirm(`${target.privacy === "public" ? "This video is public. " : ""}Replace the title, description, tags and thumbnail of “${target.title}” with what's here?`)) return;
+      if (!confirm(`${target?.privacy === "public" ? "THIS VIDEO IS PUBLIC. " : ""}Replace the title, description, tags and thumbnail of “${target?.title || d.videoId}” with ${v.slug}'s?`)) return;
+      fields.confirmPublic = true;
     }
     const start = async (key, url, body) => {
       try {
@@ -751,11 +792,11 @@ export class UploadsView {
       }
     };
     const publishAt = new Date(d.publishAt).toISOString();
-    if (d.to.youtube) await start(v.slug, "/api/yt/publish", { slug: v.slug, fields });
+    if (d.to.youtube) await start(v.slug, "/api/yt/publish", { slug: v.slug, channel: d.ytChannel, fields });
     if (d.to.facebook) await start(`${v.slug}:facebook`, "/api/social/publish", { slug: v.slug, platform: "facebook",
       fields: { caption: d.caption, privacy: d.fb, publishAt, title: d.title, thumbnail: d.thumbnail } });
     if (d.to.instagram) await start(`${v.slug}:instagram`, "/api/social/publish", { slug: v.slug, platform: "instagram",
-      fields: { caption: d.caption, privacy: d.ig, publishAt } });
+      fields: { caption: d.caption, privacy: d.ig, publishAt, account: d.igAccount } });
   }
 
   async goLive() {

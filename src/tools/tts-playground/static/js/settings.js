@@ -11,15 +11,10 @@ import { STAGE_TEXT, STATUS_TEXT } from "./modelPicker.js";
 const BUILTIN_PRESETS = {
   "qwen-clone": [
     // tuned 2026-10-20 on the own-voice clone (Whisper small.en + medium.en clean on both)
-    { name: "Best", values: { size: "1.7b-8bit", temperature: 0.9, top_p: 1.0, top_k: 50, repetition_penalty: 1.5 } },
     // 0.6B at temp 0.9 turned "Claude" into "plot"; this sampling was clean
     { name: "Best · 0.6B fast", values: { size: "0.6b-8bit", temperature: 0.7, top_p: 0.9, top_k: 50, repetition_penalty: 1.1 } },
     { name: "ElevenLabs", values: { temperature: 0.9, lang: "english" }, voiceMatch: /elevenlabs/i },
     { name: "Steady (low temp)", values: { temperature: 0.6, top_p: 0.9 } },
-  ],
-  "chatterbox-ml": [
-    { name: "Hindi, calm", values: { lang: "hi", exaggeration: 0.5, cfg_weight: 0.3 } },
-    { name: "Hindi, energetic", values: { lang: "hi", exaggeration: 0.8, cfg_weight: 0.4, temperature: 0.9 } },
   ],
 };
 

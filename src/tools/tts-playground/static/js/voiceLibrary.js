@@ -8,16 +8,30 @@ import { openModal } from "./modal.js";
 import { AddVoice } from "./recorder.js";
 import { avatar, currentVoiceId, previewButton, voiceList, MODEL_ICON } from "./voices.js";
 
-const CLONE_MODELS = ["chatterbox-ml", "qwen-clone", "ming"];
+const CLONE_MODELS = ["qwen-clone"];
 
 export function openVoiceLibrary(ctx, model) {
   const { store, schema, previewer } = ctx;
   let mid = model || store.get().model;
   let query = "";
+  let gender = "";
+  let language = "";
   let adding = false;
 
   const search = h("input", { class: "input", type: "search", placeholder: "Search voices…" });
   search.addEventListener("input", () => { query = search.value.toLowerCase(); render(); });
+  const mkSeg = (opts, set) => {
+    const seg = h("div", { class: "seg" });
+    for (const [val, label] of opts) {
+      const b = h("button", { type: "button" }, label);
+      b.dataset.v = val;
+      b.addEventListener("click", () => { set(val); render(); });
+      seg.append(b);
+    }
+    return seg;
+  };
+  const genderSeg = mkSeg([["", "All"], ["Female", "Female"], ["Male", "Male"]], (v) => { gender = v; });
+  const langSeg = mkSeg([["", "All languages"], ["American", "American"], ["British", "British"], ["Hindi", "Hindi"]], (v) => { language = v; });
   const modelSeg = h("div", { class: "seg" });
   const modelBtns = Object.entries(schema.models).map(([id, spec]) => {
     const b = h("button", { type: "button", title: spec.tagline },
@@ -28,7 +42,7 @@ export function openVoiceLibrary(ctx, model) {
     return b;
   });
   const filters = h("div", { class: "filters" },
-    modelSeg,
+    modelSeg, genderSeg, langSeg,
     h("div", { class: "searchbox" }, icon("search"), search));
 
   const addHost = h("div");
@@ -110,7 +124,12 @@ export function openVoiceLibrary(ctx, model) {
     modelBtns.forEach((b) => b.classList.toggle("on", b.dataset.v === mid));
     const all = voiceList(s, mid);
     const sel = currentVoiceId(s, mid);
+    const filterable = all.some((v) => v.gender);
+    genderSeg.hidden = langSeg.hidden = !filterable;
+    genderSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === gender));
+    langSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === language));
     const shown = all.filter((v) =>
+      (!filterable || ((!gender || v.gender === gender) && (!language || v.language === language))) &&
       (!query || `${v.name} ${v.desc} ${v.group} ${v.id}`.toLowerCase().includes(query)));
     list.replaceChildren();
     if (!shown.length) {

@@ -1,4 +1,4 @@
-"""Uploads tab: publish finished videos from output/ to YouTube, Facebook and Instagram, and
+"""Uploads tab: publish finished videos from videos/ to YouTube, Instagram (and Facebook), and
 compare how each one does on each platform.
 
 YouTube work lives in src/tools/youtube-upload/yt.py and Facebook/Instagram in meta.py (both
@@ -33,11 +33,11 @@ def _emit(data: dict) -> None:
 
 
 def media_path(rel: str) -> Path | None:
-    """/yt-media/<slug>/<file>: the video and thumbnails from output/<slug>/ only."""
+    """/yt-media/<slug>/<file>: the video and thumbnails from videos/<slug>/ only."""
     parts = rel.split("/")
     if len(parts) != 2 or not yt.SLUG.fullmatch(parts[0]) or Path(parts[1]).name != parts[1]:
         return None
-    p = yt.OUTPUT / parts[0] / parts[1]
+    p = yt.VIDEOS / parts[0] / parts[1]
     return p if p.suffix.lower() in MEDIA_TYPES and p.is_file() else None
 
 
@@ -54,7 +54,7 @@ def _connect(add: bool = False) -> None:
 def _meter(slug: str):
     """progress(stage, p) -> extra fields for an upload: bytes sent, total, speed (bytes/s over
     the last ~3 s) and seconds left."""
-    video = yt.OUTPUT / slug / f"{slug}.mp4"
+    video = yt.VIDEOS / slug / f"{slug}.mp4"
     total = video.stat().st_size if video.exists() else 0
     samples: list[tuple[float, float]] = []
 
@@ -257,7 +257,7 @@ def handle_post(path: str, body: dict):
         if path in {"/api/social/publish", "/api/social/golive"}:
             slug, platform = str(body.get("slug") or ""), body.get("platform")
             if not yt.SLUG.fullmatch(slug) or not yt.local_video(slug):
-                return 404, {"error": "That video isn't in output/."}
+                return 404, {"error": "That video isn't in videos/."}
             if platform not in PUBLISHERS or (path.endswith("golive") and platform != "instagram"):
                 return 400, {"error": "Unknown platform."}
             with _lock:
@@ -266,6 +266,8 @@ def handle_post(path: str, body: dict):
             if path.endswith("golive"):
                 _start(slug, platform, lambda progress: meta.go_live(slug, progress))
             else:
+                if platform == "instagram" and not (body.get("fields") or {}).get("account"):
+                    return 400, {"error": "Pick the Instagram account to post to."}
                 fields = meta.check_fields(platform, body.get("fields") or {})
                 force = bool(body.get("force"))
                 _start(slug, platform, lambda progress: PUBLISHERS[platform](slug, fields, progress, force=force))
@@ -292,13 +294,24 @@ def handle_post(path: str, body: dict):
         if path == "/api/yt/publish":
             slug = str(body.get("slug") or "")
             if not yt.SLUG.fullmatch(slug) or not yt.local_video(slug):
-                return 404, {"error": "That video isn't in output/."}
+                return 404, {"error": "That video isn't in videos/."}
             if not yt.credentials():
                 return 409, {"error": "Connect YouTube first."}
+            channel = str(body.get("channel") or "")
+            if channel not in yt.accounts():
+                return 400, {"error": "Pick the YouTube channel to upload to."}
             with _lock:
                 if _jobs.get(slug, {}).get("state") == "running":
                     return 409, {"error": "Already publishing this one."}
+                if any(":" not in k and j.get("state") == "running" for k, j in _jobs.items()):
+                    return 409, {"error": "Wait for the other YouTube upload to finish (it's on another channel)."}
+            if yt.read_env().get("GOOGLE_REFRESH_TOKEN") != yt.accounts()[channel]["refresh"]:
+                yt.switch(channel)
             fields = yt.check_fields(body.get("fields") or {}, slug)
+            if fields["mode"] == "update" and not (body.get("fields") or {}).get("confirmPublic"):
+                items = yt.service().videos().list(part="status", id=fields["videoId"]).execute().get("items") or []
+                if items and items[0]["status"]["privacyStatus"] == "public":
+                    return 409, {"error": "That video is public: confirm the replace in the dialog first."}
             with _lock:
                 _jobs[slug] = {"slug": slug, "state": "running", "stage": "start", "progress": None}
             threading.Thread(target=_publish, args=(slug, fields, bool(body.get("force"))), daemon=True).start()

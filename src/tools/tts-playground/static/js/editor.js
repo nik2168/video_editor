@@ -15,7 +15,7 @@ const SAMPLES = [
   { label: "Numbers", text: "On October 3rd, 2026, version 4.5.1 shipped with 1,200 fixes, a 37% speed-up, and support for SQL, JSON, and GIFs." },
   { label: "Long read", text: "Streaming matters more than raw speed. When the first sentence starts playing while the rest is still being generated, a slow model can feel instant.\n\nThat is why this playground sends audio in chunks. Each chunk is decoded, queued and played back without gaps, while the waveform grows.\n\nOpen the details panel to watch the speed chart: above the dashed line, the model is producing audio faster than you can listen to it." },
 ];
-const DEFAULT_CPS = { "qwen-clone": 14, "chatterbox-ml": 12, ming: 14, kokoro: 15 };
+const DEFAULT_CPS = { "qwen-clone": 14, kokoro: 15 };
 
 // The full parameter set for a model: defaults, the user's settings, and the voice
 export function paramsFor(state, schema, mid) {
@@ -76,7 +76,7 @@ export function mountEditor(host, ctx) {
 
   const cps = (mid, p) => {
     const r = store.get().models?.rates || {};
-    const key = mid === "chatterbox-ml" ? `${mid}:${p.ref || "default"}` : `${mid}:${p.ref}`;
+    const key = `${mid}:${p.ref}`;
     return r[key] || r[mid] || DEFAULT_CPS[mid];
   };
   const estimate = () => {

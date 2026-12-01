@@ -36,9 +36,9 @@ PROC_STATS = OUT / ".process_stats.json"
 
 MODELS = schema.build_models()
 DEFAULT_SETTINGS = {"warmup": True}
-GROUP_CHARS = {"qwen-clone": 220, "chatterbox-ml": 300, "ming": 220, "kokoro": 1}  # kokoro: one sentence per call
-HARD_CHARS = {"qwen-clone": 1200, "chatterbox-ml": 400, "ming": 1200, "kokoro": 400}
-DEFAULT_CPS = {"qwen-clone": 14.0, "chatterbox-ml": 12.0, "ming": 14.0, "kokoro": 15.0}
+GROUP_CHARS = {"qwen-clone": 220, "kokoro": 1}  # kokoro: one sentence per call
+HARD_CHARS = {"qwen-clone": 1200, "kokoro": 400}
+DEFAULT_CPS = {"qwen-clone": 14.0, "kokoro": 15.0}
 
 _tasks: queue.Queue = queue.Queue()
 _pending: list[dict] = []  # mirror of the queue for the UI
@@ -463,7 +463,7 @@ def _run_generate(job: dict) -> None:
     _job_update(job, True, stage="split", note=note, pct_estimated=True,
                 segments={"done": 0, "total": len(segs), "current": 0, "chars": [len(s) for s in segs]})
     ref_path = str(schema.REFS / p["ref"]) if p.get("ref") else None
-    if mid in ("qwen-clone", "ming") and p.get("ref") and not p.get("ref_text"):
+    if mid == "qwen-clone" and p.get("ref") and not p.get("ref_text"):
         p = {**p, "ref_text": schema.ref_text(p["ref"])}
     model = mlx_engine.S.model
 
@@ -515,7 +515,7 @@ def _run_generate(job: dict) -> None:
 
 PREVIEWS = OUT / "previews"
 PREVIEW_VERSION = "v2"
-PREVIEW_ORDER = ["chatterbox-ml", "qwen-clone", "ming", "kokoro"]  # each model loads once
+PREVIEW_ORDER = ["qwen-clone", "kokoro"]  # each model loads once
 PREVIEW_TEXT = {
     "en": "Hi there! This is a quick sample of my voice, so you can hear how I sound before you choose me.",
     "es": "¡Hola! Esta es una muestra rápida de mi voz, para que escuches cómo sueno antes de elegirme.",
@@ -596,10 +596,7 @@ def _synthesize(mid: str, voice: str, text: str, lang: str = "en") -> tuple[np.n
     """Generate one short clip with a model's defaults and the given voice."""
     field = schema.VOICE_FIELD[mid]
     raw: dict = {field: voice}
-    if mid == "chatterbox-ml":
-        raw["lang"] = lang
-    else:
-        raw["lang"] = "english"
+    raw["lang"] = "english"
     params, err = schema.clean(MODELS[mid]["groups"], raw)
     if err:
         raise ValueError(err)
@@ -611,7 +608,7 @@ def _synthesize(mid: str, voice: str, text: str, lang: str = "en") -> tuple[np.n
     _ensure_loaded(mid, params=params)
     parts: list[np.ndarray] = []
     ref_path = str(schema.REFS / params["ref"]) if params.get("ref") else None
-    if mid in ("qwen-clone", "ming") and params.get("ref") and not params.get("ref_text"):
+    if mid == "qwen-clone" and params.get("ref") and not params.get("ref_text"):
         params["ref_text"] = schema.ref_text(params["ref"])
     sr = mlx_engine.generate(mid, mlx_engine.S.model, [text], params, ref_path,
                              lambda i, a, info: parts.append(a), lambda i, seg: None, _cancel.is_set)
@@ -622,9 +619,7 @@ def _synthesize(mid: str, voice: str, text: str, lang: str = "en") -> tuple[np.n
 
 
 def _make_preview(mid: str, voice: str) -> str:
-    lang = "en"
-    if mid == "chatterbox-ml" and voice:
-        lang = schema.ref_lang(voice)  # Hindi voices sample in Hindi, the rest in English
+    lang = "hi" if mid == "kokoro" and voice[:1] == "h" else "en"  # Kokoro's Hindi voices (hf_*, hm_*) speak Hindi
     audio, sr = _synthesize(mid, voice, PREVIEW_TEXT.get(lang, PREVIEW_TEXT["en"]), lang)
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     dest = preview_file(mid, voice)

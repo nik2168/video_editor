@@ -1,5 +1,4 @@
-"""Qwen3-TTS Base (clone) and Chatterbox Multilingual on MLX: measured loading and streamed generation.
-Ming-3.0-tts runs in a PyTorch worker process instead (engines/ming_engine.py); load/unload/generate hand it over.
+"""Qwen3-TTS Base (clone) on MLX: measured loading and streamed generation.
 
 Loading progress is real bytes: while a model loads, `mx.load` is wrapped so every
 safetensors file it opens is evaluated in ~64 MB batches, and each batch reports
@@ -93,8 +92,6 @@ def loaded_key() -> str | None:
 
 
 def active_bytes() -> int:
-    if S.key == "ming" and S.model is not None:
-        return S.model.rss()
     try:
         import mlx.core as mx
 
@@ -109,8 +106,6 @@ def unload(report: Report | None = None) -> int:
     before = active_bytes()
     if report:
         report("unloading", 0, {"freeing": before})
-    if S.key == "ming":
-        S.model.close()  # killing the worker frees all of its memory
     S.model = None
     S.key = S.repo = None
     S.default_conds = None
@@ -271,15 +266,6 @@ def load(key: str, repos: list[str], report: Report, warmup: bool = True):
         report("ready", 100, {"load_s": total_s, "bytes": total, "active": active_bytes()})
         return model
 
-    if key == "ming":  # PyTorch worker in its own venv, see ming_engine
-        from engines import ming_engine
-
-        model, total_s = _timed(report, "spawn", INIT_END, 99.5, prev.get("total_s"), lambda: ming_engine.Worker(repos[0]))
-        S.model, S.key, S.repo = model, key, repos[0]
-        _save_stats(key, {"bytes": total, "total_s": round(total_s, 2), "at": time.time()})
-        report("ready", 100, {"load_s": total_s, "bytes": total, "active": active_bytes()})
-        return model
-
     from mlx_audio.tts.utils import load_model
 
     report("init", 1.5, {"total": total})
@@ -295,8 +281,6 @@ def load(key: str, repos: list[str], report: Report, warmup: bool = True):
     post_s = loaded_at - (tracker.last_byte_at or loaded_at)
     report("finalize", FINAL_END, {"bytes": tracker.done, "total": total})
 
-    if key == "chatterbox-ml":
-        S.default_conds = getattr(model, "_conds", None)
     S.model, S.key, S.repo = model, key, repos[0]
 
     warm_s = 0.0
@@ -305,8 +289,6 @@ def load(key: str, repos: list[str], report: Report, warmup: bool = True):
             _warm(key, model)
 
         _, warm_s = _timed(report, "warmup", FINAL_END, 99.5, prev.get("warm_s"), do_warm)
-        if key == "chatterbox-ml" and S.default_conds is not None:
-            model._conds = S.default_conds
 
     total_s = time.time() - t0
     _save_stats(key, {"bytes": tracker.done or total, "pre_s": round(pre_s, 2), "weights_s": round(weights_s, 2),
@@ -338,10 +320,6 @@ def generate(
         from engines import kokoro_engine
 
         return kokoro_engine.generate(model, segments, p, on_chunk, on_segment, cancelled, Cancelled)
-    if key == "ming":
-        from engines import ming_engine
-
-        return ming_engine.generate(model, segments, p, ref_path, on_chunk, on_segment, cancelled, Cancelled)
     import mlx.core as mx
 
     sr = int(getattr(model, "sample_rate", 24000))
@@ -349,33 +327,18 @@ def generate(
         mx.random.seed(int(p["seed"]))
         np.random.seed(int(p["seed"]) % (2**32))
     mx.reset_peak_memory()
-    conds = None
-    if key == "chatterbox-ml" and ref_path:
-        # this model's prepare_conditionals returns the conds (and bakes in exaggeration) instead of setting _conds
-        cache_key = (ref_path, os.path.getmtime(ref_path), p["exaggeration"])
-        conds = S.ref_conds.get(cache_key)
-        if conds is None:
-            conds = S.ref_conds[cache_key] = model.prepare_conditionals(ref_path, 24000, p["exaggeration"])
 
     gap = np.zeros(int(sr * p.get("segment_gap", 0) / 1000), dtype=np.float32)
     for si, seg in enumerate(segments):
         if cancelled():
             raise Cancelled()
         on_segment(si, seg)
-        if key == "qwen-clone":
-            gen = model.generate(
-                text=seg, ref_audio=ref_path, ref_text=p.get("ref_text") or None, lang_code=p["lang"],
-                temperature=p["temperature"], top_k=p["top_k"], top_p=p["top_p"],
-                repetition_penalty=p["repetition_penalty"], max_tokens=p["max_tokens"],
-                stream=True, streaming_interval=p["stream_interval"],
-            )
-        else:
-            gen = model.generate(
-                text=seg, conds=conds, lang_code=p["lang"], exaggeration=p["exaggeration"], cfg_weight=p["cfg_weight"],
-                temperature=p["temperature"], top_p=p["top_p"], min_p=p["min_p"],
-                repetition_penalty=p["repetition_penalty"], max_tokens=p["max_tokens"],
-                stream=True, streaming_interval=p["stream_interval"],
-            )
+        gen = model.generate(
+            text=seg, ref_audio=ref_path, ref_text=p.get("ref_text") or None, lang_code=p["lang"],
+            temperature=p["temperature"], top_k=p["top_k"], top_p=p["top_p"],
+            repetition_penalty=p["repetition_penalty"], max_tokens=p["max_tokens"],
+            stream=True, streaming_interval=p["stream_interval"],
+        )
         try:
             for res in gen:
                 if cancelled():

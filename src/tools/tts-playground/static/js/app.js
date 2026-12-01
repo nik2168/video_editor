@@ -37,7 +37,7 @@ function migrate(schema) {
 async function main() {
   const [schema, cat] = await Promise.all([api("/api/schema"), api("/api/voices")]);
   const store = makeAppStore({
-    model: "chatterbox-ml", voices: {}, params: {}, postfx: null, tab: "settings", details: false, live: true, view: "studio",
+    model: "qwen-clone", voices: {}, params: {}, postfx: null, tab: "settings", details: false, live: true, view: "studio",
     ...migrate(schema),
   });
   store.set({ catalog: cat.voices, models: null, job: null, processJob: null, queue: [], previews: null });
@@ -90,7 +90,7 @@ async function main() {
     if (tab === "history") $("#hist-dot").hidden = true;
   });
 
-  // Top-level views: the voice studio and Uploads (YouTube publish + insights)
+  // Top-level views: the voice studio and Uploads (YouTube + Instagram publish)
   ctx.uploads = new UploadsView($("#uploads"));
   const views = [...document.querySelectorAll("#views [data-view]")];
   views.forEach((b) => b.addEventListener("click", () => store.set({ view: b.dataset.view })));

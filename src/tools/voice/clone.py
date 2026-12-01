@@ -1,6 +1,6 @@
-"""Clone a voice with Chatterbox Multilingual or Qwen3-TTS Base and speak some text.
+"""Clone a voice with Qwen3-TTS Base 0.6B and speak some text.
 
-    make clone VOICE=elevenlabs MODEL=chatterbox TEXT="Hello there."
+    make clone VOICE=elevenlabs MODEL=qwen TEXT="Hello there."
     make clone VOICE=~/Downloads/someone.mp4 MODEL=qwen TEXT_FILE=input/x/script.txt
     uv run src/tools/voice/clone.py ~/Downloads/someone.mp4 --qwen --text "Hello there."
 
@@ -35,10 +35,9 @@ MAX_REF_S = 15.0  # Chatterbox reads only the first 15 s; Qwen ICL degrades with
 MIN_REF_S = 5.0  # Chatterbox refuses anything shorter
 
 MODELS = {
-    "chatterbox": "mlx-community/chatterbox-fp16",  # Multilingual: 23 languages incl. Hindi
-    "qwen": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+    "qwen": "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit",
 }
-DEFAULT_TEMP = {"chatterbox": 0.8, "qwen": 0.9}
+DEFAULT_TEMP = {"qwen": 0.9}
 # Kept in step with tts-playground/schema.py and the explainatory-motion voice template.
 # repetition_penalty under 1.5 is unreachable when cloning: mlx-audio floors the ICL path at
 # max(repetition_penalty, 1.5) to stop code degeneration on reference prefills. And measuring
@@ -180,19 +179,14 @@ def synth(model_key: str, voice: str, text: str, temp: float, gap_s: float, seed
     sr = int(getattr(model, "sample_rate", SR))
     meta = VOICES / f"{voice}.json"
     lang = "hi" if meta.is_file() and json.loads(meta.read_text()).get("lang") == "hi" else "en"
-    if model_key == "chatterbox":
-        conds = model.prepare_conditionals(ref, SR, 0.5)  # 0.5 = neutral exaggeration
-    elif not ref_text:
+    if not ref_text:
         log("no transcript for this voice: Qwen clones from the speaker embedding only (less exact)")
 
     gap = np.zeros(int(gap_s * sr), dtype=np.float32)
     parts = []
     for i, sent in enumerate(sentences(text)):
-        if model_key == "chatterbox":
-            gen = model.generate(text=sent, conds=conds, lang_code=lang, temperature=temp)
-        else:
-            gen = model.generate(text=sent, ref_audio=ref, ref_text=ref_text or None, lang_code="auto",
-                                 temperature=temp, **QWEN_P)
+        gen = model.generate(text=sent, ref_audio=ref, ref_text=ref_text or None, lang_code="auto",
+                             temperature=temp, **QWEN_P)
         audio = np.concatenate([np.asarray(r.audio, dtype=np.float32).reshape(-1) for r in gen])
         parts.append(audio)
         log(f"  {i + 1}: {len(audio) / sr:4.1f} s  {sent[:70]}")
@@ -203,9 +197,8 @@ def synth(model_key: str, voice: str, text: str, temp: float, gap_s: float, seed
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("voice", help="voice name in src/assets/voices/ or an audio/video file to clone")
-    ap.add_argument("--model", choices=sorted(MODELS), default="chatterbox")
+    ap.add_argument("--model", choices=sorted(MODELS), default="qwen")
     ap.add_argument("--qwen", dest="model", action="store_const", const="qwen", help="same as --model qwen")
-    ap.add_argument("--chatterbox", dest="model", action="store_const", const="chatterbox", help="same as --model chatterbox")
     ap.add_argument("--text", help="text to speak")
     ap.add_argument("--text-file", type=Path, help="file with the text to speak")
     ap.add_argument("--temp", type=float, help="sampling temperature (default: the voice's saved value)")

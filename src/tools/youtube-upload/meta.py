@@ -1,13 +1,14 @@
 """Facebook Page + Instagram publishing and insights (Meta Graph API, Facebook-login flavour).
 
-- Auth: one never-expiring Page token in the repo-root .env (META_PAGE_TOKEN, META_PAGE_ID,
-  META_IG_USER_ID). See the README for how it was made.
+- Auth: never-expiring Page tokens in the repo-root .env. Tropical Nik: META_PAGE_TOKEN,
+  META_PAGE_ID, META_IG_USER_ID. Otis: META_OTIS_PAGE_TOKEN, META_OTIS_IG_USER_ID, filled in by
+  `upload.py meta-accounts` from the user token (FACEBOOK_INSTA_EXTEND_TOKEN).
 - Facebook: a portrait video up to 90 s goes up as a Reel (/video_reels), anything else as a
   Page video (/videos, chunked). Public now, scheduled, or private (an unpublished draft).
 - Instagram: always a Reel. The API can't schedule or make private, so "held" uploads the
   container and waits for go_live(), and "scheduled" is posted at the slot by the playground's
   scheduler (run_due).
-- Records: output/<slug>/facebook.json and instagram.json, next to youtube.json.
+- Records: videos/<slug>/config/{facebook,instagram}.json, next to youtube.json.
 
 Standard library only.
 """
@@ -36,6 +37,45 @@ REEL_MAX_FB = 90  # seconds; longer or landscape goes up as a normal Page video
 LATE_MAX = timedelta(hours=2)  # a scheduled IG post the playground missed by more waits for "Post now"
 
 
+# Instagram account -> (.env key of its IG user id, .env key of its Page token)
+IG_ACCOUNTS = {"tropical": ("META_IG_USER_ID", "META_PAGE_TOKEN"),
+               "otis": ("META_OTIS_IG_USER_ID", "META_OTIS_PAGE_TOKEN")}
+
+
+def ig_creds(account: str) -> tuple[str, str]:
+    if account not in IG_ACCOUNTS:
+        raise yt.YTError(f"Unknown Instagram account {account!r}: use {', '.join(IG_ACCOUNTS)}.")
+    e, (id_key, tok_key) = yt.read_env(), IG_ACCOUNTS[account]
+    if not (e.get(id_key) and e.get(tok_key)):
+        raise yt.YTError(f"Missing {id_key} / {tok_key} in .env: run `upload.py meta-accounts`.")
+    return e[id_key], e[tok_key]
+
+
+def link_accounts() -> list[dict]:
+    """List the Pages the user token manages with their linked Instagram account, and save each
+    pair's never-expiring Page token to .env (Tropical: META_*, Otis: META_OTIS_*)."""
+    e = yt.read_env()
+    user = e.get("FACEBOOK_INSTA_EXTEND_TOKEN") or e.get("FACEBOOK_INSTA_ACCESS_TOKEN")
+    if not user:
+        raise yt.YTError("No FACEBOOK_INSTA_EXTEND_TOKEN in .env.")
+    q = urllib.parse.urlencode({"fields": "name,access_token,instagram_business_account{id,username}",
+                                "access_token": user})
+    pages = _call(urllib.request.Request(f"{GRAPH}/me/accounts?{q}")).get("data", [])
+    out = []
+    for pg in pages:
+        ig = pg.get("instagram_business_account") or {}
+        out.append({"page": pg["name"], "pageId": pg["id"], "ig": ig.get("username"), "igId": ig.get("id")})
+        name = (ig.get("username", "") + pg["name"]).lower()
+        if ig and "otis" in name:
+            yt.set_env("META_OTIS_IG_USER_ID", ig["id"])
+            yt.set_env("META_OTIS_PAGE_TOKEN", pg["access_token"])
+        elif ig and "tropical" in name:
+            yt.set_env("META_PAGE_ID", pg["id"])
+            yt.set_env("META_IG_USER_ID", ig["id"])
+            yt.set_env("META_PAGE_TOKEN", pg["access_token"])
+    return out
+
+
 def env() -> dict:
     e = yt.read_env()
     missing = [k for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_USER_ID") if not e.get(k)]
@@ -59,18 +99,18 @@ def _call(req: urllib.request.Request, timeout: int = 120) -> dict:
         raise yt.YTError(f"Meta: {msg}") from None
 
 
-def graph(method: str, path: str, base: str = GRAPH, **params) -> dict:
-    params["access_token"] = env()["META_PAGE_TOKEN"]
+def graph(method: str, path: str, base: str = GRAPH, token: str | None = None, **params) -> dict:
+    params["access_token"] = token or env()["META_PAGE_TOKEN"]
     data = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
     if method == "GET":
         return _call(urllib.request.Request(f"{base}/{path}?{data}"))
     return _call(urllib.request.Request(f"{base}/{path}", data=data.encode(), method=method))
 
 
-def _rupload(url: str, video: Path, progress=lambda p: None) -> dict:
+def _rupload(url: str, video: Path, progress=lambda p: None, token: str | None = None) -> dict:
     """Meta's binary upload (Reels and IG resumable containers). A dropped connection is common
     on big files here: ask the server how much arrived (GET → {"offset": n}) and send the rest."""
-    data, auth = video.read_bytes(), {"Authorization": f"OAuth {env()['META_PAGE_TOKEN']}"}
+    data, auth = video.read_bytes(), {"Authorization": f"OAuth {token or env()['META_PAGE_TOKEN']}"}
     offset, stuck, why = 0, 0, ""
     for attempt in range(8):
         progress(offset / len(data))
@@ -135,12 +175,14 @@ def _multipart(path: str, fields: dict, file_field: str, blob: bytes, base: str 
 # ---------- records ----------
 
 def record_of(slug: str, platform: str) -> dict | None:
-    p = yt.OUTPUT / slug / f"{platform}.json"
+    p = yt.record_path(slug, platform)
     return json.loads(p.read_text()) if p.exists() else None
 
 
 def write_record(slug: str, platform: str, record: dict) -> None:
-    (yt.OUTPUT / slug / f"{platform}.json").write_text(json.dumps(record, indent=2) + "\n")
+    p = yt.record_path(slug, platform)
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(record, indent=2) + "\n")
 
 
 def _now() -> str:
@@ -166,7 +208,7 @@ def yt_thumbnail(slug: str) -> str | None:
     for size in ("maxresdefault", "sddefault", "hqdefault"):
         try:
             with urllib.request.urlopen(f"https://i.ytimg.com/vi/{vid}/{size}.jpg", timeout=30) as r:
-                (yt.OUTPUT / slug / "thumbnail-youtube.jpg").write_bytes(r.read())
+                (yt.VIDEOS / slug / "thumbnail-youtube.jpg").write_bytes(r.read())
             return "thumbnail-youtube.jpg"
         except urllib.error.HTTPError:
             continue
@@ -206,7 +248,12 @@ def check_fields(platform: str, f: dict) -> dict:
             problems.append("Pick a date and time to schedule it.")
     if problems:
         raise yt.YTError(" ".join(problems))
-    return {"caption": cap, "privacy": privacy, "publishAt": publish_at,
+    account = f.get("account") or "tropical"
+    if platform == "instagram" and account not in IG_ACCOUNTS:
+        problems.append(f"Instagram account must be one of {', '.join(IG_ACCOUNTS)}.")
+    if problems:
+        raise yt.YTError(" ".join(problems))
+    return {"caption": cap, "privacy": privacy, "publishAt": publish_at, "account": account,
             "title": str(f.get("title") or "").strip()[:255], "thumbnail": f.get("thumbnail") or None}
 
 
@@ -221,7 +268,7 @@ def publish_fb(slug: str, fields: dict, progress=lambda stage, p=None: None, for
     prev = record_of(slug, "facebook")
     if prev and not force:
         raise yt.YTError(f"Already on Facebook: {prev['url']}")
-    e, video = env(), yt.OUTPUT / slug / f"{slug}.mp4"
+    e, video = env(), yt.VIDEOS / slug / f"{slug}.mp4"
     page, reel = e["META_PAGE_ID"], is_reel(v)
     state = {"public": "live", "scheduled": "scheduled", "private": "draft"}[fields["privacy"]]
     progress("upload", 0.0)
@@ -274,7 +321,7 @@ def publish_fb(slug: str, fields: dict, progress=lambda stage, p=None: None, for
         progress("thumbnail")
         try:
             _multipart(f"{vid}/thumbnails", {"is_preferred": "true"}, "source",
-                       yt.thumb_file(yt.OUTPUT / slug / fields["thumbnail"]).read_bytes(), base=GRAPH)
+                       yt.thumb_file(yt.VIDEOS / slug / fields["thumbnail"]).read_bytes(), base=GRAPH)
         except yt.YTError as err:
             record["warnings"].append(f"Thumbnail not set: {err}")
             write_record(slug, "facebook", record)
@@ -291,18 +338,18 @@ def fb_cover(slug: str) -> str | None:
     return next((t["uri"] for t in thumbs if t.get("is_preferred")), None)
 
 
-def _ig_upload(slug: str, cap: str, progress) -> str:
+def _ig_upload(slug: str, cap: str, progress, account: str = "tropical") -> str:
     """Upload a Reel container and wait until Instagram has processed it. Returns its id.
     Cover: the Facebook Reel's thumbnail when there is one, else the first frame."""
-    ig = env()["META_IG_USER_ID"]
-    cover = fb_cover(slug)
-    c = graph("POST", f"{ig}/media", media_type="REELS", upload_type="resumable", caption=cap,
+    ig, tok = ig_creds(account)
+    cover = fb_cover(slug) if account == "tropical" else None  # the FB Reel record is the Tropical page's
+    c = graph("POST", f"{ig}/media", token=tok, media_type="REELS", upload_type="resumable", caption=cap,
               share_to_feed="true", cover_url=cover, thumb_offset=None if cover else 0)
     progress("compress")
-    _rupload(c["uri"], small_copy(yt.OUTPUT / slug / f"{slug}.mp4"), lambda p: progress("upload", p))
+    _rupload(c["uri"], small_copy(yt.VIDEOS / slug / f"{slug}.mp4"), lambda p: progress("upload", p), tok)
     progress("processing")
     for _ in range(120):  # up to 10 minutes
-        st = graph("GET", c["id"], fields="status_code,status")
+        st = graph("GET", c["id"], token=tok, fields="status_code,status")
         if st.get("status_code") == "FINISHED":
             return c["id"]
         if st.get("status_code") in {"ERROR", "EXPIRED"}:
@@ -313,8 +360,9 @@ def _ig_upload(slug: str, cap: str, progress) -> str:
 
 def _ig_publish(slug: str, record: dict, progress) -> dict:
     progress("publish")
-    media = graph("POST", f"{env()['META_IG_USER_ID']}/media_publish", creation_id=record["containerId"])
-    link = graph("GET", media["id"], fields="permalink").get("permalink")
+    ig, tok = ig_creds(record.get("account", "tropical"))
+    media = graph("POST", f"{ig}/media_publish", token=tok, creation_id=record["containerId"])
+    link = graph("GET", media["id"], token=tok, fields="permalink").get("permalink")
     record.update(mediaId=media["id"], url=link or record.get("url"), state="live", liveAt=_now())
     write_record(slug, "instagram", record)
     yt._cache.clear()
@@ -325,13 +373,15 @@ def publish_ig(slug: str, fields: dict, progress=lambda stage, p=None: None, for
     prev = record_of(slug, "instagram")
     if prev and prev.get("state") == "live" and not force:
         raise yt.YTError(f"Already on Instagram: {prev['url']}")
-    record = {"containerId": None, "mediaId": None, "url": None, "caption": fields["caption"],
+    account = fields.get("account") or "tropical"
+    ig_creds(account)  # fail before anything is saved
+    record = {"account": account, "containerId": None, "mediaId": None, "url": None, "caption": fields["caption"],
               "state": fields["privacy"] if fields["privacy"] != "now" else "uploading",
               "publishAt": fields["publishAt"], "uploadedAt": _now()}
     if fields["privacy"] == "scheduled":  # containers expire in 24 h, so the upload happens at the slot
         write_record(slug, "instagram", record)
         return record
-    record["containerId"] = _ig_upload(slug, fields["caption"], progress)
+    record["containerId"] = _ig_upload(slug, fields["caption"], progress, account)
     record["state"] = "held" if fields["privacy"] == "hold" else "uploading"
     write_record(slug, "instagram", record)
     return record if fields["privacy"] == "hold" else _ig_publish(slug, record, progress)
@@ -342,9 +392,11 @@ def go_live(slug: str, progress=lambda stage, p=None: None) -> dict:
     rec = record_of(slug, "instagram")
     if not rec or rec.get("state") == "live":
         raise yt.YTError("Nothing waiting on Instagram for this video.")
-    fresh = rec.get("containerId") and graph("GET", rec["containerId"], fields="status_code").get("status_code") == "FINISHED"
+    account = rec.get("account", "tropical")
+    tok = ig_creds(account)[1]
+    fresh = rec.get("containerId") and graph("GET", rec["containerId"], token=tok, fields="status_code").get("status_code") == "FINISHED"
     if not fresh:
-        rec["containerId"] = _ig_upload(slug, rec["caption"], progress)
+        rec["containerId"] = _ig_upload(slug, rec["caption"], progress, account)
         write_record(slug, "instagram", rec)
     return _ig_publish(slug, rec, progress)
 
@@ -353,12 +405,12 @@ def due(now: datetime | None = None) -> list[tuple[str, bool]]:
     """(slug, on_time) for every scheduled Instagram post whose time has come."""
     now = now or datetime.now(timezone.utc)
     out = []
-    for p in yt.OUTPUT.glob("*/instagram.json"):
+    for p in yt.VIDEOS.glob("*/config/instagram.json"):
         rec = json.loads(p.read_text())
         if rec.get("state") == "scheduled" and rec.get("publishAt"):
             at = datetime.fromisoformat(rec["publishAt"].replace("Z", "+00:00"))
             if at <= now:
-                out.append((p.parent.name, now - at <= LATE_MAX))
+                out.append((p.parent.parent.name, now - at <= LATE_MAX))
     return out
 
 

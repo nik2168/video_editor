@@ -35,32 +35,16 @@ QWEN_LANGS = [
     {"value": "beijing_dialect", "label": "Beijing dialect"},
     {"value": "sichuan_dialect", "label": "Sichuan dialect"},
 ]
-# Chatterbox Multilingual (v2 checkpoint): mlx_audio chatterbox SUPPORTED_LANGUAGES
-CHATTERBOX_ML_LANGS = [{"value": v, "label": l} for v, l in [
-    ("hi", "Hindi"), ("en", "English"), ("ar", "Arabic"), ("da", "Danish"), ("de", "German"), ("el", "Greek"),
-    ("es", "Spanish"), ("fi", "Finnish"), ("fr", "French"), ("he", "Hebrew"), ("it", "Italian"), ("ja", "Japanese"),
-    ("ko", "Korean"), ("ms", "Malay"), ("nl", "Dutch"), ("no", "Norwegian"), ("pl", "Polish"), ("pt", "Portuguese"),
-    ("ru", "Russian"), ("sv", "Swedish"), ("sw", "Swahili"), ("tr", "Turkish"), ("zh", "Chinese"),
-]]
-
-# Ming-3.0-tts: tts_tasks._TARGET_LANGUAGE_NAMES (no Hindi)
-MING_LANGS = [{"value": v, "label": v.title()} for v in
-              ["english", "chinese", "japanese", "korean", "german", "french", "spanish"]]
-# Its English built-in voices (cookbooks/instruction_en.md); the voice picker sends them as "ip:<name>"
-MING_BUILTINS = {"ip:US_Emma": ("US Emma", "Female, American. Assistants, narration, product voice"),
-                 "ip:UK_George": ("UK George", "Male, British. Audiobooks, formal announcements"),
-                 "ip:UK_Charlotte": ("UK Charlotte", "Female, British. Audiobooks, measured narration")}
 
 
-QWEN_SIZES = {
-    "1.7b-8bit": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
-    "0.6b-8bit": "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit",
-}
+
+
+QWEN_SIZES = {"0.6b-8bit": "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit"}
 
 
 def repos_for(models: dict, mid: str, params: dict | None) -> list[str]:
     if mid == "qwen-clone":
-        return [QWEN_SIZES.get((params or {}).get("size"), QWEN_SIZES["1.7b-8bit"])]
+        return [QWEN_SIZES["0.6b-8bit"]]
     return models[mid]["repos"]
 
 
@@ -106,23 +90,17 @@ def _sampling(temp: float, top_k: int, top_k_max: int, top_p: float, rep: float,
 # The few controls each model shows up front; everything else sits under Advanced
 BASIC_FIELDS = {
     "qwen-clone": ["size", "lang", "temperature"],
-    "chatterbox-ml": ["lang", "exaggeration", "temperature"],
-    "ming": ["lang", "style", "cfg"],
     "kokoro": ["speed"],
 }
 # The field the voice picker drives (it is not shown as a form control)
-VOICE_FIELD = {"qwen-clone": "ref", "chatterbox-ml": "ref", "ming": "ref", "kokoro": "ref"}
+VOICE_FIELD = {"qwen-clone": "ref", "kokoro": "ref"}
 TAGLINES = {
     "qwen-clone": "Clones a voice from a short clip and its transcript.",
-    "chatterbox-ml": "Voice cloning in 23 languages, including Hindi.",
-    "ming": "Clones a voice, or uses a built-in or described one. No Hindi.",
-    "kokoro": "54 preset voices in 9 languages. Fast, clean, no cloning.",
+    "kokoro": "32 preset voices: 28 English, 4 Hindi. Fast, clean, no cloning.",
 }
 BADGES = {
     "qwen-clone": ["Voice cloning", "10 languages"],
-    "chatterbox-ml": ["Voice cloning", "Hindi", "23 languages"],
-    "ming": ["Voice cloning", "Voice design", "7 languages"],
-    "kokoro": ["54 preset voices", "Hindi", "Fast"],
+    "kokoro": ["32 preset voices", "Hindi", "Fast"],
 }
 
 
@@ -146,9 +124,9 @@ def _build_models() -> dict:
         "qwen-clone": {
             "id": "qwen-clone",
             "name": "Qwen3 Clone",
-            "full_name": "Qwen3-TTS Base (MLX, 1.7B 8-bit)",
+            "full_name": "Qwen3-TTS Base (MLX, 0.6B 8-bit)",
             "engine": "mlx",
-            "repos": ["mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"],
+            "repos": ["mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit"],
             "blurb": "Clones any voice from a 5–15 s clip plus its transcript (in-context). 10 languages.",
             "sample_rate": 24000,
             "token_rate": 12.5,
@@ -161,10 +139,8 @@ def _build_models() -> dict:
                      "placeholder": "Empty = use src/assets/voices/<name>.txt",
                      "help": "Exactly what is said in the clip. Empty uses the saved transcript; with neither, only the speaker embedding is used (less exact)."},
                     {"key": "lang", "type": "select", "label": "Language", "default": "auto", "options": QWEN_LANGS},
-                    {"key": "size", "type": "select", "label": "Model size", "default": "1.7b-8bit", "options": [
-                        {"value": "1.7b-8bit", "label": "1.7B 8-bit (best)"},
-                        {"value": "0.6b-8bit", "label": "0.6B 8-bit (fast)"}],
-                     "help": "0.6B loads faster and uses less RAM; 1.7B is closer to the voice. Switching reloads the model."},
+                    {"key": "size", "type": "select", "label": "Model size", "default": "0.6b-8bit", "options": [
+                        {"value": "0.6b-8bit", "label": "0.6B 8-bit"}]},
                 ]},
                 {"id": "sampling", "label": "Sampling", "fields": _sampling(0.9, 50, 200, 1.0, 1.5, 2000, 4096) + [_seed()]},
                 {"id": "advanced", "label": "Advanced", "collapsed": True, "fields": [
@@ -172,49 +148,6 @@ def _build_models() -> dict:
                      "help": "Each segment is generated separately against the same reference."},
                     {"key": "segment_gap", "type": "slider", "label": "Gap between segments", "min": 0, "max": 1000,
                      "step": 10, "default": 200, "unit": "ms"},
-                    _stream_interval(1.0),
-                ]},
-            ],
-        },
-        "chatterbox-ml": {
-            "id": "chatterbox-ml",
-            "name": "Chatterbox Multilingual",
-            "full_name": "Chatterbox Multilingual (fp16, MLX)",
-            "engine": "mlx",
-            "repos": ["mlx-community/chatterbox-fp16", "mlx-community/S3TokenizerV2"],
-            "blurb": "23 languages including Hindi, with zero-shot voice cloning from a 5–15 s clip. 2.6 GB.",
-            "sample_rate": 24000,
-            "token_rate": 25.0,
-            "progress_exact": False,
-            "groups": [
-                {"id": "voice", "label": "Voice", "fields": [
-                    {"key": "ref", "type": "ref", "label": "Clone voice from", "default": "",
-                     "help": "A clean 5–15 s wav of one speaker. It can be in any language. Empty uses the built-in voice."},
-                    {"key": "lang", "type": "select", "label": "Language", "default": "hi", "options": CHATTERBOX_ML_LANGS,
-                     "help": "The language of the text. Hindi reads Devanagari best."},
-                    {"key": "exaggeration", "type": "slider", "label": "Exaggeration", "min": 0.25, "max": 2.0, "step": 0.05,
-                     "default": 0.5, "help": "Emotion intensity. 0.5 is neutral; higher is more dramatic and faster."},
-                    {"key": "cfg_weight", "type": "slider", "label": "CFG weight", "min": 0.0, "max": 1.0, "step": 0.05,
-                     "default": 0.5, "help": "How closely it follows the text and reference. Lower it (about 0.3) for a slower, calmer pace, or 0 to reduce the reference's accent."},
-                ]},
-                {"id": "sampling", "label": "Sampling", "fields": [
-                    {"key": "temperature", "type": "slider", "label": "Temperature", "min": 0.05, "max": 1.5, "step": 0.05,
-                     "default": 0.8, "help": "Lower is steadier and flatter; higher is more expressive and less stable."},
-                    {"key": "top_p", "type": "slider", "label": "Top-p", "min": 0.1, "max": 1.0, "step": 0.01, "default": 1.0,
-                     "help": "Nucleus sampling: only tokens inside this cumulative probability are considered."},
-                    {"key": "min_p", "type": "slider", "label": "Min-p", "min": 0.0, "max": 0.5, "step": 0.01, "default": 0.05,
-                     "help": "Drops tokens less likely than this fraction of the top token."},
-                    {"key": "repetition_penalty", "type": "slider", "label": "Repetition penalty", "min": 1.0, "max": 2.0,
-                     "step": 0.01, "default": 1.2, "help": "Raise it if a take loops or stutters."},
-                    {"key": "max_tokens", "type": "slider", "label": "Max tokens / segment", "min": 50, "max": 1000,
-                     "step": 10, "default": 1000, "help": "Hard cap on audio tokens per text segment. Stops runaway takes."},
-                    _seed(),
-                ]},
-                {"id": "advanced", "label": "Advanced", "collapsed": True, "fields": [
-                    {"key": "split", "type": "segmented", "label": "Split text by", "default": "sentence", "options": SPLIT_OPTIONS,
-                     "help": "Sentences are grouped up to about 300 characters."},
-                    {"key": "segment_gap", "type": "slider", "label": "Gap between segments", "min": 0, "max": 1000,
-                     "step": 10, "default": 150, "unit": "ms"},
                     _stream_interval(1.0),
                 ]},
             ],
@@ -241,47 +174,6 @@ def _build_models() -> dict:
                      "help": "Sentences are generated one at a time (Kokoro drops words on long inputs)."},
                     {"key": "segment_gap", "type": "slider", "label": "Gap between segments", "min": 0, "max": 1000,
                      "step": 10, "default": 250, "unit": "ms"},
-                ]},
-            ],
-        },
-        "ming": {
-            "id": "ming",
-            "name": "Ming 3.0",
-            "full_name": "Ming-3.0-tts 0.5B (PyTorch on MPS)",
-            "engine": "torch",
-            "repos": ["inclusionAI/Ming-3.0-tts-0.5b"],
-            "blurb": "inclusionAI, MIT. Clones from a clip plus its transcript, has 3 English built-in voices, or designs a voice "
-                     "from a description. Runs in its own PyTorch worker; slower than the MLX models (about 6 s per second of audio on the M1).",
-            "sample_rate": 44100,
-            "token_rate": 25.0,
-            "progress_exact": False,
-            "groups": [
-                {"id": "voice", "label": "Voice", "fields": [
-                    {"key": "ref", "type": "ref", "label": "Voice", "default": "", "builtins": list(MING_BUILTINS),
-                     "help": "A clip from src/assets/voices/ to clone, a built-in voice, or none to design one from the description."},
-                    {"key": "ref_text", "type": "text", "label": "Reference transcript", "default": "", "maxLength": 1500,
-                     "placeholder": "Empty = use src/assets/voices/<name>.txt",
-                     "help": "Exactly what is said in the clip. Empty uses the saved transcript."},
-                    {"key": "lang", "type": "select", "label": "Language", "default": "english", "options": MING_LANGS,
-                     "help": "Used when cloning. Built-in and designed voices follow the text."},
-                    {"key": "style", "type": "text", "label": "Describe the voice", "maxLength": 500, "showIf": {"ref": ""},
-                     "default": "A calm, warm male narrator with clear diction and a medium pace.",
-                     "help": "Voice design: used when no voice is picked. Say gender, age, tone and pace."},
-                ]},
-                {"id": "sampling", "label": "Sampling", "fields": [
-                    {"key": "cfg", "type": "slider", "label": "Guidance (CFG)", "min": 1.0, "max": 4.0, "step": 0.1, "default": 2.0,
-                     "help": "How strongly it follows the text and voice. Higher is clearer and closer; too high sounds forced."},
-                    {"key": "sigma", "type": "slider", "label": "Sigma", "min": 0.0, "max": 1.0, "step": 0.05, "default": 0.25,
-                     "help": "Noise in the flow-matching head. Higher varies the delivery more."},
-                    {"key": "temperature", "type": "slider", "label": "Temperature", "min": 0.0, "max": 1.0, "step": 0.05,
-                     "default": 0.0, "help": "0 is Ming's default (steady). Raise it for more variety between takes."},
-                    _seed(),
-                ]},
-                {"id": "advanced", "label": "Advanced", "collapsed": True, "fields": [
-                    {"key": "split", "type": "segmented", "label": "Split text by", "default": "sentence", "options": SPLIT_OPTIONS,
-                     "help": "Each segment is generated separately. Ming also splits long text on its own."},
-                    {"key": "segment_gap", "type": "slider", "label": "Gap between segments", "min": 0, "max": 1000,
-                     "step": 10, "default": 200, "unit": "ms"},
                 ]},
             ],
         },
@@ -393,21 +285,15 @@ def voice_catalog(models: dict) -> dict:
     for mid, spec in models.items():
         field = VOICE_FIELD.get(mid)
         default = next((f.get("default") for g in spec["groups"] for f in g["fields"] if f["key"] == field), "")
-        if mid == "chatterbox-ml":
-            voices = [{"id": "", "name": "Built-in voice", "desc": "Chatterbox's default narrator",
-                       "group": "Built-in", "kind": "builtin", "tags": ["Default"]}] + refs
-        elif mid == "ming":
-            voices = [{"id": vid, "name": name, "desc": desc, "group": "Built-in", "kind": "builtin", "tags": ["Built-in"]}
-                      for vid, (name, desc) in MING_BUILTINS.items()]
-            voices += [{"id": "", "name": "Designed voice", "desc": "Made from the description under Voice",
-                        "group": "Built-in", "kind": "builtin", "tags": ["Design"]}] + refs
-            default = next((r["id"] for r in refs if r["lang"] != "hi"), "ip:US_Emma")  # Ming has no Hindi
-        elif mid == "kokoro":
+        if mid == "kokoro":
             voices = []
             for vid in kokoro_engine.voice_ids():
-                name, group, desc = kokoro_engine.describe(vid)
-                voices.append({"id": vid, "name": name, "desc": desc, "group": group, "kind": "builtin", "tags": ["Preset"]})
-            voices.sort(key=lambda v: (v["group"] != "Kokoro · American", v["group"], v["name"]))
+                name, _, desc = kokoro_engine.describe(vid)
+                grade = kokoro_engine.GRADES.get(vid, "F+")
+                voices.append({"id": vid, "name": name, "desc": f"{grade} · {desc}", "group": "Best rated first", "kind": "builtin",
+                               "tags": ["Preset"], "gender": "Female" if vid[1] == "f" else "Male",
+                               "language": kokoro_engine.LANG_NAMES[vid[0]], "grade": grade})
+            voices.sort(key=lambda v: (kokoro_engine.rank(v["id"]), v["name"]))
             default = "am_puck"
         else:
             voices = list(refs)

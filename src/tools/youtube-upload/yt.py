@@ -1,6 +1,6 @@
 """YouTube helpers shared by the uploader CLI (upload.py) and the playground's Uploads tab.
 
-- Upload kits: output/<slug>/<slug>.upload.txt parsed into title options, description,
+- Upload kits: videos/<slug>/upload.txt parsed into title options, description,
   tags, pinned comment, thumbnails and notes.
 - Auth: one OAuth sign-in (GOOGLE_* in the repo-root .env) covering upload, edit and analytics.
 - Publish: a new upload (videos.insert) or filling in a video already on the channel
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-OUTPUT = ROOT / "output"
+VIDEOS = ROOT / "videos"  # videos/<slug>/{<slug>.mp4, upload.txt, thumbnail.*, config/youtube.json}
 VIDEOS_SRC = ROOT / "src" / "hyperframes" / "videos"
 ENV = ROOT / ".env"
 CONFIG = HERE / "config.json"
@@ -213,6 +213,49 @@ def disconnect() -> None:
     _activate(next(iter(acc.values()))["refresh"] if acc else None)
 
 
+# --channel names -> words in the YouTube channel title (Otis YouTube is uploaded by hand)
+CHANNELS = {"tropical": "tropical", "cosmic": "cosmic", "code": "code"}
+
+
+CATEGORY_IDS = {"film": "1", "entertainment": "24", "education": "27", "science": "28", "gaming": "20", "people": "22"}
+
+
+def kit_category(text: str) -> str | None:
+    """'category Entertainment' / 'Category: Education' / 'Shorts · Education · English' -> YouTube id."""
+    m = re.search(r"category[:\s]+([a-z]+)", text, re.I)
+    words = [m.group(1)] if m else re.findall(r"·\s*([A-Za-z]+)\s*(?=·|$)", text, re.M)
+    return next((CATEGORY_IDS[w.lower()] for w in words if w.lower() in CATEGORY_IDS), None)
+
+
+def default_channel(kit_channel: str, portrait: bool) -> str | None:
+    """Where a video goes on YouTube (user's map 2026-11-29): Tropical Nik = Yoin 3D Shorts,
+    Cosmic Nik = plane/space/true-story 3D Shorts, Code Nik = story and long videos, Otis = skip."""
+    c = kit_channel.lower()
+    if "otis" in c:
+        return None
+    for key in ("cosmic", "code"):
+        if key in c:
+            return key
+    # ponytail: kits written before the split say "Tropical Nik" for true-story/space Shorts and
+    # Yoin kits have no CHANNEL line; a new kit should name its channel (or pass --channel).
+    if "tropical" in c:
+        return "cosmic"
+    return "tropical" if portrait else "code"
+
+
+def use_channel(key: str) -> dict:
+    """Switch the active sign-in to the channel whose title has CHANNELS[key]; returns it."""
+    word = CHANNELS.get(key)
+    if not word:
+        raise YTError(f"Unknown channel {key!r}: use {', '.join(CHANNELS)}.")
+    hit = next(((cid, a) for cid, a in accounts().items() if word in a["title"].lower()), None)
+    if not hit:
+        raise YTError(f"{key.title()} Nik isn't signed in yet: Connect YouTube with that channel first.")
+    if read_env().get("GOOGLE_REFRESH_TOKEN") != hit[1]["refresh"]:
+        switch(hit[0])
+    return {"id": hit[0], **hit[1]}
+
+
 def api_error(e) -> str:
     """Readable message from a googleapiclient HttpError."""
     try:
@@ -225,20 +268,28 @@ def api_error(e) -> str:
 
 # ---------- upload kits ----------
 
+# "TITLE", "TAGS (topic first)", "TITLE (Shorts, 38 chars):", "TAGS: a, b" (inline body after the colon)
+BARE_HEADER = re.compile(r"^([A-Z][A-Z0-9 /&-]{2,}?)\s*(\([^)]*\))?\s*(?::\s*(.*))?$")
+
+
 def parse_kit(path: Path) -> dict[str, str]:
-    """Split the kit on '==== NAME (...) ====' headers -> {'TITLE': body, ...}."""
+    """Split the kit into {'TITLE': body, ...}. Two formats are in use: '==== NAME (...) ===='
+    headers, or (when a kit has none) bare all-caps lines like 'TITLE', 'TAGS (topic first)' or
+    'TAGS: a, b'."""
+    text = path.read_text().splitlines()
+    fenced = any(re.match(r"^====.+====\s*$", l) for l in text)
     sections: dict[str, str] = {}
     name = None
     lines: list[str] = []
-    for line in path.read_text().splitlines():
-        m = re.match(r"^====\s*(.+?)\s*====\s*$", line)
+    for line in text:
+        m = re.match(r"^====\s*(.+?)\s*====\s*$", line) if fenced else BARE_HEADER.match(line.strip())
         if m:
             if name:
                 sections[name] = "\n".join(lines).strip()
             # "TITLE (pick one)" -> "TITLE", "NOTES FOR NIK (not for YouTube)" -> "NOTES FOR NIK"
-            name = re.sub(r"\s*\(.*\)\s*$", "", m.group(1)).upper()
-            lines = []
-        else:
+            name = re.sub(r"\s*\(.*\)\s*$", "", m.group(1)).strip().upper()
+            lines = [m.group(3)] if not fenced and m.group(3) else []
+        elif name:
             lines.append(line)
     if name:
         sections[name] = "\n".join(lines).strip()
@@ -279,13 +330,20 @@ def safe_text(s: str) -> str:
     return s.replace("<", "‹").replace(">", "›")
 
 
+def record_path(slug: str, platform: str = "youtube") -> Path:
+    """Upload records live in videos/<slug>/config/<platform>.json."""
+    return VIDEOS / slug / "config" / f"{platform}.json"
+
+
 def record_of(slug: str) -> dict | None:
-    p = OUTPUT / slug / "youtube.json"
+    p = record_path(slug)
     return json.loads(p.read_text()) if p.exists() else None
 
 
 def write_record(slug: str, record: dict) -> None:
-    (OUTPUT / slug / "youtube.json").write_text(json.dumps(record, indent=2) + "\n")
+    p = record_path(slug)
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(record, indent=2) + "\n")
 
 
 _probe_cache: dict[str, tuple[float, dict]] = {}
@@ -313,11 +371,15 @@ def probe(video: Path) -> dict:
 
 
 def local_video(slug: str) -> dict | None:
-    folder = OUTPUT / slug
-    video, kit_path = folder / f"{slug}.mp4", folder / f"{slug}.upload.txt"
+    folder = VIDEOS / slug
+    video, kit_path = folder / f"{slug}.mp4", folder / "upload.txt"
     if not (video.exists() and kit_path.exists()):
         return None
     kit = parse_kit(kit_path)
+    # the CHANNEL: line sits above the first header in '====' kits, so read it off the raw text
+    m = re.search(r"^CHANNEL:\s*(.+)$", kit_path.read_text(), re.M)
+    kit_channel = m.group(1) if m else ""
+    category = kit_category(kit.get("SETTINGS", "") + "\n" + kit.get("NOTES FOR NIK", ""))
     info = probe(video)
     portrait = bool(info["width"] and info["height"] and info["height"] > info["width"])
     thumbs = sorted(p.name for p in folder.glob("thumbnail*.png")) + sorted(p.name for p in folder.glob("thumbnail*.jpg"))
@@ -338,6 +400,10 @@ def local_video(slug: str) -> dict | None:
         "related": kit.get("RELATED VIDEO", ""),
         "thumbnotes": kit.get("THUMBNAILS", ""),
         "notes": kit.get("NOTES FOR NIK", ""),
+        "igCaption": kit.get("INSTAGRAM / FACEBOOK CAPTION", ""),
+        "categoryId": category,
+        "channel": default_channel(kit_channel, portrait),
+        "igAccount": "otis" if "otis" in (kit_channel + slug).lower() else "tropical",
         "needsLongLink": bool(PLACEHOLDER.search(kit.get("DESCRIPTION", "") + kit.get("PINNED COMMENT", ""))),
         "record": record_of(slug),
     }
@@ -345,7 +411,7 @@ def local_video(slug: str) -> dict | None:
 
 def local_videos() -> list[dict]:
     out = []
-    for folder in OUTPUT.iterdir() if OUTPUT.exists() else []:
+    for folder in VIDEOS.iterdir() if VIDEOS.exists() else []:
         if folder.is_dir() and SLUG.fullmatch(folder.name):
             v = local_video(folder.name)
             if v:
@@ -404,7 +470,7 @@ def check_fields(f: dict, slug: str) -> dict:
     if mode == "insert" and privacy == "keep":
         privacy = "private"
     thumb = f.get("thumbnail") or None
-    if thumb and (Path(thumb).name != thumb or not (OUTPUT / slug / thumb).is_file()):
+    if thumb and (Path(thumb).name != thumb or not (VIDEOS / slug / thumb).is_file()):
         problems.append("That thumbnail isn't in the video's folder.")
     playlist = str(f.get("playlist") or "")
     if playlist and not re.fullmatch(r"[\w-]{10,64}", playlist):
@@ -415,6 +481,7 @@ def check_fields(f: dict, slug: str) -> dict:
         "mode": mode, "videoId": video_id or None, "title": title, "description": description,
         "tags": fit_tags(f.get("tags")), "comment": comment, "privacy": privacy, "publishAt": publish_at,
         "thumbnail": thumb, "playlist": playlist or None,
+        "categoryId": str(f.get("categoryId") or (local_video(slug) or {}).get("categoryId") or load_config()["categoryId"]),
         "synthetic": bool(f.get("synthetic", False)), "madeForKids": False,
     }
 
@@ -463,11 +530,11 @@ def publish(slug: str, fields: dict, progress=lambda stage, p=None: None, force:
     from googleapiclient.http import MediaFileUpload
 
     cfg = load_config()
-    folder = OUTPUT / slug
+    folder = VIDEOS / slug
     yt = service("youtube")
     snippet = {
         "title": fields["title"], "description": fields["description"], "tags": fields["tags"],
-        "categoryId": str(cfg["categoryId"]), "defaultLanguage": cfg["language"],
+        "categoryId": fields.get("categoryId") or str(cfg["categoryId"]), "defaultLanguage": cfg["language"],
         "defaultAudioLanguage": cfg["language"],
     }
     status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": fields["synthetic"]}

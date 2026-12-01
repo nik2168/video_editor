@@ -1,5 +1,12 @@
 # Uploader: YouTube, Facebook, Instagram
 
+Restored 2026-11-29 for `videos/<slug>/` (`<slug>.mp4`, `upload.txt`, `thumbnail.*`; records in `config/`).
+- **YouTube:** Tropical Nik (Yoin 3D), Cosmic Nik (plane/space/true-story), Code Nik (story/long-form). The channel comes from the kit (`yt.default_channel`); `CHANNEL=tropical|cosmic|code` overrides. Otis YouTube is skipped (done by hand). Sign in each channel once with **Connect YouTube → Add account**.
+- **Instagram:** Tropical Nik or Otis (`IG_ACCOUNT=`, default from the kit). Each auto-shares to its Facebook page, so Facebook is off by default (`TO=yt,ig,fb` to post it too). The caption is the kit's `INSTAGRAM / FACEBOOK CAPTION` when it has one.
+- **Meta tokens:** in Graph API Explorer (developers.facebook.com/tools/explorer), pick the app, choose User token, and add `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management`. Click Generate and tick both Pages + both IG accounts. Extend the token in the Access Token Debugger (Extend Access Token) and put it in `.env` as `FACEBOOK_INSTA_EXTEND_TOKEN=`. Then `uv run --group youtube src/tools/youtube-upload/upload.py meta-accounts` saves both never-expiring Page tokens.
+
+The sections below predate the restore: read `output/<slug>/<slug>.upload.txt` as `videos/<slug>/upload.txt`.
+
 ## Easiest: the Uploads tab in the playground
 `make playground` → **Uploads** (top bar).
 

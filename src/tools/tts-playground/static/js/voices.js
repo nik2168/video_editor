@@ -4,7 +4,7 @@
 import { h, api, toast, hashColor, MODEL_COLORS } from "./util.js";
 import { icon } from "./icons.js";
 
-export const MODEL_ICON = { "qwen-clone": "user", "chatterbox-ml": "globe", ming: "sparkles", kokoro: "mic" };
+export const MODEL_ICON = { "qwen-clone": "user", kokoro: "mic" };
 
 export function voiceList(state, model) {
   return state.catalog?.[model]?.voices || [];
