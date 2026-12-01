@@ -1,0 +1,307 @@
+{
+ "title": "Reel",
+ "shots": [
+  {
+   "type": "float",
+   "device": "mac",
+   "at": 0,
+   "src": "assets/rec/tendedero-text.mp4",
+   "from": 5,
+   "start": "screen",
+   "cam": [
+    {
+     "at": "a mac",
+     "rect": "full",
+     "d": 0.42
+    },
+    {
+     "at": "now and i",
+     "rect": [
+      1860,
+      0,
+      1020,
+      420
+     ],
+     "anchor": [
+      0.45,
+      0.45
+     ]
+    }
+   ],
+   "spot": [
+    {
+     "at": "have realized",
+     "rect": [
+      2420,
+      6,
+      430,
+      46
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cap",
+   "lines": [
+    "most of us",
+    "using it _wrong_"
+   ]
+  },
+  {
+   "type": "keys",
+   "at": "the volume keys",
+   "keys": "f11 + f12",
+   "cues": [
+    "only",
+    "two"
+   ]
+  },
+  {
+   "type": "cap",
+   "lines": [
+    {
+     "text": "too quiet",
+     "punch": true
+    },
+    {
+     "text": "too loud",
+     "punch": true
+    }
+   ]
+  },
+  {
+   "type": "wall",
+   "at": "finder opens",
+   "src": "assets/img/finder.png",
+   "n": 10,
+   "w": 0.2
+  },
+  {
+   "type": "float",
+   "at": "and the best features",
+   "src": "assets/rec/vorssaint-list.mp4",
+   "from": 5.4,
+   "crop": [
+    671,
+    90,
+    1549,
+    1510
+   ],
+   "cam": [
+    {
+     "at": "best features",
+     "rect": [
+      1140,
+      200,
+      1060,
+      760
+     ]
+    }
+   ],
+   "over": [
+    {
+     "cap": "hidden behind shortcuts",
+     "at": "hidden behind"
+    }
+   ]
+  },
+  {
+   "type": "cap",
+   "lines": [
+    "nobody tells you"
+   ]
+  },
+  {
+   "type": "meme",
+   "at": "so one bad idea",
+   "src": "assets/memes/waiting.mp4"
+  },
+  {
+   "type": "icons",
+   "at": "i found an app",
+   "icons": [
+    "assets/img/vorssaint.png"
+   ]
+  },
+  {
+   "type": "icons",
+   "at": "it's free",
+   "in": "cut",
+   "icons": [
+    "assets/img/thock.png",
+    "assets/img/vorssaint.png",
+    "assets/img/daypad.png"
+   ],
+   "focus": [
+    {
+     "i": 1,
+     "at": 0.45
+    },
+    {
+     "i": 2,
+     "at": "open source"
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "at": "it replaces",
+   "chain": true,
+   "icons": [
+    "assets/img/cleanmymac.png",
+    {
+     "src": "assets/img/daypad.png",
+     "at": "apps"
+    },
+    {
+     "src": "assets/img/finder.png",
+     "at": "paying"
+    }
+   ]
+  },
+  {
+   "type": "float",
+   "at": "first the volume mixer",
+   "bg": "blue-dark",
+   "src": "assets/rec/vorssaint-mixer-panel.mp4",
+   "cam": [
+    {
+     "at": "volume mixer",
+     "rect": [
+      20,
+      20,
+      620,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "type": "float",
+   "at": "on windows this",
+   "bg": "void",
+   "w": 0.5,
+   "in": "cut",
+   "src": "assets/img/windows-desktop.png",
+   "cam": [
+    {
+     "at": 0.02,
+     "d": 1.0,
+     "rect": [
+      40,
+      40,
+      1500,
+      800
+     ],
+     "z": 1.35,
+     "tilt": [
+      4,
+      -12
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cap",
+   "lines": [
+    "on a mac",
+    "no such _option_"
+   ],
+   "bg": "grad"
+  },
+  {
+   "type": "float",
+   "at": "with this app",
+   "bg": "blue-dark",
+   "src": "assets/rec/vorssaint-mixer-panel.mp4",
+   "from": 2,
+   "cam": [
+    {
+     "at": "every app",
+     "rect": [
+      20,
+      560,
+      620,
+      520
+     ]
+    }
+   ],
+   "spot": [
+    {
+     "at": "its own",
+     "rect": [
+      40,
+      890,
+      590,
+      110
+     ]
+    }
+   ]
+  },
+  {
+   "type": "float",
+   "at": "next cut and paste",
+   "src": "assets/rec/vorssaint-finder.mp4",
+   "from": 0,
+   "crop": [
+    678,
+    102,
+    1542,
+    1488
+   ]
+  },
+  {
+   "type": "float",
+   "at": "in finder",
+   "src": "assets/rec/vorssaint-finder.mp4",
+   "from": 6,
+   "crop": [
+    678,
+    102,
+    1542,
+    1488
+   ],
+   "start": "full",
+   "hl": [
+    {
+     "at": 0.1,
+     "rect": [
+      1180,
+      566,
+      330,
+      54
+     ]
+    },
+    {
+     "at": "select a file",
+     "rect": [
+      1168,
+      748,
+      700,
+      60
+     ]
+    }
+   ],
+   "hl_zoom": 2.0,
+   "over": [
+    {
+     "keys": "cmd + x",
+     "at": "and press",
+     "until": "then command"
+    },
+    {
+     "keys": "cmd + v",
+     "at": "then command|+0.15"
+    }
+   ],
+   "cam": []
+  },
+  {
+   "type": "loop",
+   "at": "you cut",
+   "a": "cut",
+   "b": "paste",
+   "b_at": "you paste"
+  }
+ ]
+}

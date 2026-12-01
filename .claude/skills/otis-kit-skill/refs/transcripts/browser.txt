@@ -1,0 +1,42 @@
+[00:00.0] Right now, picking a browser feels like choosing which way you want to suffer.
+[00:03.6] Chrome?
+[00:04.0] Opening four tabs immediately turns your Mac into a jet engine and eats half your RAM.
+[00:09.0] If you used Arc, well, the developers basically abandoned the ship to build some kind of AI And Zen, maybe it's just me, but it feels slow and somehow eats even more
+[00:18.0] RAM than Chrome.
+[00:18.9] Well, after another batch of questionable 3M GitHub downloads, I found a browser named Search.
+[00:23.8] And oh my god, it's so good.
+[00:26.6] Search is a completely free open source browser that only weighs about 10 megabytes, uses around 51 megabytes of RAM on launch, opens so fast, blocks ads in the network
+[00:36.2] layer, and even runs Chrome extensions.
+[00:38.5] When you open it up, you can put your tabs in a vertical sidebar or across the top like a normal browser.
+[00:43.0] And pressing command plus S folds the entire column out of the way so the web page gets 100% of your screen.
+[00:48.8] Move your cursor to the edge and it slides right back out.
+[00:51.7] Or you can make it icons only.
+[00:53.3] Swiping sideways over your tab bar switches between spaces and swipe past the last one to create a new space.
+[00:58.9] You can choose to stay signed into your accounts or start completely fresh.
+[01:02.6] And if you want full separation, it also has profiles just like Chrome.
+[01:06.1] If you're on a website and want to remove some annoying part, just press command plus shift plus H.
+[01:11.4] Don't want this?
+[01:12.1] Boom, it's gone.
+[01:12.9] It just deletes it from existence.
+[01:14.5] And the browser actually remembers what you hide from that website forever.
+[01:18.3] If you delete the wrong thing, command plus Z undoes it right away.
+[01:21.8] Or if you come back days later and need it back, just press command plus shift plus U to show what's hidden on that site and restore it.
+[01:28.8] Just drag any tab straight onto the page to activate split view.
+[01:32.3] You can drag the divider to resize them and even split up to four pages at the same time.
+[01:36.8] Here's a tiny detail I didn't know I needed.
+[01:38.8] If you just hold down the command key, little tab numbers pop up right over your tabs.
+[01:43.0] Just tap the number you want and jump straight to it.
+[01:45.4] If you hate getting flash banged by a bright website at 2:00 a.m., you don't even need an extension.
+[01:49.8] Search has a built-in dark mode.
+[01:51.3] You can toggle it with command plus shift plus D for a specific website.
+[01:55.2] And instead of swiping back 10 times in a row to find a page you were on earlier, if you swipe hold with two fingers on your trackpad, it pops up a list of that tab's
+[02:03.7] history so you can jump straight to the exact page you want.
+[02:06.5] If you want to quickly check a link without cluttering your tab bar, just hold shift and click it to open peek, a floating preview right on top of your current page.
+[02:14.2] Press escape to close it or command plus return if you decide to keep it as a real tab.
+[02:18.4] You also get site shortcuts.
+[02:20.0] Instead of going to YouTube first and then clicking their search bar, you can just type a quick shortcut right into the address bar and search directly inside that
+[02:27.5] website in one step.
+[02:28.7] And if you need to save or share a web page, it has a built-in capture tool that lets you snap a clean screenshot of a specific section or capture the entire page
+[02:37.0] without needing a third-party screenshot app.
+[02:39.1] And if you don't like the default shortcuts, just go into settings and you can remap literally any command in the browser to whatever keys you want.
+[02:46.4] See you.

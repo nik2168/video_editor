@@ -3,7 +3,8 @@
     import sys; sys.path.insert(0, str(ROOT.parents[1] / "kits/story")); from rules import check
     check(S, ROOT)   # S = {section_id: [[cue, type, {opts}], ...]}, ROOT = the video project folder
 
-- every b-roll clip, meme clip, meme still and cutout at most MAX_USES times per video
+- every b-roll clip, meme clip, meme still and cutout ONCE per video (user, 2026-11-19); a repeat that is really
+  necessary must be named in check(..., allow={"broll/x"}) and is then capped at 2
 - never the surprised-Pikachu or the third-world-skeptical-kid meme
 - b-roll must exist, and its CREDITS.md line must not carry an AI-generated / CGI tag (real footage only)
 """
@@ -12,7 +13,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-MAX_USES = 2
+MAX_USES = 1
 BANNED = ("pikachu", "skeptical")
 FAKE = ("ai generated", "3d", "animation", "cartoon", "render", "cgi", "animated")
 
@@ -28,10 +29,10 @@ def uses(S):
     return n
 
 
-def check(S, root, extra_banned=()):
+def check(S, root, extra_banned=(), allow=()):
     root = Path(root)
     n = uses(S)
-    over = {k: v for k, v in n.items() if v > MAX_USES}
+    over = {k: v for k, v in n.items() if v > (2 if k in allow else MAX_USES)}
     assert not over, f"assets used more than {MAX_USES}x: {over}"
     blob = json.dumps(list(S.values()), ensure_ascii=False).lower()
     bad = [b for b in BANNED if b in blob]
@@ -58,8 +59,8 @@ if __name__ == "__main__":  # self-check
         (Path(d) / "assets/broll/a.mp4").write_bytes(b"")
         (Path(d) / "assets/broll/CREDITS.md").write_text("- a.mp4: Mixkit 1 (real footage)\n")
         ok = {"s1": [[0, "blank", {"bv": "a"}], ["x", "blank", {"bv": "a"}]]}
-        assert check(ok, d)["broll/a"] == 2
-        for bad in ({"s1": [[0, "blank", {"bv": "a"}]] * 3},
+        assert check(ok, d, allow={"broll/a"})["broll/a"] == 2
+        for bad in (ok, {"s1": [[0, "blank", {"bv": "a"}]] * 3},
                     {"s1": [[0, "blank", {"co": [{"img": "m/co-surprised-pikachu.png"}]}]]}):
             try:
                 check(bad, d)

@@ -1,0 +1,827 @@
+[
+{
+"text": "i've",
+"start": 0,
+"end": 0.41
+},
+{
+"text": "been",
+"start": 0.41,
+"end": 0.58
+},
+{
+"text": "using",
+"start": 0.58,
+"end": 0.94
+},
+{
+"text": "a",
+"start": 0.94,
+"end": 1.01
+},
+{
+"text": "mac",
+"start": 1.01,
+"end": 1.23
+},
+{
+"text": "for",
+"start": 1.23,
+"end": 1.45
+},
+{
+"text": "a",
+"start": 1.45,
+"end": 1.52
+},
+{
+"text": "few",
+"start": 1.52,
+"end": 1.74
+},
+{
+"text": "months",
+"start": 1.74,
+"end": 2.18
+},
+{
+"text": "now",
+"start": 2.18,
+"end": 2.47
+},
+{
+"text": "and",
+"start": 2.47,
+"end": 2.53
+},
+{
+"text": "i",
+"start": 2.53,
+"end": 2.59
+},
+{
+"text": "have",
+"start": 2.59,
+"end": 2.94
+},
+{
+"text": "realized",
+"start": 2.94,
+"end": 3.52
+},
+{
+"text": "something",
+"start": 3.52,
+"end": 4.056
+},
+{
+"text": "most",
+"start": 4.46,
+"end": 4.665
+},
+{
+"text": "of",
+"start": 4.665,
+"end": 4.87
+},
+{
+"text": "us",
+"start": 4.87,
+"end": 4.94
+},
+{
+"text": "are",
+"start": 4.94,
+"end": 5.12
+},
+{
+"text": "using",
+"start": 5.12,
+"end": 5.42
+},
+{
+"text": "it",
+"start": 5.42,
+"end": 5.54
+},
+{
+"text": "wrong",
+"start": 5.54,
+"end": 6.04
+},
+{
+"text": "the",
+"start": 6.04,
+"end": 6.45
+},
+{
+"text": "volume",
+"start": 6.45,
+"end": 6.67
+},
+{
+"text": "keys",
+"start": 6.67,
+"end": 6.95
+},
+{
+"text": "only",
+"start": 6.95,
+"end": 7.23
+},
+{
+"text": "have",
+"start": 7.23,
+"end": 7.51
+},
+{
+"text": "two",
+"start": 7.51,
+"end": 7.72
+},
+{
+"text": "settings",
+"start": 7.72,
+"end": 7.935
+},
+{
+"text": "too",
+"start": 8.51,
+"end": 8.63
+},
+{
+"text": "quiet",
+"start": 8.63,
+"end": 8.98
+},
+{
+"text": "and",
+"start": 8.98,
+"end": 9.18
+},
+{
+"text": "too",
+"start": 9.18,
+"end": 9.37
+},
+{
+"text": "loud",
+"start": 9.692,
+"end": 10.34
+},
+{
+"text": "finder",
+"start": 10.34,
+"end": 10.4
+},
+{
+"text": "opens",
+"start": 10.4,
+"end": 10.69
+},
+{
+"text": "10",
+"start": 10.69,
+"end": 11.1
+},
+{
+"text": "windows",
+"start": 11.1,
+"end": 11.59
+},
+{
+"text": "to",
+"start": 11.59,
+"end": 11.71
+},
+{
+"text": "do",
+"start": 11.71,
+"end": 11.84
+},
+{
+"text": "one",
+"start": 11.84,
+"end": 12.04
+},
+{
+"text": "job",
+"start": 12.04,
+"end": 12.264
+},
+{
+"text": "and",
+"start": 12.5,
+"end": 12.67
+},
+{
+"text": "the",
+"start": 12.67,
+"end": 12.91
+},
+{
+"text": "best",
+"start": 12.91,
+"end": 13.07
+},
+{
+"text": "features",
+"start": 13.07,
+"end": 13.53
+},
+{
+"text": "are",
+"start": 13.53,
+"end": 13.7
+},
+{
+"text": "hidden",
+"start": 13.7,
+"end": 14.04
+},
+{
+"text": "behind",
+"start": 14.04,
+"end": 14.38
+},
+{
+"text": "shortcuts",
+"start": 14.38,
+"end": 14.97
+},
+{
+"text": "that",
+"start": 14.97,
+"end": 15.13
+},
+{
+"text": "nobody",
+"start": 15.13,
+"end": 15.46
+},
+{
+"text": "tells",
+"start": 15.46,
+"end": 15.76
+},
+{
+"text": "you",
+"start": 15.76,
+"end": 15.92
+},
+{
+"text": "about",
+"start": 15.92,
+"end": 16.46
+},
+{
+"text": "so",
+"start": 16.46,
+"end": 16.87
+},
+{
+"text": "one",
+"start": 16.87,
+"end": 17.06
+},
+{
+"text": "bad",
+"start": 17.06,
+"end": 17.42
+},
+{
+"text": "idea",
+"start": 17.42,
+"end": 17.91
+},
+{
+"text": "later",
+"start": 17.91,
+"end": 18.511
+},
+{
+"text": "i",
+"start": 18.52,
+"end": 18.64
+},
+{
+"text": "found",
+"start": 18.64,
+"end": 19.28
+},
+{
+"text": "an",
+"start": 19.28,
+"end": 19.49
+},
+{
+"text": "app",
+"start": 19.49,
+"end": 20.26
+},
+{
+"text": "it's",
+"start": 20.26,
+"end": 20.67
+},
+{
+"text": "free",
+"start": 20.67,
+"end": 20.91
+},
+{
+"text": "it's",
+"start": 20.91,
+"end": 21.17
+},
+{
+"text": "open",
+"start": 21.17,
+"end": 21.43
+},
+{
+"text": "source",
+"start": 21.43,
+"end": 21.91
+},
+{
+"text": "and",
+"start": 21.91,
+"end": 22.03
+},
+{
+"text": "it",
+"start": 22.03,
+"end": 22.16
+},
+{
+"text": "replaces",
+"start": 22.16,
+"end": 22.35
+},
+{
+"text": "five",
+"start": 22.35,
+"end": 22.89
+},
+{
+"text": "apps",
+"start": 22.89,
+"end": 23.15
+},
+{
+"text": "i",
+"start": 23.15,
+"end": 23.21
+},
+{
+"text": "was",
+"start": 23.21,
+"end": 23.4
+},
+{
+"text": "paying",
+"start": 23.4,
+"end": 23.956
+},
+{
+"text": "for",
+"start": 24.048,
+"end": 24.3
+},
+{
+"text": "first",
+"start": 24.3,
+"end": 24.7
+},
+{
+"text": "the",
+"start": 24.7,
+"end": 24.76
+},
+{
+"text": "volume",
+"start": 24.76,
+"end": 25.11
+},
+{
+"text": "mixer",
+"start": 25.11,
+"end": 25.4
+},
+{
+"text": "on",
+"start": 25.4,
+"end": 25.51
+},
+{
+"text": "windows",
+"start": 25.51,
+"end": 26.03
+},
+{
+"text": "this",
+"start": 26.03,
+"end": 26.32
+},
+{
+"text": "is",
+"start": 26.32,
+"end": 26.38
+},
+{
+"text": "one",
+"start": 26.38,
+"end": 26.54
+},
+{
+"text": "click",
+"start": 26.54,
+"end": 27.06
+},
+{
+"text": "on",
+"start": 27.06,
+"end": 27.19
+},
+{
+"text": "a",
+"start": 27.19,
+"end": 27.25
+},
+{
+"text": "mac",
+"start": 27.25,
+"end": 27.47
+},
+{
+"text": "there",
+"start": 27.47,
+"end": 27.78
+},
+{
+"text": "is",
+"start": 27.78,
+"end": 27.91
+},
+{
+"text": "no",
+"start": 27.91,
+"end": 28.04
+},
+{
+"text": "such",
+"start": 28.04,
+"end": 28.3
+},
+{
+"text": "option",
+"start": 28.3,
+"end": 28.538
+},
+{
+"text": "with",
+"start": 28.94,
+"end": 29.34
+},
+{
+"text": "this",
+"start": 29.34,
+"end": 29.4
+},
+{
+"text": "app",
+"start": 29.4,
+"end": 29.62
+},
+{
+"text": "every",
+"start": 29.62,
+"end": 29.89
+},
+{
+"text": "app",
+"start": 29.89,
+"end": 30.05
+},
+{
+"text": "gets",
+"start": 30.05,
+"end": 30.35
+},
+{
+"text": "its",
+"start": 30.35,
+"end": 30.42
+},
+{
+"text": "own",
+"start": 30.42,
+"end": 30.59
+},
+{
+"text": "slider",
+"start": 30.59,
+"end": 31.39
+},
+{
+"text": "next",
+"start": 31.39,
+"end": 31.53
+},
+{
+"text": "cut",
+"start": 31.53,
+"end": 31.72
+},
+{
+"text": "and",
+"start": 31.72,
+"end": 31.92
+},
+{
+"text": "paste",
+"start": 31.92,
+"end": 32.26
+},
+{
+"text": "in",
+"start": 32.26,
+"end": 32.39
+},
+{
+"text": "finder",
+"start": 32.39,
+"end": 33.06
+},
+{
+"text": "turn",
+"start": 33.06,
+"end": 33.46
+},
+{
+"text": "it",
+"start": 33.46,
+"end": 33.52
+},
+{
+"text": "on",
+"start": 33.52,
+"end": 33.75
+},
+{
+"text": "select",
+"start": 33.75,
+"end": 34.16
+},
+{
+"text": "a",
+"start": 34.16,
+"end": 34.23
+},
+{
+"text": "file",
+"start": 34.23,
+"end": 34.51
+},
+{
+"text": "and",
+"start": 34.51,
+"end": 34.72
+},
+{
+"text": "press",
+"start": 34.72,
+"end": 35.08
+},
+{
+"text": "command",
+"start": 35.08,
+"end": 35.54
+},
+{
+"text": "x",
+"start": 35.54,
+"end": 35.74
+},
+{
+"text": "then",
+"start": 35.74,
+"end": 36.02
+},
+{
+"text": "command",
+"start": 36.02,
+"end": 36.5
+},
+{
+"text": "v",
+"start": 36.5,
+"end": 36.593
+},
+{
+"text": "you",
+"start": 36.893,
+"end": 37.18
+},
+{
+"text": "cut",
+"start": 37.18,
+"end": 37.29
+},
+{
+"text": "you",
+"start": 37.29,
+"end": 37.46
+},
+{
+"text": "paste",
+"start": 37.46,
+"end": 37.75
+},
+{
+"text": "and",
+"start": 37.75,
+"end": 37.92
+},
+{
+"text": "you",
+"start": 37.92,
+"end": 38.09
+},
+{
+"text": "repeat",
+"start": 38.09,
+"end": 38.68
+},
+{
+"text": "this",
+"start": 38.68,
+"end": 39.09
+},
+{
+"text": "got",
+"start": 39.09,
+"end": 39.17
+},
+{
+"text": "long",
+"start": 39.17,
+"end": 39.68
+},
+{
+"text": "so",
+"start": 39.68,
+"end": 40.01
+},
+{
+"text": "here's",
+"start": 40.01,
+"end": 40.12
+},
+{
+"text": "the",
+"start": 40.12,
+"end": 40.28
+},
+{
+"text": "rest",
+"start": 40.28,
+"end": 40.68
+},
+{
+"text": "fast",
+"start": 40.68,
+"end": 40.885
+},
+{
+"text": "it",
+"start": 40.885,
+"end": 41.09
+},
+{
+"text": "keeps",
+"start": 41.09,
+"end": 41.28
+},
+{
+"text": "your",
+"start": 41.28,
+"end": 41.5
+},
+{
+"text": "mac",
+"start": 41.5,
+"end": 41.66
+},
+{
+"text": "awake",
+"start": 41.66,
+"end": 42.09
+},
+{
+"text": "it",
+"start": 42.09,
+"end": 42.15
+},
+{
+"text": "reads",
+"start": 42.15,
+"end": 42.42
+},
+{
+"text": "text",
+"start": 42.42,
+"end": 42.7
+},
+{
+"text": "off",
+"start": 42.7,
+"end": 42.8
+},
+{
+"text": "the",
+"start": 42.8,
+"end": 42.96
+},
+{
+"text": "screen",
+"start": 42.96,
+"end": 43.065
+},
+{
+"text": "and",
+"start": 43.388,
+"end": 43.52
+},
+{
+"text": "it",
+"start": 43.52,
+"end": 43.64
+},
+{
+"text": "lists",
+"start": 43.64,
+"end": 43.93
+},
+{
+"text": "every",
+"start": 43.93,
+"end": 44.22
+},
+{
+"text": "app",
+"start": 44.22,
+"end": 44.28
+},
+{
+"text": "you",
+"start": 44.28,
+"end": 44.6
+},
+{
+"text": "can",
+"start": 44.6,
+"end": 45.01
+},
+{
+"text": "finally",
+"start": 45.01,
+"end": 45.27
+},
+{
+"text": "delete",
+"start": 45.27,
+"end": 45.9
+},
+{
+"text": "that's",
+"start": 45.9,
+"end": 46.3
+},
+{
+"text": "the",
+"start": 46.3,
+"end": 46.36
+},
+{
+"text": "whole",
+"start": 46.36,
+"end": 46.59
+},
+{
+"text": "kit",
+"start": 46.59,
+"end": 47.3
+},
+{
+"text": "okay",
+"start": 47.3,
+"end": 47.63
+},
+{
+"text": "bye",
+"start": 47.63,
+"end": 48.092
+}
+]

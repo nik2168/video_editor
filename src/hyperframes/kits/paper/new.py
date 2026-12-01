@@ -29,7 +29,7 @@ pv = "hyperframes@0.8.212"
 (P / "package.json").write_text(json.dumps({"name": a.slug, "private": True, "type": "module", "scripts": {
     "dev": f"npx --yes {pv} preview", "check": f"npx --yes {pv} check", "render": f"npx --yes {pv} render"}}, indent=2))
 (P / "meta.json").write_text(json.dumps({"id": a.slug, "name": a.slug}))
-for f in ("tinos-latin-700-normal.woff2", "fraunces-latin-wght-normal.woff2", "dm-sans-latin-500-normal.woff2", "dm-sans-latin-700-normal.woff2", "antonio-latin-700-normal.woff2"):
+for f in ("tinos-latin-700-normal.woff2", "fraunces-latin-wght-normal.woff2", "dm-sans-latin-500-normal.woff2", "dm-sans-latin-700-normal.woff2", "antonio-latin-700-normal.woff2", "jetbrains-mono-latin-400-normal.woff2", "jetbrains-mono-latin-700-normal.woff2"):
     shutil.copy(REPO / "src/assets/fonts" / f, P / "assets/fonts" / f)
 cfg = {"title": a.title or a.slug, "aspect": a.aspect, "voice": None if a.demo else "assets/voice/vo.wav", "lead": 0.05, "tail": 0.8,
        "badge": {"name": a.badge, "img": None}, "accent": "#6d70f6", "musicVolume": 0.25}

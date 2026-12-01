@@ -1,0 +1,116 @@
+{
+ "title": "Stage: float, push-in, spotlight, keycaps, blur caption, tilt",
+ "dur": 20.0,
+ "shots": [
+  {
+   "type": "float",
+   "at": 0,
+   "src": "assets/rec/vorssaint-finder.mp4",
+   "from": 0,
+   "crop": [
+    678,
+    102,
+    1542,
+    1488
+   ]
+  },
+  {
+   "type": "float",
+   "at": 3.4,
+   "in": "cut",
+   "src": "assets/rec/vorssaint-finder.mp4",
+   "from": 6,
+   "crop": [
+    678,
+    102,
+    1542,
+    1488
+   ],
+   "cam": [
+    {
+     "at": 0.3,
+     "rect": [
+      1118,
+      222,
+      1090,
+      740
+     ]
+    },
+    {
+     "at": 3.7,
+     "rect": "full"
+    }
+   ],
+   "spot": [
+    {
+     "at": 1.3,
+     "rect": [
+      1135,
+      240,
+      1055,
+      82
+     ],
+     "until": 2.6
+    },
+    {
+     "at": 2.6,
+     "rect": [
+      1138,
+      825,
+      1040,
+      64
+     ],
+     "until": 3.6
+    }
+   ]
+  },
+  {
+   "type": "float",
+   "at": 8.0,
+   "bg": "stage-dark",
+   "src": "assets/rec/vorssaint-mixer-panel.mp4",
+   "over": [
+    {
+     "keys": "cmd + shift + h",
+     "at": 2.0,
+     "until": 4.2
+    }
+   ]
+  },
+  {
+   "type": "cap",
+   "at": 13.2,
+   "every": 1.2,
+   "bg": "blur",
+   "src": "assets/rec/vorssaint-mouse.mp4",
+   "from": 4,
+   "lines": [
+    "one small thing",
+    "nobody tells you"
+   ]
+  },
+  {
+   "type": "float",
+   "at": 15.7,
+   "w": 0.74,
+   "src": "assets/rec/tendedero-text.mp4",
+   "from": 5,
+   "cam": [
+    {
+     "at": 0.0,
+     "d": 0.01,
+     "rect": "full",
+     "tilt": [
+      8,
+      -18
+     ]
+    },
+    {
+     "at": 0.7,
+     "d": 1.2,
+     "rect": "full"
+    }
+   ]
+  }
+ ]
+}

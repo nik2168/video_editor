@@ -16,7 +16,7 @@ import difflib, json, re, statistics, subprocess, sys
 from pathlib import Path
 
 P = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else ".").resolve()
-CFG = json.loads(next(f for f in (P / "build/em.json", P / "build/paper.json") if f.exists()).read_text())  # paper kit reuses this
+CFG = json.loads(next(f for f in (P / "build/em.json", P / "build/paper.json", P / "build/otis.json") if f.exists()).read_text())  # paper kit reuses this
 VOICE = P / CFG.get("voice", "assets/voice/vo.wav")
 
 if "--probe" in sys.argv:

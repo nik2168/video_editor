@@ -1,0 +1,254 @@
+{
+ "title": "Every pattern, narrated",
+ "shots": [
+  {
+   "type": "float",
+   "at": 0,
+   "w": 0.74,
+   "src": "assets/rec/tendedero-text.mp4",
+   "from": 5,
+   "cam": [
+    {
+     "at": 0.0,
+     "d": 0.01,
+     "rect": "full",
+     "tilt": [
+      8,
+      -18
+     ]
+    },
+    {
+     "at": 0.5,
+     "d": 1.4,
+     "rect": "full"
+    }
+   ]
+  },
+  {
+   "type": "cap",
+   "lines": [
+    "i have realized",
+    "something"
+   ]
+  },
+  {
+   "type": "cap",
+   "lines": [
+    "most of us",
+    "using it *wrong*"
+   ]
+  },
+  {
+   "type": "keys",
+   "at": "the volume keys",
+   "keys": "f11 + f12"
+  },
+  {
+   "type": "cap",
+   "lines": [
+    "too quiet",
+    "too *loud*"
+   ]
+  },
+  {
+   "type": "wall",
+   "at": "finder opens",
+   "src": "assets/img/finder.png",
+   "n": 10,
+   "w": 0.2
+  },
+  {
+   "type": "cap",
+   "bg": "blur",
+   "src": "assets/rec/vorssaint-mouse.mp4",
+   "from": 4,
+   "lines": [
+    "best features",
+    "hidden",
+    "nobody tells you"
+   ]
+  },
+  {
+   "type": "meme",
+   "at": "so one bad idea",
+   "src": "assets/memes/waiting.mp4"
+  },
+  {
+   "type": "mascot",
+   "at": "i found an app",
+   "move": "tilt",
+   "text": "found an app"
+  },
+  {
+   "type": "icons",
+   "at": "it's free",
+   "bg": "grad",
+   "hero": "assets/img/vorssaint.png",
+   "icons": [
+    "assets/img/finder.png",
+    "assets/img/thock.png",
+    "assets/img/daypad.png",
+    "assets/img/tendedero.png",
+    "assets/img/cleanmymac.png"
+   ]
+  },
+  {
+   "type": "float",
+   "at": "first the volume mixer",
+   "bg": "stage-dark",
+   "src": "assets/rec/vorssaint-mixer-panel.mp4"
+  },
+  {
+   "type": "float",
+   "at": "on windows this",
+   "bg": "void",
+   "w": 0.62,
+   "src": "assets/img/windows-desktop.png"
+  },
+  {
+   "type": "cap",
+   "lines": [
+    "on a mac",
+    "no such option"
+   ]
+  },
+  {
+   "type": "float",
+   "at": "with this app",
+   "in": "cut",
+   "bg": "stage-dark",
+   "src": "assets/rec/vorssaint-mixer-panel.mp4",
+   "from": 2,
+   "spot": [
+    {
+     "at": "every app gets",
+     "rect": [
+      40,
+      905,
+      590,
+      100
+     ]
+    }
+   ]
+  },
+  {
+   "type": "float",
+   "at": "next cut and paste",
+   "src": "assets/rec/vorssaint-finder.mp4",
+   "from": 0,
+   "crop": [
+    678,
+    102,
+    1542,
+    1488
+   ]
+  },
+  {
+   "type": "float",
+   "at": "turn it on",
+   "in": "cut",
+   "src": "assets/rec/vorssaint-finder.mp4",
+   "from": 6,
+   "crop": [
+    678,
+    102,
+    1542,
+    1488
+   ],
+   "cam": [
+    {
+     "at": 0.15,
+     "rect": [
+      1118,
+      222,
+      1090,
+      740
+     ]
+    }
+   ],
+   "spot": [
+    {
+     "at": "turn it on|+0.5",
+     "rect": [
+      1135,
+      240,
+      1055,
+      82
+     ],
+     "until": "and press"
+    }
+   ],
+   "over": [
+    {
+     "keys": "cmd + x",
+     "at": "command x",
+     "until": "then command|+0.2"
+    }
+   ]
+  },
+  {
+   "type": "keys",
+   "at": "then command|+0.3",
+   "keys": "cmd + v"
+  },
+  {
+   "type": "loop",
+   "at": "you cut",
+   "a": "cut",
+   "b": "paste",
+   "b_at": "you paste"
+  },
+  {
+   "type": "cap",
+   "lines": [
+    "this got long",
+    {
+     "text": "the rest *fast*",
+     "at": "so here's"
+    }
+   ]
+  },
+  {
+   "type": "float",
+   "at": "it keeps your mac",
+   "src": "assets/rec/vorssaint-awake.mp4",
+   "from": 12,
+   "crop": [
+    1676,
+    60,
+    680,
+    830
+   ]
+  },
+  {
+   "type": "float",
+   "at": "it reads text",
+   "src": "assets/rec/vorssaint-ocr.mp4",
+   "from": 17.4,
+   "crop": [
+    416,
+    185,
+    1984,
+    1330
+   ]
+  },
+  {
+   "type": "float",
+   "at": "and it lists",
+   "src": "assets/rec/vorssaint-list.mp4",
+   "from": 5,
+   "crop": [
+    671,
+    90,
+    1549,
+    1510
+   ]
+  },
+  {
+   "type": "mascot",
+   "at": "that's the whole kit",
+   "move": "nod",
+   "text": "okay bye"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+/* otis kit look. Four stages: stage (our wallpaper, light/dark), void, grad, blur (a blurred recording). 1920x1080 only. */
+@font-face { font-family: "OT"; src: url("assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "OT"; src: url("assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+.ot { --paper: #ebe2d9; --ink: #141210; --void: #050505; --blue: #478eee; --white: #f6f2ec;
+  position: absolute; inset: 0; overflow: hidden; font-family: "OT", sans-serif; font-weight: 700; color: var(--white); background: var(--void); }
+.ot .shot { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+.ot .fg { position: absolute; inset: 0; overflow: hidden; z-index: 3; pointer-events: none; }
+.ot .bg-void { background: var(--void); }
+.ot .bg-grad { background: radial-gradient(1300px 800px at 12% 0%, #1f4f9c 0%, transparent 62%), radial-gradient(1200px 760px at 96% 108%, #3b2a78 0%, transparent 60%), #0b1220; }
+.ot .bg-stage { background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath fill='%23d7dbe4' d='M0 760C320 660 620 820 960 740s660-120 960-20v360H0z'/%3E%3Cpath fill='%23b4c9ec' d='M0 850c300-90 560 50 900-20s700-110 1020-10v260H0z'/%3E%3Cpath fill='%2382adee' d='M0 930c340-70 640 40 980-10s640-80 940-10v170H0z'/%3E%3Cpath fill='%23478eee' d='M0 1010c360-50 700 30 1000 0s620-50 920-10v80H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.ot .bg-stage.dark { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath fill='%23161d29' d='M0 760C320 660 620 820 960 740s660-120 960-20v360H0z'/%3E%3Cpath fill='%231a2a47' d='M0 850c300-90 560 50 900-20s700-110 1020-10v260H0z'/%3E%3Cpath fill='%231f3d70' d='M0 930c340-70 640 40 980-10s640-80 940-10v170H0z'/%3E%3Cpath fill='%232a5cab' d='M0 1010c360-50 700 30 1000 0s620-50 920-10v80H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+/* media: recordings and stills are siblings of their shot (a timed <video> cannot sit in a timed parent) */
+.ot .media { position: absolute; z-index: 2; object-fit: fill; }
+.ot .winshadow { position: absolute; border-radius: 22px; box-shadow: 0 50px 110px rgba(20, 14, 8, .38), 0 8px 24px rgba(20, 14, 8, .22); }
+.ot .media.blurbg { object-fit: cover; filter: blur(44px) brightness(.42) saturate(1.2); transform: scale(1.12); }
+.ot .media.meme { border-radius: 16px; object-fit: cover; }
+/* captions (measured on the refs): cap height 5% of the frame, white, lowercase, one line of 3-6 words; each word rises out of its own mask */
+.ot .capw { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.ot .cap { font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif; font-size: 96px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .25em; max-width: 1720px; letter-spacing: -.022em; line-height: 1.12; text-transform: lowercase; }
+.ot .cap .w { display: inline-block; clip-path: inset(-1em -1em 0 -1em); padding: .34em .06em .22em; margin: -.34em -.06em -.22em; }   /* the mask only cuts below the line, so a glow is not cut square */
+.ot .cap .wi { display: inline-block; will-change: transform; transform-origin: 50% 100%; }
+.ot .cap b { font-weight: 700; }   /* refs: captions are white only; the leaned-on word is <i> (thin, glowing) */
+.ot .cap i { font-style: normal; font-weight: 500; text-shadow: 0 0 22px rgba(246, 242, 236, .7); }   /* the glow sits outside the mask, or the mask cuts it square */
+.ot .cap img { height: 1.05em; vertical-align: -.2em; border-radius: .22em; }
+.ot .cap.keep { text-transform: none; }
+/* spotlight: same box as the window, dims everything but one rect */
+.ot .spot { position: absolute; overflow: hidden; border-radius: 22px; opacity: 0; }
+.ot .spot .hole { position: absolute; border-radius: 12px; box-shadow: 0 0 0 4000px rgba(6, 6, 6, .74); }
+/* keycaps */
+.ot .keys { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 30px; }
+.ot .key { min-width: 150px; height: 150px; padding: 0 34px; box-sizing: border-box; border-radius: 34px; background: #1a1918; border: 2px solid rgba(246, 242, 236, .16);
+  box-shadow: 0 14px 0 #060606, 0 34px 60px rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; font-size: 66px; color: var(--white); position: relative; }
+.ot .key .ring { position: absolute; inset: -2px; border-radius: 34px; border: 3px solid var(--blue); box-shadow: 0 0 0 7px rgba(71, 142, 238, .25); opacity: 0; }
+.ot .keys .plus { font-size: 54px; opacity: .45; }
+/* icons */
+.ot .icons { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 70px; }
+.ot .icons .ic { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.ot .icons img { width: 250px; height: 250px; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .5)); }
+.ot .icons.one img { width: 340px; height: 340px; } .ot .icons.one span { font-size: 76px; } .ot .icons.one small { font-size: 48px; }
+.ot .icons.sm { gap: 56px; } .ot .icons.sm img { width: 220px; height: 220px; }
+.ot .icons span { font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif; font-size: 56px; letter-spacing: -.02em; text-transform: lowercase; white-space: nowrap; }
+.ot .icons small { font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif; font-size: 40px; font-weight: 500; opacity: .6; margin-top: -18px; text-transform: lowercase; white-space: nowrap; }
+.ot .spot.hl .hole { border-radius: 16px; box-shadow: 0 0 46px 8px rgba(255, 255, 255, .55), 0 0 0 4000px rgba(28, 28, 28, .66); }
+.ot .capw.under { align-items: flex-start; padding-top: 850px; box-sizing: border-box; } .ot .capw.under .cap { font-size: 64px; }
+.ot .bg-paper { background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath fill='%23e3d8cd' d='M0 760C320 660 620 820 960 740s660-120 960-20v360H0z'/%3E%3Cpath fill='%23d9ccbe' d='M0 850c300-90 560 50 900-20s700-110 1020-10v260H0z'/%3E%3Cpath fill='%23cdbdac' d='M0 930c340-70 640 40 980-10s640-80 940-10v170H0z'/%3E%3Cpath fill='%23bfac98' d='M0 1010c360-50 700 30 1000 0s620-50 920-10v80H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.ot .orbit { position: absolute; left: 960px; top: 540px; width: 0; height: 0; }
+.ot .orbit .sat { position: absolute; left: 0; top: 0; width: 164px; height: 164px; margin: -82px; }
+.ot .orbit .sat img { width: 100%; height: 100%; filter: blur(0px) drop-shadow(0px 18px 24px rgba(0, 0, 0, .5)); }
+.ot .orbit .hero { position: absolute; left: 0; top: 0; width: 330px; height: 330px; margin: -165px; z-index: 2; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)); }
+/* mascot: the melting O */
+.ot .mascot { position: absolute; left: 960px; top: 540px; width: 320px; height: 320px; margin: -160px; transform-origin: 50% 30%; }
+.ot .mascot.withcap { top: 380px; width: 240px; height: 240px; margin: -120px; }
+.ot .capw.low { align-items: flex-start; padding-top: 610px; box-sizing: border-box; }
+/* wall + loop */
+.ot .wall img { position: absolute; border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.ot .loop { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 250px; }
+.ot .loop .cap { font-size: 120px; }
+.ot .loop svg { position: absolute; left: 660px; top: 370px; width: 600px; height: 340px; overflow: visible; }
+.ot .loop path { fill: none; stroke: var(--white); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.ot .media.full { object-fit: cover; transform-origin: 50% 50%; }
+.ot .specs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; display: grid; gap: 44px 96px; align-items: center; white-space: nowrap;
+  font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif; font-size: 100px; letter-spacing: -.025em; }
+.ot .specs .col { position: absolute; inset: -34px -48px; border-radius: 36px; background: rgba(71, 142, 238, .14); border: 2px solid rgba(71, 142, 238, .5); opacity: 0; }
+.ot .specs .h { font-size: 54px; font-weight: 500; opacity: .62; text-transform: lowercase; }
+.ot .specs .h.hi { opacity: 1; color: var(--blue); font-weight: 700; }
+.ot .specs .l { font-size: 54px; font-weight: 500; opacity: .62; text-transform: lowercase; }
+.ot .specs .v.hi { color: var(--blue); }
+.ot .specs .w { display: inline-block; overflow: hidden; padding: .3em .06em .2em; margin: -.3em -.06em -.2em; position: relative; vertical-align: baseline; }
+.ot .specs .wi { display: inline-block; transform-origin: 50% 100%; }
+.ot .specs .was { margin-right: .3em; }
+.ot .specs .x { position: absolute; left: 0; right: 0; top: 52%; height: 9px; border-radius: 5px; background: #ff5a4e; transform: scaleX(0); transform-origin: 0 50%; }
+.ot .specs .nw { color: var(--blue); }
+.ot .bars { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1500px; display: flex; flex-direction: column; gap: 44px;
+  font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif; }
+.ot .bars .bt { font-size: 48px; font-weight: 500; opacity: .62; text-transform: lowercase; margin-bottom: 6px; }
+.ot .bars .row { display: grid; grid-template-columns: 300px 1fr 330px; align-items: center; gap: 36px; }
+.ot .bars .lb { font-size: 58px; font-weight: 500; opacity: .7; text-transform: lowercase; text-align: right; }
+.ot .bars .tr { height: 92px; }
+.ot .bars .fill { height: 100%; border-radius: 22px; background: rgba(246, 242, 236, .28); transform-origin: 0 50%; }
+.ot .bars .num { font-size: 96px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ot .bars .num small { font-size: .5em; font-weight: 500; opacity: .6; margin-left: .25em; }
+.ot .bars .row.hi .fill { background: var(--blue); box-shadow: 0 0 60px rgba(71, 142, 238, .45); }
+.ot .bars .row.hi .lb, .ot .bars .row.hi .num { color: var(--blue); opacity: 1; }
+.ot .chip { position: absolute; left: 960px; top: 500px; width: 0; height: 0; }
+.ot .chip .pkg { position: absolute; left: -330px; top: -330px; width: 660px; height: 660px; border-radius: 64px; border: 4px solid rgba(246, 242, 236, .55);
+  background: linear-gradient(145deg, #1b1d22, #0d0e11); box-shadow: 0 40px 120px rgba(0, 0, 0, .6), 0 0 90px rgba(71, 142, 238, .22); }
+.ot .chip .pkg .nm { position: absolute; left: 34px; top: -96px; font-size: 72px; letter-spacing: -.02em; }
+.ot .chip .part { position: absolute; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif;
+  font-size: 60px; text-transform: lowercase; background: #22252c; border: 2px solid rgba(246, 242, 236, .18); box-shadow: 0 20px 40px rgba(0, 0, 0, .5); }
+.ot .chip .part.p2 { background: var(--blue); border-color: transparent; }
+.ot .chipcap { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif; font-size: 72px; text-transform: lowercase; opacity: 0; }
+/* ================= v2: measured on the references (refs/MOTION.md) ================= */
+.ot .stagebg { position: absolute; inset: 0; }
+.ot.v2 .bg-stage { filter: grayscale(1); }   /* no blue in the video (user, 2026-11-22) */
+.ot .spot.v2 { inset: 0; overflow: visible; border-radius: 0; }
+.ot .spot.v2 .hole { border-radius: 34px; box-shadow: 0 0 0 4000px rgba(5, 5, 5, .77), inset 0 0 34px 17px rgba(5, 5, 5, .77); }   /* feathered: the dim fades in over ~40 px */
+.ot .spot.v2.hl .hole { background: rgba(255, 255, 255, .1); }
+.ot .veil { position: absolute; inset: 0; opacity: 0; backdrop-filter: blur(0px) brightness(1); }
+/* keycaps: 9% of the frame wide, dark glass, a white face fades in over each on its word */
+.ot .keys.v2 { gap: 38px; }
+.ot .keys.v2 .key { min-width: 174px; height: 174px; padding: 0 30px; border-radius: 36px; background: rgba(40, 42, 48, .62); border: 2px solid rgba(255, 255, 255, .24); box-shadow: 0 18px 40px rgba(0, 0, 0, .28); font-size: 78px; font-weight: 500; font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif; }
+.ot .keys.v2 .lit { position: absolute; inset: -2px; border-radius: 36px; background: #fbfbfb; color: #1b1b1d; display: flex; align-items: center; justify-content: center; opacity: 0; }
+.ot .icons.big { gap: 250px; } .ot .icons.big img { width: 330px; height: 330px; }
+.ot .chain { position: absolute; left: 960px; top: 540px; width: 0; height: 0; } .ot .chain img { position: absolute; object-fit: contain; }
+/* a plain laptop for "device": "mac" */
+.ot .dev-lid, .ot .dev-base, .ot .dev-lip, .ot .dev-notch { position: absolute; }
+.ot .dev-lid { background: #070708; border-radius: 30px 30px 8px 8px; box-shadow: 0 0 0 3px #2c2d30; }
+.ot .dev-base { background: linear-gradient(#aab2bd, #6d7683 22%, #39404a 70%, #1c2026); border-radius: 5px 5px 24px 24px; }
+.ot .dev-lip { background: #59616c; border-radius: 0 0 14px 14px; }
+.ot .dev-notch { background: #070708; border-radius: 0 0 12px 12px; }
+.ot .bg-blue { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1920 1080%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22f%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23e6f1ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d6e8ff%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22g0%22 cx=%22960%22 cy=%221712%22 r=%221236%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%23a9cffb%22/%3E%3Cstop offset=%221%22 stop-color=%22%23bcdaff%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g1%22 cx=%22960%22 cy=%221712%22 r=%221148%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%2386b9f8%22/%3E%3Cstop offset=%221%22 stop-color=%22%239dc8fc%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g2%22 cx=%22960%22 cy=%221712%22 r=%221060%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%23629ff3%22/%3E%3Cstop offset=%221%22 stop-color=%22%237bb1f8%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g3%22 cx=%22960%22 cy=%221712%22 r=%22972%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%234386ea%22/%3E%3Cstop offset=%221%22 stop-color=%22%235a98f1%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g4%22 cx=%22960%22 cy=%221712%22 r=%22884%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%232a6cdc%22/%3E%3Cstop offset=%221%22 stop-color=%22%233e7ee8%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g5%22 cx=%22960%22 cy=%221712%22 r=%22796%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%231854c4%22/%3E%3Cstop offset=%221%22 stop-color=%22%232866d6%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g6%22 cx=%22960%22 cy=%221712%22 r=%22708%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%230c3fa2%22/%3E%3Cstop offset=%221%22 stop-color=%22%231850ba%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x=%220%22 y=%220%22 width=%221920%22 height=%221080%22 fill=%22url(%23f)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%221236%22 fill=%22url(%23g0)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%221148%22 fill=%22url(%23g1)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%221060%22 fill=%22url(%23g2)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%22972%22 fill=%22url(%23g3)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%22884%22 fill=%22url(%23g4)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%22796%22 fill=%22url(%23g5)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%22708%22 fill=%22url(%23g6)%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.ot .bg-blue.dark { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1920 1080%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22f%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2303060d%22/%3E%3Cstop offset=%221%22 stop-color=%22%23050b18%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22g0%22 cx=%22960%22 cy=%221712%22 r=%221236%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%23071226%22/%3E%3Cstop offset=%221%22 stop-color=%22%230a1932%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g1%22 cx=%22960%22 cy=%221712%22 r=%221148%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%2309182f%22/%3E%3Cstop offset=%221%22 stop-color=%22%230d2142%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g2%22 cx=%22960%22 cy=%221712%22 r=%221060%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%230b1f40%22/%3E%3Cstop offset=%221%22 stop-color=%22%23112c57%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g3%22 cx=%22960%22 cy=%221712%22 r=%22972%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%230e2850%22/%3E%3Cstop offset=%221%22 stop-color=%22%2315376c%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g4%22 cx=%22960%22 cy=%221712%22 r=%22884%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%23113262%22/%3E%3Cstop offset=%221%22 stop-color=%22%231a4384%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g5%22 cx=%22960%22 cy=%221712%22 r=%22796%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%23153d78%22/%3E%3Cstop offset=%221%22 stop-color=%22%2320509c%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g6%22 cx=%22960%22 cy=%221712%22 r=%22708%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%22.86%22 stop-color=%22%2319498f%22/%3E%3Cstop offset=%221%22 stop-color=%22%23265eb5%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x=%220%22 y=%220%22 width=%221920%22 height=%221080%22 fill=%22url(%23f)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%221236%22 fill=%22url(%23g0)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%221148%22 fill=%22url(%23g1)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%221060%22 fill=%22url(%23g2)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%22972%22 fill=%22url(%23g3)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%22884%22 fill=%22url(%23g4)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%22796%22 fill=%22url(%23g5)%22/%3E%3Ccircle cx=%22960%22 cy=%221712%22 r=%22708%22 fill=%22url(%23g6)%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.ot.v2 { --white: #fff; }
+.ot.v2 .cap { font-size: 104px; }
+.ot.v2 .cap.punch { font-size: 165px; } .ot.v2 .cap.punch.one { font-size: 200px; }
+.ot.v2 .cap .w.soft, .ot.v2 .cap .w.glow { clip-path: none; }
+/* the leaned-on word: bold serif italic with a soft halo (user 2026-11-23: the reference's hairline expanded face "looks so odd") */
+.ot.v2 .cap i { font-family: "OTX", ui-serif, Georgia, serif; font-style: italic; font-weight: 800; font-size: 1.08em; letter-spacing: -.015em; color: #fff;
+  text-shadow: 0 0 22px rgba(255, 255, 255, .38), 0 0 60px rgba(235, 245, 255, .34), 0 0 110px rgba(225, 238, 255, .28); }
+.ot.v2 .cap .w { clip-path: inset(-1em -1em .14em -1em); } .ot.v2 .cap.flat .w { clip-path: inset(-1em -1em .32em -1em); }   /* the mask hugs the line: just under the descenders, or just under the baseline when there are none */
+.ot.v2 .cap .w.soft, .ot.v2 .cap .w.glow { clip-path: none; }
+.ot.v2 .bg-grad { background: radial-gradient(1500px 1000px at 8% 0%, #1d5fb4 0%, transparent 66%), radial-gradient(1300px 820px at 92% 112%, #4a3796 0%, transparent 62%), #0c1c3a; }
+/* 9:16 Shorts ("aspect": "v"): captions centred in the safe box (y 180-1440, x < 920) */
+.ot.vert .capw { inset: 180px 100px 480px 60px; } .ot.vert .cap { max-width: 860px; }
+.ot.vert .capw.under, .ot.vert .capw.low { padding-top: 0; align-items: flex-end; }
+/* bottom captions over the footage (otis.json "caps") and the status marks ("marks") */
+.ot .caplayer { z-index: 8; }
+.ot .capshade { position: absolute; left: 0; right: 0; bottom: 0; height: 960px; z-index: 7; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.46) 50%, rgba(0,0,0,0)); }
+.ot.vert .capw.bot { inset: 180px 160px 490px 60px; flex-direction: column; align-items: center; justify-content: flex-end; }
+.ot.vert .capw.bot .cap { font-size: 88px; font-weight: 700; max-width: 860px; text-shadow: 0 2px 5px rgba(0,0,0,.55), 0 0 26px rgba(0,0,0,.5); }
+.ot.vert .capw.bot .cap.punch { font-size: 150px; } .ot.vert .capw.bot .cap.punch.one { font-size: 180px; }
+.ot.vert .capw.bot .cap img { height: .92em; border-radius: 0; vertical-align: -.1em; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+.ot.vert .capsub { font-family: -apple-system, "SF Pro Display", "Inter", "OT", sans-serif; font-size: 58px; font-weight: 600; opacity: 0; text-shadow: 0 2px 5px rgba(0,0,0,.6); color: #fff; }
+.ot #marks { position: absolute; left: 540px; top: 200px; width: 260px; height: 124px; margin-left: -130px; border-radius: 62px; display: flex; align-items: center; justify-content: center; gap: 44px; background: rgba(14,14,16,.72); border: 1.5px solid rgba(255,255,255,.16); box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+.ot .mk { position: relative; width: 70px; height: 76px; } .ot .mk svg { position: absolute; inset: 0; width: 70px; height: 76px; overflow: visible; }
+.ot .mk .dim { opacity: .28; } .ot .mk .lit { opacity: 0; filter: drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 0 16px rgba(190,220,255,.75)); }
+/* A-roll (otis.json "aroll"): the presenter's camera, one clip that glides between full frame and a side card */
+.ot .media.aroll { z-index: 4; object-fit: cover; box-shadow: 0 40px 90px rgba(0, 0, 0, .42), 0 8px 22px rgba(0, 0, 0, .25); will-change: left, top, width, height; }
+.ot .bg-none { background: transparent; }
+/* subtitles (otis.json "subs"): the 3D-Shorts caption look (kits/3d-kit/template): 2-3 words, heavy white, thick dark stroke, hard shadow */
+.ot .subw { position: absolute; left: 0; right: 0; top: 868px; display: flex; justify-content: center; }
+.ot .sub { text-align: center; white-space: nowrap; color: #fff; font: 900 66px/1.1 "Inter", -apple-system, sans-serif; letter-spacing: -.5px;
+  -webkit-text-stroke: 10px #0b0d10; paint-order: stroke fill; text-shadow: 0 4px 0 #0b0d10; }
+.ot .sub img { height: .86em; width: auto; margin-left: .22em; vertical-align: -.1em; filter: drop-shadow(0 3px 0 #0b0d10) drop-shadow(0 0 2px #0b0d10); }

@@ -1,0 +1,22 @@
+Title: How the Top 1% Actually Use macOS
+URL: https://www.youtube.com/watch?v=n1sPRkb2aBs
+Date: 20261115
+Tags: apple tips, mac, mac guide, mac tips, mac tips and trick, mac tips and tricks, mac tricks, macOS, mack tips and tricks, tech tips
+
+Description:
+Out of the box, macOS is filled with slow default settings and hidden menus—so in this video, I’m breaking down how the top 1% of power users actually use macOS. We’re covering the best macOS settings to change immediately, god-tier Mac keyboard shortcuts (especially if you’re switching from Windows to Mac), Finder tricks, and the best free open-source Mac app that makes your MacBook 10x faster.
+Whether you're using a MacBook Air, MacBook Pro, Mac mini, or Mac Studio, these macOS productivity tips and workflow hacks will save you hours every single week.
+
+🔗 Apps Mentioned in This Video:
+• Vorssaint (Free & Open-Source macOS Toolkit) : https://vorssaint.com/
+
+⏱️ Timestamps / Chapters:
+0:00 Intro
+0:36 Faster keyboard response
+0:55 Customizing finder search
+1:35 Organizing finder windows
+1:58 Trackpad dragging hacks
+2:18 Window switching
+2:55 Fine-tuning volume and brightness
+3:08 Keyboard navigation hacks
+3:42 Essential menu bar utility

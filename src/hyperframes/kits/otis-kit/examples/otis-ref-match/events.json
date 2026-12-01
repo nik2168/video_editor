@@ -1,0 +1,221 @@
+{
+"end": 38.9,
+"aspect": "h",
+"sections": [
+[
+"c01-reel",
+0.0
+]
+],
+"events": [
+{
+"t": 0.0,
+"type": "cut",
+"shot": "float"
+},
+{
+"t": 0.89,
+"type": "cam"
+},
+{
+"t": 2.13,
+"type": "cam"
+},
+{
+"t": 2.54,
+"type": "spot"
+},
+{
+"t": 4.4,
+"type": "cut",
+"shot": "cap"
+},
+{
+"t": 5.067,
+"type": "cut",
+"shot": "cap"
+},
+{
+"t": 6.0,
+"type": "cut",
+"shot": "keys"
+},
+{
+"t": 6.95,
+"type": "keys"
+},
+{
+"t": 7.51,
+"type": "keys"
+},
+{
+"t": 8.467,
+"type": "cut",
+"shot": "cap"
+},
+{
+"t": 9.133,
+"type": "cut",
+"shot": "cap"
+},
+{
+"t": 10.3,
+"type": "cut",
+"shot": "wall"
+},
+{
+"t": 12.467,
+"type": "cut",
+"shot": "float"
+},
+{
+"t": 12.86,
+"type": "cam"
+},
+{
+"t": 13.65,
+"type": "cap"
+},
+{
+"t": 15.067,
+"type": "cut",
+"shot": "cap"
+},
+{
+"t": 16.4,
+"type": "meme"
+},
+{
+"t": 16.4,
+"type": "cut",
+"shot": "meme"
+},
+{
+"t": 18.467,
+"type": "cut",
+"shot": "icons"
+},
+{
+"t": 20.2,
+"type": "cut",
+"shot": "icons"
+},
+{
+"t": 20.65,
+"type": "cam"
+},
+{
+"t": 21.12,
+"type": "cam"
+},
+{
+"t": 21.967,
+"type": "cut",
+"shot": "icons"
+},
+{
+"t": 22.84,
+"type": "cam"
+},
+{
+"t": 23.35,
+"type": "cam"
+},
+{
+"t": 24.267,
+"type": "cut",
+"shot": "float"
+},
+{
+"t": 24.71,
+"type": "cam"
+},
+{
+"t": 25.333,
+"type": "cut",
+"shot": "float"
+},
+{
+"t": 25.353,
+"type": "cam"
+},
+{
+"t": 27.0,
+"type": "cut",
+"shot": "cap"
+},
+{
+"t": 27.867,
+"type": "cut",
+"shot": "cap"
+},
+{
+"t": 28.9,
+"type": "cut",
+"shot": "float"
+},
+{
+"t": 29.57,
+"type": "cam"
+},
+{
+"t": 30.3,
+"type": "spot"
+},
+{
+"t": 31.333,
+"type": "cut",
+"shot": "float"
+},
+{
+"t": 32.2,
+"type": "cut",
+"shot": "float"
+},
+{
+"t": 32.3,
+"type": "cam"
+},
+{
+"t": 32.3,
+"type": "spot"
+},
+{
+"t": 33.7,
+"type": "cam"
+},
+{
+"t": 33.7,
+"type": "spot"
+},
+{
+"t": 34.46,
+"type": "keys"
+},
+{
+"t": 35.08,
+"type": "keys"
+},
+{
+"t": 35.54,
+"type": "keys"
+},
+{
+"t": 35.84,
+"type": "keys"
+},
+{
+"t": 36.34,
+"type": "keys"
+},
+{
+"t": 36.5,
+"type": "keys"
+},
+{
+"t": 36.833,
+"type": "cut",
+"shot": "loop"
+}
+]
+}

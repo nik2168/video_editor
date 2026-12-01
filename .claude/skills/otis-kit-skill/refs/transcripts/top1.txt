@@ -1,0 +1,52 @@
+[00:00.0] So, I've been daily driving macOS for a few months now.
+[00:02.8] And after using it for a while, I've realized something.
+[00:05.5] Most Mac users have Stockholm syndrome.
+[00:07.9] Out of the box, macOS is actively designed to slow you down.
+[00:11.2] Animations take forever.
+[00:12.7] Settings are buried in places they don't want anyone to find.
+[00:15.8] And basic features from Windows just don't even exist.
+[00:18.8] After falling down another 3 M productivity rabbit hole, I figured out how the top 1% of power users actually use this operating system.
+[00:26.4] We're going to fix Apple's questionable default settings, go over some god-tier shortcuts, and cover the free apps that actually make macOS usable.
+[00:33.9] First, let's fix the settings Apple ships this thing with.
+[00:36.6] If you type something and you hold down the delete key, it takes about three business days before it actually starts deleting things.
+[00:42.8] Go into system settings, click keyboard, and drag key repeat rate all the way to fast, and delay until repeat almost all the way to short.
+[00:50.6] Now, when you hold backspace or move your cursor with the arrow keys, it actually moves like you have places to be.
+[00:56.2] Then there's Finder, which arguably is terrible at finding things.
+[00:59.7] When you use the search bar in a folder, it defaults to searching your entire hard drive instead of the folder you literally have open.
+[01:06.0] Open Finder settings, go to advanced, and change it to search the current folder.
+[01:10.1] And while you're in there, uncheck show warning before changing an extension so Finder stops questioning your life choices every time you change a file type.
+[01:17.6] Because yes, Apple, if I typed .mp4, I meant .mp4.
+[01:22.4] While you're in Finder, press option + command + P and command + /.
+[01:27.0] This turns on the path bar and status bar at the bottom of the window.
+[01:30.3] Why Apple hides your file path and remaining storage by default, I have no idea.
+[01:35.2] And if you hate having 10 separate Finder windows cluttering your screen, go to system settings, desktop and dock, and set prefer tabs when opening documents to always.
+[01:43.7] Now, every new folder you open automatically stacks into clean, browser-style tabs inside a single window.
+[01:49.3] And as a bonus, it does the exact same thing for QuickTime [laughter] Player.
+[01:56.6] [laughter] If you use a MacBook trackpad, moving a window or highlighting text requires you to physically press and hold down the trackpad the entire time.
+[02:05.5] Go into system settings, accessibility, pointer control, trackpad options, and turn on three-finger drag.
+[02:13.0] Now you can just use three fingers to drag files, move windows, or highlight text without even clicking.
+[02:18.3] Coming from Windows, command plus tab on Mac drove me crazy.
+[02:22.4] If you have three Safari windows open, command plus tab only switches between apps, not the individual windows.
+[02:28.7] Turns out if you press command plus tilde, the tilde key right above tab, it cycles strictly through the open windows of whatever app you're currently looking at.
+[02:36.9] Personally, I changed mine to option plus tab, which you can do by going into system settings, keyboard, keyboard shortcuts, and changing move focus to next window.
+[02:46.5] Also, when you have the command plus tab menu open, keep holding command and just tap Q to snipe and quit apps with Sometimes one click of the volume or brightness
+[02:57.1] button is slightly too loud or too bright.
+[02:59.3] Hold down option plus shift while pressing your volume or brightness keys.
+[03:03.3] It divides the bar into tiny quarter steps so you can dial in the exact level you want.
+[03:08.2] Watching people hold down the arrow key to get to the middle of a sentence physically hurts my soul.
+[03:13.3] Hold option plus arrow keys to jump word by word.
+[03:16.1] Hold command plus arrow keys to jump straight to the beginning or end of a line.
+[03:19.8] And if you combine those with backspace, option plus backspace deletes the whole word, and command plus backspace wipes out the entire line.
+[03:27.0] When you have a lot of windows cluttering your screen and just want to focus on a single window, minimizing everything one by one takes forever.
+[03:34.3] Just press command plus option plus H.
+[03:37.0] It instantly hides every single background app except the one you're currently focusing on.
+[03:41.3] Now let's talk about third-party apps.
+[03:42.9] In my last video, half the comment section was telling me to try an app called Vorsaic.
+[03:47.3] So I tried it.
+[03:48.1] And holy moly goly, I have no idea what I was doing before.
+[03:52.5] It's a completely free, open-source menu bar app that basically acts like a Swiss Army knife for macOS.
+[03:57.9] Just from this one app, you get live window previews when hovering over your dock, complete Windows style Alt-Tab replacer, a per app volume mixer, an app uninstaller
+[04:07.5] that actually wipes out leftover junk files, a dynamic island style notch, system stats, and a bunch more.
+[04:13.8] Honestly, it would take a whole separate video just to cover all the features.
+[04:17.2] And for third-party apps, this one is probably all you actually need.
+[04:20.8] See you.

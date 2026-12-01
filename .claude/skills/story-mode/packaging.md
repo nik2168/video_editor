@@ -89,9 +89,6 @@ This video covers:
 
 Honesty notes: <one bullet per caveat: "reported, not confirmed", "their own numbers", what a tracker counts, rounded numbers in the voice>
 
-<AI disclosure — ONLY when the narration is NOT the user's own voice clone (e.g. the Mark/Qwen clone, Kokoro, Brian;
- user rule 2026-11-08). Default wording, keep it true to how the video was made:>
-AI disclosure: I want to be upfront about how these videos are made. The narration is an AI voice (a text-to-speech model reading my script), not a recording of me. Honestly, my own voice isn't great for narration yet, and I don't have a proper studio setup to record at the quality I want, so for now I use a TTS model, and I pick voices that sound as natural and expressive as possible, so the video is easy and enjoyable to listen to. I also use AI tools to help with research, scripting and editing. I pick every story, check every fact against the sources listed above, and approve every line and every edit. All the stock footage is real (Mixkit and Pixabay), never AI-generated. Thanks for supporting the channel!
 
 Sources:
 - <Publisher or person, what it is>: <url>

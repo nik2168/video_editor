@@ -1,0 +1,59 @@
+{
+ "title": "Void: captions, icons, mascot, meme, orbit",
+ "dur": 14.6,
+ "shots": [
+  {
+   "type": "cap",
+   "at": 0,
+   "every": 1.15,
+   "lines": [
+    "your mac",
+    "is *lying* to you"
+   ]
+  },
+  {
+   "type": "icons",
+   "at": 2.5,
+   "icons": [
+    "assets/img/finder.png",
+    "assets/img/thock.png",
+    "assets/img/daypad.png",
+    "assets/img/tendedero.png"
+   ]
+  },
+  {
+   "type": "mascot",
+   "at": 4.3,
+   "move": "shake",
+   "text": "seriously?"
+  },
+  {
+   "type": "meme",
+   "at": 6.3,
+   "src": "assets/memes/fry.jpg"
+  },
+  {
+   "type": "cap",
+   "at": 7.8,
+   "every": 1.1,
+   "bg": "grad",
+   "lines": [
+    "so i found",
+    "one _app_"
+   ]
+  },
+  {
+   "type": "icons",
+   "at": 10.0,
+   "bg": "grad",
+   "hero": "assets/img/vorssaint.png",
+   "icons": [
+    "assets/img/finder.png",
+    "assets/img/thock.png",
+    "assets/img/daypad.png",
+    "assets/img/tendedero.png",
+    "assets/img/cleanmymac.png"
+   ]
+  }
+ ]
+}

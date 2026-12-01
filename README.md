@@ -4,8 +4,10 @@ HyperFrames turns HTML + GSAP into MP4 (runs via `npx`, no install). Docs: https
 
 ```
 video_editor/
-├── input/<slug>/                raw files you drop in (voiceover, screenshots, recordings)
-├── output/<slug>/               deliverables: <slug>.mp4, <slug>.upload.txt, thumbnail-*.jpg, archive/
+├── videos/<slug>/               one folder per video: <slug>.mp4, thumbnail.<ext>, upload.txt, script.txt,
+│                                thumbnails/ (alternates), iterations/ (previews, drafts), assets/ (raw media),
+│                                config/ (facts, shot maps, cues, stems, srt, CREDITS, render scripts)
+├── others/<name>/               non-video: brand kits, intros, raw dumps, IG posts, repacks
 ├── src/
 │   ├── hyperframes/
 │   │   ├── templates/           youtube-16x9/, shorts-9x16/  (clean starters)
@@ -23,7 +25,12 @@ video_editor/
 └── pyproject.toml, uv.lock      the Python env (uv → .venv/)
 ```
 
-The same **slug** (kebab-case, e.g. `claude-mods-short`) names a video everywhere: `input/<slug>`, `src/hyperframes/videos/<slug>` and `output/<slug>`.
+The same **slug** (kebab-case, e.g. `claude-mods-short`) names a video everywhere: `videos/<slug>` and `src/hyperframes/videos/<slug>` (the code). Older build scripts and skills still say `input/<slug>` / `output/<slug>`; read those as `videos/<slug>`.
+
+## Local kit assets
+
+- The 3D kit links to the archived `backup/src/hyperframes/videos/time-freeze/assets/` for GSAP, caption fonts, models, and textures. Keep that archive available locally. Three.js and the hills assets come from `src/assets/branding/tropical-nik/hills/assets/`, and HDRIs come from `src/assets/hdri/`. Keep downloaded Poly Haven models in the kit’s local `assets/ph2/` directory.
+- The Otis scaffold copies the 500 and 700 weight DM Sans Latin font files from `src/assets/fonts/`. The optional `--demo` also uses local footage from `backup/recordings/5-mac-apps/`, app icons from `src/hyperframes/thumbnails/5-mac-apps-otis/`, and reaction media from `src/assets/memes/`.
 
 ## Videos
 | Slug | Format | Status |

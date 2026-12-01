@@ -1,0 +1,48 @@
+Title: The Only macOS Utility App You Ever Need!!
+URL: https://www.youtube.com/watch?v=GxF7JH__Zl4
+Date: 20260929
+Tags: droppy, droppy app, droppy mac, macbook notch app, mac dynamic island, make macbook notch useful, mac per app volume mixer, fix mac mouse scroll, mac natural scrolling fix, macbook sleep lid closed, clamshell mode without charger, macbook pro notch, macbook air notch, best mac apps, mac utilities, macbook productivity, macOS apps, mac notch tricks, replace mac menu bar apps, mac tips and tricks
+
+Description:
+The MacBook notch doesn't have to be a useless black bar eating away at your screen space. In this video, we review Droppy—a lightweight utility app that turns your MacBook notch into a functional Dynamic Island and replaces 5+ separate menu bar apps eating up your RAM.
+
+From fixing macOS's broken external mouse scrolling to adding a Windows-style per-app volume mixer and a distraction-free Pomodoro timer right inside the notch, here is how to finally make the MacBook notch useful.
+
+Download Droppy: https://getdroppy.app/
+
+⏱️ Timestamps
+0:00 - The Problem with the MacBook Notch
+
+0:42 - Meet Droppy: The Anti-Bloat Utility
+
+0:53 - Built-in Store & Community Droplets
+
+1:05 - Pomodoro Timer in the Notch
+
+1:39 - High Alert: Prevent Sleep with Lid Closed
+
+1:52 - Audio Control: Per-App Volume Mixer
+
+2:07 - Liquid Mouse: Fixing Apple’s Inverted Scroll Wheel
+
+2:31 - Speed Run
+
+3:13 - Pricing, Trial & Final Verdict
+
+
+🚀 Key Features Covered
+Audio Control: Independent, per-app audio sliders directly inside macOS without clunky soundboard software.
+
+Liquid Mouse: Independent scroll-direction control so your trackpad keeps "Natural Scrolling" while your mouse wheel behaves normally.
+
+High Alert: Clamshell mode bypass that keeps your Mac awake on battery power with the display closed.
+
+Pomodoro Focus: Built-in 25/5-minute work/break interval timer living directly inside the notch.
+
+Productivity Suite: Notch scratchpad (Notes), cursor-based radial shortcut menu (Ring), live CPU/RAM/Network telemetry (System Stats), and quick drag-and-drop staging (Shelf).
+
+
+🏷️ Tags & Keywords
+macOS apps MacBook notch utility Mac Dynamic Island best Mac apps Droppy Mac review per-app volume mixer mac fix mac mouse scroll macbook productivity setup replace mac menu bar apps macbook air notch macbook pro notch app
+
+#macOS #MacBook #MacApps #Apple #Productivity #TechSetup #MacBookPro

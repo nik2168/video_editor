@@ -1,0 +1,57 @@
+[00:00.1] A few months ago, I fell victim to Mac OS.
+[00:02.6] And for the most part, it's fine.
+[00:04.2] It does what I need it to do.
+[00:05.5] I edit my videos, write some code, watch movies, and do some gaming.
+[00:09.2] Overall, I actually like it.
+[00:11.0] Except for one thing, this big, intrusive black rectangle sitting right at the top of my screen and doing absolutely nothing.
+[00:19.0] Just sitting there, mocking me.
+[00:22.0] Now, I've tried apps that claim to turn the notch into an interactive dynamic island, but most of them just do basic stuff, like showing whatever song I'm playing.
+[00:30.1] All the rest are so buggy, they crash the moment you sneeze.
+[00:39.2] And after a lot of questionable 3M GitHub downloads, I found an app.
+[00:42.6] And supposedly, it doesn't just make the notch useful.
+[00:45.2] It claims it can replace half the utility apps currently eating my RAM with just this single tool.
+[00:53.4] The nice thing about Drop Pi is that it doesn't force a million features on you at once.
+[00:57.3] It actually has its own dedicated store built right in.
+[01:00.0] And the best part is you can even download Drop Pi made by the community, or if you're into that, you can literally build your own.
+[01:05.3] Now, out of everything in the store, the tool that I actually use the most is the Pomodoro timer.
+[01:09.5] If you don't know what Pomodoro is, it's basically a focus technique where you lock in and work for 25 minutes, take a quick 5-minute break, and repeat.
+[01:17.1] Sounds simple, but for me, it completely changes how I get things done.
+[01:20.7] Whenever I have a massive project, I just break it down into smaller tasks and assign a couple of Pomodoro sessions to each one.
+[01:27.1] Having that fixed time limit forces me to just get it done instead of overthinking every little detail.
+[01:32.9] Having the timer live directly inside the notch is just so much nicer, and the UI of it is honestly so cool.
+[01:40.4] High alert.
+[01:41.0] It basically prevents your Mac from going to sleep.
+[01:43.1] If you use an external monitor with your Mac's lid closed, it automatically goes to sleep the second you unplug the charger.
+[01:48.5] High alert fixes that, so your Mac keeps running on battery power even with the lid shut.
+[01:52.7] Next is audio control.
+[01:53.9] On Windows, you can open the volume mixer and change the volume for every single app individually.
+[01:58.3] On Mac, there is literally no such Audio control brings that exact per-app mixer to macOS.
+[02:03.5] It gives you an independent volume slider for every app you have running, tucked right inside the notch.
+[02:07.9] Liquid Mouse.
+[02:08.6] For some reason, macOS just doesn't like external mice.
+[02:11.3] If you turn on natural scrolling for your trackpad, your mouse wheel scrolls completely upside down.
+[02:15.5] Oh, but there's a dedicated mouse settings menu.
+[02:17.7] Except if you turn it off for your mouse, it also turns it off for your trackpad.
+[02:21.8] Yeah, just Apple things.
+[02:23.3] $4 trillion company, by the way.
+[02:25.4] Liquid Mouse fixes this completely.
+[02:27.3] It inverts the scrolling just for your mouse, so scrolling down is down and up is up.
+[02:32.3] Ah, it's taking so long.
+[02:34.8] You know what?
+[02:35.3] Let's speed run the rest.
+[02:36.5] Notes is a fast scratch pad in your notch.
+[02:38.5] Instead of opening a heavy dedicated Notes app just to paste a phone number or a quick thought, you just drop it here.
+[02:43.4] Ring is a radial action menu.
+[02:44.8] You hold down a shortcut and a wheel with buttons pops up right around your cursor.
+[02:48.2] You just flick your mouse to snap windows, run shortcuts, or grab screenshots without memorizing 20 different hotkeys.
+[02:54.2] System stats gives you live readouts for your CPU, GPU, RAM, disk, battery, and network speeds glanceable right inside the notch.
+[03:00.8] Window Snap, as the name says, lets you snap your windows neatly into halves or corners with simple shortcuts.
+[03:06.0] [music] Shelf is a quick staging area to stash files and drop them wherever you want.
+[03:09.5] You can even AirDrop them or quickly convert file formats directly from the notch.
+[03:14.5] [music] [clears throat] And honestly, there is a whole bunch of other features in the store that I haven't even had the time to try yet.
+[03:21.7] Price-wise, it gives you a 3-day free trial so you can test all the droplets out for yourself.
+[03:25.8] After that, it's a one-time purchase of around €8.
+[03:28.5] Or you know, you could always just >> Tell the seven [music] seas.
+[03:31.3] >> I'm not judging.
+[03:32.1] Anyways, for an app that basically replaces four or five separate menu bar utilities, it's definitely worth checking out.
+[03:37.5] See you.

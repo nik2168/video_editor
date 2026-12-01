@@ -13,6 +13,8 @@ __pycache__/
 # raw drops, finished renders, and old kits
 input/
 output/
+/videos/
+/others/
 backup/
 
 # playground generations
@@ -31,6 +33,7 @@ src/assets/voices/samples/
 
 # local secrets
 .env
+/.yt-accounts.json
 
 # the denoise binary
 src/tools/deep-filter
@@ -78,3 +81,5 @@ src/src/
 *.webm
 **/assets/lib/
 src/tools/earshot/
+# Apple system font copied by kits/otis-kit for local renders
+NewYorkItalic.ttf

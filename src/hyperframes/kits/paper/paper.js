@@ -14,6 +14,12 @@ function PAPER(root, tl, ops) {
     push: (o) => tl.fromTo(q(o.s), { scale: 1 }, { scale: o.z ?? 1.06, duration: o.d, ease: "none" }, o.t),
     bars: (o) => tl.fromTo(q(o.s), { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.045 }, o.t),
     words: (o) => tl.fromTo(q(o.s), { opacity: 0, y: 14, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: o.st ?? 0.09 }, o.t),
+    // terminal typing: reveal data-full a character at a time (seek-safe: the text is a pure function of the tween's progress)
+    type: (o) => {
+      const el = q(o.s)[0], full = el.dataset.full || "", v = { n: 0 };
+      const put = () => { el.textContent = full.slice(0, Math.round(v.n)); };
+      tl.fromTo(v, { n: 0 }, { n: full.length, duration: o.d ?? 1, ease: "none", onUpdate: put }, o.t); put();
+    },
     count: (o) => {
       const el = q(o.s)[0], v = { n: o.from ?? 0 }, f = new Intl.NumberFormat("en-US", { maximumFractionDigits: o.dp ?? 0, minimumFractionDigits: o.dp ?? 0 });
       const put = () => { el.textContent = (o.pre ?? "") + f.format(v.n) + (o.suf ?? ""); };

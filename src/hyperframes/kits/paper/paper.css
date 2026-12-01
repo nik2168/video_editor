@@ -266,3 +266,40 @@
 .pm.clean .vg .mk, .pm.clean .vb .mk { left: 26px; right: auto; }   /* user 11-11: ticks/crosses top LEFT */
 .pm.clean .phrase .txs { position: relative; width: 1800px; height: 1.2em; font-size: 88px; }
 .pm.clean .phrase .txs .tx { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+
+/* ---------- term: animated Claude Code session in a Mac window (no recording) ---------- */
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+.pm .term { background: var(--paper); }
+.pm .twins { position: absolute; inset: 0; transform-origin: 0 0; }
+.pm .twin { position: absolute; border-radius: 16px; background: #1a1918; overflow: hidden;
+  box-shadow: 0 40px 100px rgba(40, 30, 20, .30), 0 0 0 1px rgba(0, 0, 0, .35);
+  font-family: "JetBrains Mono", Menlo, monospace; font-size: 27px; line-height: 1.5; color: #e8e6e3; }
+.pm .twin .ttb { height: 48px; background: #2b2a29; border-bottom: 1px solid #111; color: #a9a6a2; font-size: 20px;
+  display: flex; align-items: center; justify-content: center; position: relative; font-family: "DM Sans", sans-serif; font-weight: 500; }
+.pm .twin .tlt { position: absolute; left: 20px; display: flex; gap: 9px; }
+.pm .twin .tlt i { width: 15px; height: 15px; border-radius: 50%; display: block; background: #ff5f57; }
+.pm .twin .tlt i:nth-child(2) { background: #febc2e; } .pm .twin .tlt i:nth-child(3) { background: #28c840; }
+.pm .twin .tbody { position: absolute; left: 34px; right: 34px; top: 76px; bottom: 170px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.pm .twin .tr { opacity: 0; white-space: pre-wrap; }
+.pm .twin .tr.type { background: #2c2b2a; border-radius: 6px; padding: 4px 14px; color: #d6d3cf; }
+.pm .twin .pr { color: #8f8b86; margin-right: 14px; }
+.pm .twin .dot { margin-right: 14px; } .pm .twin .dot.g { color: #4eba65; } .pm .twin .dot.w { color: #e8e6e3; }
+.pm .twin .tool b { font-weight: 700; } .pm .twin .tool .arg { color: #b9b5b0; }
+.pm .twin .sub { color: #8f8b86; padding-left: 8px; }
+.pm .twin .spin { color: #d97757; } .pm .twin .sp { margin-right: 14px; }
+.pm .twin .note { color: #8f8b86; }
+.pm .twin .out b { color: #d97757; }
+.pm .twin .tin { position: absolute; left: 24px; right: 24px; bottom: 74px; height: 70px; border: 2px solid #5f5c58; border-radius: 10px;
+  display: flex; align-items: center; padding: 0 16px; }
+.pm .twin .cur { width: 14px; height: 30px; background: #e8e6e3; display: block; }
+.pm .twin .tst { position: absolute; left: 34px; right: 34px; bottom: 18px; height: 44px; font-size: 22px; color: #8f8b86; }
+.pm .twin .ts { position: absolute; inset: 0; opacity: 0; white-space: nowrap; display: flex; align-items: center; gap: 22px; }
+.pm .twin .ts .m { color: #d97757; } .pm .twin .ts .br { color: #afd7ff; } .pm .twin .ts .warm { color: #4eba65; } .pm .twin .ts .cold { color: #6aa9ff; }
+.pm.clean .twin, .pm.clean .twin * { font-family: "JetBrains Mono", Menlo, monospace !important; font-weight: 400 !important; }
+.pm.clean .twin b, .pm.clean .twin .ts .m { font-weight: 700 !important; }
+.pm.clean .twin .ttb { font-family: "Tinos", serif !important; font-weight: 700 !important; }
+.pm .mock { background: var(--paper); }
+.pm .twins.n1 .twin { font-size: 38px; } .pm .twins.n1 .twin .tst { font-size: 30px; } .pm .twins.n1 .twin .ttb { font-size: 24px; }
+.pm .twins.n1 .twin .tbody { left: 48px; right: 48px; top: 90px; gap: 20px; }
+.pm .twins.n3 .twin { font-size: 24px; } .pm .twins.n3 .twin .tst { font-size: 20px; }

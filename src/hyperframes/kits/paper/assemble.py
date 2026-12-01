@@ -431,6 +431,72 @@ def build(sh):
             grow = f' style="flex-grow:{c["grow"]}"' if c.get("grow") else ""
             cards += f'<div class="card {kind}{" stack" if c.get("stack") else ""}" id="{cid}"{grow}>{head}{body}</div>'
         inner += f'<div class="panel">{cards}</div>'
+    elif typ == "term":                                     # an animated Claude Code session in a Mac window: no recording, every row is HTML
+        # d.panes = [{title, lines:[{k, text, at, sub, d}], status:[{at, html}]}] (or the pane's keys on d itself for one window).
+        # k: type (user prompt, typed out) | tool (● Name(arg) + ⎿ sub) | out (● answer) | spin (✻ orange) | note (dim) | raw (html, monospace)
+        panes = d.get("panes") or [d]
+        cls = "term"; gap = 44; n = len(panes)
+        pw = (W - 2 * 90 - gap * (n - 1)) / n
+        TT = 124; ph = H - TT - 46                     # top leaves room for the chapter corner badge
+        for pi, pn in enumerate(panes):
+            pid = f"{sid}-p{pi}"; rows = ""; auto = t0 + 0.25
+            for li, ln in enumerate(pn.get("lines", [])):
+                lid, k, tx = f"{pid}-l{li}", ln.get("k", "out"), ln.get("text", "")
+                if k == "type":
+                    body = f'<span class="pr">&gt;</span><span class="tt" data-full="{esc(tx)}"></span>'
+                elif k == "tool":
+                    nm, _, arg = tx.partition("(")
+                    body = f'<span class="dot g">●</span><b>{esc(nm)}</b>' + (f'<span class="arg">({esc(arg)}</span>' if arg else "")
+                    if ln.get("sub"):
+                        body += f'<div class="sub">⎿&nbsp; {esc(ln["sub"])}</div>'
+                elif k == "out":
+                    body = f'<span class="dot w">●</span><span>{mark(tx)}</span>'
+                elif k == "spin":
+                    body = f'<span class="sp">✻</span><span>{esc(tx)}</span>'
+                elif k == "raw":
+                    body = tx
+                else:
+                    body = esc(tx)
+                rows += f'<div class="tr {k}" id="{lid}">{body}</div>'
+                ta = at(ln.get("at"), auto)
+                if k == "type":
+                    dd = ln.get("d", min(1.6, 0.035 * len(tx) + 0.2))
+                    op("fade", f"#{lid}", ta, d=0.01); op("type", f"#{lid} .tt", ta, d=dd)
+                    EV.append({"t": ta, "type": "typing", "d": dd}); auto = ta + dd + 0.35
+                else:
+                    op("rise", f"#{lid}", ta, y=12, d=0.25); auto = ta + 0.45
+            st = pn.get("status") or []
+            st = [{"html": st}] if isinstance(st, str) else st
+            stat = "".join(f'<div class="ts" id="{pid}-s{j}">{s["html"]}</div>' for j, s in enumerate(st))
+            for j, s in enumerate(st):
+                ts = at(s.get("at"), t0)
+                if ts > t0 + 0.01:
+                    op("fade", f"#{pid}-s{j}", ts, d=0.2)
+                    if j:
+                        op("out", f"#{pid}-s{j - 1}", ts, d=0.15)
+                else:
+                    op("fade", f"#{pid}-s{j}", t0, d=0.01)
+            inner += (f'<div class="twin" id="{pid}" style="left:{90 + pi * (pw + gap):.0f}px;top:{TT}px;width:{pw:.0f}px;height:{ph}px">'
+                      f'<div class="ttb"><span class="tlt"><i></i><i></i><i></i></span>{esc(pn.get("title", "claude — ~/my-app"))}</div>'
+                      f'<div class="tbody">{rows}</div><div class="tin"><span class="pr">&gt;</span><i class="cur"></i></div><div class="tst">{stat}</div></div>')
+            if n > 1:
+                op("rise", f"#{pid}", t0 + 0.12 * pi, y=40, d=0.4)
+        if d.get("zoom"):                                   # push in on one pane / the status bar: {"at": cue, "to": "status"|"body", "z": 1.8}
+            zm = d["zoom"]; z = zm.get("z", 1.8)
+            tx_ = 80 - 90 * z if zm.get("to") == "status" else W / 2 - (90 + pw / 2) * z; ty_ = H / 2 - (TT + (ph - 40 if zm.get("to") == "status" else ph / 2)) * z
+            op("cam", f"#{sid} .twins", at(zm.get("at"), t0 + 1), x=round(tx_, 1), y=round(ty_, 1), z=z, d=0.6, e="power2.inOut")
+            EV.append({"t": at(zm.get("at"), t0 + 1), "type": "cam"})
+        inner = f'<div class="twins n{n}">{inner}</div>'
+
+    elif typ == "mock":                                     # a hand-built HTML fragment (browser, phone, emulator mock) + cued ops on its parts
+        cls = "mock"; inner = (P / d["src"]).read_text()
+        for o in d.get("ops", []):
+            kw = {k: v for k, v in o.items() if k not in ("k", "s", "at")}
+            ta = at(o.get("at"), t0)
+            op(o["k"], f"#{sid} {o['s']}", ta, **kw)
+            if o.get("ev"):
+                EV.append({"t": ta, "type": o["ev"]})
+
     else:
         raise SystemExit(f"{sid}: unknown shot type {typ!r}")
 
@@ -473,10 +539,15 @@ for si, sec in enumerate(sections):
         markup += [f'<div class="appbw" id="{sec["id"]}-abw"><div class="appb intro" id="{sec["id"]}-abi">{bi}</div></div>',
                    f'<div class="appb corner" id="{sec["id"]}-abc">{b}</div>']
         t2 = round(app["t"] + app.get("hold", 2.5), 3)
-        ops += [{"k": "rise", "s": f'#{sec["id"]}-abi', "t": app["t"], "y": 40, "d": 0.4},
+        if app.get("intro") is False:                         # small corner badge only, on its cue (no big bottom-centre intro)
+            markup = [m for m in markup if 'class="appbw"' not in m]; t2 = app["t"]
+            ops += [{"k": "rise", "s": f'#{sec["id"]}-abc', "t": t2, "y": -18, "d": 0.35}]
+            EV.append({"t": t2, "type": "badge"})
+        else:
+          ops += [{"k": "rise", "s": f'#{sec["id"]}-abi', "t": app["t"], "y": 40, "d": 0.4},
                 {"k": "out", "s": f'#{sec["id"]}-abi', "t": t2, "d": 0.18},
                 {"k": "rise", "s": f'#{sec["id"]}-abc', "t": t2, "y": -18, "d": 0.35}]
-        EV.extend([{"t": app["t"], "type": "badge"}, {"t": t2, "type": "badge"}])
+          EV.extend([{"t": app["t"], "type": "badge"}, {"t": t2, "type": "badge"}])
         end = next((s["t"] for s in shots if s["sec"] == sec["id"] and s["d"]["type"] == "appcard"), None)
         if end is not None:                                   # the end card says it all: the corner badge leaves with a hard cut
             ops.append({"k": "out", "s": f'#{sec["id"]}-abc', "t": end, "d": 0.01})

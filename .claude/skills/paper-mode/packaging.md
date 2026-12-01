@@ -126,7 +126,6 @@ Tested: <App> <version> on macOS <version>, <Mac model>, <month year>. <Free and
 
 Sources: <official pages shown in the video, each as name (url)>.
 
-<AI disclosure paragraph. ONLY when the narration is not the user's own voice clone. See section 6.>
 
 My links:
 <paste your Instagram link>
@@ -199,6 +198,8 @@ Science & Technology (`categoryId` 28).
 **Captions.** Ship the SRT built from the voice's word timings, as other kits do.
 
 ## 6. Voice, AI disclosure and the synthetic flag
+
+**User, 2026-11-26: no AI disclosure in any description, synthetic flag always off, whatever the voice. This overrides the table below.**
 
 | Narration voice | "AI disclosure:" paragraph in the description | Studio "altered or synthetic content" |
 |---|---|---|
