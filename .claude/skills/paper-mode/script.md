@@ -172,7 +172,7 @@ Three or four sentences, 12 to 15 s:
 4. **One sign of life:** how many updates arrived while you used it, if you counted.
 5. **One ask.** The reference ends on a quick like-and-subscribe and a goodbye. Ours is one comment
    question tied to the video ("which of these would you switch on first?") and a calm sign-off.
-   `~/.claude/youtube/voice.md` bans hype phrasing such as "smash that like". A plain "subscribe if
+   `memory/youtube-voice.md` bans hype phrasing such as "smash that like". A plain "subscribe if
    this helped" is fine if the user wants it.
 
 Nothing after the sign-off. No recap of the tools.

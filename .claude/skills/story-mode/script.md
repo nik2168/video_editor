@@ -170,7 +170,7 @@ sentence so the TTS pauses before it.
 - Calm delivery: no stacked one-liners and no shouting labels on every line. A laugh, then back to
   explaining.
 - **Running gags are optional.** The registry starts empty. If a script introduces one and the user
-  approves the script, add it to the registry in `~/.claude/youtube/voice.md` with the video slug,
+  approves the script, add it to the registry in `memory/youtube-voice.md` with the video slug,
   so later videos can call back to it (at most one per video).
 
 ## 9. Our voice: a sample (illustrative, facts from Code Bear's OpenCode video)

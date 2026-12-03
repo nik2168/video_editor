@@ -85,7 +85,7 @@ The 11 source videos (mp4, thumbnail, info.json) are in `reference_folder/story_
   missed.
 
 We copy his **craft**: structure, pacing, real assets, meme timing, packaging logic. We never copy his
-**catchphrases**. Our running gags live in `~/.claude/youtube/voice.md` (story-mode section).
+**catchphrases**. Our running gags live in `memory/youtube-voice.md` (story-mode section).
 
 ## Non-negotiables (channel lessons that still hold)
 - **Facts.** Every claim lives in `input/<slug>/facts.md`, tagged [V] (verified at the source URL)
@@ -149,7 +149,7 @@ When the user asks to "make a video on mostly the same script" as a ref:
 | End | sign-off + 5 s end card | |
 
 ## Workflow (stop at each GATE for the user)
-0. **Read `~/.claude/youtube/voice.md`**, especially the story-mode section and the running-gag
+0. **Read `memory/youtube-voice.md`**, especially the story-mode section and the running-gag
    registry.
 1. **Topic and angle.**
    - The story needs a **named actor**, a **specific number or detail** and a **consequence for the

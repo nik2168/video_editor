@@ -1,0 +1,33 @@
+---
+name: black-hole-hands-short
+description: "2026-11-22 Tropical Nik Short, giant-light sequel: time-freeze girl grows until one hand holds the Sun and the other Sgr A* (pea vs basketball); Ryan 0.6B CustomVoice, commas-only script"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: d762a1d9-fc17-4cac-8556-b7f42721b311
+  modified: 2026-11-22T14:19:35.992Z
+---
+
+User idea (11-22). Plan: ~/.claude/plans/so-similar-to-our-adaptive-twilight-of-d762a1d9-fc17-4cac-8556-b7f42721b311.md. Script v1 (9 lines, 147 words, ~58–62 s) in videos/black-hole-hands/script.txt. Hook = giant-light question pattern, payoff (both hands, Sun pea + black-hole basketball) on frame 0; opens on the time-freeze end spot (park bench, slapped boy); twist = Sgr A* doesn't hold the Sun in orbit; ending question → dark matter.
+
+**11-22 v2 = user's own script**, grammar + NASA facts fixed by me: script.txt (with notes), script.voice.txt (commas only, 190 words ≈ 65–78 s, over target, trims offered), facts.md (+ description block), user original in iterations/script.v2-user.txt. User wants every comparison NASA-checked + real ratios (pea → marble for an Earth-mass BH; baseball → golf ball vs 75 cm exercise ball). **USER RULE (11-22, after I made per-line takes that each sounded different): Ryan voice = the WHOLE script joined into ONE comma-separated line, ONE generate call. Never per-line parts.** voice.py now does that: 55.44 s take, load 4.1 s + generation 43.7 s (≈0.8× real time); Whisper medium found one stutter "go crazy. Crazy fast". Per-line v1 kept in assets/voice/archive-per-line/.
+Earlier: both trims applied (~173 words). VOICE v1 done 11-22: config/voice.py (one take per line, seed 172381339, narrator instruct, 0.25 s gaps) → assets/voice/n01..n10.wav + voice.wav 63.93 s + timing.json; model load 4.6 s + generation 49.9 s for 61.7 s of speech (≈0.8× real time, faster than real time). Whisper medium clean; last line heard as "But what's…" (script "So what's"). Line 2 "but it's not even close" lost its setup after the trim; flagged to the user.
+
+Facts: Sgr A* 4.3 M☉, ~27,000 ly, horizon ≈18× Sun radius (pea 1.3 cm → basketball 24 cm), S2 7,700 km/s / 16 yr, Sun 230 km/s ≈ 828,000 km/h, lap ~230 Myr.
+
+Voice: Qwen3 CustomVoice 0.6B 8-bit speaker `ryan` (playground model `qwen-custom`). User rule: **no full stops in the voice text, commas only** (keeps 0.6B consistent). Ryan speaks ~2.3–2.5 words/s with numbers. Instruct on 0.6B unconfirmed, so A/B first (playground labels "bh-hook A plain" / "bh-hook B narrator", seed 172381339).
+
+Build: fork src/hyperframes/videos/time-freeze. giant-light SOURCE IS GONE (only renders in backup/giant-light*), but its worlds.js + sun/earth/moon textures live in time-freeze/assets. Asked the user whether they have the source elsewhere.
+
+**Why:** [[giant-light-short]] went viral; [[time-freeze-short]] supplies the girl + park.
+**How to apply:** [[shorts-hooks-no-music]], [[shorts-safe-zone]], [[rushborn-3d-short-look]], [[voice-single-take]], [[ai-voice-disclosure]].
+
+**USER RULE (11-22): when asked to "grammar check + add facts", keep the user's lines and wording.** Change only spelling/grammar and the facts they marked; never rewrite or cut their sentences (I had replaced "but that is not actually true" and other lines; user was annoyed). Script v3 = their v2 text with only grammar + fact fixes (marble, 18x, baseball → "ball about as tall as a ten year old kid", Sagittarius A star, around the galaxy), 198 words, one paragraph; awaiting review before re-voicing.
+**Voice v3 (11-22, script v3 incl. ping pong ball):** one take, 79.6 s (load 4.2 s + generation 62.9 s, still faster than real time); slower read (2.5 words/s vs 3.1 last time), Whisper medium clean, no repeats; "Sagittarius, a star" heard with a small pause. v2 take in assets/voice/archive-v2/.
+**Voice v4 (11-22): user edited script.txt again; script.voice.txt is now made from script.txt by stripping (# …) notes only. Speaker = uncle_fu (`VOICE=uncle_fu` env in config/voice.py).** One take 70.24 s (load 5.5 s + generation 58.2 s); Whisper medium clean except "two whole Earths" heard as "two Earths". Ryan v3 in assets/voice/archive-v3-ryan/.
+**Voice v5 (11-22): uncle_fu + INSTRUCT "natural" (now the default, INSTRUCT env overrides): 74.88 s, load 4.3 s + generation 60.2 s. v4 narrator-instruct take in archive-v4-unclefu-narrator/.**
+
+**11-22 VISUALS build (user: "its perfect use this voice and work on visuals"):** project src/hyperframes/videos/black-hole-hands (heavy asset dirs symlinked to ../time-freeze/assets; copied fx.js, girl.js, park.js, street.js, people.js). Files: beats.js (T word times, monotone log-k growth, SUN_R 0.01 / BH_R 0.183 = 18.3x), space.js (procedural Milky Way points + painted light plane, BH horizon+disk+photon ring+lensed arcs, Sun, Earth, S-stars Line2 trails, dotted orbit, ghost sphere, DM halo), shots.js (armsAt/poseAt/spaceAt/camAt per beat), main.js (park world rotated -GYAW about her spot at the time-freeze gag, scaled 1/k; space scene; UI tags, speedometer, year counter). Captions build/captions.py from assets/voice/words.json (hyperframes transcribe + silence-snapped sentence starts). Sheets: `SCRATCH=<scratchpad> sh build/sheet.sh <name> t...`; preview: build/preview.sh <name> 0 75.5 15 1 -> videos/black-hole-hands/iterations/ (NOT output/: user looks in videos/<slug>). Debug: `?hide=gal,bh,...`, DEBUG=1 in grab.cjs prints console + 404s.
+Gotchas found: pow(neg) NaN in disk shader blacked the whole frame via bloom (clamp); fx grade S-curve went negative on HDR -> teal/rainbow skin (now applied on 0..1 only); girl.js palm() used a mirrored (left-handed) basis, fixed in this copy (right-handed); palm normal [0,1,0] = palm UP with PALM -1; portrait frames are narrow (hands 0.45 m apart need ~1.5 m camera distance at fov 40); pose() resets root y -> pass y: SW for park people; a 1.35 m black disc reads bigger than a 1.38 m kid but measures equal.
+
+**11-22 FINAL VOICE = Mark clone (user switched from Uncle Fu):** one take, seed 7, 50.16 s (`SEED=7 VOICE=mark` config/voice.py; seeds 172381339 + 1234 SKIPPED the "Sagittarius A star ... eight thousand km a second" clause; REP has no effect; check every long clone take with Whisper for skipped clauses). Picture follows via assets/warp.js (Mark time -> old Uncle Fu timeline; director times in beats/shots stay old). Duration 50.8. **HANDED OVER to peer session video-editor-ea (Fable 5.2) for visual refinement** (palm-side objects = top ask, cameras, engagement); brief = src/hyperframes/videos/black-hole-hands/HANDOVER.md. User said I don't review; Fable reports to the user.

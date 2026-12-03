@@ -1,0 +1,21 @@
+---
+name: cosmic-nik-channel
+description: 2026-11-19 user named a NEW channel "Cosmic Nik" for the 3D physics/what-if videos; Tropical Nik left as is; logo-first branding in 2–3 rounds
+metadata:
+  type: project
+---
+2026-11-19: the user decided a **new channel, Cosmic Nik**, is the home for the 3D physics / what-if videos. The old 13.3K channel (ex Mercy Nik, now Tropical Nik) stays exactly as it is: no revert, no rename.
+
+Branding order (user): **logo first**, built from research on similar channels (OutwardAnimates, Bernard Films, Zack D Films, Debunked…), 2–3 rounds. Banner (Three.js, like the Tropical Nik hills method) and description come after the logo is locked. Outputs go to `output/cosmic-nik-brand/`, source to `src/assets/branding/cosmic-nik/`.
+
+**How to apply:** the Cosmic Nik mark must not use a comet or a C with trails, because Code Nik already uses the comet ([[comet-logo]]). Handle not checked yet. See [[rushborn-channel]], [[tropical-nik-competitors]].
+
+**Logo LOCKED 2026-11-19 = F6:** front-facing realistic astronaut bust (shoulders up), helmet-1 theme = dark navy visor reflecting an orange ringed planet + stars, orange rim light on the right edge of the helmet/shoulder, orange "N" mission patch on the right shoulder, chest box (orange/blue/green lights), navy space bg #0B1026 with stars. Palette: navy + orange #FF7A1A accent. Path: 7 rounds (user rejected the letter marks/planet buddy; liked the helmet and asked for a shoulders-up "proper posture" and the helmet-1 visor theme). Exports in `output/cosmic-nik-brand/` (logo.svg, logo-round.svg, avatar-800, logo-1024, logo-round-1024, watermark-150, favicon-48); regenerate with `node src/assets/branding/cosmic-nik/logo/export.mjs` (reads round7.html `astro()`). Next: banner (Three.js), then description.
+
+**Kit DONE 2026-11-19** (`output/cosmic-nik-brand/`): banner.png/.jpg = the Tropical Nik hills banner (dusk sign + cat) with the sign changed to "COSMIC NIK" (user replaced the Earth banner); source copy `src/assets/branding/cosmic-nik/hills/` (scene.js sign string), render `npx hyperframes snapshot . --at 0.5 --no-end --browser-gpu --timeout 170000 -o snapshots`. Earth banner (banner/banner.mjs option E) was dropped. mac_wallpaper4k.png = centred astronaut on plain starfield only (user stripped text/planet/glows; src wallpaper/wallpaper.mjs). channel.txt = About text + keywords. User rejected Earth in the logo visor (keep orange ringed planet). Phone verification blocked (number used on 2 accounts this year) → launch Shorts unverified, verify with another number before long-forms.
+
+**Launch 2026-11-19** (channel UCIvMLZGgqDC830ZlNfpMo2Q): giant-light LONG "What If You Were Bigger Than The Sun" public 11-19; giant Short 11-19 4 PM (Related video → long). Ported Shorts scheduled IST, 2/day 9 AM + 4 PM, NO gap days (user: Zack D posts 5–6/day): 11-20 bear, feather · 11-21 bullet, cat · 11-22 frozen ice + cheetah LONG 9 AM ("Can a Cheetah Beat a Ferrari on a Twisty Road?", original thumbnail), Ferrari 4 PM · 11-23 stone, lightning. Snowy-cat Short NOT ported. Downloads in input/cosmic-port (src/tools/port-recent-shorts.sh, URL= mode), upload hard-links in input/cosmic-upload. Chrome extension can't upload files >10 MB → user drags videos, Claude fills details + schedules in Studio. Custom thumbnail upload worked on the long while unverified. TODO user: set Ferrari Short's Related video → cheetah long after it goes public 11-22.
+
+**2026-11-21 FALLBACK (user):** stopped posting to Cosmic Nik ("too much time to grow"). Physics Shorts now go to **Tropical Nik** (13.3K YT). IG = @cosmicnik3d named "Tropical Nik" (astronaut avatar kept); giant-light reel hit 1.45M views / 932 followers but IG monetisation blocked by "Established presence" (follower count) → request review only once past ~1K followers (90-day cooldown). FB = personal professional-mode profile facebook.com/tropicalnik ("Nikhil Yadav (Tropical Nik)" nickname), NOT a Page (user: Page got no views). FB cover = output/tropical-nik-brand/fb-cover.jpg (crop of tropical-nik/hills snapshot). Unfollowed ~135 accounts 11-21.
+
+**2026-11-27 (user):** Cosmic Nik is ACTIVE again on YouTube (space / Zack-D stories) together with Tropical Nik IG/FB; Tropical Nik YouTube paused after its last 3 Shorts. Easy "invented X" Shorts go to the new [[yoin-channel]].

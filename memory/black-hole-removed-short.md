@@ -1,0 +1,22 @@
+---
+name: black-hole-removed-short
+description: "2026-11-22 part 2 of black-hole-hands, user's hook \"what if we removed the black hole from the centre of our galaxy\" -> almost nothing happens -> dark matter; script v1 drafted, awaiting user edit"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: d762a1d9-fc17-4cac-8556-b7f42721b311
+  modified: 2026-11-22T17:15:05.747Z
+---
+
+User picked the hook (11-22): most people don't know there's a black hole at the Milky Way's centre, so open on "What if we removed the black hole from the centre of our galaxy". The video answers part 1's teaser "what's actually holding our galaxy together" with dark matter. Workflow (user pick): I draft → the user edits → I build. Voice = Mark, one take.
+
+Files: videos/black-hole-removed/script.txt (with `(# …)` notes), script.voice.txt (187 words ≈ 57 s), config/facts.md (NASA sources + description block). Plan: ~/.claude/plans/so-similar-to-our-adaptive-twilight-of-d762a1d9-fc17-4cac-8556-b7f42721b311.md (7 beats, fork Fable's finished black-hole-hands project).
+
+**Why:** continues [[black-hole-hands-short]].
+**How to apply:** keep the user's wording once they edit ([[edit-only-what-asked]]); see [[voice-single-take]] and [[3d-short-review-notes-bhh]].
+
+**11-22 build (user: "its already good lets go"):** script approved as drafted. Voice = Mark seed 7, ONE take 49.52 s (Whisper medium clean, every word), slowed x1.15 with atempo -> 56.94 s (3.3 words/s) = src/hyperframes/videos/black-hole-removed/assets/voice/vo.wav; raw take in videos/black-hole-removed/assets/voice/voice.wav. Project = fork of the finished part-1 project, NO warp.js: all times are real seconds (beats.js T from words.json). shots.js camera keys are anchor-relative (B core, S Sun, M middle, O origin; CAL: core (-0.52,1.35,0.34), Sun (0.49,1.18,0.30), span 1.03). space.js additions: galaxy uFly (fly-apart), S-stars `free` (straight lines after the vanish), denser halo + fog sprite, markerStar, exported dottedCircle. Park end = time-freeze park at k=1 + drifting specks shader. Preview: build/preview.sh -> videos/black-hole-removed/iterations/preview-v1-15fps.mp4.
+**v2 user notes (11-22), all applied:** head turns too quick → GZ_DUR 1.5 s, each turn starts from the current blended gaze (recursive `val`), fixed "front" target instead of the camera position (camera cuts made the head snap); size comparison shot frames the black hole AND the Sun; city line = new city shot (park coords, `city: true` keys converted in main.js): aerial over the time-freeze avenue + lawn, 1,700 instanced people (coloured bodies + skin heads), one RED person in a white ring vanishes on "350,000"; S-stars 30, highlight rings + long bright trails after the vanish, faint short trails before, fade near the lens (a star passing the camera washed the frame grey). Preview v2 → iterations/preview-v2-15fps.mp4.
+**v3 (11-22, user: merge the dark-matter history into the ending, better city/people, REAL images/proof for the explanation):** script = history merged after "scientists call it dark matter" (Zwicky 1933 "one of the first to spot it" — Kapteyn used the phrase in 1922, so not "named"; Rubin 70s; 5x; no glow/no light/only gravity; passing through you; nobody knows yet), 263 words. Voice = Mark SEED 11 (seed 7 skipped 2 clauses; scratchpad seedloop.sh checks key phrases with Whisper medium), slowed x1.2 → 75.64 s, DUR 76.4. Proof cards = assets/proof.js (DOM layer, pan/zoom, arrows/rings/labels from image fractions, credits on screen; full-frame cards skip the 3D render); images + licences in videos/black-hole-removed/config/CREDITS.md. City = real Rocketbox walkers via people.js (sidewalks + crossers + lawn + red tinted person) + moving cars. GOTCHA: people.update(t) default react=Infinity → sm(Inf,Inf)=NaN → invisible NaN skeletons; pass 1e9.
+**User rule (11-22):** explanation/history parts need REAL images or proof on screen (photos, NASA/ESA images, real data plots), not only 3D graphics.
+**FINAL (11-23, user: "its perfect"):** videos/black-hole-removed/black-hole-removed.mp4 1080x1920 60 fps 76.4 s 603 MB, voice-only two-pass loudnorm -14.3 LUFS / -0.5 dBTP (raw render config/render/black-hole-removed-raw.mp4, 13 min render). upload.txt kit (title "What if we removed the black hole?", facts + image credits + AI disclosure), thumbnail.jpg = 0:40 frame (galaxy in her hands) brightened + sharpened (png in thumbnails/). Not uploaded. GOTCHA zsh: "$OFF:linear" applies the :l modifier → use ${OFF}.
