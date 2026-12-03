@@ -23,6 +23,7 @@ For scripts, packaging, and real sound effects, use the corresponding repo skill
 
 ## Three.js Shorts
 
+- Read `.claude/skills/3d-kit-skill/PLAYBOOK.md` before building: real downloaded models first (no hand-built hero objects), then camera, light and animation; cloud sessions follow its §9. Code from the hit videos is in `src/hyperframes/kits/3d-kit/examples/`.
 - Read `src/hyperframes/kits/3d-kit/js/stage.js` and the kit template. Use the kit's scaffold, shared Three.js assets, shot camera, smoke test, and renderer as the production path for new work in this format.
 - For the pyramid style, use the render and script in `backup/videos/yoin-pyramids/`, the source in `backup/src/hyperframes/videos/yoin-pyramids/`, and the `yoin-channel.md` memory. Its approved look uses bright low-poly scenes, a recurring red-shirt hero, a moving camera, and bold two-word captions with a colored second word. Its script uses second-person escalation and a “Congratulations” payoff. Use the series-specific voice and sound choices from that note. For other 3D Shorts, check the applicable look, safe zones, current voice preferences, and rules for showing real evidence.
 - Keep the camera and animation seekable. Run heavy jobs one at a time through the kit, test looks in 3–4-second clips at 30 fps, and follow the kit's 1080p60 final and no-motion-blur rules. Review actual frames and sound at the story beats before delivery.

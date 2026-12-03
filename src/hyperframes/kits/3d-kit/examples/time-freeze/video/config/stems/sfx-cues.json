@@ -1,0 +1,252 @@
+[
+ {
+  "t": 0,
+  "cue": "city street ambience: traffic + distant voices (BigSoundBank 0608, CC0)",
+  "gain_db": -9
+ },
+ {
+  "t": 0,
+  "cue": "Ferrari V12 rev rising (250 GTO engine, CC BY 4.0); tyre chirp: no recording, skipped",
+  "gain_db": -4
+ },
+ {
+  "t": 0,
+  "cue": "crash pre-cut",
+  "gain_db": 0
+ },
+ {
+  "t": 0.45,
+  "cue": "Figo horn blip (Car Horn, CC0)",
+  "gain_db": -10
+ },
+ {
+  "t": 0.83,
+  "cue": "IMPACT: heavy metal crunch (qubodup metal, CC0)",
+  "gain_db": -3
+ },
+ {
+  "t": 0.83,
+  "cue": "IMPACT: body thump",
+  "gain_db": -4
+ },
+ {
+  "t": 0.83,
+  "cue": "IMPACT: glass shatter (Gravity Sound, CC BY 4.0)",
+  "gain_db": -4
+ },
+ {
+  "t": 0.86,
+  "cue": "IMPACT: plastic debris (crack)",
+  "gain_db": -8
+ },
+ {
+  "t": 0.95,
+  "cue": "metal scrape (qubodup metal, -5 st)",
+  "gain_db": -8
+ },
+ {
+  "t": 1.0,
+  "cue": "glass tinkle (tail of Glass breaking 3)",
+  "gain_db": -12
+ },
+ {
+  "t": 1.2,
+  "cue": "glass tinkle (single soft tick)",
+  "gain_db": -18
+ },
+ {
+  "t": 1.36,
+  "cue": "pitch-down to 0.3x, then HARD CUT at 1.54",
+  "gain_db": 0
+ },
+ {
+  "t": 1.54,
+  "cue": "soft low whoomp (thump deep, -10 st)",
+  "gain_db": -6
+ },
+ {
+  "t": 1.54,
+  "cue": "sub thump",
+  "gain_db": -12
+ },
+ {
+  "t": 1.9,
+  "cue": "very faint high air / room tone",
+  "gain_db": -40
+ },
+ {
+  "t": 16.2,
+  "cue": "her heels: hesitant start, normal pace after 1.3 s (church steps PD, slight reverb)",
+  "gain_db": -1
+ },
+ {
+  "t": 19.447,
+  "cue": "cloth rustle / grab",
+  "gain_db": -13
+ },
+ {
+  "t": 19.527,
+  "cue": "soft slowed whoosh: the shove (long whoosh 0.4x)",
+  "gain_db": -11
+ },
+ {
+  "t": 19.527,
+  "cue": "her slowed footsteps (church steps 0.45x)",
+  "gain_db": -4
+ },
+ {
+  "t": 19.527,
+  "cue": "city ambience follows world speed (varispeed 0.12x/1x/0.6x/0.28x/0.12x/1x/0.3x)",
+  "gain_db": -10
+ },
+ {
+  "t": 21.727,
+  "cue": "whoosh: Ferrari slides past",
+  "gain_db": -8
+ },
+ {
+  "t": 21.727,
+  "cue": "Ferrari V12 passes, sliding, pan L to R (250 GTO CC BY 4.0)",
+  "gain_db": -9
+ },
+ {
+  "t": 21.927,
+  "cue": "car pass (cars over bridge PD)",
+  "gain_db": -10
+ },
+ {
+  "t": 22.68,
+  "cue": "bird wing flap (whoosh pitched; stand-in) far",
+  "gain_db": -19
+ },
+ {
+  "t": 22.88,
+  "cue": "soft low sink: world to 0.6x",
+  "gain_db": -20
+ },
+ {
+  "t": 23.13,
+  "cue": "bird wing flap (whoosh pitched; stand-in) far",
+  "gain_db": -19
+ },
+ {
+  "t": 23.58,
+  "cue": "bird wing flap (whoosh pitched; stand-in) close",
+  "gain_db": -10
+ },
+ {
+  "t": 24.08,
+  "cue": "bird passes low over the road: soft whoosh L to R",
+  "gain_db": -8
+ },
+ {
+  "t": 24.33,
+  "cue": "bird wing flap (whoosh pitched; stand-in) close",
+  "gain_db": -10
+ },
+ {
+  "t": 25.08,
+  "cue": "bird wing flap (whoosh pitched; stand-in) close",
+  "gain_db": -10
+ },
+ {
+  "t": 25.83,
+  "cue": "bird wing flap (whoosh pitched; stand-in) close",
+  "gain_db": -10
+ },
+ {
+  "t": 26.58,
+  "cue": "bird wing flap (whoosh pitched; stand-in) close",
+  "gain_db": -10
+ },
+ {
+  "t": 27.33,
+  "cue": "bird wing flap (whoosh pitched; stand-in) far",
+  "gain_db": -19
+ },
+ {
+  "t": 28.08,
+  "cue": "bird wing flap (whoosh pitched; stand-in) far",
+  "gain_db": -19
+ },
+ {
+  "t": 28.65,
+  "cue": "soft low drop: world to 0.28x",
+  "gain_db": -12
+ },
+ {
+  "t": 33.83,
+  "cue": "dragonfly flight: soft low hum",
+  "gain_db": -32
+ },
+ {
+  "t": 34.13,
+  "cue": "dragonfly dart (thin whoosh -12 st, panned; stand-in)",
+  "gain_db": -27
+ },
+ {
+  "t": 35.08,
+  "cue": "dragonfly dart (thin whoosh -12 st, panned; stand-in)",
+  "gain_db": -27
+ },
+ {
+  "t": 35.63,
+  "cue": "dragonfly at 0.12x: almost nothing",
+  "gain_db": -42
+ },
+ {
+  "t": 41.67,
+  "cue": "dragonfly flies to the boy's cheek (hum)",
+  "gain_db": -26
+ },
+ {
+  "t": 41.87,
+  "cue": "dragonfly flutter",
+  "gain_db": -26
+ },
+ {
+  "t": 42.37,
+  "cue": "dragonfly flutter",
+  "gain_db": -26
+ },
+ {
+  "t": 45.59,
+  "cue": "long slowed whoosh building (hand approaches, slow-mo)",
+  "gain_db": -9
+ },
+ {
+  "t": 46.437,
+  "cue": "dragonfly lifts off",
+  "gain_db": -22
+ },
+ {
+  "t": 46.687,
+  "cue": "SLAP (qubodup flesh impact, CC0), crisp",
+  "gain_db": 3
+ },
+ {
+  "t": 46.689,
+  "cue": "SLAP layer 2",
+  "gain_db": -3
+ },
+ {
+  "t": 46.78,
+  "cue": "stunned silence (everything dips ~0.35 s), park ambience returns",
+  "gain_db": 0
+ },
+ {
+  "t": 47.387,
+  "cue": "park ambience returns: birds far off + wind (stone-drop Birds_and_Wind)",
+  "gain_db": -8
+ },
+ {
+  "t": 47.387,
+  "cue": "distant traffic (cars over bridge PD)",
+  "gain_db": -20
+ },
+ {
+  "t": 48.387,
+  "cue": "her shoes shifting",
+  "gain_db": -18
+ }
+]

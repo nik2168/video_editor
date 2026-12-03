@@ -1,0 +1,11 @@
+{
+ "repo": "kokoro-v1.0.onnx",
+ "voice": "kokoro:am_michael",
+ "instruct": null,
+ "seed": null,
+ "text": "His phone rang, he got a notification, it was a message from a girl from his class, she was asking him to join her on a class project, and for that moment he immediately agreed with her, because that is what he always wanted, to get a chance to be with her. He was the happiest person in the world at that moment, but just after he agreed, she replied with two words, which hurt him more than anything, as if half his life got destroyed with just two words\u2026 So the story is\u2026 this boy liked a girl from his class. He always wanted to be with her, study with her, talk with her, spend time with her, but he never found the reason and the confidence to start a conversation, and now that he finally got the chance, she just ended it with two words. He immediately made an excuse for the project and requested her not to use those words ever again with him, but she hasn't texted him ever since\u2026 even though he still waits for that precious moment of his life to come back again\u2026 And that's how he got one of the best and the worst moments of his life, within just five minutes of conversation\u2026",
+ "total_s": 69.07,
+ "load_s": 0.69,
+ "gen_s": 18.45,
+ "wall_s": 19.14
+}

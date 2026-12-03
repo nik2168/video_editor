@@ -8,7 +8,7 @@ Kit: `src/hyperframes/kits/3d-kit` (K below). Read `K/js/stage.js` and the templ
 
 ## Order (do not skip a gate)
 1. **Script** saved to `videos/<slug>/script.txt` (user's wording; grammar + marked facts only) + facts. User approves.
-2. **Assets** while they review: write one list, `python3 -I K/fetch.py <dir> list.txt`, licences to `config/CREDITS.md`. List what the kit already has; default to an existing world (park, street, space). A new world needs the user's yes.
+2. **Assets** while they review: read `PLAYBOOK.md` (this folder) first. Real downloaded models for every hero object, character, vehicle and set; never hand-model them in Three.js. Write one list, `python3 -I K/fetch.py <dir> list.txt`, licences to `config/CREDITS.md`. List what the kit already has; default to an existing world (park, street, space). A new world needs the user's yes.
 3. **Voice** one take: `sh K/heavy.sh .venv/bin/python K/voice.py <slug>`. **User approves before any visual work.** Then word times -> `assets/beats.js`.
 4. **Project**: `sh K/new.sh <slug>`, set `data-duration`, build.
 5. **Look gate**: about 6 hero stills, one per location (`node K/grab.cjs <project> <dir> "" t1 t2 ...`). Stop and show them. Nothing else is built until OK.
@@ -26,4 +26,5 @@ Kit: `src/hyperframes/kits/3d-kit` (K below). Read `K/js/stage.js` and the templ
 - `render.cjs` prints `CHECK:` lines (one-frame flash, black frames): look at each before delivering.
 - Cuts live in `shotCamera(SHOTS)`.
 - `place(t)` must be a pure function of t. Optional assets may 404; scripts may not.
+- Real models first, then camera/light/animation: `PLAYBOOK.md` §1–§6 (sources with no-key URLs, prep, licences). Cloud sessions (no GPU, no gitignored assets, no local voice/SFX): follow §9 and hand over. Hit-video code to learn from: `K/examples/`.
 - Look rules: memories `rushborn-3d-short-look`, `3d-short-review-notes-bhh`, `shorts-safe-zone`, `real-proof-for-explanations`, `slow-mo-camera-gentle`.

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#010103}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+@font-face{font-family:"Inter";src:url("assets/capfonts/inter-700-latin.woff2");font-weight:700 900}
+/* one or two white words, low in the Shorts safe zone (y 180-1440, x < 920) */
+.cap{position:absolute;left:100px;width:820px;top:1392px;text-align:center;z-index:5}
+.cap span{font:900 66px/1.1 "Inter",sans-serif;color:#fff;letter-spacing:-.5px;white-space:nowrap;-webkit-text-stroke:10px #0b0d10;paint-order:stroke fill;text-shadow:0 4px 0 #0b0d10}
+html.thumb .cap,html.thumb .ui{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/lib/three/three.module.js","three/addons/":"./assets/lib/three/jsm/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-fps="60" data-start="0" data-duration="68.4" data-width="1080" data-height="1920">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<!-- CAPTIONS -->
+<div id="cap0" class="clip cap" data-start="0.0" data-duration="0.56" data-track-index="2"><span>This pilot</span></div>
+<div id="cap1" class="clip cap" data-start="0.56" data-duration="0.56" data-track-index="2"><span>was sucked</span></div>
+<div id="cap2" class="clip cap" data-start="1.12" data-duration="0.32" data-track-index="2"><span>out of</span></div>
+<div id="cap3" class="clip cap" data-start="1.44" data-duration="0.38" data-track-index="2"><span>his own</span></div>
+<div id="cap4" class="clip cap" data-start="1.82" data-duration="0.59" data-track-index="2"><span>window at</span></div>
+<div id="cap5" class="clip cap" data-start="2.41" data-duration="1.87" data-track-index="2"><span>17,000 feet</span></div>
+<div id="cap6" class="clip cap" data-start="4.47" data-duration="0.6" data-track-index="2"><span>and 20</span></div>
+<div id="cap7" class="clip cap" data-start="5.07" data-duration="0.84" data-track-index="2"><span>minutes later</span></div>
+<div id="cap8" class="clip cap" data-start="5.91" data-duration="0.49" data-track-index="2"><span>he was</span></div>
+<div id="cap9" class="clip cap" data-start="6.4" data-duration="0.99" data-track-index="2"><span>still alive</span></div>
+<div id="cap10" class="clip cap" data-start="7.4" data-duration="0.6" data-track-index="2"><span>The night</span></div>
+<div id="cap11" class="clip cap" data-start="8.0" data-duration="0.66" data-track-index="2"><span>before</span></div>
+<div id="cap12" class="clip cap" data-start="8.66" data-duration="0.7" data-track-index="2"><span>a mechanic</span></div>
+<div id="cap13" class="clip cap" data-start="9.36" data-duration="0.35" data-track-index="2"><span>fitted a</span></div>
+<div id="cap14" class="clip cap" data-start="9.71" data-duration="0.97" data-track-index="2"><span>new windscreen</span></div>
+<div id="cap15" class="clip cap" data-start="10.68" data-duration="0.88" data-track-index="2"><span>with 90</span></div>
+<div id="cap16" class="clip cap" data-start="11.56" data-duration="0.71" data-track-index="2"><span>bolts</span></div>
+<div id="cap17" class="clip cap" data-start="12.27" data-duration="0.71" data-track-index="2"><span>but 84</span></div>
+<div id="cap18" class="clip cap" data-start="12.98" data-duration="0.47" data-track-index="2"><span>of them</span></div>
+<div id="cap19" class="clip cap" data-start="13.45" data-duration="1.05" data-track-index="2"><span>were slightly</span></div>
+<div id="cap20" class="clip cap" data-start="14.5" data-duration="0.75" data-track-index="2"><span>too thin</span></div>
+<div id="cap21" class="clip cap" data-start="15.25" data-duration="0.33" data-track-index="2"><span>and the</span></div>
+<div id="cap22" class="clip cap" data-start="15.58" data-duration="0.56" data-track-index="2"><span>other six</span></div>
+<div id="cap23" class="clip cap" data-start="16.14" data-duration="0.49" data-track-index="2"><span>were too</span></div>
+<div id="cap24" class="clip cap" data-start="16.63" data-duration="0.62" data-track-index="2"><span>short</span></div>
+<div id="cap25" class="clip cap" data-start="17.25" data-duration="0.34" data-track-index="2"><span>So later</span></div>
+<div id="cap26" class="clip cap" data-start="17.59" data-duration="0.51" data-track-index="2"><span>when the</span></div>
+<div id="cap27" class="clip cap" data-start="18.1" data-duration="0.45" data-track-index="2"><span>plane was</span></div>
+<div id="cap28" class="clip cap" data-start="18.55" data-duration="0.81" data-track-index="2"><span>climbing past</span></div>
+<div id="cap29" class="clip cap" data-start="19.36" data-duration="1.73" data-track-index="2"><span>17,000 feet</span></div>
+<div id="cap30" class="clip cap" data-start="21.09" data-duration="0.75" data-track-index="2"><span>around 13</span></div>
+<div id="cap31" class="clip cap" data-start="21.84" data-duration="0.78" data-track-index="2"><span>minutes after</span></div>
+<div id="cap32" class="clip cap" data-start="22.62" data-duration="0.72" data-track-index="2"><span>takeoff</span></div>
+<div id="cap33" class="clip cap" data-start="23.34" data-duration="0.42" data-track-index="2"><span>the window</span></div>
+<div id="cap34" class="clip cap" data-start="23.76" data-duration="0.6" data-track-index="2"><span>blew out</span></div>
+<div id="cap35" class="clip cap" data-start="24.36" data-duration="0.33" data-track-index="2"><span>and the</span></div>
+<div id="cap36" class="clip cap" data-start="24.69" data-duration="0.59" data-track-index="2"><span>captain was</span></div>
+<div id="cap37" class="clip cap" data-start="25.28" data-duration="0.82" data-track-index="2"><span>pulled straight</span></div>
+<div id="cap38" class="clip cap" data-start="26.1" data-duration="0.79" data-track-index="2"><span>through it</span></div>
+<div id="cap39" class="clip cap" data-start="26.89" data-duration="0.49" data-track-index="2"><span>Only his</span></div>
+<div id="cap40" class="clip cap" data-start="27.38" data-duration="0.61" data-track-index="2"><span>feet</span></div>
+<div id="cap41" class="clip cap" data-start="28.07" data-duration="0.38" data-track-index="2"><span>caught on</span></div>
+<div id="cap42" class="clip cap" data-start="28.45" data-duration="0.85" data-track-index="2"><span>the controls</span></div>
+<div id="cap43" class="clip cap" data-start="29.3" data-duration="0.69" data-track-index="2"><span>kept him</span></div>
+<div id="cap44" class="clip cap" data-start="29.99" data-duration="0.71" data-track-index="2"><span>inside</span></div>
+<div id="cap45" class="clip cap" data-start="30.78" data-duration="0.61" data-track-index="2"><span>The cockpit</span></div>
+<div id="cap46" class="clip cap" data-start="31.39" data-duration="0.73" data-track-index="2"><span>door slammed</span></div>
+<div id="cap47" class="clip cap" data-start="32.12" data-duration="0.48" data-track-index="2"><span>onto the</span></div>
+<div id="cap48" class="clip cap" data-start="32.6" data-duration="0.64" data-track-index="2"><span>throttles</span></div>
+<div id="cap49" class="clip cap" data-start="33.24" data-duration="0.46" data-track-index="2"><span>and the</span></div>
+<div id="cap50" class="clip cap" data-start="33.7" data-duration="0.93" data-track-index="2"><span>plane started</span></div>
+<div id="cap51" class="clip cap" data-start="34.63" data-duration="0.76" data-track-index="2"><span>to dive</span></div>
+<div id="cap52" class="clip cap" data-start="35.4" data-duration="0.36" data-track-index="2"><span>One of</span></div>
+<div id="cap53" class="clip cap" data-start="35.76" data-duration="0.65" data-track-index="2"><span>the cabin</span></div>
+<div id="cap54" class="clip cap" data-start="36.41" data-duration="0.9" data-track-index="2"><span>crew grabbed</span></div>
+<div id="cap55" class="clip cap" data-start="37.31" data-duration="0.57" data-track-index="2"><span>his legs</span></div>
+<div id="cap56" class="clip cap" data-start="37.88" data-duration="0.49" data-track-index="2"><span>just in</span></div>
+<div id="cap57" class="clip cap" data-start="38.37" data-duration="0.63" data-track-index="2"><span>time</span></div>
+<div id="cap58" class="clip cap" data-start="39.07" data-duration="0.44" data-track-index="2"><span>The wind</span></div>
+<div id="cap59" class="clip cap" data-start="39.51" data-duration="0.59" data-track-index="2"><span>froze his</span></div>
+<div id="cap60" class="clip cap" data-start="40.1" data-duration="0.51" data-track-index="2"><span>face and</span></div>
+<div id="cap61" class="clip cap" data-start="40.61" data-duration="0.51" data-track-index="2"><span>tore his</span></div>
+<div id="cap62" class="clip cap" data-start="41.12" data-duration="0.89" data-track-index="2"><span>shoulder</span></div>
+<div id="cap63" class="clip cap" data-start="42.02" data-duration="0.33" data-track-index="2"><span>but he</span></div>
+<div id="cap64" class="clip cap" data-start="42.35" data-duration="0.52" data-track-index="2"><span>did not</span></div>
+<div id="cap65" class="clip cap" data-start="42.87" data-duration="0.73" data-track-index="2"><span>let go</span></div>
+<div id="cap66" class="clip cap" data-start="43.65" data-duration="0.24" data-track-index="2"><span>When he</span></div>
+<div id="cap67" class="clip cap" data-start="43.89" data-duration="0.61" data-track-index="2"><span>couldn't hold</span></div>
+<div id="cap68" class="clip cap" data-start="44.5" data-duration="0.55" data-track-index="2"><span>on any longer</span></div>
+<div id="cap69" class="clip cap" data-start="45.05" data-duration="0.71" data-track-index="2"><span>two more</span></div>
+<div id="cap70" class="clip cap" data-start="45.76" data-duration="0.68" data-track-index="2"><span>crew took</span></div>
+<div id="cap71" class="clip cap" data-start="46.44" data-duration="0.73" data-track-index="2"><span>turns</span></div>
+<div id="cap72" class="clip cap" data-start="47.23" data-duration="0.43" data-track-index="2"><span>They were</span></div>
+<div id="cap73" class="clip cap" data-start="47.66" data-duration="0.44" data-track-index="2"><span>sure the</span></div>
+<div id="cap74" class="clip cap" data-start="48.1" data-duration="0.63" data-track-index="2"><span>captain was</span></div>
+<div id="cap75" class="clip cap" data-start="48.73" data-duration="0.54" data-track-index="2"><span>dead</span></div>
+<div id="cap76" class="clip cap" data-start="49.27" data-duration="0.49" data-track-index="2"><span>They held</span></div>
+<div id="cap77" class="clip cap" data-start="49.76" data-duration="0.56" data-track-index="2"><span>on anyway</span></div>
+<div id="cap78" class="clip cap" data-start="50.32" data-duration="0.49" data-track-index="2"><span>so his</span></div>
+<div id="cap79" class="clip cap" data-start="50.81" data-duration="0.86" data-track-index="2"><span>body wouldn't</span></div>
+<div id="cap80" class="clip cap" data-start="51.67" data-duration="0.42" data-track-index="2"><span>hit the</span></div>
+<div id="cap81" class="clip cap" data-start="52.09" data-duration="0.73" data-track-index="2"><span>engine</span></div>
+<div id="cap82" class="clip cap" data-start="52.87" data-duration="0.54" data-track-index="2"><span>The co-pilot</span></div>
+<div id="cap83" class="clip cap" data-start="53.41" data-duration="0.69" data-track-index="2"><span>couldn't even</span></div>
+<div id="cap84" class="clip cap" data-start="54.1" data-duration="0.49" data-track-index="2"><span>hear air</span></div>
+<div id="cap85" class="clip cap" data-start="54.59" data-duration="0.97" data-track-index="2"><span>traffic control</span></div>
+<div id="cap86" class="clip cap" data-start="55.56" data-duration="0.67" data-track-index="2"><span>over the</span></div>
+<div id="cap87" class="clip cap" data-start="56.23" data-duration="0.68" data-track-index="2"><span>wind</span></div>
+<div id="cap88" class="clip cap" data-start="57.01" data-duration="0.43" data-track-index="2"><span>He still</span></div>
+<div id="cap89" class="clip cap" data-start="57.44" data-duration="0.6" data-track-index="2"><span>landed the</span></div>
+<div id="cap90" class="clip cap" data-start="58.04" data-duration="0.59" data-track-index="2"><span>plane at</span></div>
+<div id="cap91" class="clip cap" data-start="58.63" data-duration="0.51" data-track-index="2"><span>a nearby</span></div>
+<div id="cap92" class="clip cap" data-start="59.14" data-duration="0.84" data-track-index="2"><span>airport</span></div>
+<div id="cap93" class="clip cap" data-start="59.98" data-duration="0.55" data-track-index="2"><span>where the</span></div>
+<div id="cap94" class="clip cap" data-start="60.53" data-duration="0.81" data-track-index="2"><span>captain and</span></div>
+<div id="cap95" class="clip cap" data-start="61.34" data-duration="0.73" data-track-index="2"><span>all 87</span></div>
+<div id="cap96" class="clip cap" data-start="62.07" data-duration="0.64" data-track-index="2"><span>people on</span></div>
+<div id="cap97" class="clip cap" data-start="62.71" data-duration="1.31" data-track-index="2"><span>board survived</span></div>
+<div id="cap98" class="clip cap" data-start="64.17" data-duration="0.35" data-track-index="2"><span>And less</span></div>
+<div id="cap99" class="clip cap" data-start="64.52" data-duration="0.5" data-track-index="2"><span>than five</span></div>
+<div id="cap100" class="clip cap" data-start="65.02" data-duration="0.7" data-track-index="2"><span>months later</span></div>
+<div id="cap101" class="clip cap" data-start="65.72" data-duration="0.83" data-track-index="2"><span>the captain</span></div>
+<div id="cap102" class="clip cap" data-start="66.55" data-duration="0.62" data-track-index="2"><span>was flying</span></div>
+<div id="cap103" class="clip cap" data-start="67.17" data-duration="0.64" data-track-index="2"><span>again</span></div>
+<!-- AUDIO -->
+<audio id="vo" class="clip" data-start="0" data-duration="68.4" data-track-index="1" src="assets/voice/vo.wav"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = gsap.timeline({ paused: true }).to({}, { duration: +document.getElementById("root").dataset.duration });
+</script>
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>

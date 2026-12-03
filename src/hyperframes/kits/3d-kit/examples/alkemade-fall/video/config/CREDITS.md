@@ -1,0 +1,9 @@
+- Lancaster (main): "Avro Lancaster" by helijah, CC BY (Sketchfab 2f15889043d84b09835aea5fa47ac0af, via Objaverse); squadron letters to be removed
+- Lancaster (detail geometry, untextured, maybe unused): "Avro Lancaster Bomber 1941 Airplane" by jpo1703, CC BY (Sketchfab f52898273e85457aa0413ea01987bfca, via Objaverse)
+- Firs: Poly Haven fir_tree_01, CC0; snow_02, sparse_grass, forest_floor, HDRIs: Poly Haven, CC0
+- Airman / wreck hand: Microsoft Rocketbox (MIT), clothes made from the rig's own mesh
+- Airman clothes, harness, helmet: "Russian pilot" by Chernov-Egor, CC BY (Sketchfab ca8a397e1eab436590736cb7b84013fe, via Objaverse); shoulder boards + badges removed, recoloured, rigged (config/scripts/rig_airman.py); face = Microsoft Rocketbox (MIT)
+- Fighter: "Hand Painted WW2 JU 88 Bomber" by 588276, CC BY (Sketchfab 8cc655592e844009b40bb5bfb71c830d, via Objaverse), repainted plain dark
+- Captors: Microsoft Rocketbox (MIT)
+- Sounds (freesound, CC0): Propeller Plane 251971 clif_creates; Crack of branch 164472; Branches snapping 369986 northern87; small branches 354103 Bini_trns; walkinginsnow 30833 Spandau; Heavy Machine Gun 165394 ShawnyBoy; Wind Artic Cold 117136 cobratronik; flamewind 33943 scarbelly25
+- Sounds from the Charkhi Dadri set (see src/hyperframes/videos/charkhi-dadri/build/sfx/make-mix.py): fireroar, metalslam, clatter, farexp-ecfike, pinewind, roomtone (CC0); Boeing flyby InspectorJ, steel scrap Work With Sounds (CC BY 4.0, credit in upload.txt)

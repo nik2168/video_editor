@@ -1,0 +1,1 @@
+RENDERED: /Users/nikhilkoshal/Documents/video_editor/output/time-freeze/time-freeze.mp4 | 2160,3840,60/1, 50.360000  | -14.2 LUFS | 1.9G | 2026-11-21 03:02

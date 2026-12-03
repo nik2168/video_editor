@@ -1,0 +1,53 @@
+CHANNEL: Cosmic Nik (3D story Shorts): confirm, see notes
+FILE: videos/two-words/two-words-4k.mp4 · 2160x3840 (9:16 Short, 4K) · 60 fps · 1:11 · -14 LUFS · voice + soft piano + SFX
+
+==== TITLE (use 1) ====
+1. She Replied With Just Two Words   <- RECOMMENDED (32 characters)
+2. Two Words Ended It Before It Started
+3. The Best and Worst 5 Minutes of His Life
+
+==== DESCRIPTION ====
+He finally got the chance to work with the girl he liked. Then she replied with two words.
+
+What do you think those two words were?
+
+Music: "Heartbreaking" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
+3D: people by Microsoft Rocketbox (MIT); room, campus, library, props and textures from Poly Haven (CC0). Sounds: freesound.org (CC0).
+
+#sadstory #onesidedlove #3danimation
+
+==== TAGS ====
+sad story, one sided love, crush, love story, heartbreak, two words, school life, college life, emotional, relatable, 3d animation, story time
+
+==== PINNED COMMENT ====
+He waited his whole school life for one chance, and two words took it away. What do you think she wrote?
+
+==== INSTAGRAM / FACEBOOK CAPTION ====
+He finally got the chance to be with the girl he liked. Then she replied with two words, and she hasn't texted him since.
+
+One of the best and the worst moments of his life, within five minutes.
+
+What do you think those two words were?
+
+Music: "Heartbreaking" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+
+#sadstory #onesidedlove #crush #3danimation
+
+==== FIRST COMMENT (IG/FB credits) ====
+3D: people by Microsoft Rocketbox (MIT); room, campus, library, props and textures from Poly Haven (CC0). Sounds: freesound.org (CC0).
+
+==== THUMBNAIL ====
+Upload: thumbnail.jpg (1080x1920). The 0:34.8 walk, same framing and poses as in the film, thumbnail-only look: plain daylight colours (no golden dream haze, bloom or white veil), full saturation, strong depth of field, HDR-crisp grade (config/hdr.py, saturation 1.15, shadows kept neutral). No text.
+Render: node videos/two-words/config/still.cjs src/hyperframes/videos/two-words <out.png> 34.8 "amt=26&nodream&sat=1.35" 2 (run from the repo root), then config/hdr.py <in> <out> 1.15.
+thumbnails/clean-4k.png = the same image at 2160x3840. thumbnails/raw-34.8-color.png = before the grade.
+Not used: thumbnails/v1-dream.jpg (dream look), thumbnails/raw-34.8-hold.png (hand-holding version, rejected).
+It shows in the channel grid and search, not in the Shorts feed.
+
+==== NOTES FOR NIK (not for YouTube) ====
+- Altered/synthetic content: NO.
+- Category: Film & Animation.
+- Channel: the content map says Cosmic Nik = real-story 3D Shorts and Code Nik = story videos. This one is a 3D story Short, so Cosmic Nik is suggested. Change the CHANNEL line if it belongs elsewhere.
+- Suggested slot: IST weekday evening at 7:30 PM, a day apart from the previous Short on the same channel.
+- Keep the two words secret everywhere (title, description, comments). The question "what do you think they were?" is the comment driver; don't answer it in replies.
+- Kevin MacLeod's credit line must stay in the description (CC BY). The music is the only licence-required credit.
+- There's no 1080p final; upload the 4K file (YouTube accepts 2160x3840 Shorts).

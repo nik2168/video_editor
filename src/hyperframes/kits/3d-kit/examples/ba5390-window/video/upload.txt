@@ -1,0 +1,53 @@
+CHANNEL: Tropical Nik
+FILE: videos/ba5390-window/ba5390-window.mp4 · 1080x1920 (9:16 Short) · 60 fps · 1:08 · -14 LUFS · voice + SFX, no music
+
+==== TITLE (use 1) ====
+1. Sucked Out of His Own Window, and He Lived   <- RECOMMENDED (43 characters)
+2. The Pilot Who Hung Outside His Plane
+3. 90 Bolts, and Every One Was Wrong
+
+==== DESCRIPTION ====
+In 1990, a pilot's cockpit window blew out at 17,000 feet and he was pulled straight through it. His crew held on to his legs for about 20 minutes, and he lived.
+
+Would you have let go?
+
+This was British Airways Flight 5390, from Birmingham to Málaga. The night before, the new windscreen had been fitted with 90 bolts. Eighty-four were slightly too thin and six were too short. All 87 people on board survived, and the captain was flying again less than five months later.
+
+The scenes are 3D reconstructions, not real footage. The plane, cockpit, people and airport are representations.
+
+Sources: UK Air Accidents Investigation Branch report 1/92; SKYbrary, "BA11, vicinity Didcot UK, 1990".
+
+Credits (modified for the film):
+3D: "BAC One-Eleven Series 510ED" by mgg8 (Sketchfab, CC0). Cockpit from "Ilyushin Il-76" by helijah (Sketchfab, CC BY 4.0). People: Microsoft Rocketbox (MIT). Textures: ambientCG and Poly Haven (CC0).
+Sound: "Airplane, Boeing flyby" by InspectorJ (freesound, CC BY 4.0). Other sounds: freesound.org (CC0).
+
+#aviation #truestory #3danimation
+
+==== TAGS ====
+aviation, plane, pilot, true story, survival, cockpit, 3d animation, british airways 5390, air disaster, history
+
+==== PINNED COMMENT ====
+The crew were sure he was dead. They held on anyway so his body wouldn't hit the engine. Would you have let go?
+
+==== INSTAGRAM / FACEBOOK CAPTION ====
+In 1990, a pilot's cockpit window blew out at 17,000 feet and he was pulled straight through it. His crew held his legs for about 20 minutes, and he lived.
+
+Would you have let go?
+
+3D reconstruction, not real footage. Credits in the comments.
+
+#aviation #truestory #survival #3danimation
+
+==== FIRST COMMENT (IG/FB credits) ====
+Paste the "Credits" block from the description.
+
+==== THUMBNAIL ====
+Upload: thumbnail.jpg (1080x1920, same as thumbnails/a.png): "SUCKED OUT / AT 17,000 FT" over the captain on the roof. It shows in the channel grid and search, not in the Shorts feed.
+
+==== NOTES FOR NIK (not for YouTube) ====
+- Altered/synthetic content: NO.
+- Category: Education.
+- Suggested slot: an IST weekday evening at 7:30 PM, 1-2 days after the previous Short (Charkhi Dadri and Alkemade are queued for Fri 27 / Sat 28 Nov, so Sun 29 Nov 7:30 PM IST).
+- People's names are left out of the voice on purpose (your script). The description names the flight only.
+- Facts not to add anywhere: "six bolts held it" (all 90 were wrong), "22 minutes", "cruising" (they were still climbing).
+- The model's livery is a 1984 BA scheme on a different airframe (G-AVMU); the real plane was G-BJRT. Fine for a reconstruction, but don't call it "the actual plane".

@@ -160,3 +160,4 @@
 - [Two words reel](two-words-reel.md) — 11-30 user's emotional story reel, 9:16 3D, hidden 2 words, boy M02, Michael 0.9 + piano; v3 fixes; FINAL…
 - [nikhil-claude avatar](nikhil-claude-avatar.md) — 12-02 code-only rigged avatar in videos/nikhil-claude, ./build.sh; not reviewed
 - [Memory in repo](memory-in-repo.md) — 12-03 memory/ in repo, symlinked from ~/.claude; push only when repo is PRIVATE; index lines ≤150 chars
+- [3D real models first](3d-real-models-first.md) — 12-03 rule: downloaded models before hand-built; read 3d-kit-skill/PLAYBOOK.md; examples in kits/3d-kit/examples

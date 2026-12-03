@@ -1,0 +1,11 @@
+{
+ "repo": "kokoro-v1.0.onnx",
+ "voice": "kokoro:am_michael",
+ "instruct": null,
+ "seed": null,
+ "text": "At around forty-one thousand feet, both engines of a commercial plane stopped. The plane was out of fuel in mid-air. The reason is that before takeoff the fuel meters were not working properly, so the crew measured the tanks by hand. But they made one mistake. Instead of measuring the fuel in kilograms per litre, they measured it in pounds per litre, and because of this one mistake the plane took off with less than half the fuel it needed, as one kilogram is around 2.2 pounds. In the middle of the journey the left engine quit, and just a few seconds later the right one. The cockpit screens went completely black. Thankfully the plane had a small propeller, which dropped out of the belly and gave them just enough power to steer. The actual destination was too far. The co-pilot remembered an old air force base nearby, where he used to serve in his old days. But they didn't know that it was a race track now, and that evening there was a car race on it, with families camped beside the runway. The captain also flew gliders, so he had good experience of a situation like this. Coming in too high, he crossed the controls and slid the jet sideways to drop height fast. The nose wheel collapsed, the nose scraped down the runway, and they stopped just before the crowd. All sixty-nine people on board survived. And that plane kept flying for another twenty-five years, just because of an experienced co-pilot.",
+ "total_s": 90.54,
+ "load_s": 0.81,
+ "gen_s": 23.94,
+ "wall_s": 24.76
+}

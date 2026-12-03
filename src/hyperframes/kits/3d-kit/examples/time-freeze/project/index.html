@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070c}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+@font-face{font-family:"Inter";src:url("assets/capfonts/inter-700-latin.woff2");font-weight:700 900}
+/* captions: one or two white words with a dark edge, low in the Shorts safe zone (y 180-1440, x < 920) */
+.cap{position:absolute;left:100px;width:820px;top:var(--capTop,1392px);text-align:center;z-index:5}
+.cap span{font:900 66px/1.1 "Inter",sans-serif;color:#fff;letter-spacing:-.5px;white-space:nowrap;-webkit-text-stroke:10px #0b0d10;paint-order:stroke fill;text-shadow:0 4px 0 #0b0d10}
+html.thumb .cap,html.thumb .ui{display:none!important}
+#fps{position:absolute;left:0;right:0;top:300px;text-align:center;font:900 96px/1 "Inter",sans-serif;color:#fff;-webkit-text-stroke:12px #0b0d10;paint-order:stroke fill;font-variant-numeric:tabular-nums;z-index:4;opacity:0}
+.ui{position:absolute;inset:0;pointer-events:none;opacity:0}
+#dream{z-index:3}#dream svg{position:absolute;inset:0}
+
+#watch .face{position:absolute;left:440px;top:230px;width:200px;height:200px}
+#watchT{position:absolute;left:340px;top:440px;width:400px;text-align:center;font:900 60px/1 "Inter",sans-serif;color:#fff;-webkit-text-stroke:9px #0b0d10;paint-order:stroke fill;font-variant-numeric:tabular-nums}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/lib/three/three.module.js","three/addons/":"./assets/lib/three/jsm/"}}</script>
+</head>
+<body>
+<!-- What if you could stop time? Tropical Nik 3D Short: frozen Ferrari crash on a Central Park avenue, then a bird and a dragonfly that see the world slower. -->
+<div id="root" data-composition-id="main" data-fps="60" data-start="0" data-duration="50.36" data-width="1080" data-height="1920">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="fps" class="ui">60 FPS</div>
+<!-- CAPTIONS -->
+<div id="cap0" class="clip cap" data-start="0.35" data-duration="0.26" data-track-index="2"><span>What if</span></div>
+<div id="cap1" class="clip cap" data-start="0.61" data-duration="0.34" data-track-index="2"><span>you could</span></div>
+<div id="cap2" class="clip cap" data-start="0.95" data-duration="0.85" data-track-index="2"><span>stop time</span></div>
+<div id="cap3" class="clip cap" data-start="2.39" data-duration="0.68" data-track-index="2"><span>Every person</span></div>
+<div id="cap4" class="clip cap" data-start="3.07" data-duration="0.56" data-track-index="2"><span>just stops</span></div>
+<div id="cap5" class="clip cap" data-start="3.63" data-duration="0.62" data-track-index="2"><span>where they</span></div>
+<div id="cap6" class="clip cap" data-start="4.42" data-duration="0.03" data-track-index="2"><span>are</span></div>
+<div id="cap7" class="clip cap" data-start="4.45" data-duration="0.63" data-track-index="2"><span>Every car</span></div>
+<div id="cap8" class="clip cap" data-start="5.08" data-duration="0.56" data-track-index="2"><span>just got</span></div>
+<div id="cap9" class="clip cap" data-start="5.64" data-duration="1.11" data-track-index="2"><span>completely zero</span></div>
+<div id="cap10" class="clip cap" data-start="6.75" data-duration="0.66" data-track-index="2"><span>speed</span></div>
+<div id="cap11" class="clip cap" data-start="7.41" data-duration="0.76" data-track-index="2"><span>Every motion</span></div>
+<div id="cap12" class="clip cap" data-start="8.17" data-duration="0.49" data-track-index="2"><span>stuck as</span></div>
+<div id="cap13" class="clip cap" data-start="8.66" data-duration="0.53" data-track-index="2"><span>it is</span></div>
+<div id="cap14" class="clip cap" data-start="9.19" data-duration="0.42" data-track-index="2"><span>Even the</span></div>
+<div id="cap15" class="clip cap" data-start="9.61" data-duration="0.73" data-track-index="2"><span>water frozen</span></div>
+<div id="cap16" class="clip cap" data-start="10.34" data-duration="0.7" data-track-index="2"><span>in time</span></div>
+<div id="cap17" class="clip cap" data-start="11.19" data-duration="0.16" data-track-index="2"><span>Now</span></div>
+<div id="cap18" class="clip cap" data-start="11.35" data-duration="0.48" data-track-index="2"><span>that could</span></div>
+<div id="cap19" class="clip cap" data-start="11.83" data-duration="0.54" data-track-index="2"><span>actually be</span></div>
+<div id="cap20" class="clip cap" data-start="12.37" data-duration="0.41" data-track-index="2"><span>useful to</span></div>
+<div id="cap21" class="clip cap" data-start="12.78" data-duration="0.75" data-track-index="2"><span>save lives</span></div>
+<div id="cap22" class="clip cap" data-start="13.53" data-duration="0.35" data-track-index="2"><span>You could</span></div>
+<div id="cap23" class="clip cap" data-start="13.88" data-duration="0.27" data-track-index="2"><span>stop an</span></div>
+<div id="cap24" class="clip cap" data-start="14.15" data-duration="0.67" data-track-index="2"><span>accident before</span></div>
+<div id="cap25" class="clip cap" data-start="14.82" data-duration="0.45" data-track-index="2"><span>it even</span></div>
+<div id="cap26" class="clip cap" data-start="15.27" data-duration="0.72" data-track-index="2"><span>happens</span></div>
+<div id="cap27" class="clip cap" data-start="16.03" data-duration="0.74" data-track-index="2"><span>Right before</span></div>
+<div id="cap28" class="clip cap" data-start="16.77" data-duration="0.39" data-track-index="2"><span>this car</span></div>
+<div id="cap29" class="clip cap" data-start="17.16" data-duration="0.45" data-track-index="2"><span>hits the</span></div>
+<div id="cap30" class="clip cap" data-start="17.61" data-duration="0.54" data-track-index="2"><span>boy</span></div>
+<div id="cap31" class="clip cap" data-start="18.22" data-duration="0.56" data-track-index="2"><span>You could</span></div>
+<div id="cap32" class="clip cap" data-start="18.78" data-duration="0.34" data-track-index="2"><span>just walk</span></div>
+<div id="cap33" class="clip cap" data-start="19.12" data-duration="0.66" data-track-index="2"><span>over and</span></div>
+<div id="cap34" class="clip cap" data-start="19.78" data-duration="0.38" data-track-index="2"><span>pull them</span></div>
+<div id="cap35" class="clip cap" data-start="20.16" data-duration="0.25" data-track-index="2"><span>out of</span></div>
+<div id="cap36" class="clip cap" data-start="20.41" data-duration="0.66" data-track-index="2"><span>the way</span></div>
+<div id="cap37" class="clip cap" data-start="22.52" data-duration="0.35" data-track-index="2"><span>While a</span></div>
+<div id="cap38" class="clip cap" data-start="22.87" data-duration="0.81" data-track-index="2"><span>normal person</span></div>
+<div id="cap39" class="clip cap" data-start="23.68" data-duration="0.36" data-track-index="2"><span>can't do</span></div>
+<div id="cap40" class="clip cap" data-start="24.04" data-duration="0.42" data-track-index="2"><span>that</span></div>
+<div id="cap41" class="clip cap" data-start="24.46" data-duration="0.39" data-track-index="2"><span>but there</span></div>
+<div id="cap42" class="clip cap" data-start="24.85" data-duration="0.38" data-track-index="2"><span>are some</span></div>
+<div id="cap43" class="clip cap" data-start="25.23" data-duration="0.43" data-track-index="2"><span>birds who</span></div>
+<div id="cap44" class="clip cap" data-start="25.66" data-duration="0.61" data-track-index="2"><span>can actually</span></div>
+<div id="cap45" class="clip cap" data-start="26.39" data-duration="0.27" data-track-index="2"><span>slow the</span></div>
+<div id="cap46" class="clip cap" data-start="26.66" data-duration="0.72" data-track-index="2"><span>time</span></div>
+<div id="cap47" class="clip cap" data-start="27.38" data-duration="0.38" data-track-index="2"><span>A bird</span></div>
+<div id="cap48" class="clip cap" data-start="27.76" data-duration="0.81" data-track-index="2"><span>called Pied</span></div>
+<div id="cap49" class="clip cap" data-start="28.57" data-duration="0.9" data-track-index="2"><span>Flycatcher</span></div>
+<div id="cap50" class="clip cap" data-start="29.47" data-duration="0.32" data-track-index="2"><span>who can see</span></div>
+<div id="cap51" class="clip cap" data-start="29.79" data-duration="0.52" data-track-index="2"><span>things about</span></div>
+<div id="cap52" class="clip cap" data-start="30.31" data-duration="1.3" data-track-index="2"><span>146 frames</span></div>
+<div id="cap53" class="clip cap" data-start="31.61" data-duration="0.75" data-track-index="2"><span>a second</span></div>
+<div id="cap54" class="clip cap" data-start="32.36" data-duration="0.26" data-track-index="2"><span>more than</span></div>
+<div id="cap55" class="clip cap" data-start="32.62" data-duration="0.49" data-track-index="2"><span>twice as</span></div>
+<div id="cap56" class="clip cap" data-start="33.11" data-duration="0.46" data-track-index="2"><span>slow as</span></div>
+<div id="cap57" class="clip cap" data-start="33.57" data-duration="0.45" data-track-index="2"><span>us</span></div>
+<div id="cap58" class="clip cap" data-start="34.05" data-duration="0.25" data-track-index="2"><span>And if</span></div>
+<div id="cap59" class="clip cap" data-start="34.3" data-duration="0.21" data-track-index="2"><span>you're</span></div>
+<div id="cap60" class="clip cap" data-start="34.51" data-duration="0.58" data-track-index="2"><span>wondering</span></div>
+<div id="cap61" class="clip cap" data-start="35.09" data-duration="0.86" data-track-index="2"><span>dragonflies can</span></div>
+<div id="cap62" class="clip cap" data-start="35.95" data-duration="0.35" data-track-index="2"><span>see the</span></div>
+<div id="cap63" class="clip cap" data-start="36.3" data-duration="0.72" data-track-index="2"><span>world about</span></div>
+<div id="cap64" class="clip cap" data-start="37.02" data-duration="0.7" data-track-index="2"><span>five times</span></div>
+<div id="cap65" class="clip cap" data-start="37.72" data-duration="0.78" data-track-index="2"><span>slower than</span></div>
+<div id="cap66" class="clip cap" data-start="38.5" data-duration="0.51" data-track-index="2"><span>a human</span></div>
+<div id="cap67" class="clip cap" data-start="39.01" data-duration="0.43" data-track-index="2"><span>at around</span></div>
+<div id="cap68" class="clip cap" data-start="39.44" data-duration="0.86" data-track-index="2"><span>300 frames</span></div>
+<div id="cap69" class="clip cap" data-start="40.3" data-duration="0.81" data-track-index="2"><span>a second</span></div>
+<div id="cap70" class="clip cap" data-start="41.1" data-duration="0.51" data-track-index="2"><span>That's why</span></div>
+<div id="cap71" class="clip cap" data-start="41.62" data-duration="0.55" data-track-index="2"><span>it happens</span></div>
+<div id="cap72" class="clip cap" data-start="42.16" data-duration="0.55" data-track-index="2"><span>sometime</span></div>
+<div id="cap73" class="clip cap" data-start="42.72" data-duration="0.23" data-track-index="2"><span>that when</span></div>
+<div id="cap74" class="clip cap" data-start="42.95" data-duration="0.33" data-track-index="2"><span>you try</span></div>
+<div id="cap75" class="clip cap" data-start="43.27" data-duration="0.36" data-track-index="2"><span>to swat</span></div>
+<div id="cap76" class="clip cap" data-start="43.63" data-duration="0.36" data-track-index="2"><span>one off</span></div>
+<div id="cap77" class="clip cap" data-start="43.99" data-duration="0.66" data-track-index="2"><span>from someone</span></div>
+<div id="cap78" class="clip cap" data-start="44.66" data-duration="0.93" data-track-index="2"><span>else's body</span></div>
+<div id="cap79" class="clip cap" data-start="45.59" data-duration="0.67" data-track-index="2"><span>It sometimes</span></div>
+<div id="cap80" class="clip cap" data-start="46.26" data-duration="0.68" data-track-index="2"><span>just doesn't</span></div>
+<div id="cap81" class="clip cap" data-start="46.94" data-duration="0.75" data-track-index="2"><span>end well</span></div>
+<!-- AUDIO -->
+<audio id="vo" class="clip" data-start="0" data-duration="50.36" data-track-index="1" src="assets/voice/vo.wav"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = gsap.timeline({ paused: true }).to({}, { duration: 50.36 });
+</script>
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>

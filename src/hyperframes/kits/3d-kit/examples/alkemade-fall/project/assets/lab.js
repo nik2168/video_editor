@@ -1,0 +1,6 @@
+import * as THREE from "three"; import { makeStage } from "./stage.js"; import { aviator, airman } from "./aviator.js"; import { glb, tex, V } from "./util.js"; import { loadLanc } from "./lanc.js";
+const S = makeStage(), sc = new THREE.Scene(), env = await tex("assets/hdri2/qwantani_mid_morning_puresky.jpg"); env.mapping = THREE.EquirectangularReflectionMapping; const pm = new THREE.PMREMGenerator(S.renderer); sc.environment = pm.fromEquirectangular(env).texture; sc.background = env; sc.environmentIntensity = 0.9;
+const sun = new THREE.DirectionalLight(0xfff0d8, 3); sun.position.set(3, 4, 5); sc.add(sun);
+const A = await airman(), L = await loadLanc(); sc.add(A.w, L.g); L.g.position.set(0, 0, -300); A.reset(); const hb = A.box, hc = hb.getCenter(V(0,0,0)); 
+const C = [[V(0.25, 0.05, 0.95).add(hc), V(0,-0.05,0).add(hc), 34], [V(0.6, 0.1, 3.2).add(hc), V(0, -0.5, 0).add(hc), 40], [V(-16, 12, -270), V(0, 0, -300), 50], [V(6, 4, -318), V(0, 0.6, -310), 45], [V(14, -6, -275), V(0, 0, -300), 50]];
+S.start({ sceneAt: () => sc, place: (t) => { const c = C[t | 0] || C[0]; S.setCamera({ pos: c[0], look: c[1], fov: c[2] }); L.update(t); }, after: (t, g) => { g.uSplit.value = 0.08; g.uVig.value = 0.1; } });

@@ -1,0 +1,57 @@
+CHANNEL: Tropical Nik (11-21: physics Shorts moved back from Cosmic Nik).
+FILE: output/time-freeze/time-freeze.mp4 · 2160x3840 (4K 9:16) · 60 fps · 50.4 s · voice + SFX mix at about -14 LUFS · no music
+      (exact numbers from the render are written to time-freeze.render.txt when build/final4k.sh finishes)
+
+==== TITLE (feed-first; use 1) ====
+1. What if you could stop time?   <- 28 chars. RECOMMENDED: it is the first line of the video and finishes the thumbnail
+2. Some animals really do see in slow motion   <- 41 chars.
+3. This is how slow a dragonfly sees you   <- 37 chars.
+
+==== DESCRIPTION ====
+If you could stop time, you could walk up to a crash and pull someone out of the way before it happens. People can't do that. Some animals get closer than you'd think: they see the world in slow motion.
+
+Which would you pick, stopping time or seeing at 300 frames a second? 👇
+
+How fast an animal's eyes can separate flashes of light is called flicker fusion. People top out at roughly 60 a second. The pied flycatcher, a small songbird, was measured at up to about 146 a second (Boström and colleagues, PLOS ONE, 2016). Dragonflies come in at around 300 a second in work by Kevin Healy at the University of Galway (presented in 2022, still preliminary). That is one reason a fly or a dragonfly is so hard to swat.
+
+AI disclosure: the narration is an AI voice (a voice clone), not the creator's own voice. AI also helped refine the script and build the 3D scenes.
+
+3D: people from Microsoft Rocketbox (MIT). Darter Dragonfly by Animal Animator, White Eagle by GremorySaiyan and New York City, Manhattan by truekit (Sketchfab, CC BY 4.0). Trees, street props, textures and sky from Poly Haven (CC0).
+Sound: Ferrari 250 GTO engine and Glass breaking by Gravity Sound (Wikimedia Commons, CC BY 4.0), tram interior by Work With Sounds (CC BY 4.0), impacts by qubodup and street ambience from BigSoundBank (CC0).
+
+#Shorts #Science #Animals
+
+==== INSTAGRAM / FACEBOOK REEL CAPTION (paste as is) ====
+What if you could stop time? ⏸️
+
+People see about 60 flashes a second. A pied flycatcher sees about 146, and a dragonfly about 300, so to it your hand moves in slow motion.
+
+Stop time or 300 fps vision: which one are you taking? 👇
+
+AI voice (voice clone). 3D: Rocketbox (MIT), Sketchfab + Poly Haven models, credits in the comments.
+
+#whatif #science #slowmotion #animals #3danimation
+
+==== INSTAGRAM / FACEBOOK FIRST COMMENT (credits) ====
+Credits: people from Microsoft Rocketbox (MIT). Darter Dragonfly by Animal Animator, White Eagle by GremorySaiyan, New York City Manhattan by truekit (Sketchfab, CC BY 4.0). Trees, props, textures, sky: Poly Haven (CC0). Sounds: Gravity Sound + Work With Sounds (Wikimedia Commons, CC BY 4.0), qubodup + BigSoundBank (CC0). Research: Boström et al. PLOS ONE 2016; Healy, University of Galway 2022 (preliminary).
+
+==== TAGS ====
+what if, stop time, time freeze, slow motion, animal vision, dragonfly, birds, science, physics, 3d animation, flicker fusion
+
+==== PINNED COMMENT ====
+Your eyes stop telling flashes apart at about 60 a second. A pied flycatcher manages about 146, and a dragonfly about 300, so your hand really is moving in slow motion to it. Stop time or 300 fps vision: which one are you taking? 👇
+
+==== THUMBNAIL ====
+thumbnail-1.jpg: the frozen white Ferrari hanging in the air beside the boy (the frame at 1.75 s, no captions). Upload this one.
+thumbnail-2.jpg: the dragonfly's face close-up (37.3 s). A spare, only if you want the animal angle instead.
+
+==== NOTES FOR NIK (not for YouTube) ====
+- HOW TO SHIP IT: drag time-freeze.mp4 into Studio, then the Uploads tab, "Video already on the channel" / Apply to video. Pick the Cosmic Nik channel.
+- BEFORE UPLOAD, one open item: the Ferrari model (assets/models/ferrari.glb) has no source or licence written down anywhere in the repo. Every car in the film is that model. If it came from Sketchfab under CC BY, its author must be added to the 3D credits line above; if you can't find where it came from, tell me and I'll swap the cars.
+- The bird on screen is the white eagle model, while the voice says pied flycatcher (your call from the script stage, because the 146 figure is the flycatcher's). The description credits the eagle model by name, so a sharp viewer may point it out.
+- The dragonfly's 300 a second is preliminary research, and the description says so. "Five times slower than a human" in the voice matches 300 against 60.
+- Voice is the Mark clone: keep the AI disclosure paragraph; do NOT tick "altered/synthetic content" (standing decision).
+- 4K upload: YouTube takes a while to finish the 4K version after the upload. Shorts play at 1080p for most viewers either way.
+- The dragonfly eye close-up has no sound of its own (the SFX mix was made before that shot existed). Say if you want a soft wing flutter added; it needs a new mix and a re-join, not a re-render of the picture.
+- Stems: output/time-freeze/stems/time-freeze-sfx.wav (SFX), time-freeze-mix.wav (voice + SFX). Picture segments: output/time-freeze/final4k/chunks (safe to delete once you're happy).
+- Publish timing: 7:30 PM IST on a weekday evening; Fri/Sat are the biggest. Cosmic Nik is on 2 a day at 9 AM and 4 PM IST, so slot it there if you're keeping that schedule.

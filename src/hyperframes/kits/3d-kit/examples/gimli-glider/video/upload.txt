@@ -1,0 +1,54 @@
+CHANNEL: Tropical Nik
+FILE: videos/gimli-glider/gimli-glider.mp4 · 1080x1920 (9:16 Short) · 60 fps · 1:31 · -14 LUFS · voice + SFX, no music
+
+==== TITLE (use 1) ====
+1. This Jet Ran Out of Fuel at 41,000 Feet   <- RECOMMENDED (40 characters)
+2. A 767 Glided Onto a Car Race
+3. One Unit Mistake, Zero Fuel, 69 Alive
+
+==== DESCRIPTION ====
+In 1983, a brand-new Boeing 767 ran out of fuel at 41,000 feet because the crew used pounds instead of kilograms. With no engines, it glided onto an old air force base that had become a race track, and all 69 people on board survived.
+
+Would you have tried that landing?
+
+This was Air Canada Flight 143 on 23 July 1983, the "Gimli Glider". The fuel gauges were not working, so the tanks were checked with dripsticks and the volume was turned into weight with 1.77, the pounds-per-litre figure, as if it were kilograms. The plane left with less than half the fuel it needed. The captain was an experienced glider pilot and slipped the jet sideways to lose height. The first officer had served at RCAF Station Gimli. The aircraft flew for Air Canada until 2008.
+
+The scenes are 3D reconstructions, not real footage. The plane, cockpit, people, cars and airfields are representations.
+
+Sources: Board of Inquiry into Air Canada 767 C-GAUN fuel exhaustion (Lockwood report, 1985); Wikipedia, "Gimli Glider".
+
+Credits (modified for the film):
+3D: "boeing 767" by 1883; "F-86 / Canadair Sabre F.4" by mgg8 (CC0); "Aircraft Hangar" by jimbogies; "Control tower" by hnanw; "Ferrari 288 GTO" by throwbackthursdaymodels; "1987 Ferrari F40" by ddiaz-design; "Fuel Truck" by abdullahjavedyo90; "Airport Tug" by flightmaster177; "Airport Catering Truck" by rwy00; "Airport Luggage Cart" by Dayvable; "Traffic cone (Game ready)" by PT34 (all Sketchfab, CC BY 4.0 unless marked). Cockpit from "Ilyushin Il-76" by helijah (Sketchfab, CC BY 4.0). People: Microsoft Rocketbox (MIT). Plants, sky and textures: Poly Haven and ambientCG (CC0).
+Sound: "Airplane, Boeing flyby" by InspectorJ (freesound, CC BY 4.0). Other sounds: freesound.org (CC0).
+
+#aviation #truestory #3danimation
+
+==== TAGS ====
+aviation, plane, pilot, true story, survival, gimli glider, air canada 143, boeing 767, 3d animation, history
+
+==== PINNED COMMENT ====
+One number in the wrong unit, and a 767 became a glider. The co-pilot happened to know an old air base nearby. Would you have tried that landing?
+
+==== INSTAGRAM / FACEBOOK CAPTION ====
+In 1983, a brand-new Boeing 767 ran out of fuel at 41,000 feet because of a pounds-vs-kilograms mistake. It glided onto an old air base that had become a race track, and all 69 people survived.
+
+Would you have tried that landing?
+
+3D reconstruction, not real footage. Credits in the comments.
+
+#aviation #truestory #survival #3danimation
+
+==== FIRST COMMENT (IG/FB credits) ====
+Paste the "Credits" block from the description.
+
+==== THUMBNAIL ====
+Upload: thumbnail.jpg (1080x1920, same as thumbnails/a.png): "OUT OF FUEL / 41,000 FT" over the co-pilot's thumbs-up from the last frame. thumbnails/clean.png = same frame, no text. It shows in the channel grid and search, not in the Shorts feed.
+
+==== NOTES FOR NIK (not for YouTube) ====
+- Altered/synthetic content: NO.
+- Category: Education.
+- Suggested slot: an IST weekday evening at 7:30 PM, 1-2 days after the previous Short (BA 5390 was suggested for Sun 29 Nov, so Mon 30 Nov or Tue 1 Dec, 7:30 PM IST).
+- Names are left out of the voice (your script). The description names the flight only, plus the base (RCAF Station Gimli).
+- The plane wears the real 1983 Air Canada livery because this is that flight; keep the "3D reconstruction" line in the description.
+- Clipboard numbers in the film are the real ones: 7,682 L x 1.77 = 13,597 (should have been kg, was lb), needed 22,300 kg, 4,917 L added.
+- Facts not to add anywhere: "nobody was hurt" (there were minor injuries on the slides; nobody died), "the fuel gauges were broken on purpose", "the cars were Ferraris" (that's the film's choice; the real event was a car-club race day). The Sabres carry RAF markings from the model, not RCAF.

@@ -1,0 +1,2 @@
+bac111.glb https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-112/d289352ec15449b285d6c94f6176060b.glb
+dc9.glb https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-157/6eda1534ecc44f30b936b14c3a899716.glb

@@ -1,0 +1,53 @@
+CHANNEL: Tropical Nik
+FILE: videos/alkemade-fall/alkemade-fall.mp4 · 1080x1920 (9:16 Short) · 60 fps · 0:60 · about -14 LUFS · voice + SFX, no music   [NOT RENDERED YET, see notes]
+
+==== TITLE (use 1) ====
+1. He Jumped With No Parachute, and Lived   <- RECOMMENDED (38 characters)
+2. No Parachute. Not One Broken Bone.
+3. Nobody Believed How He Survived This Fall
+
+==== DESCRIPTION ====
+In 1944, a rear gunner's parachute burned before he could reach it, so he jumped from 18,000 feet without one. He didn't break a single bone.
+Nobody believed him until they searched the wreck.
+
+Would you have jumped?
+
+His name was Nicholas Alkemade, of the Royal Air Force. Pine branches and deep snow slowed his fall. He had burns, cuts and a twisted knee. Four of his six crewmates died that night.
+
+The scenes are 3D reconstructions, not real footage. They are shown in daylight; it happened at night. The plane, uniform and faces are representations, and the parachute-burying scene shows what his captors believed, not what happened.
+
+Source: RAF Museum, "The Indestructible Alkemade": https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/
+
+Credits (modified for the film):
+3D: "Avro Lancaster" by helijah, "Russian pilot" by Chernov-Egor, "Hand Painted WW2 JU 88 Bomber" by 588276 (Sketchfab, CC BY 4.0). People: Microsoft Rocketbox (MIT). Trees, textures and skies: Poly Haven (CC0).
+Sound: "Airplane, Boeing flyby" by InspectorJ, "Loading steel scrap and alloy" by Work With Sounds (CC BY 4.0, Wikimedia Commons). Other sounds: freesound.org (CC0).
+
+#history #ww2 #3danimation
+
+==== TAGS ====
+history, ww2, true story, survival, no parachute, skydiving, aviation, plane, 3d animation, nicholas alkemade
+
+==== PINNED COMMENT ====
+He woke up about three hours later in the snow, with both of his flying boots gone. Would you have jumped?
+
+==== INSTAGRAM / FACEBOOK CAPTION ====
+In 1944, his parachute burned before he could reach it, so he jumped from 18,000 feet without one. He didn't break a single bone.
+
+Would you have jumped?
+
+3D reconstruction, not real footage (it happened at night). Credits in the comments.
+
+#history #ww2 #truestory #survival #3danimation
+
+==== FIRST COMMENT (IG/FB credits) ====
+Paste the "Credits" block from the description.
+
+==== THUMBNAIL ====
+Upload: thumbnail.jpg (1080x1920, same as thumbnails/a.png). It shows in the channel grid and search, not in the Shorts feed.
+
+==== NOTES FOR NIK (not for YouTube) ====
+- NOT READY TO UPLOAD: the 60 fps final isn't rendered. Latest is iterations/preview-v2-1080p30.mp4, and a few weak spots are open.
+- Altered/synthetic content: NO (user, 11-26).
+- Suggested slot: Sat 28 Nov, 7:30 PM IST, the evening after Charkhi Dadri if that goes out Fri 27 Nov.
+- Category: Education. Titles that start "He Fell 18,000 Feet" are already on many Shorts with about 1-5K views, so title 1 avoids that line.
+- The 120 mph figure is the RAF Museum's; it gives no source for it.

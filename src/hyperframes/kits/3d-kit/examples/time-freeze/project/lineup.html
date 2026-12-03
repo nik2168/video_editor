@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:3840px;height:1600px;overflow:hidden;background:#05070c}
+#root{position:relative;width:3840px;height:1600px;overflow:hidden}
+#gl{position:absolute;inset:0;width:3840px;height:1600px;display:block}
+@font-face{font-family:"Inter";src:url("assets/capfonts/inter-700-latin.woff2");font-weight:700 900}
+.tag{position:absolute;transform:translateX(-50%);font:800 34px/1 "Inter",sans-serif;color:#fff;white-space:nowrap;background:rgba(10,12,16,.72);padding:10px 16px;border-radius:10px}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/lib/three/three.module.js","three/addons/":"./assets/lib/three/jsm/"}}</script>
+</head>
+<body>
+<div id="root" data-width="3840" data-height="1600"><canvas id="gl" width="3840" height="1600"></canvas><div id="tags"></div></div>
+<script type="module" src="assets/lineup.js"></script>
+</body>
+</html>
