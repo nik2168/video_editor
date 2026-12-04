@@ -1,0 +1,150 @@
+{
+ "slug": "m1-air-still-good",
+ "title": "Why the M1 MacBook Air Still Holds Up",
+ "delivery": "videos/m1-air-still-good",
+ "recordings": "old_backup/recordings/m1-air-2027",
+ "clips_dir": "assets/apple",
+ "voice": {
+  "ref": "src/assets/voices/mark-el-6s",
+  "model": "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit",
+  "seed": 172381339,
+  "cps": 18.7,
+  "group_chars": 170,
+  "rate": 0.96,
+  "say": [
+   [
+    "\\bM1\\b",
+    "M one"
+   ],
+   [
+    "\\bA18 Pro\\b",
+    "A eighteen Pro"
+   ],
+   [
+    "\\bCPU\\b",
+    "C P U"
+   ],
+   [
+    "\\bGPU\\b",
+    "G P U"
+   ],
+   [
+    "\\bx86\\b",
+    "X eighty-six"
+   ],
+   [
+    "\\bmacOS\\b",
+    "Mac O S"
+   ],
+   [
+    "\\bU\\.S\\.",
+    "United States"
+   ],
+   [
+    "\\bM5\\b",
+    "M five"
+   ],
+   [
+    "\\biFixit\\b",
+    "eye-fix-it"
+   ],
+   [
+    "\\bHandBrake\\b",
+    "Handbrake"
+   ],
+   [
+    "\\bH\\.264\\b",
+    "H two sixty-four"
+   ]
+  ]
+ },
+ "lead": 0.55,
+ "tail": 1.25,
+ "leads": {
+  "opening": 0.65,
+  "battery": 0.5,
+  "closing": 0.65
+ },
+ "tails": {
+  "opening": 0.9,
+  "battery": 1.1,
+  "closing": 3.0
+ },
+ "music": {
+  "file": "src/assets/music/lightless-dawn.mp3",
+  "gain": 0.11
+ },
+ "whoosh": {
+  "file": "src/assets/sfx-library/whoosh/b7ae7822.mp3",
+  "gain": 0.05,
+  "kinds": [
+   "three"
+  ]
+ },
+ "caption_fixes": [
+  [
+   "play control",
+   "play Control"
+  ],
+  [
+   "fan out of the air",
+   "fan out of the Air"
+  ],
+  [
+   "ARM-based",
+   "Arm-based"
+  ],
+  [
+   "\\bAAA game\\b",
+   "triple-A game"
+  ],
+  [
+   "seen control",
+   "seen Control"
+  ],
+  [
+   "\\bMac OS\\b",
+   "macOS"
+  ],
+  [
+   "\\b(8|16)GB\\b",
+   "\\1 GB"
+  ],
+  [
+   "13 inch",
+   "13-inch"
+  ],
+  [
+   "web browsing",
+   "web-browsing"
+  ],
+  [
+   "Intel-only plugin",
+   "Intel-only plug-in"
+  ],
+  [
+   "If you want an M1 to open",
+   "If you own an M1, open"
+  ],
+  [
+   "8 GB error",
+   "8 GB Air"
+  ],
+  [
+   "\\barm designs",
+   "Arm designs"
+  ],
+  [
+   "\\b15 years later",
+   "Fifteen years later"
+  ],
+  [
+   "Apple Silicon",
+   "Apple silicon"
+  ],
+  [
+   "every time we turn the camera",
+   "every time you turn the camera"
+  ]
+ ]
+}

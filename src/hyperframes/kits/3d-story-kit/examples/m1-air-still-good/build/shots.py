@@ -1,0 +1,176 @@
+"""EXAMPLE (read-only): the shot list of the approved m1-air-still-good film (2026-12-04), ported to the kit.
+v3 shot list: one visual per narration idea, every asset and source range used once.
+
+Each entry is (anchor, spec). anchor = seconds into the section, or a phrase spoken exactly once in it.
+Apple quote clips (# CLIP lines in script.txt) are inserted by timing.py at their voice holes.
+spec["kind"]:
+  cam    own footage: src (under RECORDINGS), in (s), optional tag/dateline/cap/marks/grade
+  stock  real stock b-roll: src (under RECORDINGS), in
+  apple  Apple event footage, muted under narration: src (assets/apple), in, dateline
+  meme   HD meme: src (assets/memes), bg light|dark, place right|center|full
+  three  Three.js hardware shot (film/modes.js), mode + options
+  page   real source page with highlight (config/evidence.json entry by file)
+  photo  still photo on a set; phrase, years, price, chart, … are film/film.js card kinds
+beats: phrases inside a shot whose times are passed to the renderer (spec["beat_times"]).
+"""
+CAM = "camera/"
+SHOTS = {
+    "opening": [
+        (0, {"kind": "cam", "src": CAM + "g-lid-top__A001_11201610_C010.mov", "in": 0,
+              "audio": {"gain": 0.55, "tail": 0.4, "fin": 0.05, "fout": 0.6}}),  # garden air under the cold open
+        ("Six years later", {"kind": "cam", "src": CAM + "g-open-2__A001_11201612_C013.mov", "in": 0.5}),
+        ("So let's throw", {"kind": "cam", "src": CAM + "gameplay-control__gameplay_control.MOV", "in": 0.5,
+                            "tag": "Control · on this M1 Air", "audio": {"gain": 0.3, "fin": 0.3, "fout": 0.5}}),
+        ("Now, a game like this", {"kind": "three", "mode": "blower", "cap": "A typical laptop blower fan"}),
+        ("and you'd hear it", {"kind": "meme", "src": "meme-1-jet-engine.mp4", "place": "full",
+                               "sfx": [{"file": "jet-airliner-overhead.wav", "at": -0.25, "gain": 0.55, "in": 54, "tail": 0.5,
+                                        "fin": 0.35, "fout": 0.3, "duck": 0.45}],
+                               "marks": [{"text": "the fan, roughly", "x": 110, "y": 120, "at": 0.3, "size": 86}]}),
+        ("On this one", {"kind": "meme", "src": "meme-2-mr-bean-waiting.mp4", "bg": "light", "place": "right", "key": True,
+                         "marks": [{"text": "still waiting…", "x": 1060, "y": 330, "at": 0.4, "size": 96}]}),
+        ("There is no fan", {"kind": "photo", "file": "evidence/ifixit-M1Books_10_WM-1-scaled.jpg", "w": 1560, "set": "light",
+                             "tag": "iFixit · Nov 2020", "zoom": [1.02, 1.12],
+                             "marks": [{"text": "Pro: has a fan", "x": 260, "y": 150, "at": 0.3, "size": 60},
+                                       {"text": "Air: no fan", "x": 1180, "y": 150, "at": 0.8, "size": 60}]}),
+        ("Every frame of this game", {"kind": "cam", "src": CAM + "gameplay-control__gameplay_control.MOV", "in": 20,
+                                      "grade": "thermal", "cap": "Electricity in. Heat out."}),
+        ("So how does a laptop", {"kind": "cam", "src": CAM + "g-lid-low__A001_11201609_C009.mov", "in": 0}),
+        ("To answer that", {"kind": "cam", "src": CAM + "intel-holding__IMG_1922.mov", "in": 0}),
+    ],
+    "hot-years": [
+        (0, {"kind": "cam", "src": CAM + "intel-glowing-logo__IMG_1937.mov", "in": 0, "tag": "My old Intel MacBook Air"}),
+        ("Open a few apps", {"kind": "cam", "src": CAM + "intel-slow-apps__IMG_1924.mov", "in": 0}),
+        ("thinking about it", {"kind": "meme", "src": "meme-3-nick-young-confused.mp4", "bg": "dark", "place": "center", "key": True}),
+        ("The Air started as a stunt", {"kind": "apple", "src": "macworld08-jobs-envelope-setup.mp4", "in": 0,
+                                        "dateline": ["15 JAN 2008", "Macworld · San Francisco"]}),
+        ("Thin was the whole point", {"kind": "three", "mode": "wedge", "screen": ["Object_4"], "tag": "MacBook Air · Intel"}),
+        ("The chips inside came from Intel", {"kind": "stock", "src": "extras/broll/stock-intel.mp4", "in": 0.5}),
+        ("So the Air always had a fan", {"kind": "phrase", "text": "Always a fan", "marker": "and it worked hard"}),
+        ("For twelve years, Apple kept", {"kind": "years", "from": 2008, "to": 2020, "label": "Thinner. Lighter. Still Intel."}),
+        ("And for twelve years, it kept buying", {"kind": "stock", "src": "extras/broll/stock-ram.mp4", "in": 1,
+                                                  "cap": "The most important part came from Intel"}),
+        ("When Intel's chips ran hot", {"kind": "phrase", "text": "Ran hot. Ran late.", "marker": "Apple designed around it"}),
+        ("Eventually, Apple stopped waiting", {"kind": "apple", "src": "event20-m1-reveal.mp4", "in": 5.0}),
+    ],
+    "switch": [
+        (0, {"kind": "transitions", "note": "NOT YET", "beats": ["In two thousand five"],
+             "items": [["1994", "PowerPC"], ["2005", "Intel"], ["2020", "Apple silicon"]]}),
+        ("Fifteen years later", {"kind": "apple", "src": "wwdc20-cook-historic.mp4", "in": 0,
+                                 "dateline": ["22 JUN 2020", "WWDC · Apple Park"]}),
+        ("The Mac would use", {"kind": "page", "file": "apple-silicon-2020-1.png", "src": "Apple Newsroom · 22 Jun 2020"}),
+        ("Apple gave itself", {"kind": "page", "file": "apple-silicon-2020-2.png", "src": "Apple Newsroom · 22 Jun 2020", "tilt": [7, 12]}),
+        ("In March twenty twenty", {"kind": "price", "beats": ["In November, it started"],
+                                    "items": [["MacBook Air", "March 2020", "Intel Core i3", "$999"], ["MacBook Air", "November 2020", "Apple M1", "$999"]],
+                                    "marker": "same price, new chip"}),
+        ("Same price and the same wedge", {"kind": "cam", "src": CAM + "m1-holding__IMG_1921.mov", "in": 0,
+                                           "marks": [{"text": "Intel", "x": 330, "y": 170, "at": 0.5, "size": 72},
+                                                     {"text": "M1", "x": 1330, "y": 170, "at": 1.0, "size": 72}]}),
+    ],
+    "no-fan": [
+        (0, {"kind": "apple", "src": "event20-m1-reveal.mp4", "in": 0, "dateline": ["10 NOV 2020", "Apple Event · Apple Park"]}),
+        ("When iFixit opened", {"kind": "page", "file": "ifixit-teardown-1.png", "src": "iFixit · 19 Nov 2020"}),
+        ("In its place sits", {"kind": "photo", "file": "evidence/ifixit-MBA_M1_2020_49_v1-scaled.jpg", "set": "light", "w": 1600,
+                               "tag": "iFixit · M1 MacBook Air", "marks": [{"text": "heat spreader", "x": 260, "y": 820, "at": 0.8}]}),
+        ("Heat moves from the chip", {"kind": "three", "mode": "spreader", "cap": "Chip → metal → case"}),
+        ("Nothing spins", {"kind": "cam", "src": CAM + "g-astronaut__A001_11201646_C029.mov", "in": 0}),
+        ("But a sheet of metal", {"kind": "phrase", "text": "Metal can't speed up", "marker": "a fan can", "dark": True}),
+        ("So most of the trick", {"kind": "three", "mode": "chiphero", "tag": "M1 · 2020"}),
+    ],
+    "cores": [
+        (0, {"kind": "cam", "src": "@notes.mp4", "in": 0}),
+        ("Halfway through a sentence", {"kind": "meme", "src": "meme-5-confused-travolta.mp4", "bg": "light", "place": "center", "key": True, "scale": 1.3}),
+        ("For the computer, that's", {"kind": "burst", "label": "CPU ACTIVITY", "cap": "A burst of work, then a long wait"}),
+        ("So the M1 has two kinds", {"kind": "three", "mode": "cores",
+                                     "beats": ["Four performance cores", "four efficiency cores", "Typing, syncing", "all eight"]}),
+        ("It's like hiring a bodybuilder", {"kind": "trio", "notes": ["piano", "one envelope?"], "beats": ["Great for the piano", "A bit much"],
+                                          "files": ["memes/meme-6a-bodybuilder.png", "memes/meme-6b-piano.png", "memes/meme-6c-envelope.png"]}),
+        ("Now go back to the game", {"kind": "cam", "src": CAM + "gameplay-control__gameplay_control.MOV", "in": 9}),
+    ],
+    "one-frame": [
+        (0, {"kind": "three", "mode": "frustum", "cap": "CPU: where am I, what can I see?"}),
+        ("Then the GPU takes", {"kind": "three", "mode": "raster", "cap": "GPU: triangles become pixels"}),
+        ("Both of them need the same data", {"kind": "three", "mode": "dgpu", "beats": ["copies it across"],
+                                             "cap": "Typical gaming PC · illustration"}),
+        ("On the M1, the CPU and GPU", {"kind": "photo", "file": "evidence/ifixit-MBA_M1_2020_62_v1-scaled.jpg", "set": "dark", "w": 1250,
+                                        "tag": "iFixit · M1 Air logic board", "rot": 1,
+                                        "marks": [{"text": "CPU + GPU", "x": 1290, "y": 330, "at": 0.6}, {"text": "memory", "x": 1290, "y": 620, "at": 1.6}]}),
+        ("Apple calls this unified memory", {"kind": "page", "file": "apple-m1-2020-2.png", "src": "Apple Newsroom · 10 Nov 2020"}),
+        ("The CPU writes the data once", {"kind": "three", "mode": "unified", "beats": ["the GPU reads", "Watch this little piece"]}),
+        ("Sharing memory wasn't new", {"kind": "phrase", "text": "Not new", "marker": "Intel graphics shared memory too"}),
+        ("What Apple did was design", {"kind": "page", "file": "apple-m1-2020-1.png", "src": "Apple Newsroom · 10 Nov 2020", "tilt": [8, 13]}),
+        ("There's a catch, though", {"kind": "budget", "unit": "GB", "beats": ["your apps and the graphics", "the same eight gigabytes"], "total": 8,
+                                      "parts": [["macOS", 3], ["your apps", 3.5], ["graphics", 1.5]], "cap": "Illustration"}),
+        ("And you can't add more later", {"kind": "cam", "src": "@about.mp4", "in": 0.5, "crop": [1480, 832, 770, 200], "tag": "This Air: 8 GB"}),
+    ],
+    "battery": [
+        (0, {"kind": "three", "mode": "media", "cap": "Media engine · video decode"}),
+        ("Small cores for small jobs", {"kind": "recap", "items": ["Small cores for small jobs", "One shared pool of memory", "Hardware for common work"], "result": "Battery life",
+                                        "beats": ["one shared pool", "dedicated hardware", "Add those up"]}),
+        ("Tom's Guide ran", {"kind": "page", "file": "tomsguide-battery-1.png", "src": "Tom's Guide · 18 Nov 2020"}),
+        ("The Intel Air lasted", {"kind": "chart", "bars": [["Intel Air", 9 * 60 + 31, "9:31"], ["M1 Air", 14 * 60 + 41, "14:41"]],
+                                  "src": "Tom's Guide · web browsing test · Nov 2020", "beats": ["The M1 Air lasted"], "marker": "+5 h 10 min"}),
+        ("That's five more hours", {"kind": "meme", "src": "meme-7-gatsby-toast.mp4", "bg": "dark", "place": "right", "key": True}),
+        ("The missing fan still shows up", {"kind": "throttle", "labels": ["SHORT TASK", "LONG EXPORT", "PERFORMANCE", "TEMPERATURE"], "cap": "Illustration · sustained load", "beats": ["A long export"]}),
+        ("That's the job Apple kept", {"kind": "photo", "file": "evidence/ifixit-MBA_M1_2020_52_v1-scaled.jpg", "set": "light", "w": 1600,
+                                       "tag": "iFixit · M1 MacBook Pro", "marks": [{"text": "fan + heat pipe", "x": 980, "y": 150, "at": 0.7}]}),
+    ],
+    "rosetta": [
+        (0, {"kind": "cam", "src": CAM + "m1-apps-drawer__IMG_1932.MOV", "in": 1}),
+        ("In twenty twenty, almost every", {"kind": "three", "mode": "isa", "beats": ["speaks a different language"]}),
+        ("When you install an Intel app", {"kind": "three", "mode": "rosetta", "cap": "Rosetta 2 · translate once"}),
+        ("At the same time, developers", {"kind": "universal", "title": "Universal app", "marker": "your Mac picks this one", "beats": ["your Mac picks"], "items": ["Intel · x86-64", "Apple silicon · arm64"]}),
+        ("It was one of the biggest", {"kind": "cam", "src": CAM + "m1-desk-gesture__IMG_1938.mov", "in": 3}),
+        ("You clicked an icon", {"kind": "meme", "src": "meme-10-alfred-nod.mp4", "bg": "dark", "place": "center", "key": True}),
+        ("But Rosetta was always", {"kind": "page", "file": "apple-rosetta-support-1.png", "src": "Apple Support · 102527"}),
+        ("Apple says macOS twenty-seven", {"kind": "page", "file": "apple-macos27-compat-1.png", "src": "Apple Support · 127255", "tilt": [6, 12]}),
+        ("is the last version", {"kind": "page", "file": "apple-rosetta-support-2.png", "src": "Apple Support · 102527", "tilt": [10, -9], "dark": True}),
+        ("So if your work depends", {"kind": "phrase", "text": "Check your plug-ins", "marker": "before macOS 28"}),
+    ],
+    "still-works": [
+        (0, {"kind": "cam", "src": CAM + "g-lid-gold-2__A001_11201615_C018.mov", "in": 0}),
+        ("Control runs", {"kind": "cam", "src": CAM + "gameplay-control__gameplay_control.MOV", "in": 24}),
+        ("Blender opens", {"kind": "cam", "src": CAM + "g-blender__A001_11201624_C025.mov", "in": 1,
+                           "beats": ["the most I've ever made"],
+                           "marks": [{"text": "my entire 3D portfolio", "x": 1080, "y": 250, "beat": 0, "size": 70},
+                                     {"arrow": [1350, 340, 1215, 470], "beat": 0}]}),
+        ("Even Apple still uses", {"kind": "photo", "file": "img/macbook-air-m5.png", "set": "light", "w": 1500, "bare": True,
+                                   "tag": "MacBook Air M5 · March 2026"}),
+        ("Up to six and a half", {"kind": "page", "file": "apple-macbook-air-m5-2026-1.png", "src": "Apple Newsroom · 3 Mar 2026"}),
+        ("But think about what you do", {"kind": "cam", "src": "pov/pov-4__rec-04.mov", "in": 30}),
+        ("For that, six and a half", {"kind": "phrase", "text": "6.5× less waiting", "marker": "for things that don't make you wait", "dark": True}),
+        ("If you own one", {"kind": "cam", "src": CAM + "desk-typing-4__A001_11161412_C008.mov", "in": 1}),
+        ("Then look at Activity Monitor", {"kind": "pressure", "title": "MEMORY PRESSURE", "marker": "green = fine", "beats": ["stays green"], "cap": "Memory pressure · illustration"}),
+        ("If it turns yellow or red", {"kind": "meme", "src": "meme-9-michael-scott-no-god.mp4", "bg": "light", "place": "right", "key": True}),
+        ("Then check the battery health", {"kind": "cam", "src": "screen/battery-siri.mp4", "in": 12.8, "crop": [1500, 1280, 760, 170], "framed": True, "tag": "Settings · Battery"}),
+        ("A tired battery", {"kind": "cam", "src": CAM + "m1-charging__IMG_1934.MOV", "in": 0.5}),
+        ("And if you're shopping", {"kind": "photo", "file": "img/macbook-neo.png", "set": "light", "w": 1500, "bare": True,
+                                    "tag": "MacBook Neo · 2026"}),
+        ("It launched in March", {"kind": "page", "file": "apple-macbook-neo-2026-2.png", "src": "Apple Newsroom · 4 Mar 2026"}),
+        ("and in June it went up", {"kind": "page", "file": "9to5mac-price-2026-1.png", "src": "9to5Mac · 25 Jun 2026", "tilt": [7, 13]}),
+        ("A used M1 Air", {"kind": "cam", "src": CAM + "m1-lock-screen__IMG_1927.mov", "in": 1}),
+    ],
+    "closing": [
+        (0, {"kind": "cam", "src": CAM + "g-open-3__A001_11201613_C015.mov", "in": 0}),
+        ("If I were buying one used", {"kind": "checks", "title": "USED M1 AIR / BEFORE YOU PAY", "items": ["16 GB if your work needs it", "Battery health", "Your apps still run"], "beats": ["check the battery", "my apps"]}),
+        ("Before the M1, a fast laptop", {"kind": "phrase", "text": "Loud. Hot. Heavy.", "marker": "usually two of the three", "dark": True}),
+        ("This one was none of them", {"kind": "cam", "src": CAM + "g-lid-logo__A001_11201611_C011.mov", "in": 1}),
+        ("So what would actually", {"kind": "cam", "src": CAM + "g-lid-dark__A001_11201614_C016.mov", "in": 0}),
+    ],
+}
+# Apple quote clips placed by timing.py at their voice holes: overlays and framing.
+CLIP_META = {
+    "clip-jobs-intel": {"framed": True, "dateline": ["6 JUN 2005", "WWDC · San Francisco"]},
+    "clip-rosetta": {"dateline": ["22 JUN 2020", "WWDC · Rosetta 2"]},
+}
+CHAPTERS = {
+    "opening": "Where's the fan?",
+    "hot-years": "The hot years",
+    "switch": "Apple switches chips again",
+    "no-fan": "No fan",
+    "cores": "Eight cores, two kinds",
+    "one-frame": "One frame, one memory",
+    "battery": "Five more hours",
+    "rosetta": "Rosetta 2",
+    "still-works": "Six years later",
+    "closing": "Should you keep it?",
+}

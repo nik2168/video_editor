@@ -1,0 +1,22 @@
+{
+ "slug": "SLUG",
+ "title": "TITLE",
+ "recordings": "videos/SLUG/assets/footage",
+ "clips_dir": "assets/clips",
+ "voice": {
+  "ref": "src/assets/voices/VOICE",
+  "model": "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit",
+  "seed": 172381339,
+  "cps": 18.7,
+  "group_chars": 170,
+  "rate": 0.96,
+  "say": [["\\bCPU\\b", "C P U"], ["\\bGPU\\b", "G P U"]]
+ },
+ "lead": 0.55,
+ "tail": 1.25,
+ "leads": {"opening": 0.65},
+ "tails": {"closing": 3.0},
+ "music": {"file": "src/assets/music/lightless-dawn.mp3", "gain": 0.11},
+ "whoosh": {"file": "src/assets/sfx-library/whoosh/b7ae7822.mp3", "gain": 0.05, "kinds": ["three"]},
+ "caption_fixes": []
+}

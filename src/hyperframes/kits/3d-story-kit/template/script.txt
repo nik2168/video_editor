@@ -1,0 +1,7 @@
+# TITLE
+# One section per chapter: "## id" (ids match SHOTS/CHAPTERS keys). Lines starting with "#" are comments.
+# "# CLIP name" makes a hole for an official quote clip (<clips_dir>/name.mp4) that plays with its own audio.
+# "[beat]" adds a 0.6 s pause. Numbers are spelled the way they are spoken. See script.md in the skill.
+
+## opening
+This is the first line, spoken over your own footage. Now the thing itself, and then a second idea.

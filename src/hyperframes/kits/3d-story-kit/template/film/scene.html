@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- One shot at a time: the kit's build/render.cjs calls __load(spec), then __at(t) per frame at 2x (3840x2160).
+     film/kit is a symlink to src/hyperframes/kits/3d-story-kit/film (shared kinds, cards, studio, fonts). -->
+<link rel="stylesheet" href="kit/film.css" />
+<link rel="stylesheet" href="kit/three.css" />
+<script type="importmap">{"imports":{"three":"../assets/lib/three/three.module.js","three/addons/":"../assets/lib/three/jsm/"}}</script>
+</head>
+<body>
+<div id="root" data-width="1920" data-height="1080" data-duration="10">
+<canvas id="gl"></canvas>
+<div id="dom"></div>
+</div>
+<script type="module">
+import { boot } from "./kit/kinds.js";
+import { MODES } from "./modes.js";
+boot({ MODES });
+</script>
+</body>
+</html>

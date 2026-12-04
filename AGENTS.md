@@ -18,6 +18,7 @@ Codex and Claude Code work from the same production skills, kits, assets, refere
 | Code Nik paper-mode app reviews | `paper-mode` | `src/hyperframes/kits/paper` |
 | Code Nik Jensen-style 3D motion graphics | `explainatory-motion` | `src/hyperframes/kits/explainatory-motion` |
 | Otis videos | `otis-kit-skill` | `src/hyperframes/kits/otis-kit` |
+| 3D story documentary-explainer, 16:9, any channel (the M1 Air film's look) | `3d-story-skill` | `src/hyperframes/kits/3d-story-kit` |
 
 For scripts, packaging, and real sound effects, use the corresponding repo skills (`yt-script`, `yt-package`, `real-sfx`) when relevant. Reuse the existing assets under `src/assets/` and the media and tools identified by the chosen skill. Extend shared kit code via options that preserve existing behavior. Follow the selected workflow's review and approval points.
 

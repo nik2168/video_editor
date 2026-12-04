@@ -1,0 +1,111 @@
+# Why the M1 MacBook Air Still Holds Up
+# Code Nik · Mark narration · 16:9 · v3 (ref-B studio look)
+## opening
+# ON SCREEN: g-lid-top full-bleed from frame 0, music only for ~3 s. Lid opens in the garden, then Control gameplay. "Where's the fan" = 3D blower spinning. "Apple took the fan out" = real iFixit M1 Air teardown, highlighted.
+This is the MacBook Air Apple sold in twenty twenty. Six years later, it still works like it did on day one. So let's throw a triple-A game at it.
+
+[beat]
+
+That's Control, running on a laptop that cost nine hundred and ninety-nine dollars before the pandemic. Now, a game like this would normally wake up the little blower fan under the keyboard, and you'd hear it from across the room. On this one, you can wait as long as you like. There is no fan. Apple took it out.
+
+Every frame of this game turns electricity into heat. So how does a laptop with nowhere to blow that heat keep up, six years after it launched? To answer that, we have to look at the laptops Apple made before this one.
+
+## hot-years
+# ON SCREEN: own 2015 Intel Air footage (logo, slow apps). Jobs 2008 envelope clip with dateline. 3D: heat pooling inside a thin wedge, fan straining.
+This is my old Intel MacBook Air. It still turns on. Open a few apps and you can almost hear it thinking about it.
+
+The Air started as a stunt. In January two thousand eight, Steve Jobs walked on stage holding an ordinary office envelope.
+
+# CLIP clip-jobs-envelope
+
+Thin was the whole point. But thin comes with a problem. There's very little room for air to move, and very little metal to soak up heat. The chips inside came from Intel, and they were designed for a world of thicker laptops. So the Air always had a fan, and that fan always had a lot of work to do.
+
+For twelve years, Apple kept making the Air thinner and lighter. And for twelve years, it kept buying the most important part from someone else. When Intel's chips ran hot or ran late, Apple had to design around them. Eventually, Apple stopped waiting.
+
+## switch
+# ON SCREEN: Jobs 2005 clip, Cook WWDC20 clip, both with typewriter datelines. Newsroom page with the transition sentence highlighted. Two 3D price tags, March and November.
+Apple had changed the chip inside the Mac before. In two thousand five, Steve Jobs told developers the Mac was moving to Intel.
+
+# CLIP clip-jobs-intel
+
+Fifteen years later, Tim Cook announced the next move.
+
+# CLIP clip-cook
+
+The Mac would use Apple's own chips, built on the same Arm designs Apple had been making for the iPhone and iPad for years. Apple gave itself about two years to move every Mac.
+
+The first one took five months. In March twenty twenty, the MacBook Air started at nine hundred and ninety-nine dollars, with an Intel chip inside. In November, it started at nine hundred and ninety-nine dollars again, with Apple's M1. Same price and the same wedge, with a completely different laptop inside.
+
+## no-fan
+# ON SCREEN: Apple Nov 2020 Air clip. iFixit M1 Air spreader photo with the phrase highlighted. 3D heat travelling from the die into the aluminum spreader and out to the case.
+In November, Apple made a point of one thing the new Air didn't have.
+
+# CLIP clip-air-silent
+
+When iFixit opened the new Air, the fan really was gone. In its place sits a flat aluminum heat spreader on top of the chip. Heat moves from the chip into the metal, spreads out, and leaves through the bottom of the case. Nothing spins, so nothing makes a sound.
+
+But a sheet of metal can only move so much heat. A fan can spin faster when things get hot. The metal can't. So most of the trick is in the chip itself, which makes very little heat for the work it gets done. That comes down to three ideas inside the M1.
+
+## cores
+# ON SCREEN: own Notes typing (titles masked). 3D M1 package: four efficiency cores light on the typing pulse, four performance cores on the heavy job. HD bodybuilder cutout with piano and envelope.
+The first idea starts with how people actually use a laptop. Open a note and start typing. Halfway through a sentence you stop, because you've forgotten how to spell a word you've used your whole life.
+
+For the computer, that's a short burst of work, followed by a long wait for you. Most of what a laptop does all day looks like this.
+
+So the M1 has two kinds of CPU cores. Four performance cores for heavy work, and four efficiency cores that use far less power on light tasks. Typing, syncing and checking mail can live on the small cores, while the big ones wait for something worth waking up for. When there's a lot to do, all eight can work together.
+
+It's like hiring a bodybuilder to help you move house. Great for the piano. A bit much for one envelope.
+
+Now go back to the game. You press a key to turn the camera. Somebody has to draw the room.
+
+## one-frame
+# ON SCREEN: 3D triangles becoming pixels. 3D gaming-PC copy: packets crossing to a separate graphics card. 3D M1 package: one buffer, CPU writes, GPU reads, nothing moves. 8 GB budget bar. About window with serial blurred.
+When you turn the camera, the CPU works out where you're standing and which objects just came into view. Then the GPU takes those shapes, thousands of tiny triangles, and works out the colour of every pixel on the screen.
+
+Both of them need the same data. In a typical gaming PC, the graphics card is a separate board with its own memory. So the game prepares the data in main memory, then copies it across to the graphics card. Every copy costs time and power.
+
+On the M1, the CPU and GPU sit on the same piece of silicon, and the memory sits right next to them inside the same package. Apple calls this unified memory. The CPU writes the data once, and the GPU reads it from the same place. Watch this little piece of the picture. It doesn't go anywhere.
+
+Sharing memory wasn't new, though. Intel's built-in graphics shared memory too. What Apple did was design the whole chip, and the tools developers use, around that one shared pool.
+
+There's a catch, though. On an eight gigabyte Air, the system, your apps and the graphics all share the same eight gigabytes. And you can't add more later. The memory is part of the chip package, so whatever you picked at checkout is what you have for the life of the laptop.
+
+## battery
+# ON SCREEN: 3D media block taking a video stream off the CPU. Tom's Guide page highlighted, then bars on one scale. Own battery footage.
+The third idea is the simplest. Some jobs happen so often that they get their own hardware. Playing common video formats is one of them. Instead of grinding through it on the CPU, the M1 hands it to a small block built for exactly that job.
+
+Small cores for small jobs, one shared pool of memory, and dedicated hardware for common work. Add those up and you get a number anyone can understand.
+
+Tom's Guide ran the same web browsing test on both Airs. The Intel Air lasted nine hours and thirty-one minutes. The M1 Air lasted fourteen hours and forty-one minutes. That's five more hours from a laptop with the same price and the same size.
+
+The missing fan still shows up somewhere. A short task finishes before the metal gets warm. A long export keeps going, and a fanless laptop eventually has to slow down a little to stay cool. That's the job Apple kept the fan for in the MacBook Pro.
+
+## rosetta
+# ON SCREEN: own Launchpad footage. Federighi WWDC20 Rosetta clip. 3D x86 instruction tiles translated into Arm tiles. Universal app box splitting. Apple support pages highlighted with dates.
+A fast chip doesn't help if your apps won't open. In twenty twenty, almost every Mac app was written for Intel's instructions, and the M1 speaks a different language.
+
+# CLIP clip-rosetta
+
+When you install an Intel app, Rosetta translates its instructions into ones the M1 understands, so the app just opens. At the same time, developers could ship universal apps, with both versions in one download, and your Mac picks the right one.
+
+It was one of the biggest engineering projects Apple has done, and for most people it looked like nothing at all. You clicked an icon, and your document opened.
+
+But Rosetta was always meant to be temporary. Apple says macOS twenty-seven, which the M1 Air still supports, is the last version with general Rosetta support. After that, only some older games keep limited support. So if your work depends on an Intel-only plug-in, now is the time to check it.
+
+## still-works
+# ON SCREEN: Control and Blender on the Air. Apple's March 2026 M5 Air release with the M1 comparison highlighted. Activity Monitor memory pressure. Battery settings. Neo price: Apple newsroom $599, 9to5mac $699, U.S. 256 GB.
+So here we are, six years later. Control runs. Blender opens, and there's the default cube, which, to be honest, is the most I've ever made in Blender.
+
+Even Apple still uses this laptop as its measuring stick. When it launched the M5 MacBook Air in March twenty twenty-six, it compared it to the M1 Air. Up to six and a half times faster at rendering in Blender. That number is real, but think about what you do on a laptop most days. Notes, a browser, email, a video call. For that, six and a half times faster mostly means waiting less for things that already don't make you wait.
+
+If you own one, here's how I'd check. Open the project you actually work on and leave your usual tabs open. Then look at Activity Monitor. If the memory pressure graph stays green, eight gigabytes is still enough for you. If it turns yellow or red, that's your answer. Then check the battery health in Settings. A tired battery costs a lot less to replace than a laptop.
+
+And if you're shopping, Apple's cheapest laptop is now the MacBook Neo. It launched in March at five hundred and ninety-nine dollars in the U.S., and in June it went up to six hundred and ninety-nine. A used M1 Air can still make sense next to that, as long as you price in a new battery if it needs one.
+
+## closing
+# ON SCREEN: garden footage, lid closing. Music out before the last thought.
+I'd keep using an M1 for as long as it does the work I need. If I were buying one used, I'd get sixteen gigabytes if my work needs the room, and I'd check the battery and my apps before paying.
+
+Before the M1, a fast laptop was usually loud, hot or heavy. Often two of the three. This one was none of them in twenty twenty, and six years later, it still isn't.
+
+So what would actually make you replace yours? Tell me in the comments, and I'll see you in the next one.

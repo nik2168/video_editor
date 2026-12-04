@@ -1,0 +1,16 @@
+[
+ {"kind": "phrase", "text": "Always a fan", "marker": "and it worked hard", "dur": 4, "at": 3},
+ {"kind": "phrase", "text": "Metal can't speed up", "marker": "a fan can", "dark": true, "dur": 4, "at": 3},
+ {"kind": "three", "mode": "demo", "label": "the hero object", "label2": "on the beat", "dur": 5, "beat_times": [2.5], "at": 4},
+ {"kind": "years", "from": 2008, "to": 2020, "label": "Thinner. Lighter. Same chip.", "dur": 4, "at": 3.5},
+ {"kind": "transitions", "items": [["1994", "PowerPC"], ["2005", "Intel"], ["2020", "Own chips"]], "note": "NOT YET", "dur": 6, "beat_times": [2.4], "at": 5},
+ {"kind": "price", "items": [["Laptop A", "March 2020", "Old chip", "$999"], ["Laptop B", "November 2020", "New chip", "$999"]], "marker": "same price, new chip", "dur": 6, "beat_times": [1.6], "at": 5.5},
+ {"kind": "burst", "label": "CPU ACTIVITY", "cap": "A burst of work, then a long wait", "dur": 5, "at": 4.5},
+ {"kind": "budget", "total": 8, "unit": "GB", "parts": [["system", 3], ["your apps", 3.5], ["graphics", 1.5]], "cap": "Illustration", "dur": 6, "beat_times": [1.5, 3], "at": 5.5},
+ {"kind": "recap", "items": ["Small cores for small jobs", "One shared pool of memory", "Hardware for common work"], "result": "Battery life", "dur": 7, "beat_times": [1.2, 2.2, 3.4], "at": 6.5},
+ {"kind": "chart", "bars": [["Before", 571, "9:31"], ["After", 881, "14:41"]], "marker": "+5 h 10 min", "src": "Outlet · test name · date", "dur": 6, "beat_times": [1.6], "at": 5.5},
+ {"kind": "throttle", "labels": ["SHORT TASK", "LONG TASK", "PERFORMANCE", "TEMPERATURE"], "cap": "Illustration · sustained load", "dur": 8, "beat_times": [3.4], "at": 7.5},
+ {"kind": "universal", "title": "Two versions", "items": ["Old · format-a", "New · format-b"], "marker": "the device picks this one", "dur": 6, "beat_times": [3], "at": 5.5},
+ {"kind": "pressure", "title": "MEMORY PRESSURE", "marker": "green = fine", "cap": "Illustration", "dur": 6, "beat_times": [2.5], "at": 5.5},
+ {"kind": "checks", "title": "BEFORE YOU BUY", "items": ["Enough memory", "Battery health", "Your apps run"], "dur": 6, "beat_times": [2, 3], "at": 5.5}
+]

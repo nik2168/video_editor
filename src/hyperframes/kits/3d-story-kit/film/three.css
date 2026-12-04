@@ -1,0 +1,14 @@
+/* Labels pinned to 3D points (modes2.js): letter-spaced condensed caps with a short leader. */
+.lbl{position:absolute;transform:translate(-50%,-100%);font:700 34px Antonio;letter-spacing:5px;color:#fff;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.7);padding-bottom:14px}
+.lbl::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:12px;background:currentColor;opacity:.7}
+.light .lbl{color:#111;text-shadow:none}
+.lbl.red{color:var(--red)}
+.lbl.gold{color:#f0c060}
+.lbl.big{font-size:46px}
+.lbl.flat::after{display:none}
+.count{position:absolute;right:90px;top:70px;font:400 64px/1 Anton;color:#fff;letter-spacing:2px;text-align:right}
+.count small{display:block;font:700 24px Antonio;letter-spacing:5px;color:#aaa;margin-top:8px}
+.ideas{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;gap:90px}
+.ideas div{font:400 54px/1 Anton;color:#fff;text-transform:uppercase;letter-spacing:1px}
+.ideas b{color:var(--red);font-weight:400;margin-right:14px}
+@font-face{font-family:Mono;src:url(fonts/jetbrains-mono-latin-400-normal.woff2)}
