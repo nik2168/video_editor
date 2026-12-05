@@ -1,0 +1,29 @@
+---
+name: tornado-boy-short
+description: 2026-12-04 true tornado-thrown boy 3D Short; v2 = user's Sketchfab courtyard house + terrain, Mark voice 52 s, neighbour door, bandage end; FINAL 1080p60 rendered 12-05
+metadata:
+  type: project
+---
+User asked for a famous REAL house incident (not a fairy tale, not Yoin-style survival ladders): "normal 3D short like time freeze". Rejected Goldilocks scripts ("stupid", "kid lesson"). Picked the true story of Matt Suter (Guinness: thrown 1,307 ft by a tornado, 2006), told generic: no names, places or year, no hook line, start on the boy's face close with depth of field, reveal grandmother then uncle.
+
+- Script = user's own final text (grammar only) in videos/tornado-boy/script.txt; facts in config/facts.md. Voice Michael one take 44.3 s, words.json.
+- Cast: two-words boy (M02, user's pick), grandmother = people/Female_Adult_02, uncle = people/Male_Adult_03 (sits on the sofa with boy clip m_sit_chair_idle_relaxed_01, y -0.3). Grey-hair shader hack failed (greyed eyes), removed.
+- Project src/hyperframes/videos/tornado-boy: assets/house.js (mobile home: panelled walls cut into tearable panels, Poly Haven CC0 props, storm sky dome shader, lathe tornado shader + glow-sprite dust), shots.js makeShots(FC) uses his measured face in the field.
+- Lessons: Catmull-Rom shot keys overshoot hugely when a far key follows close ones (add intermediate keys); GTAO draws sprites as quads (turn AO off when sprites are in view); pose() overrides root.position.y (pass m.y); Poly Haven API needs a browser User-Agent; texture gltf bundles have arm not rough (download jpg maps).
+- AO A/B at 2.9 s / 12.5 s showed almost no visible difference in the dark interior.
+See [[3d-kit]], [[film-look-kit]], [[two-words-reel]], [[true-story-shorts-backlog]].
+
+**12-04 user: daylight, inside bright + crisp with shadows.** Now: sun from the front (4.2) + window SpotLight beams (shadowed, only while the camera is inside, else they light the outer wall), cream plaster walls, pendant lamps removed, bright storm-edge sky shader, ground macro variation. Stills iterations/look-day4. Voice still says "That night".
+
+**12-04 preview v1:** videos/tornado-boy/iterations/preview.mp4 (45.2 s, 15 fps, 95 s render, 140 ms/frame). User asked: taller ceiling (H 2.75) + nicer outdoors (cheap instanced grass blades with wind instead of 24k-tri Poly Haven tufts, PH tree LOD2s, asphalt road + poles, Polyfork CC-BY barbed-wire fence, neighbour trailer). Events all pure in t: shards, door, panel shake/helix/wreck, lamp hit, boy lifted, fence climb, knock, family climbs out. Partition moved to x -3 so the door shows from the kitchen. Awaiting notes.
+
+**12-04 v2 (user: v1 "doesn't look good"):** user-downloaded models: courtyard house (Sketchfab, user says CC0) + "Terrain With Ship" (CC BY abhayexe, ship/ocean/cliffs cut, x6) + flowering plant + glow kelp (CC BY); credits in videos/tornado-boy/config/CREDITS.md. Prep = Blender headless delete-by-name + gltf-transform optimize with `--join false --flatten false` (keeps named meshes so the house tears apart in ~2 m chunks).
+- Voice: MARK for this video by user request (VOICE=mark SEED=7, one take, x0.82 atempo + silences via config/scripts/gaps.py) 52.4 s. Script: "That night" -> "That day" + 2 bridge lines (user-approved).
+- Gotchas: meshopt-quantized attrs must be converted to float before applyMatrix4/mergeGeometries (neighbour copies vanished); house glass pocket door RESTS OPEN in its pocket (shut = local x -0.98, doorway at x -1.03); bandage = open cylinder placed each frame from boy.headPt basis (headQ axes are bone axes, not head-up).
+- SFX: config/scripts/mix.py (BA 5390 template) + Freesound CC0 in assets/sfx (fs*.mp3 ids in CREDITS); storm beds kept below voice. Old iterations deleted; stills in iterations/look-v2/gate.
+
+**12-05 FINAL** videos/tornado-boy/tornado-boy.mp4 (54 s, 1080p60, mix -14 LUFS), not uploaded. User notes applied: opening = over-shoulder so gran+uncle visible behind the boy; NO sitting/arm-IK glitch animations (uncle just stands, boy no arm reach at the burst — "stupid looking glitched animation"); field wake = one slow rise to full-body, no fast crane; neighbour scene slow (walk ~1 m/s, slow door, slow walk-in); wreck debris lies flat (no floating bits). Gotcha: mixing a character's own idle clip at weight 1 = arms-out bind pose; glass shards near the lens = 1-frame flash (hide within 0.6 m of camera).
+
+**12-05 /goal "make it better" pass** (self-review, then re-render): lamp shot side-on from the glass so the lamp is SEEN flying into his head (was a blank-wall close-up); the storm now really darkens the sky (stormSky `uDark` + fog + funnel `uShade` driven by `dim`, which reaches full 2 s after "the sky went dark"); tornado dust sprites grey and faded when the funnel sits on the camera (the rip shot was a brown wash); inside shot re-aimed over his shoulder with the funnel behind the glass; the "normal day" drone became one pull-back out through the glass wall (family visible inside), not a roof-edge close-up; opening look pans left so the uncle is fully in frame when named; wreck = opaque thin wall panels tented over the two (filter out glass + big L-shaped cells, they hide people), sliding off as they rise. Lesson: check that every spoken beat SHOWS its subject (lamp, dark sky, house apart, rubble).
+
+Rip shot moved to ~75 m back ([-62,5,46]) so the funnel reads as a column on the house (close = grey curtain). Re-rendered final 12-05 (54 s 1080p60, -14.1 LUFS) + upload.txt (title 1 "A Tornado Threw Him 400 Metres, and He Lived") + thumbnail.jpg ("THROWN / 400 METRES" on the rip plate; src/hyperframes/thumbnails/tornado-boy). NOCAP=1 does NOT hide this project's captions: grab plates with a nocap.html copy. Kit links frozen. Not uploaded.

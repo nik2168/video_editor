@@ -16,6 +16,7 @@ output/
 /videos/
 /others/
 backup/
+old_backup/
 
 # playground generations
 src/tools/tts-playground/out/
