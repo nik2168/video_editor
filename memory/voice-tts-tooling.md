@@ -5,6 +5,9 @@ metadata:
   type: project
 ---
 
+**NOTE 2026-12-05:** clone model = 0.6B only ([[clone-voice-0-6b-only]]); default voice Mark ([[rules-all]]).
+
+
 Since 2026-10-03 every Python tool runs in **one uv env** (`pyproject.toml` + `uv.lock` → `.venv/`, Python 3.11, pinned `mlx-audio[tts]==0.5.7`, `mlx==0.32.3`)  (kokoro-onnx dropped 2026-10-11). It replaced the hand-made `src/tools/.venv-qwen` and `src/tools/.venv-tts`; `src/tools/.venv-enhance` (Resemble Enhance, torch) is still separate. The user asked for uv + a Makefile so things run with one command.
 
 - `make help | setup | playground | stop-playground | clone | voices | models | enhance-setup`. Make takes `VAR=value`, not `--flags`: `make clone VOICE=<voices name | any audio/video file> MODEL=chatterbox|qwen TEXT=… | TEXT_FILE=… [TEMP SEED NAME PLAY=1]`.

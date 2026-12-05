@@ -8,6 +8,9 @@ metadata:
   modified: 2026-10-09T01:15:31.396Z
 ---
 
+**SUPERSEDED:** story/news thumbnails use [[thumbnail-pp-style]]; see [[rules-code-nik]].
+
+
 On 2026-10-09 the user revised thumbnails for [[haiku-5-5-short]] and [[claude-api-credits-short]] twice.
 
 1. **First request:** Claude theme, ~20% more top margin with the bottom unchanged, a large Claude logo, plain titles ("Claude's New 5.5 Model is the cheapest" / "Free Credits For Claude …"), a green $ icon with the numbers, and **one thumbnail per Short**.

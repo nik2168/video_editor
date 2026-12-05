@@ -8,6 +8,9 @@ metadata:
   modified: 2026-10-19T15:41:52.128Z
 ---
 
+**PARTLY SUPERSEDED:** SFX are sparse and soft now ([[soft-sfx-preference]]), and Code Nik's look moved on ([[rules-code-nik]]). Shot grammar (real assets, 3–5 s shots) still applies.
+
+
 On 2026-10-19 the user said our Shorts and videos "look like hyperframe default" and asked them to look "edited via an actual editor", the way channels with good audiences look.
 
 The research compared stills and cuts per minute from Fireship, Better Stack, Jeff Su, Shade of Code, Prof Korupt and Rogi against our B0 render.

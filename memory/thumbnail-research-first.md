@@ -4,6 +4,9 @@ description: 2026-11-03 user wants thumbnails researched (outlier ratio of simil
 metadata:
   type: feedback
 ---
+
+**PARTLY SUPERSEDED 2026-11-15:** research still applies, but deliver ONE pick, no Test & compare ([[no-ab-thumbnail-tests]]).
+
 On the geothermal long-form (2026-11-03) the user threw out two thumbnails and asked to "plan 3 thumbnail iteration after research and click rate on existing such videos". The thumbnail should carry the same idea as the title.
 
 **Why:** the rejected thumbs were designed from the style ref (Cleo layout) and never said what the title promised. The user wants packaging decided by what's working in the niche.
