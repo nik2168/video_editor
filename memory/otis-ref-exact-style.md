@@ -5,6 +5,9 @@ metadata:
   type: feedback
 ---
 
+**NOTE 2026-12-05:** no opening music unless the user asks for it in that video; see [[rules-otis]].
+
+
 User (2026-11-22, on m1-air-2027 review-v1): "quality is only 30% as I expected… captions not good at all, just follow exact styles [video_ref/reziee]… caption seems too big… don't use that blue color… jiggling animation is not same… feels slow, delayed by voice… spec comparing design is too basic".
 
 **Why:** my first kit took liberties (176 px captions, blue accent, bounce, per-word voice timing, own spec table / bars / chip drawings). The user wants the refs' look, with only our B-roll and opening music added.

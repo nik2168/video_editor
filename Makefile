@@ -34,7 +34,7 @@ HF_MODELS := \
 HF_CACHE := $(HOME)/.cache/huggingface/hub
 
 .DEFAULT_GOAL := help
-.PHONY: help setup playground stop-playground clone voices models upload fill comment
+.PHONY: help setup playground stop-playground clone voices models qa upload fill comment
 
 help: ## Show the commands
 	@echo "Usage: make <target> [VAR=value ...]"
@@ -86,8 +86,13 @@ models: ## Download any missing TTS model (Hugging Face)
 	    curl -L -o "$(HOME)/.cache/kokoro-onnx/$$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$$f"; }; done
 	@echo "all models present"
 
+qa: ## Delivery gate for videos/SLUG/SLUG.mp4: loudness, peak, resolution, black/frozen frames, contact sheet
+	@[ -n "$(SLUG)" ] || { echo "usage: make qa SLUG=<folder in videos/>"; exit 1; }
+	python3 src/tools/qa.py "$(SLUG)"
+
 upload: ## Upload videos/SLUG: YouTube (CHANNEL=tropical|cosmic|code) + Instagram (IG_ACCOUNT=tropical|otis) (TO=yt,ig,fb IG= TITLE= THUMB= PUBLISH_AT= PRIVATE=1 DRY=1)
 	@[ -n "$(SLUG)" ] || { echo "usage: make upload SLUG=<folder in videos/> [DRY=1]"; exit 1; }
+	@[ -n "$(SKIP_QA)" ] || python3 src/tools/qa.py "$(SLUG)" || { echo "QA failed: fix it, or SKIP_QA=1 to upload anyway"; exit 1; }
 	$(UV) run --group youtube src/tools/youtube-upload/upload.py "$(SLUG)" \
 	  $(if $(TITLE),--title $(TITLE)) $(if $(THUMB),--thumb "$(THUMB)") \
 	  $(if $(PUBLISH_AT),--publish-at "$(PUBLISH_AT)") $(if $(PRIVATE),--private) $(if $(LONG),--long "$(LONG)") \

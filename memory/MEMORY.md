@@ -6,7 +6,7 @@ Read the Rules files first; they hold the current truth and win over older notes
 - [Rules: all channels](rules-all.md) — READ FIRST: voice Mark ~184 wpm, music only emotional, Shorts 50 s–1:10, SFX soft; wins over older notes
 - [Rules: 3D Shorts](rules-3d-shorts.md) — 3d-kit, real models, bright light, gentle camera, natural hands/gaze, 1–2 word white captions
 - [Rules: Code Nik](rules-code-nik.md) — format routing (3d-story M1 look, story, paper, EM), meme cadence, ++ thumbnails
-- [Rules: Otis](rules-otis.md) — otis-kit, white key-phrase captions, real windows + highlight, intro bed only, Shorts captions
+- [Rules: Otis](rules-otis.md) — otis-kit, white key-phrase captions, real windows + highlight, no music unless asked, Shorts captions
 
 ## Feedback behind the rules
 - [3D real models first](3d-real-models-first.md) — 12-03 rule: downloaded models before hand-built; read…

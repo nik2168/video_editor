@@ -11,7 +11,7 @@ Current truth for every channel, rebuilt 2026-12-05 from the newest note on each
 **How to apply:** each line names its source note; open it for detail.
 
 ## Decisions (user, 2026-12-05)
-- **Voice = Mark by default on all channels.** `VOICE=mark SEED=7`, Qwen3-TTS **0.6B Base** clone ([[clone-voice-0-6b-only]]), ONE take ([[voice-single-take]]), then ×0.82 atempo and silences from `config/scripts/gaps.py` (tornado-boy recipe, [[tornado-boy-short]]). Supersedes Michael ([[tropical-nik-voice-michael]]) and own-voice-primary ([[primary-voice]]). Exception, open: Yoin series used Kokoro am_puck 1.25 ([[yoin-channel]]) — ask before switching it.
+- **Voice = Mark by default on all channels.** `VOICE=mark SEED=7`, Qwen3-TTS **0.6B Base** clone ([[clone-voice-0-6b-only]]), ONE take ([[voice-single-take]]), then ×0.82 atempo and silences from `config/scripts/gaps.py` (tornado-boy recipe, [[tornado-boy-short]]). Supersedes Michael ([[tropical-nik-voice-michael]]) and own-voice-primary ([[primary-voice]]). Yoin too (user 12-05; replaces its Kokoro am_puck 1.25, [[yoin-channel]]).
 - **Pace = tornado-boy:** 160 words in 52.2 s ≈ **184 wpm (≈3.1 words/s) including pauses**. Measure with words.json before showing a take.
 - **Music:** only on emotional / story-feeling pieces (e.g. [[two-words-reel]] piano). None on news, explainers, reviews, story-mode tech videos.
 - **Shorts length:** **50 s – 1:10** by default.

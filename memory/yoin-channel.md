@@ -4,6 +4,9 @@ description: 2026-11-27 3D Shorts series, CHANNEL-NEUTRAL (user picks channel): 
 metadata:
   type: project
 ---
+
+**NOTE 2026-12-05:** voice is now Mark (not Kokoro am_puck); see [[rules-all]].
+
 User 2026-11-27: new YouTube channel **Yoin**, one format only, copying the AlexDiary playbook (UC-vGHVNowgRo0ssHWiLioYg: 0 → 353K subs in 30 days, 28 Shorts from 2026-10-28, ~1/day, ~35M views; ref K7kDg9-4asc cantilever bridge 1.07M).
 
 Format: 60–66 s 9:16, ~3.9 words/s energetic US male, second-person "you" ladder of 5–7 rungs (problem → "putting your big brain to work" → fix → "Congratulations, you just invented a ___"), famous landmark/myth payoff. Bright low-poly world, red-shirt hero + crowd, moving camera, 2-word bold white captions with coloured 2nd word mid-frame. Titles "How a [humble thing] Becomes [landmark] 😳".
